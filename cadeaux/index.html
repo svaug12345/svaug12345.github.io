@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.6.1
+  Version 1.7.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -69,6 +69,9 @@
               son premier champ ; on le donne désormais au titre (attributs
               tabindex="-1" + autofocus). Le clavier ne s'ouvre tout seul que
               pour une NOUVELLE idée ou une nouvelle personne.
+   • v1.7.0 : dans la fiche d'une idée, bouton « Google ↗ » à côté de
+              l'intitulé : il lance une recherche Google sur le texte tapé
+              (même si l'idée a déjà un lien). L'adresse suit ce qu'on écrit.
 -->
 <html lang="fr">
 <head>
@@ -613,7 +616,11 @@
     <h3 id="fiche-titre" tabindex="-1" autofocus>Idée</h3>
     <div class="champ">
       <span class="label">Idée de cadeau</span>
-      <input type="text" id="f-texte" required autocomplete="off">
+      <!-- L'intitulé + le bouton de recherche Google (même mise en page que le champ « Lien ») -->
+      <div class="ligne-lien">
+        <input type="text" id="f-texte" required autocomplete="off">
+        <a id="f-google" target="_blank" rel="noopener" title="Chercher cet intitulé sur Google">Google&nbsp;↗</a>
+      </div>
     </div>
     <div class="champ">
       <span class="label">Pour qui</span>
@@ -714,7 +721,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.6.1";
+const VERSION = "1.7.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1464,8 +1471,15 @@ function majLien() {
   const l = $("f-lien").value.trim();
   $("f-ouvrir").hidden = !l;
   $("f-ouvrir").href = l || "#";
+  // Bouton « Google » : une recherche sur l'intitulé tel qu'il est écrit en ce
+  // moment. encodeURIComponent rend le texte sûr dans une adresse (espaces,
+  // accents, « & »…). Caché tant que l'intitulé est vide.
+  const t = $("f-texte").value.trim();
+  $("f-google").hidden = !t;
+  $("f-google").href = t ? "https://www.google.com/search?q=" + encodeURIComponent(t) : "#";
 }
 $("f-lien").addEventListener("input", majLien);
+$("f-texte").addEventListener("input", majLien);   // l'adresse Google suit la frappe
 $("f-fermer").onclick = () => $("fiche").close();
 
 $("form-fiche").addEventListener("submit", ev => {
