@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-11-27T23:32+00:00",
+ "maj": "2026-11-28T14:19+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,68 @@
   }
  ],
  "articles": [
+  {
+   "id": "0c67843a800e",
+   "titre": "Ça s’est passé cette semaine : Serge Papin, Thierry Garnier, Thierry Cotillard, Dominique Schelcher et Michel-Édouard Leclerc mènent le bal",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/ca-sest-passe-cette-semaine-serge-papin-thierry-garnier-thierry-cotillard-dominique-schelcher-et-michel-edouard-leclerc-menent-le-bal.WF5OLTW5LRH4BMBEG2YBQEVXMQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-28T13:57+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "",
+   "enrichi": "2026-11-28"
+  },
+  {
+   "id": "6b6b81b05866",
+   "titre": "Boissons végétales : la marque suédoise Oatly enrichit sa gamme avec deux références à l’avoine riches en fibres",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-vegetales-la-marque-suedoise-oatly-enrichit-sa-gamme-avec-deux-references-a-lavoine-riches-en-fibres.6J7W27JDNJEC7LCFBJQZ52SYHY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-28T08:40+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "",
+   "enrichi": "2026-11-28"
+  },
+  {
+   "id": "4d23353f3730",
+   "titre": "Lunettes et contrôle de la vue : une nouvelle enseigne ouvre dans ce centre commercial près de Caen",
+   "lien": "https://actu.fr/normandie/rots_14543/lunettes-et-controle-de-la-vue-une-nouvelle-enseigne-ouvre-dans-ce-centre-commercial-pres-de-caen_65113123.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-11-28T07:58+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "Une nouvelle boutique Alain Afflelou a ouvert dans le centre commercial Carrefour de Rots (Calvados). Il s’agit de la quatrième boutique pour un même franchisé.",
+   "enrichi": "2026-11-28",
+   "image": "https://static.actu.fr/uploads/2026/11/22a245d2690b646a245d2690b1aa24v.jpg"
+  },
+  {
+   "id": "a3ed13fe64dd",
+   "titre": "Mode : les Français réduisent encore leurs dépenses au troisième trimestre 2026 [Baromètre Worldpanel by Numerator]",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/mode-sport/mode-les-francais-reduisent-encore-leurs-depenses-au-troisieme-trimestre-2026-barometre-worldpanel-by-numerator.4RJ7SDLP3JHBTI2PDULIK62KGY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-28T07:57+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "",
+   "enrichi": "2026-11-28"
+  },
+  {
+   "id": "1407f9856e4e",
+   "titre": "Carrefour : la Cour suprême a tranché contre sa carte de fidélité, un million de consommateurs mécontents à cause des intérêts abusifs",
+   "lien": "https://www.melty.fr/divers/carrefour-la-cour-supreme-a-tranche-contre-sa-carte-de-fidelite-un-million-de-consommateurs-mecontents-a-cause-des-interets-abusifs-2365238.html",
+   "source": "autres",
+   "media": "melty.fr",
+   "site": "melty.fr",
+   "date": "2026-11-28T00:18+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "La Cour suprême a tranché contre la carte de fidélité Carrefour ! Un million de consommateurs mécontents à cause des intérêts abusifs vont pouvoir être remboursés.",
+   "enrichi": "2026-11-28",
+   "image": "https://sf.melty.fr/wp-content/uploads/meltyfr/2026/11/carrefour-la-cour-supreme-a-tranche-contre-sa-carte-de-fidelite-un-million-de-consommateurs-mecontents-a-cause-des-interets-abusifs-1-1200x660.jpg"
+  },
   {
    "id": "cfc28a2aaf64",
    "titre": "Vos courses en 2027 : Leclerc, Carrefour, Intermarché, U et Auchan s'unissent pour freiner les hausses de prix",
@@ -1200,6 +1262,19 @@
    "enrichi": "2026-11-20"
   },
   {
+   "id": "494ca040911b",
+   "titre": "Alexandre Bompard",
+   "lien": "https://fr.themedialeader.com/tag/alexandre-bompard/",
+   "source": "autres",
+   "media": "The Media Leader",
+   "site": "fr.themedialeader.com",
+   "date": "2026-11-20T02:58+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "",
+   "enrichi": "2026-11-28",
+   "image": "https://fr.themedialeader.com/wp-content/uploads/2023/07/Image-par-defaut.png"
+  },
+  {
    "id": "f2c9f80d82db",
    "titre": "Parts de marché : l'intégration d'Auchan Supermarché commence à profiter à Intermarché",
    "lien": "https://www.lineaires.com/la-distribution/parts-de-marche-l-integration-d-auchan-supermarche-commence-a-profiter-a",
@@ -2285,6 +2360,19 @@
    "resume": "Pour la plupart des enseignes/magasins qui l’ont suivi, la Quinzaine de la conso solidaire s’achève ce week-end. Le premier bilan à faire est sur l’engagement. Es-qualité d’initiateur du projet via cette idée un peu folle de “Je choisis / J’agis” (c’était le 18 juin 2025, revoir ici), je suis heureux de l’ampleur prise par ce …",
    "enrichi": "2026-11-14",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/11/1.png"
+  },
+  {
+   "id": "31083f643f18",
+   "titre": "Carrefour : les défis s’accumulent pour Alexandre Bompard",
+   "lien": "https://wansquare.com/article/24407/",
+   "source": "autres",
+   "media": "WanSquare",
+   "site": "wansquare.com",
+   "date": "2026-11-14T16:57+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "Le distributeur a publié un premier trimestre particulièrement faible et annoncé un plan de départs volontaires en Argentine, ainsi que l’entrée ...",
+   "enrichi": "2026-11-28",
+   "image": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/d8e5e33cb4fd239211b8ec7f9c7ed.jpg&w=552&h=320"
   },
   {
    "id": "6e8f1f590ec6",
@@ -4570,6 +4658,19 @@
    "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/10/18/15/000_d3ma8ek_1_6ad4c9cb20631.jpg?itok=BQLbwmk1"
   },
   {
+   "id": "362f2ae5762b",
+   "titre": "Manifestation du 17 octobre: Alexandre Bompard, PDG de Carrefour annonce une \"vingtaine de magasins pillés et saccagés\"",
+   "lien": "https://www.bfmtv.com/economie/video-manifestation-du-17-octobre-alexandre-bompard-pdg-de-carrefour-annonce-une-vingtaine-de-magasins-pilles-et-saccages_VN-202610180184.html",
+   "source": "autres",
+   "media": "BFM",
+   "site": "bfmtv.com",
+   "date": "2026-10-18T07:00+00:00",
+   "vu_le": "2026-11-28T14:19+00:00",
+   "resume": "VIDÉO - La journée d'hier marquée par une forte mobilisation contre la \"vie chère\" avec plusieurs centaines de milliers de personnes dans les rues, a aussi été émaillée de nombreux incidents à Paris et ailleurs en France, avec notamment des commerces vandalisés et pillés.",
+   "enrichi": "2026-11-28",
+   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/nW__pROsxTJGYsn0UBWGi3op0HU=/0x0:1280x720/1280x0/images/Manifestation-du-17-octobre-Alexandre-Bompard-PDG-de-Carrefour-annonce-une-vingtaine-de-magasins-pilles-et-saccages-2367479.jpg"
+  },
+  {
    "id": "ead8977a8919",
    "titre": "Grande distribution : E. Leclerc, Carrefour, Intermarché... Le positionnement prix des enseignes sur le drive en 2025 à la loupe",
    "lien": "https://www.lsa-conso.fr/secteurs/services-livraison/drive/grande-distribution-e-leclerc-carrefour-intermarche-le-positionnement-prix-des-enseignes-sur-le-drive-en-2025-a-la-loupe.MEW3HEPHEZGOVMFGFKY4THQYM4.html",
@@ -5307,78 +5408,6 @@
    "resume": "",
    "site": "lsa-conso.fr",
    "enrichi": "2026-11-11"
-  },
-  {
-   "id": "0b7daa9f6881",
-   "titre": "Consigne chez Carrefour : les spiritueux montrent l’exemple",
-   "lien": "https://www.olivierdauvers.fr/2026/09/29/consigne-chez-carrefour-les-spiritueux-montrent-lexemple/",
-   "source": "dauvers",
-   "date": "2026-09-29T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "On ne pourra pas reprocher à Carrefour de ne pas se bouger pour essayer d’imposer la consigne dans le quotidien des Français ! En marge du test coordonné par Citeo dans trois régions, le groupe propose dans 8 de ses hypers d’Île-de-France (Massy, Athis-Mons, Auteuil, Claye-Souilly, Montesson, Ormesson, Pontault-Combault et Rambouillet) une nouvelle brèche dédiée …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/09/cave-consignee-Carrefou-Mise-en-page-1-2-scaled.jpg"
-  },
-  {
-   "id": "aed4c0d6aa0a",
-   "titre": "Carrefour prêt à reprendre Codifrance (Colruyt) : le billard à 4 bandes d’Alexandre Bompard",
-   "lien": "https://www.olivierdauvers.fr/2026/09/29/carrefour-codifrance-colruyt-le-billard-a-4-bandes-dalexandre-bompard/",
-   "source": "dauvers",
-   "date": "2026-09-29T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "C’est une information de La Lettre : Carrefour s’apprêterait à reprendre le réseau de proximité Codifrance (encore propriété de Colruyt) moyennant 150 millions d’euros. Derrière Codifrance : un chiffre d’affaires de 310 M€ et un réseau de 3 000 magasins dont un tiers sous enseignes Coccinelle, CocciMarket ou encore Viveco. Pas de quoi bouleverser le …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/09/Coccinelle.jpg"
-  },
-  {
-   "id": "8806dfb9a3e4",
-   "titre": "Commerce de proximité : Carrefour lorgnerait Codifrance (Coccinelle et CocciMarket) : Colruyt ne ferme pas la porte à une vente",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/commerce-de-proximite-carrefour-lorgnerait-codifrance-coccinelle-et-coccimarket-colruyt-ne-ferme-pas-la-porte-a-une-vente.BLFUPMJQWFFOLBUY2RAVWVFOWU.html",
-   "source": "lsa",
-   "date": "2026-09-29T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "71a86efa144b",
-   "titre": "Carrefour améliore son assistant de courses par l’IA pour soutenir le « mieux manger »",
-   "lien": "https://www.lineaires.com/la-distribution/carrefour-ameliore-son-assistant-de-courses-par-l-ia-pour-soutenir-le-mieux-manger",
-   "source": "lineaires",
-   "date": "2026-09-29T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Déployé pour tous ses clients en avril, l’assistant de courses Hopla de Carrefour évolue encore, avec de nouvelles fonctionnalités autour du « mieux manger ».",
-   "site": "lineaires.com",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-09/2be71a3f-7e4c-4ea8-b307-c0fd64486303.jpg.webp?itok=x6ekkpMG"
-  },
-  {
-   "id": "004b29b839f7",
-   "titre": "L'Événement Carrefour met 155 millions d'euros sur la table pour s'offrir les réseaux Coccinelle et CocciMarket",
-   "lien": "https://www.lalettre.fr/fr/entreprises_grande-distribution-et-services/2026/09/29/carrefour-met-155-millions-d-euros-sur-la-table-pour-s-offrir-les-reseaux-coccinelle-et-coccimarket,110886313-eve",
-   "source": "autres",
-   "media": "La Lettre",
-   "site": "lalettre.fr",
-   "date": "2026-09-29T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "",
-   "enrichi": "2026-11-21"
-  },
-  {
-   "id": "fe691d26271e",
-   "titre": "Carrefour veut racheter le distributeur Codifrance (Coccimarket, Coccinelle) pour 155 millions d'euros (presse",
-   "lien": "https://www.boursorama.com/bourse/actualites/carrefour-veut-racheter-le-distributeur-codifrance-coccimarket-coccinelle-pour-155-millions-d-euros-presse-70a5fc3ed654b1737e1214a045b60f45",
-   "source": "autres",
-   "media": "Boursorama",
-   "site": "boursorama.com",
-   "date": "2026-09-29T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Le géant français de la distribution Carrefour souhaite acheter pour 155 millions d'euros le distributeur spécialisé dans le commerce de proximité Codifrance et son réseau de 3.000 supérettes, dont Coccimarket et Coccinelle, au groupe belge Colruyt, selon des informations",
-   "enrichi": "2026-11-25",
-   "image": "https://www.boursorama.com/static/i/content/images/2/3/4/234d070b5109e8f13913a9aa555d5397-1200x800.jpg"
   }
  ]
 }
