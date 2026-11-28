@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.6.0
+  Version 1.6.1
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -64,6 +64,11 @@
               (Passer / Retenir pour Noël), ou glisser la carte à gauche / à
               droite. Les idées viennent de la boîte de la personne puis de
               l'onglet Analyse ; une ligne permet d'en noter une à la volée.
+   • v1.6.1 : ouvrir une idée (ou une personne) existante n'ouvre plus le
+              clavier du téléphone. Une <dialog> donne d'office le curseur à
+              son premier champ ; on le donne désormais au titre (attributs
+              tabindex="-1" + autofocus). Le clavier ne s'ouvre tout seul que
+              pour une NOUVELLE idée ou une nouvelle personne.
 -->
 <html lang="fr">
 <head>
@@ -355,6 +360,8 @@
     dialog::backdrop { background: rgba(5, 20, 20, .45); }
     .fiche { padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); }
     .fiche h3 { margin: 0 0 14px; font-size: 1.15rem; }
+    /* Le titre reçoit le curseur à l'ouverture (pour ne pas ouvrir le clavier) : pas de cadre autour */
+    .fiche h3:focus { outline: none; }
     .champ { margin-bottom: 14px; }
     .champ > .label { display: block; margin-bottom: 6px; }
     .champ input[type=text], .champ input[type=url], .champ input[type=number],
@@ -603,7 +610,7 @@
 
 <dialog id="fiche">
   <form class="fiche" id="form-fiche" method="dialog">
-    <h3 id="fiche-titre">Idée</h3>
+    <h3 id="fiche-titre" tabindex="-1" autofocus>Idée</h3>
     <div class="champ">
       <span class="label">Idée de cadeau</span>
       <input type="text" id="f-texte" required autocomplete="off">
@@ -648,7 +655,7 @@
 <!-- Fiche d'une personne : nom, dans mes listes ou non, ce qu'on lui a déjà offert -->
 <dialog id="personne">
   <form class="fiche" id="form-personne" method="dialog">
-    <h3 id="p-titre">Personne</h3>
+    <h3 id="p-titre" tabindex="-1" autofocus>Personne</h3>
     <div class="champ">
       <span class="label">Prénom</span>
       <input type="text" id="p-nom" required autocomplete="off">
@@ -707,7 +714,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.6.0";
+const VERSION = "1.6.1";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
