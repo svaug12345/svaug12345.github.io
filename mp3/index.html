@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   MP3 — extraire le son d'une vidéo YouTube en MP3, ou un extrait vidéo
-  Version 1.1.1
+  Version 1.2.0
   ------------------------------------------------------------
   Comment ça marche :
    • cette page (baiji.fr, hébergée sur GitHub Pages) ne fait PAS le travail :
@@ -31,6 +31,11 @@
    • v1.1.1 : message clair si le NAS n'a pas encore le service vidéo
               (404 / 405 : la demande arrive chez MeTube, qui ne connaît
               pas /video/…)
+   • v1.2.0 : FILE D'ATTENTE — on peut envoyer un nouveau lien pendant
+              qu'un autre est en cours : chaque demande a sa propre carte
+              (avancement, Enregistrer / Partager, × pour la retirer),
+              la plus récente en haut ; le NAS les traite à la suite.
+              Bouton « Retirer les terminés ».
 -->
 <html lang="fr">
 <head>
@@ -147,7 +152,17 @@
     .cadre iframe, .cadre > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
     /* Aperçu de la vidéo obtenue */
-    #apercu { width: 100%; max-height: 60vh; border-radius: 12px; background: #000; }
+    .apercu { width: 100%; max-height: 60vh; border-radius: 12px; background: #000; }
+
+    /* File d'attente (v1.2.0) : une carte par demande, empilées */
+    #travaux { display: flex; flex-direction: column; gap: 14px; }
+    #travaux:empty { display: none; }
+    .travail .entete { display: flex; gap: 10px; align-items: flex-start; }
+    .travail .titre-video { flex: 1; min-width: 0; }
+    .fermer { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+              background: var(--track); color: var(--muted); font-size: 18px; line-height: 1; }
+    .fermer:hover { color: var(--ink); }
+    .vider-file { align-self: flex-end; font-size: 12px; color: var(--muted); text-decoration: underline; }
 
     /* Suivi de l'extraction */
     .titre-video { font-weight: 700; line-height: 1.35; word-break: break-word; }
@@ -285,25 +300,35 @@
       </form>
     </section>
 
-    <!-- ===== Suivi de l'extraction en cours ===== -->
-    <section class="card" id="carte-suivi" hidden>
-      <div class="titre-video" id="titre">…</div>
-      <div class="barre attente" id="barre"><div></div></div>
-      <div class="etat"><span id="etat">Envoi au NAS…</span><span class="pct" id="pct"></span></div>
-      <p class="erreur" id="erreur" hidden></p>
-      <!-- Aperçu de la vidéo obtenue (v1.1.0) ; « playsinline » = pas de plein écran forcé sur iPhone -->
-      <video id="apercu" controls playsinline hidden></video>
-      <div class="boutons" id="boutons" hidden>
-        <a class="btn btn-main" id="enregistrer" href="#">
-          <svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
-          Enregistrer
-        </a>
-        <button class="btn btn-soft" type="button" id="partager" hidden>
-          <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
-          Partager
-        </button>
-      </div>
-    </section>
+    <!-- ===== File d'attente (v1.2.0) : une carte par demande, ajoutées par le script ===== -->
+    <button class="vider-file" type="button" id="vider-file" hidden>Retirer les terminés</button>
+    <div id="travaux"></div>
+
+    <!-- Modèle d'une carte de la file : recopié (cloneNode) à chaque demande.
+         Pas d'« id » dedans (il y aurait des doublons) : des classes. -->
+    <template id="modele-travail">
+      <section class="card travail">
+        <div class="entete">
+          <div class="titre-video">…</div>
+          <button class="fermer" type="button" aria-label="Retirer de la liste" title="Retirer de la liste">×</button>
+        </div>
+        <div class="barre attente"><div></div></div>
+        <div class="etat"><span class="texte-etat">Envoi au NAS…</span><span class="pct"></span></div>
+        <p class="erreur" hidden></p>
+        <!-- Aperçu de la vidéo obtenue ; « playsinline » = pas de plein écran forcé sur iPhone -->
+        <video class="apercu" controls playsinline hidden></video>
+        <div class="boutons" hidden>
+          <a class="btn btn-main enregistrer" href="#">
+            <svg viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+            Enregistrer
+          </a>
+          <button class="btn btn-soft partager" type="button" hidden>
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg>
+            Partager
+          </button>
+        </div>
+      </section>
+    </template>
   </div>
 
   <!-- ===== Les derniers MP3 du NAS ===== -->
@@ -322,7 +347,7 @@
   /* =====================================================================
      RÉGLAGES
      ===================================================================== */
-  const VERSION = "1.1.1";
+  const VERSION = "1.2.0";
   // Adresse du service du NAS. « ?service=… » dans l'adresse permet d'en
   // essayer un autre (ex. ?service=http://192.168.1.161:8095 à la maison).
   const SERVICE = (new URLSearchParams(location.search).get("service") || "https://mp3.baiji.fr").replace(/\/+$/, "");
@@ -612,15 +637,53 @@
     downloading: "Téléchargement de la vidéo…", postprocessing: "Conversion en MP3…",
     finished: "Terminé", error: "Échec",
   };
-  let suiviEnCours = 0;                   // numéro du suivi actif (un nouveau annule l'ancien)
-  let urlFichier = "";                    // adresse locale (blob) du dernier MP3 récupéré
+  /* ---------------------------------------------------------------------
+     LA FILE D'ATTENTE (v1.2.0)
+     Chaque demande devient un « travail » : un petit objet JavaScript
+     relié à SA carte à l'écran. Plusieurs travaux avancent en même temps
+     (chacun interroge le NAS de son côté) ; le NAS, lui, les traite à la
+     suite (MeTube et « decoupe » ont leur propre file).
+     --------------------------------------------------------------------- */
+  const travaux = new Set();              // les travaux affichés
 
-  $("form-lien").addEventListener("submit", async e => {
+  function nouveauTravail(titre) {
+    // On recopie le modèle <template> : une carte toute neuve
+    const el = $("modele-travail").content.firstElementChild.cloneNode(true);
+    $("travaux").prepend(el);             // la plus récente en haut
+    const t = {
+      el,
+      actif: true,                        // passe à false quand on retire la carte : sa boucle s'arrête
+      fini: false,                        // terminé (réussi ou en échec) : retirable par « Retirer les terminés »
+      blob: "",                           // adresse locale (blob:…) du fichier, à libérer en retirant la carte
+      q: sel => el.querySelector(sel),    // raccourci : un élément DE CETTE carte
+    };
+    t.q(".fermer").onclick = () => retirerTravail(t);
+    travaux.add(t);
+    afficherSuivi(t, { titre, etat: "Envoi au NAS…" });
+    return t;
+  }
+
+  function retirerTravail(t) {
+    t.actif = false;
+    if (t.blob) URL.revokeObjectURL(t.blob);   // rend la mémoire du fichier
+    t.el.remove();
+    travaux.delete(t);
+    majBoutonVider();
+  }
+
+  // « Retirer les terminés » : visible dès qu'au moins un travail est fini
+  function majBoutonVider() {
+    $("vider-file").hidden = ![...travaux].some(t => t.fini);
+  }
+  $("vider-file").addEventListener("click", () => {
+    for (const t of [...travaux]) if (t.fini) retirerTravail(t);
+  });
+
+  $("form-lien").addEventListener("submit", e => {
     e.preventDefault();
     const brut = premierLien($("lien").value);
     if (!/^https?:\/\//i.test(brut)) {
-      $("titre").textContent = brut || "Lien vide";
-      afficherErreur("Ce n'est pas un lien (il doit commencer par https://).");
+      afficherErreur(nouveauTravail(brut || "Lien vide"), "Ce n'est pas un lien (il doit commencer par https://).");
       return;
     }
     $("lien").value = brut;               // on montre le lien nettoyé
@@ -628,37 +691,53 @@
     // Pour YouTube on envoie une adresse « propre » (sans playlist ni minutage)
     const url = id ? "https://www.youtube.com/watch?v=" + id : brut;
 
-    const numero = ++suiviEnCours;
-    afficherSuivi({ titre: url, etat: "Envoi au NAS…" });
-    $("extraire").disabled = true;
+    // On « photographie » les réglages MAINTENANT : si on les change pour la
+    // demande suivante, celle-ci garde les siens
+    const reglages = { mode, forme, duree, qualite, debut: lireTemps($("debut").value) };
+    if (reglages.mode === "video" && reglages.forme === "morceau" && isNaN(reglages.debut)) {
+      afficherErreur(nouveauTravail(url), "Début illisible : écris par exemple 1:23 (minutes:secondes).");
+      return;
+    }
     if (lecteur && lecteur.pauseVideo) lecteur.pauseVideo();   // on coupe l'aperçu
+
+    // Pas de « await » : on lance le travail et on rend la main tout de
+    // suite → le bouton reste utilisable pour le lien suivant
+    lancerTravail(nouveauTravail(url), url, id, reglages);
+
+    // Petit retour sur le bouton : la demande est bien partie
+    const texte = $("texte-extraire");
+    texte.textContent = "Ajouté à la file ✓";
+    clearTimeout(texte.minuteur);
+    texte.minuteur = setTimeout(afficherMode, 1500);   // afficherMode remet le bon libellé
+  });
+
+  async function lancerTravail(t, url, id, r) {
     try {
-      if (mode === "video") { await extraireVideo(numero, url); return; }
+      if (r.mode === "video") { await extraireVideo(t, url, r); return; }
       const rep = await apiJSON("/add", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, download_type: "audio", format: "mp3", quality: qualite, auto_start: true }),
+        body: JSON.stringify({ url, download_type: "audio", format: "mp3", quality: r.qualite, auto_start: true }),
       });
       if (rep.status === "error") throw new Error(rep.msg || "MeTube a refusé ce lien.");
-      await suivre(numero, id, url);
+      await suivre(t, id, url);
     } catch (err) {
-      if (!(err instanceof JetonRefuse)) afficherErreur(err.message);
-      else $("carte-suivi").hidden = true;
-    } finally {
-      if (numero === suiviEnCours) $("extraire").disabled = false;
+      if (!t.actif) return;               // carte retirée entre-temps : on ne dit rien
+      if (err instanceof JetonRefuse) retirerTravail(t);
+      else afficherErreur(t, err.message);
     }
-  });
+  }
 
   // Est-ce que cet élément de l'historique de MeTube est notre vidéo ?
   const cEstLaNotre = (el, id, url) => (id && (el.id === id || idYouTube(el.url || "") === id)) || el.url === url;
 
-  async function suivre(numero, id, url) {
+  async function suivre(t, id, url) {
     const debut = Date.now();
     // MeTube date ses éléments en nanosecondes : sert à ignorer un ÉCHEC
     // plus ancien de la même vidéo, resté dans l'historique.
     const debutNs = (debut - 5000) * 1e6;
-    while (numero === suiviEnCours) {
-      if (Date.now() - debut > DUREE_MAX) throw new Error("C'est bien long… Le MP3 arrivera peut-être quand même : regarde « Derniers MP3 » dans un moment.");
+    while (t.actif) {
+      if (Date.now() - debut > DUREE_MAX) throw new Error("C'est bien long… Le MP3 arrivera peut-être quand même : regarde « Derniers fichiers » dans un moment.");
       const h = await apiJSON("/history");
       // Une vidéo déjà faite reste dans « done » : on regarde d'abord la file
       const enCours = [...(h.queue || []), ...(h.pending || [])].find(el => cEstLaNotre(el, id, url));
@@ -666,12 +745,12 @@
                                  .filter(el => el.status !== "error" || (el.timestamp || 0) >= debutNs)
                                  .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))[0];
       if (enCours) {
-        afficherSuivi({ titre: enCours.title, etat: ETATS[enCours.status] || enCours.status, pct: enCours.percent });
+        afficherSuivi(t, { titre: enCours.title, etat: ETATS[enCours.status] || enCours.status, pct: enCours.percent });
       } else if (fini && fini.status === "error") {
         throw new Error(traduireErreur(fini.msg || fini.error));
       } else if (fini && fini.filename) {
-        afficherSuivi({ titre: fini.title, etat: "Récupération du fichier…", pct: 100 });
-        await recupererFichier(depuisMeTube(fini));
+        afficherSuivi(t, { titre: fini.title, etat: "Récupération du fichier…", pct: 100 });
+        await recupererFichier(t, depuisMeTube(fini));
         chargerListe();
         return;
       }
@@ -685,27 +764,22 @@
      2. GET /video/suivi?id=… toutes les 1,5 s ;
      3. une fois fini, GET /video/fichier?nom=… (le MP4).
      ===================================================================== */
-  async function extraireVideo(numero, url) {
+  async function extraireVideo(t, url, r) {
     const corps = { url };
-    if (forme === "morceau") {
-      const d = lireTemps($("debut").value);
-      if (isNaN(d)) throw new Error("Début illisible : écris par exemple 1:23 (minutes:secondes).");
-      corps.debut = d;
-      corps.duree = duree;
-    }
+    if (r.forme === "morceau") { corps.debut = r.debut; corps.duree = r.duree; }
     const { id } = await apiJSON("/video/lancer", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(corps),
     });
     const debut = Date.now();
-    while (numero === suiviEnCours) {
+    while (t.actif) {
       if (Date.now() - debut > DUREE_MAX) throw new Error("C'est bien long… La vidéo arrivera peut-être quand même : regarde « Derniers fichiers » dans un moment.");
       const s = await apiJSON("/video/suivi?id=" + encodeURIComponent(id));
       if (s.statut === "erreur") throw new Error(traduireErreur(s.erreur));
       if (s.statut === "fini") {
-        afficherSuivi({ titre: s.titre, etat: "Récupération du fichier…", pct: 100 });
-        await recupererFichier(depuisDecoupe(s));
+        afficherSuivi(t, { titre: s.titre, etat: "Récupération du fichier…", pct: 100 });
+        await recupererFichier(t, depuisDecoupe(s));
         chargerListe();
         return;
       }
@@ -713,7 +787,7 @@
       const etat = s.statut === "attente"
         ? (s.position > 1 ? `Dans la file (${s.position - 1} avant)…` : "Dans la file d'attente…")
         : s.etape;
-      afficherSuivi({ titre: s.titre || url, etat, pct: s.pct });
+      afficherSuivi(t, { titre: s.titre || url, etat, pct: s.pct });
       await new Promise(r => setTimeout(r, PAUSE_SUIVI));
     }
   }
@@ -746,48 +820,54 @@
     chemin: "/video/fichier?nom=" + encodeURIComponent(el.nom), nom: el.nom, titre: el.titre, type: "video/mp4",
   });
 
-  async function recupererFichier({ chemin, nom, titre, type }) {
+  async function recupererFichier(t, { chemin, nom, titre, type }) {
     const blob = await (await api(chemin)).blob();
-    if (urlFichier) URL.revokeObjectURL(urlFichier);     // libère le précédent
-    urlFichier = URL.createObjectURL(new Blob([blob], { type }));
-    const a = $("enregistrer");
-    a.href = urlFichier;
+    if (!t.actif) return;                 // carte retirée pendant le téléchargement
+    if (t.blob) URL.revokeObjectURL(t.blob);
+    t.blob = URL.createObjectURL(new Blob([blob], { type }));
+    const a = t.q(".enregistrer");
+    a.href = t.blob;
     a.download = nom;                     // « download » = enregistrer au lieu d'ouvrir
 
     // Partager (WhatsApp, Drive…) : seulement si le navigateur sait partager des fichiers
     const fichier = new File([blob], nom, { type });
     const peutPartager = !!(navigator.canShare && navigator.canShare({ files: [fichier] }));
-    $("partager").hidden = !peutPartager;
-    $("partager").onclick = () => navigator.share({ files: [fichier], title: nom }).catch(() => {});
+    t.q(".partager").hidden = !peutPartager;
+    t.q(".partager").onclick = () => navigator.share({ files: [fichier], title: nom }).catch(() => {});
 
-    afficherSuivi({ titre: titre || nom, etat: `<span class="ok">✓ Prêt</span> · ${tailleLisible(blob.size)}`, pct: 100, html: true });
-    $("boutons").hidden = false;
+    afficherSuivi(t, { titre: titre || nom, etat: `<span class="ok">✓ Prêt</span> · ${tailleLisible(blob.size)}`, pct: 100, html: true });
+    t.q(".boutons").hidden = false;
     // Une vidéo : on la montre tout de suite, pour vérifier le morceau
-    if (type.startsWith("video/")) { $("apercu").src = urlFichier; $("apercu").hidden = false; }
+    if (type.startsWith("video/")) { t.q(".apercu").src = t.blob; t.q(".apercu").hidden = false; }
+    t.fini = true;
+    majBoutonVider();
   }
 
   /* =====================================================================
-     AFFICHAGE DU SUIVI
+     AFFICHAGE D'UNE CARTE DE LA FILE
      ===================================================================== */
-  function afficherSuivi({ titre, etat, pct, html }) {
-    $("carte-suivi").hidden = false;
-    $("erreur").hidden = true;
-    $("boutons").hidden = true;
-    $("apercu").pause(); $("apercu").hidden = true;      // l'aperçu ne sert qu'au résultat
-    if (titre) $("titre").textContent = titre;
-    $("etat")[html ? "innerHTML" : "textContent"] = etat;
+  function afficherSuivi(t, { titre, etat, pct, html }) {
+    t.q(".erreur").hidden = true;
+    t.q(".boutons").hidden = true;
+    const apercu = t.q(".apercu");
+    apercu.pause(); apercu.hidden = true;         // l'aperçu ne sert qu'au résultat
+    if (titre) t.q(".titre-video").textContent = titre;
+    t.q(".texte-etat")[html ? "innerHTML" : "textContent"] = etat;
     // Pas encore de pourcentage : barre « va-et-vient »
     const connu = typeof pct === "number" && isFinite(pct);
-    $("barre").classList.toggle("attente", !connu);
-    $("barre").firstElementChild.style.width = connu ? Math.max(2, Math.min(100, pct)) + "%" : "";
-    $("pct").textContent = connu ? Math.round(pct) + " %" : "";
+    const barre = t.q(".barre");
+    barre.classList.toggle("attente", !connu);
+    barre.firstElementChild.style.width = connu ? Math.max(2, Math.min(100, pct)) + "%" : "";
+    t.q(".pct").textContent = connu ? Math.round(pct) + " %" : "";
   }
-  function afficherErreur(message) {
-    $("carte-suivi").hidden = false;
-    $("barre").classList.remove("attente");
-    $("barre").firstElementChild.style.width = "0";
-    $("etat").textContent = ETATS.error; $("pct").textContent = "";
-    $("erreur").textContent = message; $("erreur").hidden = false;
+  function afficherErreur(t, message) {
+    const barre = t.q(".barre");
+    barre.classList.remove("attente");
+    barre.firstElementChild.style.width = "0";
+    t.q(".texte-etat").textContent = ETATS.error; t.q(".pct").textContent = "";
+    t.q(".erreur").textContent = message; t.q(".erreur").hidden = false;
+    t.fini = true;
+    majBoutonVider();
   }
   const tailleLisible = o => o > 1e6 ? (o / 1e6).toFixed(1).replace(".", ",") + " Mo" : Math.round(o / 1e3) + " ko";
 
@@ -829,10 +909,11 @@
       b.type = "button"; b.textContent = "Ouvrir";
       // Réaffiche ce fichier dans la carte de suivi, prêt à enregistrer
       b.onclick = async () => {
-        ++suiviEnCours;
-        afficherSuivi({ titre: el.titre, etat: "Récupération du fichier…", pct: 100 });
-        try { await recupererFichier(el.fichier); } catch (err) { if (!(err instanceof JetonRefuse)) afficherErreur(err.message); }
-        $("carte-suivi").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const t = nouveauTravail(el.titre);
+        afficherSuivi(t, { titre: el.titre, etat: "Récupération du fichier…", pct: 100 });
+        t.el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        try { await recupererFichier(t, el.fichier); }
+        catch (err) { if (err instanceof JetonRefuse) retirerTravail(t); else afficherErreur(t, err.message); }
       };
       li.append(sorte, nom, taille, b);
       return li;
