@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-11-28T22:10+00:00",
+ "maj": "2026-11-29T14:23+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,69 @@
   }
  ],
  "articles": [
+  {
+   "id": "506f5fc9fbf1",
+   "titre": "Référencement : quand ChatGPT ou Claude remplace Google, les avis clients deviennent un actif de visibilité [Tribune]",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/tribune-d-experts/referencement-quand-chatgpt-ou-claude-remplace-google-les-avis-clients-deviennent-un-actif-de-visibilite-tribune.B5TUAJHR5ZGQZHOPJK6XOOOYVY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-29T12:34+00:00",
+   "vu_le": "2026-11-29T14:23+00:00",
+   "resume": "",
+   "enrichi": "2026-11-29"
+  },
+  {
+   "id": "fb3b9402e7f9",
+   "titre": "Carrefour, Franprix, Leclerc : les supérettes séduisent malgré 15 à 20 % plus cher",
+   "lien": "https://mcetv.ouest-france.fr/2026/superettes-carrefour-franprix-leclerc-prix-plus-eleves/",
+   "source": "autres",
+   "media": "MCE TV",
+   "site": "mcetv.ouest-france.fr",
+   "date": "2026-11-29T12:05+00:00",
+   "vu_le": "2026-11-29T14:23+00:00",
+   "resume": "Supérettes en hausse de 8,1 % malgré des prix 15 à 20 % plus chers : Carrefour, Franprix et Leclerc multiplient les ouvertures, selon lejdd.fr.",
+   "enrichi": "2026-11-29",
+   "image": "https://media-mcetv.ouest-france.fr/wp-content/uploads/2026/11/superettes-carrefour-franprix-leclerc-prix-plus-eleves.jpg"
+  },
+  {
+   "id": "ba0a82b7e22e",
+   "titre": "\"Un surcoût de 500 à 800 euros annuels\" par salarié: Dominique Schelcher, Alexandre Bompard... Près de 300 patrons écrivent à Emmanuel Macron pour réclamer la suppression d'une mesure du budget de la Sécu qui pénaliserait le partage de la valeur",
+   "lien": "https://www.bfmtv.com/economie/entreprises/un-surcout-de-500-a-800-euros-annuels-par-salarie-dominique-schelcher-alexandre-bompard-pres-de-300-patrons-ecrivent-a-emmanuel-macron-pour-reclamer-la-suppression-d-une-mesure-du-budget-de-la-secu-qui-penaliserait-le-partage-de-la-valeur_AD-202611290173.html",
+   "source": "autres",
+   "media": "BFM",
+   "site": "bfmtv.com",
+   "date": "2026-11-29T08:20+00:00",
+   "vu_le": "2026-11-29T14:23+00:00",
+   "resume": "Dans une lettre ouverte à Emmanuel Macron, ces chefs d'entreprises dénoncent l'article 7 du budget de la Sécurité sociale qui prévoit de limiter les exonérations de cotisations patronales sur les bas salaires, en incluant dans leur calcul les mesures d'intéressement.",
+   "enrichi": "2026-11-29",
+   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/zgAeXSC87OGX3mQySaCfl4A3u6Q=/4x96:1796x1104/1792x0/images/Cotillard-Schelcher-Leclerc-2341256.jpg"
+  },
+  {
+   "id": "d3b9a6d15af7",
+   "titre": "Bien-être animal : le distributeur suisse Migros s’engage à améliorer les conditions d’élevage de ses poulets d’ici 2035",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/bien-etre-animal-le-distributeur-suisse-migros-sengage-a-ameliorer-les-conditions-delevage-de-ses-poulets-dici-2035.FELGIGLE6VFTPKQ3HK45IHETKU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-29T07:52+00:00",
+   "vu_le": "2026-11-29T14:23+00:00",
+   "resume": "",
+   "enrichi": "2026-11-29"
+  },
+  {
+   "id": "3b59c58b8d5d",
+   "titre": "OPINION. « Ne pénalisez pas les entreprises qui partagent ! », par Agathe Monpays, Thierry Cotillard, Alexandre Bompard, Daniel Baal et 290 dirigeants",
+   "lien": "https://www.latribune.fr/article/la-tribune-dimanche/opinions/13572883350693/opinion-ne-penalisez-pas-les-entreprises-qui-partagent-par-agathe-monpays-thierry-cotillard-alexandre-bompard-daniel-baal-et-290-dirigeants",
+   "source": "autres",
+   "media": "La Tribune",
+   "site": "latribune.fr",
+   "date": "2026-11-29T07:16+00:00",
+   "vu_le": "2026-11-29T14:23+00:00",
+   "resume": "Plus de 290 dirigeants français écrivent à Emmanuel Macron pour lui demander de ne pas accabler, dans le budget 2027, les sociétés qui associent leurs collaborateurs à leurs résultats.",
+   "enrichi": "2026-11-29",
+   "image": "https://pictures.latribune.fr/cdn-cgi/image/format=auto,fit=cover,width=1200,height=675/media/melody/2026/11/29/294-dirigeants-d-entreprise-ecrivent-a-emmanuel-macron-et-lui-demandent-de-ne-pas-penaliser-les-stru-1795910347_570d81183b0b63c0d81183b0bd01d8v_.jpg"
+  },
   {
    "id": "0c67843a800e",
    "titre": "Ça s’est passé cette semaine : Serge Papin, Thierry Garnier, Thierry Cotillard, Dominique Schelcher et Michel-Édouard Leclerc mènent le bal",
@@ -5448,17 +5511,6 @@
    "resume": "Sans renoncer à ses magasins ou à la vente par correspondance qui ont fait son succès depuis plus de 70 ans, la marque au slogan « Froid, moi ? Jamais ! » se vendra à partir du lundi 5 octobre dans plus d’un millier de grandes surfaces et dans les magasins de La Halle",
    "enrichi": "2026-11-26",
    "image": "https://media.sudouest.fr/30871511/1200x-1/magasin-damart.jpg"
-  },
-  {
-   "id": "7b0f3d26adba",
-   "titre": "Prosol (Grand Frais) : deux nouveaux directeurs généraux nommés cet été, Michel Biero qui rentre au Codir, la gouvernance évolue notablement",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/prosol-grand-frais-deux-nouveaux-directeurs-generaux-nommes-cet-ete-la-gouvernance-evolue-notablement.ABC6DQZ2GFFX3GRIH257TJFDCU.html",
-   "source": "lsa",
-   "date": "2026-09-30T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
   }
  ]
 }
