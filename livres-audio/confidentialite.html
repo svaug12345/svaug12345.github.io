@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  Politique de confidentialité de « Livres audio » (appli Android, dépôt svaug12345/livres-audio).
+  Adresse à déclarer dans la Play Console :
+  https://baiji.fr/livres-audio/confidentialite.html
+  Page autonome (styles intégrés), aux couleurs de la charte SV, comme agent-double/.
+  Volontairement SANS journal.js (la page promet aucun suivi) et sans PWA.
+  ⚠️ Si l'appli change sa façon de traiter les données (nouveau service en ligne,
+  statistiques, publicité…), mettre cette page à jour AVANT la publication.
+  v1.0.0 — 29/11/2026
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Livres audio · Politique de confidentialité</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Palette SV, variante sombre (comme l'appli) */
+  :root { --fond:#0e1a1c; --carte:#152427; --texte:#e6f1f1; --doux:#9db3b5; --teal:#3cc2b8; }
+  body { margin:0; background:var(--fond); color:var(--texte);
+         font:16px/1.6 Manrope, system-ui, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:32px 16px 48px; }
+  h1 { font-weight:800; font-size:1.7rem; margin:0 0 4px; }
+  h1 span { color:var(--teal); }
+  .aide { color:var(--doux); margin:0 0 24px; font-size:.9rem; }
+  h2 { font-size:1.05rem; color:var(--teal); margin:28px 0 6px; }
+  li { margin-bottom:6px; }
+  strong { color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Livres <span>audio</span> · Politique de confidentialité</h1>
+  <p class="aide">Dernière mise à jour : 29 novembre 2026</p>
+
+  <h2>En bref</h2>
+  <p>Livres audio est un lecteur de fichiers audio. Il n'a ni compte, ni publicité, ni outil de statistiques
+  ou de suivi, et le développeur ne reçoit aucune donnée. Ta bibliothèque, ta progression d'écoute
+  et tes réglages restent sur ton téléphone.</p>
+
+  <h2>Ce qui reste sur le téléphone</h2>
+  <ul>
+    <li><strong>Le dossier que tu choisis</strong> : l'appli lit seulement le dossier que tu lui désignes
+      (autorisation Android limitée à ce dossier).</li>
+    <li><strong>Ta progression, tes rubriques, tes couvertures et tes statistiques d'écoute</strong>,
+      enregistrées dans le stockage privé de l'appli.</li>
+    <li><strong>Les clés d'API et les identifiants de ton NAS</strong>, si tu choisis de les saisir.
+      Ils ne servent qu'à contacter les services décrits ci-dessous.</li>
+  </ul>
+  <p>Si la sauvegarde Android est activée sur ton téléphone, ces réglages peuvent être inclus
+  dans la sauvegarde de ton propre compte Google, comme pour toute appli.</p>
+
+  <h2>Fonctions facultatives qui utilisent Internet</h2>
+  <p>Aucune n'est active par défaut : chacune ne fonctionne que si tu la configures ou la lances toi-même.</p>
+  <ul>
+    <li><strong>Lecture depuis ton NAS</strong> : l'appli se connecte directement au serveur dont tu saisis l'adresse,
+      avec tes identifiants. Rien ne passe par un autre serveur.</li>
+    <li><strong>Résumés, personnages et questions (IA)</strong> : avec ta propre clé Anthropic, l'appli envoie
+      à l'API Claude d'Anthropic le titre de l'œuvre, le nom du fichier et l'endroit où tu en es, et ta question.
+      Ces échanges sont soumis à la <a href="https://www.anthropic.com/legal/privacy" style="color:var(--teal)">politique
+      de confidentialité d'Anthropic</a>.</li>
+    <li><strong>Lecture à voix haute des réponses</strong> : avec ta propre clé Google, le texte de la réponse est envoyé
+      au service de synthèse vocale de Google. Sans clé, c'est la voix intégrée au téléphone qui lit, sans Internet.</li>
+    <li><strong>Dictée</strong> : elle utilise la reconnaissance vocale de Google installée sur le téléphone ;
+      l'appli n'accède pas elle-même au micro.</li>
+    <li><strong>Recherche de couverture</strong> : ouvre Google Images dans l'appli avec le titre de l'œuvre ;
+      l'image choisie est copiée sur le téléphone.</li>
+  </ul>
+
+  <h2>Ce que l'application ne fait pas</h2>
+  <ul>
+    <li>Aucun envoi de tes fichiers audio, de ta progression ou de tes statistiques vers un serveur.</li>
+    <li>Aucune vente ni aucun partage de données avec des tiers.</li>
+  </ul>
+
+  <h2>Supprimer tes données</h2>
+  <p>Effacer une clé dans ⋮ → Réglages arrête la fonction correspondante. Effacer les données de l'appli
+  dans les paramètres Android, ou la désinstaller, supprime tout ce qu'elle a enregistré.
+  Tes fichiers audio ne sont jamais modifiés ni supprimés par l'appli.</p>
+
+  <h2>Contact</h2>
+  <p>Pour toute question : via la fiche de l'application sur Google Play (« Contacter le développeur »).</p>
+</main>
+</body>
+</html>
