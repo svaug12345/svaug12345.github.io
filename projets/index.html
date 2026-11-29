@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Mes projets — suivi des projets et des idées de projets
-  Version 1.3.0
+  Version 1.4.0
   ------------------------------------------------------------
   Trois vues (contrôle en haut) :
    • En cours  : les projets actifs, rangés par statut (à finaliser, en cours,
@@ -38,6 +38,9 @@
               « Notes » ; NOTES .md dans le Drive (fenêtre Notes : lecture
               mise en forme, modification, création avec un modèle) — demande
               le script « Mes projets » v1.2.0 (outils/projets.gs)
+   • v1.4.0 : VUE COMPACTE (bouton liste en haut, à côté de l'export) : une
+              ligne par projet, seulement le nom et la priorité ; choix gardé
+              dans l'appareil (localStorage projets.compact)
 -->
 <html lang="fr">
 <head>
@@ -277,6 +280,18 @@
       background: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: .78rem;
     }
 
+    /* ---- VUE COMPACTE : nom + priorité, une ligne par projet ---- */
+    .compact .liste { gap: 4px; }
+    .compact .carte { padding: 8px 12px 8px 14px; align-items: center; border-radius: 10px; }
+    .compact .carte::before { width: 4px; }
+    .compact .carte .nom {
+      font-weight: 600; font-size: .92rem;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;   /* nom trop long = « … » */
+    }
+    .compact .carte .tag { flex: none; }
+    .compact .groupe { margin-bottom: 14px; }
+    .icone-btn[aria-pressed="true"] { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+
     .vide { text-align: center; color: var(--muted); padding: 30px 10px; }
     .vide b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
 
@@ -409,6 +424,7 @@
     }
     @media (min-width: 1100px) {
       .liste { grid-template-columns: repeat(3, 1fr); }
+      .compact .liste { grid-template-columns: repeat(4, 1fr); }   /* compact : 4 colonnes en paysage */
     }
   </style>
 </head>
@@ -416,6 +432,10 @@
 <div class="page">
   <header>
     <h1>Mes projets</h1>
+    <!-- Vue compacte / détaillée : l'icône change selon le mode (voir majCompact) -->
+    <button class="icone-btn" id="btn-compact" aria-pressed="false">
+      <svg class="ico" viewBox="0 0 24 24" id="ico-compact"></svg>
+    </button>
     <button class="icone-btn" id="btn-export" aria-label="Exporter la liste" title="Exporter la liste (texte)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>
     </button>
@@ -557,7 +577,7 @@
    Tout l'état tient dans un objet « etat », enregistré d'un bloc
    (dans le téléphone, et dans le Google Sheet si la synchro est branchée).
    ============================================================== */
-const VERSION = "1.3.0";
+const VERSION = "1.4.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Mes projets » (code dans outils/projets.gs).
@@ -567,6 +587,7 @@ const CLE_LOCALE = "projets.cle";     // la clé, gardée dans l'appareil
 const CACHE_LOCAL = "projets.etat";   // dernière copie des données (marche hors ligne)
 const NOTES_LOCALES = "projets.notes."; // + id : dernière copie d'un .md (lecture hors ligne)
 const VUE_LOCALE = "projets.vue";     // dernière vue et catégorie choisies
+const COMPACT_LOCAL = "projets.compact"; // "1" = vue compacte (nom + priorité seulement)
 
 /* Les catégories. « c » = couleur de la pastille (variables CSS). */
 const CATEGORIES = [
@@ -667,6 +688,7 @@ let etat = null;                 // les données affichées : { projets: {id: {.
 let vue = "actifs";              // actifs | idees | finis
 let categorie = "";              // "" = toutes
 let recherche = "";
+let compact = false;             // vue compacte : une ligne par projet
 let ouvert = null;               // id du projet ouvert dans la fiche (null = nouveau)
 let brouillon = null;            // copie modifiée dans la fiche, avant « Enregistrer »
 let notesId = null;              // projet dont la fenêtre Notes est ouverte
@@ -844,6 +866,13 @@ function trier(liste) {
    d'autres éléments cliquables (case à cocher, liens) sans HTML invalide. */
 function carteHTML(p, avecStatut) {
   const s = STATUT[p.statut] || STATUT["en-cours"];
+  // Vue compacte : juste le nom et la priorité (la bande de couleur garde le statut)
+  if (compact) {
+    return `<div class="carte" role="button" tabindex="0" data-id="${html(p.id)}" style="--c:${s.c}" title="${html(s.nom)}">
+      <div class="corps"><div class="nom">${html(p.nom)}</div></div>
+      ${p.prio ? `<span class="tag ${p.prio.toLowerCase()}">${p.prio}</span>` : ""}
+    </div>`;
+  }
   const cat = CATEGORIES.find(c => c.id === p.cat);
   const nbFaites = p.actions.filter(a => a.fait).length;
   const prochaine = p.actions.find(a => !a.fait);     // la première action pas encore faite
@@ -992,6 +1021,27 @@ $("filtres").addEventListener("click", ev => {
   afficher();
 });
 $("recherche").addEventListener("input", ev => { recherche = ev.target.value; afficher(); });
+
+/* ---- Vue compacte ----
+   La classe « compact » sur <body> resserre les cartes (CSS) ; carteHTML()
+   n'écrit alors que le nom et la priorité. */
+const ICO_LISTE = '<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>';
+const ICO_CARTES = '<rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="18" height="7" rx="1"/>';
+function majCompact() {
+  document.body.classList.toggle("compact", compact);
+  $("btn-compact").setAttribute("aria-pressed", compact);
+  // L'icône montre ce qu'on obtiendra en appuyant
+  $("ico-compact").innerHTML = compact ? ICO_CARTES : ICO_LISTE;
+  const t = compact ? "Vue détaillée" : "Vue compacte (nom et priorité)";
+  $("btn-compact").title = t;
+  $("btn-compact").setAttribute("aria-label", t);
+}
+$("btn-compact").onclick = () => {
+  compact = !compact;
+  try { localStorage.setItem(COMPACT_LOCAL, compact ? "1" : ""); } catch {}
+  majCompact();
+  afficher();
+};
 
 function garderVue() { try { localStorage.setItem(VUE_LOCALE, JSON.stringify({ vue, categorie })); } catch {} }
 function lireVue() {
@@ -1413,6 +1463,8 @@ function demarrer() {
     history.replaceState(null, "", location.pathname);
   }
   lireVue();
+  try { compact = localStorage.getItem(COMPACT_LOCAL) === "1"; } catch {}
+  majCompact();
   etat = normaliser(lireCache());
   garderCache();
   afficher();
