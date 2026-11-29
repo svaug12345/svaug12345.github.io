@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Mes projets — suivi des projets et des idées de projets
-  Version 1.2.0
+  Version 1.3.0
   ------------------------------------------------------------
   Trois vues (contrôle en haut) :
    • En cours  : les projets actifs, rangés par statut (à finaliser, en cours,
@@ -11,7 +11,14 @@
    • Terminés  : les projets finis (« archivé » = en production, terminé,
                  pas abandonné).
   Filtres par catégorie (Pro / Perso / Louise) et recherche.
-  Toucher un projet = sa fiche (nom, catégorie, statut, priorité, notes, lien).
+  Toucher un projet = sa fiche (nom, catégorie, statut, priorité, actions à
+  cocher, notes courtes, lien de l'outil, dépôt GitHub, notes .md).
+  Sur chaque carte : la prochaine action à faire, cochable directement, et
+  les liens Outil / GitHub / Notes.
+  Notes .md : un fichier Markdown par projet dans le dossier Drive « Mes
+  projets - notes », lu et modifié par la page (fenêtre « Notes ») et par
+  Claude (chat vocal compris, connecteur Google Drive) : c'est là qu'on garde
+  le fil des réflexions sur un sujet.
 
   Données : comme « On mange quoi ? », dans un Google Sheet via le script
   « Mes projets » (code : outils/projets.gs, adresse /exec dans PROJETS_URL
@@ -26,6 +33,11 @@
    • v1.1.0 : statut « À vérifier » ; le script Google « Mes projets » passe à un
               vrai tableau (une ligne par projet, voir outils/projets.gs v1.1.0)
    • v1.2.0 : synchro BRANCHÉE sur le Google Sheet « Mes projets » (PROJETS_URL)
+   • v1.3.0 : ACTIONS À COCHER (liste par projet, prochaine action cochable sur
+              la carte, avancement « 2/5 ») ; liens « Outil », « GitHub » et
+              « Notes » ; NOTES .md dans le Drive (fenêtre Notes : lecture
+              mise en forme, modification, création avec un modèle) — demande
+              le script « Mes projets » v1.2.0 (outils/projets.gs)
 -->
 <html lang="fr">
 <head>
@@ -231,6 +243,35 @@
     .tag.p3 { background: var(--line); color: var(--muted); }
     .tag.statut { background: transparent; border: 1px solid var(--c); color: var(--c); }
     .quand { font-size: .72rem; color: var(--muted); }
+    .carte { cursor: pointer; }
+    .carte:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+    /* Prochaine action à faire, cochable sans ouvrir la fiche */
+    .prochaine {
+      display: flex; align-items: flex-start; gap: 8px; margin-top: 7px;
+      font-size: .86rem; line-height: 1.35;
+    }
+    .case {                        /* case à cocher maison (plus grosse au doigt) */
+      flex: none; width: 20px; height: 20px; margin-top: -1px; border-radius: 6px;
+      border: 2px solid var(--c, var(--teal)); background: none; padding: 0;
+      display: grid; place-items: center; color: #fff;
+    }
+    .case svg { width: 13px; height: 13px; stroke-width: 3; opacity: 0; }
+    .case[aria-checked="true"] { background: var(--c, var(--teal)); }
+    .case[aria-checked="true"] svg { opacity: 1; }
+    .tag.avance { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+    .tag.avance.fini { border-color: var(--s-fini); color: var(--s-fini); }
+
+    /* Liens Outil / GitHub / Notes en bas de carte */
+    .liens { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .liens a, .liens button {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--teal);
+      border-radius: 8px; padding: 3px 8px; font-size: .74rem; font-weight: 700;
+      text-decoration: none;
+    }
+    .liens svg { width: 13px; height: 13px; }
+
     .lancer {
       flex: none; align-self: center; border: 1px solid var(--s-idee); color: var(--s-idee);
       background: none; border-radius: 10px; padding: 6px 10px; font-weight: 700; font-size: .78rem;
@@ -296,17 +337,62 @@
     .btn.plein { background: var(--teal); color: var(--on-teal); flex: 1; }
     .btn.leger { background: var(--bg); border: 1px solid var(--line); }
     .btn.rouge { background: none; color: var(--danger); border: 1px solid var(--danger); }
+    /* Éditeur d'actions dans la fiche */
+    .ed-actions { display: grid; gap: 6px; }
+    .ed-action { display: flex; align-items: center; gap: 8px; }
+    .ed-action input[type=text] {
+      flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--bg);
+      border-radius: 10px; padding: 8px 10px; outline: none;
+    }
+    .ed-action.fait input[type=text] { text-decoration: line-through; color: var(--muted); }
+    .ed-action .retirer { flex: none; border: 0; background: none; color: var(--muted); font-size: 1.2rem; padding: 0 6px; }
+    .ed-nouvelle input[type=text] { border-style: dashed; }
+    .btn-notes {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--teal); color: var(--teal); background: var(--teal-soft);
+      border-radius: 12px; padding: 11px; font-weight: 800; font-size: .78rem;
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+    .btn-notes svg { width: 16px; height: 16px; }
+
+    /* Fenêtre Notes (.md) */
+    #notes { max-width: 760px; height: 92vh; }
+    #notes .fiche { display: flex; flex-direction: column; height: 100%; }
+    #notes .entete-notes { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    #notes .entete-notes h3 { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #n-rendu { flex: 1; overflow-y: auto; padding: 2px 2px 10px; font-size: .95rem; }
+    #n-rendu h1 { font-size: 1.3rem; margin: .2em 0 .5em; }
+    #n-rendu h2 { font-size: 1.05rem; margin: 1.2em 0 .4em; color: var(--teal); }
+    #n-rendu h3 { font-size: .95rem; margin: 1em 0 .3em; }
+    #n-rendu p { margin: .4em 0; }
+    #n-rendu ul { margin: .3em 0; padding-left: 1.3em; }
+    #n-rendu li.tache { list-style: none; margin-left: -1.3em; }
+    #n-rendu li.tache.faite { color: var(--muted); text-decoration: line-through; }
+    #n-rendu blockquote { margin: .5em 0; padding: .3em .8em; border-left: 3px solid var(--line); color: var(--muted); }
+    #n-rendu code { font-family: var(--mono); font-size: .85em; background: var(--bg); padding: 1px 5px; border-radius: 5px; }
+    #n-rendu a { color: var(--teal); }
+    #n-texte {
+      flex: 1; width: 100%; min-height: 200px; resize: none; border: 1px solid var(--line);
+      background: var(--bg); border-radius: 10px; padding: 10px 12px; outline: none;
+      font-family: var(--mono); font-size: .85rem; line-height: 1.5;
+    }
+    #n-texte:focus { border-color: var(--teal); }
+    #n-etat { text-align: center; color: var(--muted); padding: 30px 10px; }
+
     .dates { font-size: .75rem; color: var(--muted); margin-top: 10px; }
     .aide { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
 
-    /* Message « Annuler » en bas */
+    /* Message « Annuler » en bas. C'est un « popover » : il passe ainsi
+       AU-DESSUS des fenêtres <dialog> ouvertes (sinon il serait caché dessous). */
     #toast {
+      inset: auto; margin: 0; border: 0;
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(90px + env(safe-area-inset-bottom)); z-index: 20;
       background: var(--ink); color: var(--bg); border-radius: 12px;
       padding: 10px 14px; display: flex; gap: 14px; align-items: center;
       max-width: calc(100% - 32px); font-size: .9rem;
     }
+    #toast:not(:popover-open) { display: none; }   /* fermé = invisible (l'id l'emporterait sinon) */
     #toast button { border: 0; background: none; color: var(--teal-soft); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; }
 
     /* =========================================================
@@ -386,16 +472,35 @@
       <span class="label">Priorité</span>
       <div class="choix" id="f-prio"></div>
     </div>
+    <!-- Actions à cocher : remplies par afficherEditeur() -->
     <div class="champ">
-      <span class="label">Notes (prochaine étape, idées, liens…)</span>
-      <textarea id="f-note"></textarea>
+      <span class="label">Actions à réaliser</span>
+      <div class="ed-actions" id="f-actions"></div>
     </div>
     <div class="champ">
-      <span class="label">Lien (page baiji, dépôt GitHub…)</span>
+      <span class="label">Notes courtes</span>
+      <textarea id="f-note" placeholder="Où on en est, en deux mots… (le détail va dans les notes .md)"></textarea>
+    </div>
+    <div class="champ">
+      <span class="label">Lien vers l'outil</span>
       <div class="ligne-lien">
-        <input type="url" id="f-lien" placeholder="https://… ou /repas/" autocomplete="off">
+        <input type="text" id="f-lien" placeholder="https://… ou /repas/" autocomplete="off" inputmode="url">
         <a id="f-ouvrir" target="_blank" rel="noopener">Ouvrir</a>
       </div>
+    </div>
+    <div class="champ">
+      <span class="label">Dépôt GitHub</span>
+      <div class="ligne-lien">
+        <input type="text" id="f-github" placeholder="svaug12345/mon-depot ou https://github.com/…" autocomplete="off" inputmode="url">
+        <a id="f-ouvrir-gh" target="_blank" rel="noopener">Ouvrir</a>
+      </div>
+    </div>
+    <div class="champ">
+      <span class="label">Notes de travail (.md dans le Drive)</span>
+      <button type="button" class="btn-notes" id="f-notes">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>
+        <span id="f-notes-texte">Ouvrir les notes</span>
+      </button>
     </div>
     <div class="actions">
       <button type="button" class="btn rouge" id="f-suppr">Supprimer</button>
@@ -404,6 +509,28 @@
     </div>
     <div class="dates" id="f-dates"></div>
   </form>
+</dialog>
+
+<!-- Notes .md d'un projet (fichier du dossier Drive « Mes projets - notes ») -->
+<dialog id="notes">
+  <div class="fiche">
+    <div class="entete-notes">
+      <h3 id="n-titre">Notes</h3>
+      <a class="icone-btn" id="n-drive" target="_blank" rel="noopener" title="Ouvrir dans Google Drive" aria-label="Ouvrir dans Google Drive">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+      </a>
+      <button class="icone-btn" id="n-copier" title="Copier le texte" aria-label="Copier le texte">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+    <div id="n-etat"></div>
+    <div id="n-rendu" hidden></div>
+    <textarea id="n-texte" hidden spellcheck="true"></textarea>
+    <div class="actions">
+      <button type="button" class="btn leger" id="n-fermer">Fermer</button>
+      <button type="button" class="btn plein" id="n-modifier">Modifier</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- Réglage de la synchro (clé du script Google) -->
@@ -422,7 +549,7 @@
   </form>
 </dialog>
 
-<div id="toast" hidden role="status"><span id="toast-texte"></span><button id="toast-annuler">Annuler</button></div>
+<div id="toast" popover="manual" role="status"><span id="toast-texte"></span><button id="toast-annuler">Annuler</button></div>
 
 <script>
 /* ==============================================================
@@ -430,7 +557,7 @@
    Tout l'état tient dans un objet « etat », enregistré d'un bloc
    (dans le téléphone, et dans le Google Sheet si la synchro est branchée).
    ============================================================== */
-const VERSION = "1.2.0";
+const VERSION = "1.3.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Mes projets » (code dans outils/projets.gs).
@@ -438,6 +565,7 @@ const VERSION = "1.2.0";
 const PROJETS_URL = "https://script.google.com/macros/s/AKfycbwi_mzxEQluWO3R1tBRbOHLZfF6EljqTzIpJXiO7SqhjMqrXS8CpKw5s7F8Sb3_N57e/exec";
 const CLE_LOCALE = "projets.cle";     // la clé, gardée dans l'appareil
 const CACHE_LOCAL = "projets.etat";   // dernière copie des données (marche hors ligne)
+const NOTES_LOCALES = "projets.notes."; // + id : dernière copie d'un .md (lecture hors ligne)
 const VUE_LOCALE = "projets.vue";     // dernière vue et catégorie choisies
 
 /* Les catégories. « c » = couleur de la pastille (variables CSS). */
@@ -541,6 +669,8 @@ let categorie = "";              // "" = toutes
 let recherche = "";
 let ouvert = null;               // id du projet ouvert dans la fiche (null = nouveau)
 let brouillon = null;            // copie modifiée dans la fiche, avant « Enregistrer »
+let notesId = null;              // projet dont la fenêtre Notes est ouverte
+let notesInfo = null;            // { existe, texte, url } du .md affiché
 
 /* ---------- 2. PETITS OUTILS ---------- */
 const $ = id => document.getElementById(id);
@@ -552,6 +682,31 @@ const nouvelId = nom => (simple(nom).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
 // Échappe le texte avant de le mettre dans du HTML (sinon un « < » casserait la page)
 const html = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* Adresse complète du dépôt GitHub : on accepte « svaug12345/repas »,
+   « github.com/… » ou l'adresse entière. */
+function urlGithub(g) {
+  g = (g || "").trim();
+  if (!g) return "";
+  if (/^https?:\/\//.test(g)) return g;
+  if (/^github\.com\//i.test(g)) return "https://" + g;
+  return "https://github.com/" + g.replace(/^\/+/, "");
+}
+/* Lien de l'outil : « /repas/ » reste tel quel (même site), « exemple.fr »
+   reçoit son https:// */
+function urlOutil(l) {
+  l = (l || "").trim();
+  if (!l || /^(https?:)?\//.test(l)) return l;
+  return "https://" + l;
+}
+
+/* Petits pictos (Lucide, licence ISC), réutilisés dans les cartes */
+const ICO = {
+  coche: '<svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+  outil: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
+  github: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>',
+  notes: '<svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>',
+};
 
 // « il y a 3 jours », « aujourd'hui »… à partir d'une date AAAA-MM-JJ
 function depuis(date) {
@@ -605,6 +760,12 @@ function normaliser(e) {
       e.projets[nouvelId(nom)] = { nom, cat, statut, prio, note: "", lien, cree: jour, maj: jour };
     }
     e.depart = 1;
+  }
+  // Champs ajoutés en v1.3.0 : on les crée s'ils manquent (anciennes copies)
+  for (const p of Object.values(e.projets)) {
+    if (!Array.isArray(p.actions)) p.actions = [];
+    p.github = p.github || "";
+    p.notes = p.notes || "";     // adresse du .md dans le Drive (remplie par le script)
   }
   return e;
 }
@@ -667,7 +828,8 @@ function projetsFiltres() {
     .map(([id, p]) => ({ id, ...p }))
     .filter(p => !categorie || p.cat === categorie)
     .filter(p => {
-      const texte = simple(p.nom + " " + p.note + " " + (STATUT[p.statut] || {}).nom);
+      const texte = simple(p.nom + " " + p.note + " " + (STATUT[p.statut] || {}).nom + " "
+                           + p.actions.map(a => a.t).join(" ") + " " + p.github);
       return mots.every(m => texte.includes(m));   // chaque mot tapé doit apparaître
     });
 }
@@ -678,23 +840,38 @@ function trier(liste) {
   return liste.sort((a, b) => rangPrio(a) - rangPrio(b) || a.nom.localeCompare(b.nom, "fr"));
 }
 
+/* Une carte = un DIV « bouton » (et pas un <button>) : on peut ainsi y mettre
+   d'autres éléments cliquables (case à cocher, liens) sans HTML invalide. */
 function carteHTML(p, avecStatut) {
   const s = STATUT[p.statut] || STATUT["en-cours"];
   const cat = CATEGORIES.find(c => c.id === p.cat);
-  return `<button class="carte" data-id="${html(p.id)}" style="--c:${s.c}">
+  const nbFaites = p.actions.filter(a => a.fait).length;
+  const prochaine = p.actions.find(a => !a.fait);     // la première action pas encore faite
+  // Liens en bas de carte : seulement ceux qui sont renseignés
+  const liens = [
+    p.lien ? `<a href="${html(urlOutil(p.lien))}" target="_blank" rel="noopener">${ICO.outil}Outil</a>` : "",
+    p.github ? `<a href="${html(urlGithub(p.github))}" target="_blank" rel="noopener">${ICO.github}GitHub</a>` : "",
+    p.notes ? `<button type="button" data-notes="${html(p.id)}">${ICO.notes}Notes</button>` : "",
+  ].join("");
+  return `<div class="carte" role="button" tabindex="0" data-id="${html(p.id)}" style="--c:${s.c}">
     <div class="corps">
       <div class="nom">${html(p.nom)}</div>
       <div class="meta">
         ${p.prio ? `<span class="tag ${p.prio.toLowerCase()}">${p.prio}</span>` : ""}
         ${avecStatut ? `<span class="tag statut">${s.nom}</span>` : ""}
         ${!categorie && cat ? `<span class="tag">${cat.nom}</span>` : ""}
-        ${p.lien ? `<span class="tag">lien</span>` : ""}
+        ${p.actions.length ? `<span class="tag avance ${prochaine ? "" : "fini"}" title="Actions faites">${prochaine ? "" : "✓ "}${nbFaites}/${p.actions.length}</span>` : ""}
         <span class="quand">${depuis(p.maj)}</span>
       </div>
+      ${prochaine ? `<div class="prochaine">
+          <button type="button" class="case" role="checkbox" aria-checked="false" data-cocher="${html(p.id)}"
+                  data-t="${html(prochaine.t)}" aria-label="Marquer comme faite">${ICO.coche}</button>
+          <span>${html(prochaine.t)}</span></div>` : ""}
       ${p.note ? `<div class="note">${html(p.note)}</div>` : ""}
+      ${liens ? `<div class="liens">${liens}</div>` : ""}
     </div>
     ${p.statut === "idee" ? `<span class="lancer" data-lancer="${html(p.id)}" role="button">Lancer ▸</span>` : ""}
-  </button>`;
+  </div>`;
 }
 
 function afficher() {
@@ -756,6 +933,17 @@ function afficher() {
 
 // Un seul écouteur pour toutes les cartes (délégation : les cartes sont redessinées souvent)
 $("contenu").addEventListener("click", ev => {
+  // Un lien (Outil, GitHub) s'ouvre normalement, sans ouvrir la fiche
+  if (ev.target.closest("a")) return;
+  // Case à cocher : la prochaine action devient « faite »
+  const caseAction = ev.target.closest("[data-cocher]");
+  if (caseAction) {
+    cocherAction(caseAction.dataset.cocher, caseAction.dataset.t, true);
+    return;
+  }
+  // Bouton « Notes » : ouvre directement le .md
+  const btnNotes = ev.target.closest("[data-notes]");
+  if (btnNotes) { ouvrirNotes(btnNotes.dataset.notes); return; }
   const lancer = ev.target.closest("[data-lancer]");
   if (lancer) {
     // « Lancer ▸ » sur une idée : elle passe en « À commencer » sans ouvrir la fiche
@@ -769,6 +957,25 @@ $("contenu").addEventListener("click", ev => {
   const carte = ev.target.closest(".carte");
   if (carte) ouvrirFiche(carte.dataset.id);
 });
+// Clavier : Entrée ou Espace sur une carte = ouvrir sa fiche (comme un vrai bouton)
+$("contenu").addEventListener("keydown", ev => {
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target.classList.contains("carte")) {
+    ev.preventDefault();
+    ouvrirFiche(ev.target.dataset.id);
+  }
+});
+
+/* Coche (ou décoche) une action d'un projet. On la retrouve par son TEXTE
+   et pas par sa place : sur le serveur, la liste a pu changer entre-temps. */
+function cocherAction(id, texte, fait) {
+  const changer = e => {
+    const p = e.projets[id];
+    const a = p && (p.actions || []).find(x => x.t === texte && x.fait !== fait);
+    if (a) { a.fait = fait; p.maj = aujourdhui(); }
+  };
+  modifier(changer);
+  if (fait) afficherToast("Fait : " + texte, () => cocherAction(id, texte, false));
+}
 
 document.querySelector(".segments").addEventListener("click", ev => {
   const b = ev.target.closest("button");
@@ -797,7 +1004,7 @@ $("vite").addEventListener("submit", ev => {
   const nom = $("vite-texte").value.trim();
   if (!nom) return;
   const id = nouvelId(nom), jour = aujourdhui();
-  modifier(e => { e.projets[id] = { nom, cat: categorie || "perso", statut: "idee", prio: "", note: "", lien: "", cree: jour, maj: jour }; });
+  modifier(e => { e.projets[id] = { nom, cat: categorie || "perso", statut: "idee", prio: "", actions: [], note: "", lien: "", github: "", notes: "", cree: jour, maj: jour }; });
   $("vite-texte").value = "";
 });
 
@@ -819,57 +1026,128 @@ function remplirChoix(conteneur, options, actif, surChoix) {
 function ouvrirFiche(id) {
   ouvert = id || null;
   const p = id ? etat.projets[id] : null;
-  // Nouveau projet : statut selon la vue ouverte
-  brouillon = p ? { ...p } : {
+  // Nouveau projet : statut selon la vue ouverte. structuredClone = vraie copie,
+  // pour que cocher dans la fiche ne touche pas l'original avant « Enregistrer »
+  brouillon = p ? structuredClone(p) : {
     nom: "", cat: categorie || "perso",
     statut: vue === "idees" ? "idee" : vue === "finis" ? "termine" : "a-commencer",
-    prio: "", note: "", lien: "",
+    prio: "", actions: [], note: "", lien: "", github: "", notes: "",
   };
   $("fiche-titre").textContent = p ? "Projet" : (brouillon.statut === "idee" ? "Nouvelle idée" : "Nouveau projet");
   $("f-nom").value = brouillon.nom;
   $("f-note").value = brouillon.note || "";
   $("f-lien").value = brouillon.lien || "";
-  majLien();
+  $("f-github").value = brouillon.github || "";
+  majLiens();
+  afficherEditeur();
   remplirChoix($("f-cat"), CATEGORIES, brouillon.cat, v => brouillon.cat = v);
   remplirChoix($("f-statut"), STATUTS, brouillon.statut, v => brouillon.statut = v);
   remplirChoix($("f-prio"), PRIORITES.map(x => ({ id: x, nom: x || "Aucune" })), brouillon.prio || "", v => brouillon.prio = v);
   $("f-suppr").hidden = !p;
+  // Les notes .md ont besoin d'un projet déjà enregistré (elles portent son id)
+  $("f-notes").hidden = !p;
+  $("f-notes-texte").textContent = p && p.notes ? "Ouvrir les notes" : "Créer les notes";
   $("f-dates").textContent = p ? `Créé le ${dateLongue(p.cree)} · modifié ${depuis(p.maj)}` : "";
-  // Le bouton retour du téléphone doit fermer la fiche, pas quitter l'appli :
-  // on ajoute une étape à l'historique, que « retour » retire (voir popstate)
-  history.pushState({ fiche: 1 }, "");
-  $("fiche").showModal();
+  ouvrirDialogue($("fiche"));
   if (!p) setTimeout(() => $("f-nom").focus(), 50);
 }
 const dateLongue = d => d ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "?";
 
-// Le lien « Ouvrir » n'apparaît que si un lien est saisi
-function majLien() {
-  const l = $("f-lien").value.trim();
-  $("f-ouvrir").hidden = !l;
-  $("f-ouvrir").href = l || "#";
+// Les liens « Ouvrir » n'apparaissent que si une adresse est saisie
+function majLiens() {
+  const l = urlOutil($("f-lien").value), g = urlGithub($("f-github").value);
+  $("f-ouvrir").hidden = !l;    $("f-ouvrir").href = l || "#";
+  $("f-ouvrir-gh").hidden = !g; $("f-ouvrir-gh").href = g || "#";
 }
-$("f-lien").addEventListener("input", majLien);
+$("f-lien").addEventListener("input", majLiens);
+$("f-github").addEventListener("input", majLiens);
 
-function fermerFiche() {
-  if ($("fiche").open) $("fiche").close();
+/* ---- Éditeur des actions (dans la fiche) ----
+   Une ligne par action : case à cocher, texte modifiable, croix pour retirer ;
+   en dernier, une ligne vide « Ajouter une action » (Entrée = ajouter). */
+function afficherEditeur() {
+  const lignes = brouillon.actions.map((a, i) => `
+    <div class="ed-action ${a.fait ? "fait" : ""}" data-i="${i}">
+      <button type="button" class="case" role="checkbox" aria-checked="${a.fait}" data-basculer="${i}" aria-label="Faite ?">${ICO.coche}</button>
+      <input type="text" value="${html(a.t)}" data-texte="${i}" aria-label="Action">
+      <button type="button" class="retirer" data-retirer="${i}" aria-label="Retirer">×</button>
+    </div>`).join("");
+  $("f-actions").innerHTML = lignes + `
+    <div class="ed-action ed-nouvelle">
+      <span class="case" style="opacity:.35"></span>
+      <input type="text" id="f-nouvelle" placeholder="Ajouter une action…" enterkeyhint="enter" autocomplete="off">
+    </div>`;
 }
-$("fiche").addEventListener("close", () => { if (history.state && history.state.fiche) history.back(); });
-window.addEventListener("popstate", () => { fermerFiche(); if ($("synchro").open) $("synchro").close(); });
+$("f-actions").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-basculer]");
+  if (b) { const a = brouillon.actions[b.dataset.basculer]; a.fait = !a.fait; afficherEditeur(); return; }
+  const r = ev.target.closest("[data-retirer]");
+  if (r) { brouillon.actions.splice(+r.dataset.retirer, 1); afficherEditeur(); }
+});
+// Texte modifié : on le recopie tout de suite dans le brouillon
+$("f-actions").addEventListener("input", ev => {
+  const i = ev.target.dataset.texte;
+  if (i !== undefined) brouillon.actions[i].t = ev.target.value;
+});
+// Entrée dans la ligne vide = nouvelle action (et pas « Enregistrer » la fiche)
+$("f-actions").addEventListener("keydown", ev => {
+  if (ev.key !== "Enter" || ev.target.id !== "f-nouvelle") return;
+  ev.preventDefault();
+  ajouterActionSaisie();
+  $("f-nouvelle").focus();
+});
+function ajouterActionSaisie() {
+  const champ = $("f-nouvelle");
+  const t = champ ? champ.value.trim() : "";
+  if (!t) return;
+  brouillon.actions.push({ t, fait: false });
+  afficherEditeur();
+}
+
+/* ---- Fenêtres et bouton « retour » du téléphone ----
+   Chaque fenêtre ouverte ajoute une étape à l'historique : le bouton retour
+   ferme alors la fenêtre du DESSUS au lieu de quitter l'appli. Une fenêtre
+   fermée par un bouton retire elle-même son étape (history.back), en
+   prévenant popstate de ne rien fermer d'autre (drapeau ignorerRetour). */
+let ignorerRetour = false, fermeParRetour = false;
+function ouvrirDialogue(d) {
+  history.pushState({ fenetre: d.id }, "");
+  d.showModal();
+}
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("close", () => {
+  if (fermeParRetour) { fermeParRetour = false; return; }
+  ignorerRetour = true;
+  history.back();
+}));
+window.addEventListener("popstate", () => {
+  if (ignorerRetour) { ignorerRetour = false; return; }
+  const ouvertes = [...document.querySelectorAll("dialog[open]")];
+  const dessus = ouvertes[ouvertes.length - 1];   // la dernière du HTML est au-dessus
+  if (dessus) { fermeParRetour = true; dessus.close(); }
+});
+
+function fermerFiche() { if ($("fiche").open) $("fiche").close(); }
 $("f-fermer").onclick = fermerFiche;
 
 $("form-fiche").addEventListener("submit", ev => {
   ev.preventDefault();
   const nom = $("f-nom").value.trim();
   if (!nom) { $("f-nom").focus(); return; }
-  const b = { ...brouillon, nom, note: $("f-note").value.trim(), lien: $("f-lien").value.trim(), maj: aujourdhui() };
+  ajouterActionSaisie();   // une action tapée mais pas validée par Entrée compte aussi
+  const b = {
+    ...brouillon, nom,
+    actions: brouillon.actions.map(a => ({ t: a.t.trim(), fait: !!a.fait })).filter(a => a.t),
+    note: $("f-note").value.trim(), lien: $("f-lien").value.trim(), github: $("f-github").value.trim(),
+    maj: aujourdhui(),
+  };
   if (!b.cree) b.cree = aujourdhui();
   const id = ouvert || nouvelId(nom);
   fermerFiche();
   // Si on change de statut, on suit le projet dans sa nouvelle vue
   const nouvelleVue = STATUT[b.statut].vue;
   if (nouvelleVue !== vue) { vue = nouvelleVue; garderVue(); }
-  modifier(e => { e.projets[id] = b; });
+  // Le lien du .md est écrit par le script : on garde celui du serveur s'il en a un
+  modifier(e => { e.projets[id] = { ...b, notes: b.notes || (e.projets[id] || {}).notes || "" }; });
 });
 
 // Supprimer : pas de « Êtes-vous sûr ? », mais « Annuler » pendant 6 s
@@ -880,26 +1158,204 @@ $("f-suppr").onclick = () => {
   afficherToast("« " + garde.nom + " » supprimé", () => modifier(e => { e.projets[id] = garde; }));
 };
 
+$("f-notes").onclick = () => ouvrirNotes(ouvert);
+
 $("fab").onclick = () => ouvrirFiche(null);
 
-/* ---------- 7. MESSAGE « ANNULER » ---------- */
+/* ---------- 7. LES NOTES .md ----------
+   Un fichier Markdown par projet (<id>.md) dans le dossier Drive « Mes
+   projets - notes », géré par le script Google :
+     GET  ?cle=…&action=notes&id=…        → { ok, existe, texte, url }
+     POST {cle, action: "notes", id, texte} → { ok, url }
+   La fenêtre montre le texte mis en forme ; « Modifier » passe en zone de
+   texte brut. Claude peut lire et compléter le même fichier depuis le Drive. */
+
+async function ouvrirNotes(id) {
+  const p = etat.projets[id];
+  if (!p) return;
+  if (!partage()) { afficherToast("Les notes .md ont besoin de la synchro (bouton Synchro en bas)"); return; }
+  notesId = id;
+  notesInfo = null;
+  $("n-titre").textContent = p.nom;
+  montrerNotes("chargement");
+  ouvrirDialogue($("notes"));
+  // Copie gardée dans l'appareil : affichée tout de suite, en attendant le Drive
+  const copie = lireNotesLocales(id);
+  if (copie) { notesInfo = copie; montrerNotes("lecture"); }
+  try {
+    const r = await fetch(PROJETS_URL + "?action=notes&id=" + encodeURIComponent(id)
+                          + "&cle=" + encodeURIComponent(lireCle()), { cache: "no-store" });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "erreur");
+    if (notesId !== id) return;                // fenêtre fermée ou autre projet entre-temps
+    notesInfo = { existe: j.existe, texte: j.texte || "", url: j.url || "" };
+    garderNotesLocales(id, notesInfo);
+    // Le Drive connaît un .md que la liste ne connaissait pas : on note son adresse
+    if (j.url && etat.projets[id] && etat.projets[id].notes !== j.url) {
+      etat.projets[id].notes = j.url; garderCache(); afficher();
+    }
+    if ($("n-texte").hidden) montrerNotes(j.existe ? "lecture" : "vide");
+  } catch (err) {
+    if (notesId !== id) return;
+    if (!copie) montrerNotes("erreur", String(err.message).includes("clé") ? "Clé incorrecte."
+      : "Impossible de joindre le Drive. Le script Google « Mes projets » doit être en version 1.2.0 (accès au Drive autorisé).");
+  }
+}
+
+/* Affiche la fenêtre dans un de ses états :
+   chargement | lecture | vide | edition | erreur */
+function montrerNotes(mode, message) {
+  const info = notesInfo || { existe: false, texte: "", url: "" };
+  $("n-etat").hidden = !["chargement", "vide", "erreur"].includes(mode);
+  $("n-rendu").hidden = mode !== "lecture";
+  $("n-texte").hidden = mode !== "edition";
+  $("n-drive").hidden = !info.url;
+  $("n-drive").href = info.url || "#";
+  $("n-copier").hidden = !info.texte;
+  $("n-modifier").hidden = mode === "chargement" || mode === "erreur";
+  $("n-modifier").textContent = mode === "edition" ? "Enregistrer" : mode === "vide" ? "Créer les notes" : "Modifier";
+  $("n-modifier").disabled = false;
+  if (mode === "chargement") $("n-etat").textContent = "Chargement des notes…";
+  if (mode === "erreur") $("n-etat").textContent = message;
+  if (mode === "vide") $("n-etat").innerHTML = "<b>Pas encore de notes pour ce projet.</b><br>"
+    + "« Créer les notes » prépare un fichier avec un plan (objectif, où on en est, idées, journal des échanges).";
+  if (mode === "lecture") $("n-rendu").innerHTML = markdownEnHTML(info.texte);
+  if (mode === "edition") setTimeout(() => $("n-texte").focus(), 50);
+}
+
+// Bouton du bas : Modifier → Enregistrer, ou Créer les notes
+$("n-modifier").onclick = async () => {
+  if ($("n-texte").hidden) {
+    // Passage en modification (ou création avec le modèle)
+    $("n-texte").value = notesInfo && notesInfo.existe ? notesInfo.texte : modeleNotes(etat.projets[notesId]);
+    montrerNotes("edition");
+    return;
+  }
+  // Enregistrement dans le Drive
+  const id = notesId, texte = $("n-texte").value;
+  $("n-modifier").disabled = true;
+  $("n-modifier").textContent = "Envoi…";
+  try {
+    const r = await fetch(PROJETS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ cle: lireCle(), action: "notes", id, texte }),
+    });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erreur || "erreur");
+    notesInfo = { existe: true, texte, url: j.url };
+    garderNotesLocales(id, notesInfo);
+    // Le script a écrit l'adresse dans le Sheet ; on la note aussi ici
+    if (etat.projets[id]) { etat.projets[id].notes = j.url; garderCache(); afficher(); }
+    if (notesId === id) montrerNotes("lecture");
+    afficherToast("Notes enregistrées dans le Drive");
+  } catch (err) {
+    $("n-modifier").disabled = false;
+    $("n-modifier").textContent = "Enregistrer";
+    afficherToast("Pas enregistré : " + err.message + " (le texte reste dans la fenêtre)");
+  }
+};
+
+$("n-fermer").onclick = () => $("notes").close();
+$("notes").addEventListener("close", () => { notesId = null; });
+$("n-copier").onclick = async () => {
+  try { await navigator.clipboard.writeText(notesInfo.texte); afficherToast("Notes copiées"); }
+  catch { afficherToast("Impossible de copier"); }
+};
+
+function lireNotesLocales(id) { try { return JSON.parse(localStorage.getItem(NOTES_LOCALES + id)); } catch { return null; } }
+function garderNotesLocales(id, info) { try { localStorage.setItem(NOTES_LOCALES + id, JSON.stringify(info)); } catch {} }
+
+/* Modèle d'un nouveau fichier de notes. Les titres servent de repères à
+   Claude quand on lui demande de « noter ça dans les notes du projet ». */
+function modeleNotes(p) {
+  const cat = (CATEGORIES.find(c => c.id === p.cat) || {}).nom || "";
+  const statut = (STATUT[p.statut] || {}).nom || "";
+  return `# ${p.nom}
+
+> ${cat} · ${statut}${p.prio ? " · " + p.prio : ""} · notes ouvertes le ${dateLongue(aujourdhui())}
+> Les actions à cocher sont dans l'appli Mes projets (colonne « Actions » du Sheet).
+
+## Objectif
+
+${p.note || ""}
+
+## Où on en est
+
+## Idées
+
+## Questions ouvertes
+
+## Journal des échanges
+
+### ${aujourdhui()}
+- 
+`;
+}
+
+/* Mini-convertisseur Markdown → HTML (juste ce qu'il faut pour des notes) :
+   titres #, listes - / *, cases - [ ] / - [x], citations >, **gras**,
+   *italique*, `code`, [liens](adresse) et adresses nues. Le texte est
+   d'abord échappé (html()) : un « < » tapé dans les notes reste du texte. */
+function markdownEnHTML(md) {
+  const enLigne = t => html(t)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const sortie = [];
+  let liste = false, para = [];
+  const finPara = () => { if (para.length) { sortie.push("<p>" + para.join("<br>") + "</p>"); para = []; } };
+  const finListe = () => { if (liste) { sortie.push("</ul>"); liste = false; } };
+  for (const brute of (md || "").split(/\r?\n/)) {
+    const l = brute.trimEnd();
+    let m;
+    if (!l.trim()) { finPara(); finListe(); continue; }
+    if ((m = l.match(/^(#{1,3})\s+(.*)$/))) {
+      finPara(); finListe();
+      sortie.push(`<h${m[1].length}>${enLigne(m[2])}</h${m[1].length}>`);
+    } else if ((m = l.match(/^\s*[-*]\s+\[( |x|X)\]\s*(.*)$/))) {
+      finPara(); if (!liste) { sortie.push("<ul>"); liste = true; }
+      const fait = m[1] !== " ";
+      sortie.push(`<li class="tache ${fait ? "faite" : ""}">${fait ? "☑" : "☐"} ${enLigne(m[2])}</li>`);
+    } else if ((m = l.match(/^\s*[-*]\s+(.*)$/))) {
+      finPara(); if (!liste) { sortie.push("<ul>"); liste = true; }
+      sortie.push(`<li>${enLigne(m[1])}</li>`);
+    } else if ((m = l.match(/^>\s?(.*)$/))) {
+      finPara(); finListe();
+      sortie.push(`<blockquote>${enLigne(m[1])}</blockquote>`);
+    } else {
+      finListe(); para.push(enLigne(l.trim()));
+    }
+  }
+  finPara(); finListe();
+  return sortie.join("\n") || '<p style="color:var(--muted)">(fichier vide)</p>';
+}
+
+/* ---------- 8. MESSAGE « ANNULER » ---------- */
 let minuteurToast = null, actionAnnuler = null;
 function afficherToast(texte, annuler) {
   $("toast-texte").textContent = texte;
   $("toast-annuler").hidden = !annuler;
   actionAnnuler = annuler;
-  $("toast").hidden = false;
+  // On le referme puis le rouvre : il revient ainsi au-dessus de tout
+  cacherToast();
+  try { $("toast").showPopover(); } catch { $("toast").style.display = "flex"; }
   clearTimeout(minuteurToast);
-  minuteurToast = setTimeout(() => { $("toast").hidden = true; actionAnnuler = null; }, 6000);
+  minuteurToast = setTimeout(() => { cacherToast(); actionAnnuler = null; }, 6000);
+}
+function cacherToast() {
+  try { $("toast").hidePopover(); } catch { $("toast").style.display = "none"; }
 }
 $("toast-annuler").onclick = () => {
-  $("toast").hidden = true;
+  cacherToast();
   clearTimeout(minuteurToast);
   if (actionAnnuler) actionAnnuler();
   actionAnnuler = null;
 };
 
-/* ---------- 8. EXPORT TEXTE ----------
+/* ---------- 9. EXPORT TEXTE ----------
    Fabrique la liste en texte (par catégorie puis statut) et l'ouvre dans
    la feuille de partage du téléphone (mail, WhatsApp, Claude…), sinon la copie. */
 $("btn-export").onclick = async () => {
@@ -912,7 +1368,11 @@ $("btn-export").onclick = async () => {
       const groupe = trier(dansCat.filter(p => p.statut === s.id));
       if (!groupe.length) continue;
       lignes.push(s.nom + " :");
-      for (const p of groupe) lignes.push("- " + p.nom + (p.prio ? " (" + p.prio + ")" : "") + (p.note ? " — " + p.note.replace(/\s+/g, " ") : ""));
+      for (const p of groupe) {
+        lignes.push("- " + p.nom + (p.prio ? " (" + p.prio + ")" : "") + (p.note ? " — " + p.note.replace(/\s+/g, " ") : ""));
+        // Les actions, en cases à cocher Markdown, sous le projet
+        for (const a of p.actions) lignes.push("    - [" + (a.fait ? "x" : " ") + "] " + a.t);
+      }
     }
     lignes.push("");
   }
@@ -924,7 +1384,7 @@ $("btn-export").onclick = async () => {
   catch { afficherToast("Impossible de copier"); }
 };
 
-/* ---------- 9. SYNCHRO (clé) ---------- */
+/* ---------- 10. SYNCHRO (clé) ---------- */
 $("btn-synchro").onclick = () => {
   const branche = PROJETS_URL !== "";
   $("synchro-aide").textContent = branche
@@ -933,10 +1393,8 @@ $("btn-synchro").onclick = () => {
   $("synchro-champ").hidden = !branche;
   $("s-ok").hidden = !branche;
   $("s-cle").value = lireCle();
-  history.pushState({ fiche: 1 }, "");
-  $("synchro").showModal();
+  ouvrirDialogue($("synchro"));
 };
-$("synchro").addEventListener("close", () => { if (history.state && history.state.fiche) history.back(); });
 $("s-fermer").onclick = () => $("synchro").close();
 $("form-synchro").addEventListener("submit", ev => {
   ev.preventDefault();
@@ -945,7 +1403,7 @@ $("form-synchro").addEventListener("submit", ev => {
   actualiser();
 });
 
-/* ---------- 10. DÉMARRAGE ---------- */
+/* ---------- 11. DÉMARRAGE ---------- */
 function demarrer() {
   $("version").textContent = VERSION;
   // ?cle=… dans l'adresse : on l'enregistre puis on l'efface de l'adresse
