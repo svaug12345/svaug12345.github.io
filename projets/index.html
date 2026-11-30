@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Mes projets — suivi des projets et des idées de projets
-  Version 1.4.0
+  Version 1.5.0
   ------------------------------------------------------------
   Trois vues (contrôle en haut) :
    • En cours  : les projets actifs, rangés par statut (à finaliser, en cours,
@@ -41,6 +41,10 @@
    • v1.4.0 : VUE COMPACTE (bouton liste en haut, à côté de l'export) : une
               ligne par projet, seulement le nom et la priorité ; choix gardé
               dans l'appareil (localStorage projets.compact)
+   • v1.5.0 : PASTILLE DE VISIBILITÉ sur chaque projet (« Code public »,
+              « Lien ouvert », « Privé ») calculée toute seule : le lien de
+              l'outil dit si une page est ouverte à qui a l'adresse, et l'API
+              publique de GitHub dit si le dépôt est public (voir visibilite())
 -->
 <html lang="fr">
 <head>
@@ -262,6 +266,16 @@
     .case svg { width: 13px; height: 13px; stroke-width: 3; opacity: 0; }
     .case[aria-checked="true"] { background: var(--c, var(--teal)); }
     .case[aria-checked="true"] svg { opacity: 1; }
+    /* Pastille de visibilité : du plus exposé (rouge) au plus discret (vert) */
+    .tag.vis-code  { background: #fde2e0; color: #a3261f; }
+    .tag.vis-lien  { background: #fdebd3; color: #8a4b00; }
+    .tag.vis-prive { background: #dcf1e3; color: #1f6b3b; }
+    @media (prefers-color-scheme: dark) {
+      .tag.vis-code  { background: #4a1d1a; color: #f4a29c; }
+      .tag.vis-lien  { background: #47300f; color: #f3c178; }
+      .tag.vis-prive { background: #163a24; color: #8fd6a8; }
+    }
+    .vis-detail { font-size: .82rem; color: var(--muted); margin-top: 10px; }
     .tag.avance { background: transparent; border: 1px solid var(--line); color: var(--muted); }
     .tag.avance.fini { border-color: var(--s-fini); color: var(--s-fini); }
 
@@ -527,6 +541,7 @@
       <button type="button" class="btn leger" id="f-fermer">Fermer</button>
       <button type="submit" class="btn plein" id="f-ok">Enregistrer</button>
     </div>
+    <div class="vis-detail" id="f-vis"></div>
     <div class="dates" id="f-dates"></div>
   </form>
 </dialog>
@@ -577,7 +592,7 @@
    Tout l'état tient dans un objet « etat », enregistré d'un bloc
    (dans le téléphone, et dans le Google Sheet si la synchro est branchée).
    ============================================================== */
-const VERSION = "1.4.0";
+const VERSION = "1.5.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Mes projets » (code dans outils/projets.gs).
@@ -862,6 +877,91 @@ function trier(liste) {
   return liste.sort((a, b) => rangPrio(a) - rangPrio(b) || a.nom.localeCompare(b.nom, "fr"));
 }
 
+/* ---------- VISIBILITÉ À L'EXTÉRIEUR ----------
+   Deux questions, répondues automatiquement :
+   1. Le lien de l'outil mène-t-il à une page que n'importe qui peut ouvrir
+      avec l'adresse ? (pages de baiji.fr, tac-velo.fr, mirobol.fr, fiche
+      publique du Play Store). Les pages derrière une connexion (photos.baiji.fr,
+      artefacts claude.ai, test fermé du Play Store) ne comptent pas.
+   2. Le dépôt GitHub est-il public ? On interroge l'API publique de GitHub
+      SANS se connecter : un dépôt privé y répond « introuvable » (404).
+      Les réponses sont gardées 24 h dans l'appareil (GitHub limite à
+      60 questions par heure sans connexion).
+   Résultat, du plus exposé au plus discret :
+     « Code public » : tout le monde peut lire le code sur GitHub ;
+     « Lien ouvert » : code privé (ou pas de dépôt), mais la page s'ouvre
+                       pour qui connaît l'adresse ;
+     « Privé »       : rien de visible dehors.
+   Pas de pastille tant qu'on ne sait pas (dépôt pas encore vérifié). */
+const SITES_OUVERTS = ["baiji.fr", "www.baiji.fr", "tac-velo.fr", "www.tac-velo.fr", "mirobol.fr", "www.mirobol.fr"];
+const DEPOTS_LOCAL = "projets.depots";   // {"svaug12345/repas": {pub: true|false, quand: ms}}
+const DUREE_DEPOTS = 24 * 3600 * 1000;    // on revérifie un dépôt au bout de 24 h
+let depots = {};
+try { depots = JSON.parse(localStorage.getItem(DEPOTS_LOCAL)) || {}; } catch {}
+
+// « https://github.com/svaug12345/x/tree/main/repas » ou « svaug12345/x » → « svaug12345/x »
+function nomDepot(g) {
+  const m = urlGithub(g).match(/github\.com\/([^/]+)\/([^/?#]+)/i);
+  return m ? (m[1] + "/" + m[2]).toLowerCase() : "";
+}
+
+// Le lien de l'outil s'ouvre-t-il sans connexion ?
+function lienOuvert(l) {
+  l = (l || "").trim();
+  if (!l) return false;
+  if (l.startsWith("/")) return true;                 // une page de baiji.fr
+  try {
+    const u = new URL(urlOutil(l));
+    if (u.hostname === "play.google.com") return u.pathname.startsWith("/store/");  // fiche publique seulement
+    return SITES_OUVERTS.includes(u.hostname);
+  } catch { return false; }
+}
+
+// La pastille d'un projet : {cle, nom, detail} ou null si on ne sait pas encore
+function visibilite(p) {
+  const depot = nomDepot(p.github);
+  const etatDepot = depot ? depots[depot] : null;     // {pub} ou undefined
+  if (depot && !etatDepot) return null;               // pas encore vérifié
+  const codePublic = !!(etatDepot && etatDepot.pub);
+  const ouvert = lienOuvert(p.lien);
+  if (!depot && !p.lien) return null;                 // projet sans outil ni code : pas de pastille
+  if (codePublic) return { cle: "code", nom: "Code public",
+    detail: "Le code est public sur GitHub : tout le monde peut le lire." + (ouvert ? " La page s'ouvre aussi pour qui a l'adresse." : "") };
+  if (ouvert) return { cle: "lien", nom: "Lien ouvert",
+    detail: "La page s'ouvre pour qui connaît l'adresse, sans connexion." + (depot ? " Le code est privé." : "") };
+  return { cle: "prive", nom: "Privé", detail: "Rien de visible à l'extérieur (code privé, pas de page ouverte)." };
+}
+function pastilleVisibilite(p) {
+  const v = visibilite(p);
+  return v ? `<span class="tag vis-${v.cle}" title="${html(v.detail)}">${v.nom}</span>` : "";
+}
+
+/* Vérifie auprès de GitHub les dépôts pas encore connus (ou trop vieux).
+   Une seule question à la fois, et on s'arrête si GitHub dit « trop de
+   questions » (403/429) : on réessaiera à la prochaine ouverture. */
+let verifEnCours = false;
+async function verifierDepots() {
+  if (verifEnCours || !etat) return;
+  verifEnCours = true;
+  const maintenant = Date.now();
+  const aVerifier = [...new Set(Object.values(etat.projets).map(p => nomDepot(p.github)).filter(Boolean))]
+    .filter(d => !depots[d] || maintenant - depots[d].quand > DUREE_DEPOTS);
+  let change = false;
+  for (const d of aVerifier) {
+    try {
+      const r = await fetch("https://api.github.com/repos/" + d, { headers: { Accept: "application/vnd.github+json" } });
+      if (r.status === 200) { const j = await r.json(); depots[d] = { pub: !j.private, quand: maintenant }; change = true; }
+      else if (r.status === 404) { depots[d] = { pub: false, quand: maintenant }; change = true; }  // privé (ou supprimé)
+      else break;                                      // 403 / 429 : limite atteinte, on arrête là
+    } catch { break; }                                 // hors ligne
+  }
+  if (change) {
+    try { localStorage.setItem(DEPOTS_LOCAL, JSON.stringify(depots)); } catch {}
+    afficher();
+  }
+  verifEnCours = false;
+}
+
 /* Une carte = un DIV « bouton » (et pas un <button>) : on peut ainsi y mettre
    d'autres éléments cliquables (case à cocher, liens) sans HTML invalide. */
 function carteHTML(p, avecStatut) {
@@ -870,6 +970,7 @@ function carteHTML(p, avecStatut) {
   if (compact) {
     return `<div class="carte" role="button" tabindex="0" data-id="${html(p.id)}" style="--c:${s.c}" title="${html(s.nom)}">
       <div class="corps"><div class="nom">${html(p.nom)}</div></div>
+      ${pastilleVisibilite(p)}
       ${p.prio ? `<span class="tag ${p.prio.toLowerCase()}">${p.prio}</span>` : ""}
     </div>`;
   }
@@ -889,6 +990,7 @@ function carteHTML(p, avecStatut) {
         ${p.prio ? `<span class="tag ${p.prio.toLowerCase()}">${p.prio}</span>` : ""}
         ${avecStatut ? `<span class="tag statut">${s.nom}</span>` : ""}
         ${!categorie && cat ? `<span class="tag">${cat.nom}</span>` : ""}
+        ${pastilleVisibilite(p)}
         ${p.actions.length ? `<span class="tag avance ${prochaine ? "" : "fini"}" title="Actions faites">${prochaine ? "" : "✓ "}${nbFaites}/${p.actions.length}</span>` : ""}
         <span class="quand">${depuis(p.maj)}</span>
       </div>
@@ -1097,6 +1199,9 @@ function ouvrirFiche(id) {
   // Les notes .md ont besoin d'un projet déjà enregistré (elles portent son id)
   $("f-notes").hidden = !p;
   $("f-notes-texte").textContent = p && p.notes ? "Ouvrir les notes" : "Créer les notes";
+  // Visibilité à l'extérieur, en clair
+  const v = p ? visibilite(p) : null;
+  $("f-vis").innerHTML = v ? `${pastilleVisibilite(p)} ${html(v.detail)}` : "";
   $("f-dates").textContent = p ? `Créé le ${dateLongue(p.cree)} · modifié ${depuis(p.maj)}` : "";
   ouvrirDialogue($("fiche"));
   if (!p) setTimeout(() => $("f-nom").focus(), 50);
@@ -1468,7 +1573,7 @@ function demarrer() {
   etat = normaliser(lireCache());
   garderCache();
   afficher();
-  actualiser();
+  actualiser().then(verifierDepots);
   // Retour sur l'appli (ex. le lendemain) : on relit la version commune
   document.addEventListener("visibilitychange", () => { if (!document.hidden) actualiser(); });
 }
