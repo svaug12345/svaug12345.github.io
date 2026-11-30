@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.9.1
+  Version 1.9.2
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -40,6 +40,8 @@
    • v1.9.1 : code du favori 100 % ASCII, sans espace (%20) ni accent (\u00e9…) : l'éditeur de
               favoris de Brave refusait l'adresse ; marche à suivre précisée (vrai favori ⭐,
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
+   • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
+              (service biblio v2.2.0)
 -->
 <html lang="fr">
 <head>
@@ -437,7 +439,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.9.1';
+    const VERSION = '1.9.2';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -942,7 +944,9 @@
         try {
           const r = await fetch(IMPORT_URL, { method: 'POST', body: e.data.html });   // text/plain : pas de pré-requête
           const d = await r.json().catch(() => ({}));
-          info(r.ok ? `✓ ${d.nb} prêt${d.nb > 1 ? 's' : ''} à jour` : 'Pas pu lire la page : ' + (d.raison || 'erreur ' + r.status));
+          // d.jaquettes = nombre de prêts dont la page donnait une jaquette (service v2.2.0)
+          const jaq = d.jaquettes === undefined ? '' : ` · ${d.jaquettes} jaquette${d.jaquettes > 1 ? 's' : ''}`;
+          info(r.ok ? `✓ ${d.nb} prêt${d.nb > 1 ? 's' : ''} à jour${jaq}` : 'Pas pu lire la page : ' + (d.raison || 'erreur ' + r.status));
         } catch {
           info('Service de la maison injoignable');
         }
