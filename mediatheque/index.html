@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.7.0
+  Version 1.8.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -29,6 +29,9 @@
    • v1.7.0 : TABLETTE : page élargie, « Prochain retour » à côté des filtres, groupes de
               couvertures côte à côte (2 colonnes, 3 en paysage), barre du Check sur une ligne,
               fiche en deux colonnes (couverture à gauche) et bilan sur 2 colonnes
+   • v1.8.0 : le bouton ⟳ demande au service du NAS de RELIRE le site (POST /actualiser, service
+              v2.0.0, qui ne lit plus le site qu'une fois par jour à 7 h), attend la fin de la
+              lecture puis affiche ; petit message en bas si la relecture n'est pas possible
 -->
 <html lang="fr">
 <head>
@@ -366,6 +369,14 @@
       #liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       #liste > .gros { grid-column: span 2; }
     }
+
+    /* Petit message en bas de l'écran (relecture impossible, échec…) */
+    .info {
+      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%);
+      z-index: 20; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px;
+      background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    }
   </style>
   <!-- Compteur de visites de baiji.fr (voir /journal.js) -->
   <script src="/journal.js" defer></script>
@@ -403,13 +414,15 @@
   <dialog id="fiche" aria-label="Fiche du document"></dialog>
   <dialog id="bilan" aria-label="Bilan du check"></dialog>
   <dialog id="carte" aria-label="Ma carte de bibliothèque"></dialog>
+  <div class="info" id="info" role="status" hidden></div>
 
   <script>
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.7.0';
+    const VERSION = '1.8.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
+    const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
     const PAGE_PRETS = SITE + '/page/user/prets-en-cours?choix_tri_pret_bgm=dra';   // « Mon compte » (pied de page)
     const MEMOIRE = 'mediatheque.donnees';                         // dernières données (hors ligne)
@@ -797,7 +810,43 @@
        Un seul écouteur sur chaque zone : plus simple que d'en poser un
        sur chaque bouton, qui sont recréés à chaque affichage.
        ================================================================= */
-    $('actualiser').addEventListener('click', charger);
+    // Petit message en bas de l'écran, effacé tout seul après 4 s
+    let minuteurInfo = null;
+    function info(texte) {
+      $('info').textContent = texte;
+      $('info').hidden = false;
+      clearTimeout(minuteurInfo);
+      minuteurInfo = setTimeout(() => { $('info').hidden = true; }, 4000);
+    }
+
+    /* Bouton ⟳ : le service du NAS ne lit le site des médiathèques qu'une fois par jour.
+       Ici on lui demande une relecture tout de suite (POST /actualiser), puis on regarde
+       toutes les 4 s si elle est finie (champ lecture_en_cours du JSON), 90 s au plus.
+       Requête « simple » (pas d'en-tête spécial) : pas de pré-requête CORS. */
+    async function relire() {
+      $('actualiser').classList.add('spin');
+      try {
+        const r = await fetch(RELIRE_URL, { method: 'POST' });
+        if (r.status === 429) {
+          const d = await r.json().catch(() => ({}));
+          info(d.raison ? 'Pas de relecture : ' + d.raison : 'Relecture impossible pour le moment');
+        } else if (r.ok) {
+          const fin = Date.now() + 90e3;
+          while (Date.now() < fin) {
+            await new Promise((ok) => setTimeout(ok, 4000));
+            const d = await fetch(PRETS_URL, { cache: 'no-store' }).then((x) => x.json()).catch(() => null);
+            if (d && !d.lecture_en_cours) {
+              if ((d.cartes || []).some((c) => !c.ok)) info('Le site des médiathèques n\'a pas répondu');
+              break;
+            }
+          }
+        }
+      } catch {
+        info('Service de la maison injoignable');
+      }
+      await charger();                                  // affiche ce que le service a maintenant
+    }
+    $('actualiser').addEventListener('click', relire);
 
     $('filtres').addEventListener('click', (e) => {
       const b = e.target.closest('.filtre');
