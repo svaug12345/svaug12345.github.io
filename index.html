@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.49.0
+  Version 1.50.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,9 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.50.0 : carte « Médiathèque » retirée de l'accueil (demande de Seb) : elle s'ouvre désormais
+               par l'appli Android « Médiathèque » ; la page baiji.fr/mediatheque/ reste en ligne,
+               car c'est l'écran principal de cette appli
    • v1.49.0 : petit point de couleur discret en haut à droite de chaque carte =
               visibilité vue de l'extérieur (rouge doux « code public »,
               orange « lien ouvert », vert « privé »), comme dans Mes projets
@@ -1049,10 +1052,6 @@
         desc: "Le menu de la semaine, tiré au sort ou choisi, et la liste de courses qui va avec",
         courte: "Menu de la semaine et courses",
         url: "repas/" },                     // données : script Google « Repas famille »
-      { id: "mediatheque", nom: "Médiathèque",  icone: "livre",
-        desc: "Les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures",
-        courte: "Nos emprunts et leurs retours",
-        url: "mediatheque/" },               // données : service « biblio » du NAS
       { id: "cartable",    nom: "Cartable",     icone: "cartable",
         desc: "Devoirs et emplois du temps Pronote de Gaby et Nanon",
         courte: "Devoirs et emplois du temps",
@@ -1093,7 +1092,6 @@
       "repas":        "menu menus cuisine plats recettes dîner diner courses supermarché liste idées manger semaine",
       "cartable":     "pronote élève élèves école collège devoirs emploi du temps edt notes messages profs gaby nanon",
       "voitures":     "auto e-5008 peugeot corsa opel électrique batterie charge borne recharge autonomie chauffage préclimatisation gps position",
-      "mediatheque":  "bibliothèque livres emprunts prêts retour bd dvd paris saclay lecture",
       "photos":       "immich photothèque albums souvenirs images visages nas galerie",
       // Outils
       "qr":           "qr code scanner lecteur flash caméra appareil photo",
@@ -1159,7 +1157,7 @@
     // >>> ORGANISATION (bloc remplaçable en entier)
     const ORGANISATION = {
       rubriques: [
-        { nom: "Maison", projets: ["famille", "repas", "cadeaux", "cartable", "voitures", "mediatheque", "photos"] },
+        { nom: "Maison", projets: ["famille", "repas", "cadeaux", "cartable", "voitures", "photos"] },
         { nom: "Outils", projets: ["qr", "pressoir", "mp3", "bande-son", "place-nette", "paraphe", "projets", "journal"] },
         { nom: "Famille & amis", projets: ["code", "revisions", "nego-papa", "foot-chats", "petite-souris", "monique", "grand-verdict", "sos-amitie"] },
         { nom: "Carrefour", projets: ["veille", "fournisseurs", "nexus", "equipe-nexus", "prospection-nexus", "salle-negociation", "table-negociation", "magasin-3d", "pochpoch"] },
