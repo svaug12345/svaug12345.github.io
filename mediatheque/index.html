@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.9.2
+  Version 1.10.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -42,6 +42,9 @@
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
    • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
               (service biblio v2.2.0)
+   • v1.10.0 : dans l'appli Android « Médiathèque » (dépôt mediatheque-app, v1.1.0), la page est
+              l'écran principal : le bouton ⟳ appelle window.MediathequeAndroid.actualiser()
+              (mise à jour en coulisses par l'appli) au lieu d'ouvrir la fenêtre « Mettre à jour »
 -->
 <html lang="fr">
 <head>
@@ -439,7 +442,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.9.2';
+    const VERSION = '1.10.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -916,7 +919,13 @@
       $('maj').showModal();
       history.pushState({ fiche: true }, '');            // retour du téléphone = fermer
     }
-    $('actualiser').addEventListener('click', ouvrirMaj);
+    // Dans l'appli Android « Médiathèque », un « pont » MediathequeAndroid est fourni par l'appli :
+    // c'est elle qui ouvre le site en coulisses et envoie la page au NAS. Elle rappelle ensuite
+    // charger() et info() de cette page. Dans un navigateur, pas de pont : fenêtre « Mettre à jour ».
+    $('actualiser').addEventListener('click', () => {
+      if (window.MediathequeAndroid) window.MediathequeAndroid.actualiser();
+      else ouvrirMaj();
+    });
     $('maj').addEventListener('click', async (e) => {
       if (e.target === $('maj') || e.target.closest('[data-fermer]')) $('maj').close();
       if (e.target.closest('#maj-copier')) {
