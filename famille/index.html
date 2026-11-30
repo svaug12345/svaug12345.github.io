@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Famille · Vaugoude's Family — tableau de bord de la maison
-  Version 1.10.0
+  Version 1.10.1
   Mobile par défaut ; mode TV avec baiji.fr/famille/?tv (retour : ?mobile).
   Historique :
    • v1.0.0 : météo, tâches du jour (Google Sheet), 7 prochains jours, Pass TV,
@@ -40,6 +40,9 @@
    • v1.9.0 : TABLETTE : à partir de 760 px de large, page élargie (1180 px max) et cartes
               en 2 colonnes (portrait), 3 colonnes dès 1100 px (paysage) ; les devoirs y
               détaillent les jours suivants comme à la télé ; téléphone et mode TV inchangés
+   • v1.10.1 : couvertures de la médiathèque affichées seulement si elles viennent du NAS
+               (https://biblio.baiji.fr/couv/…) : jamais directement du site des médiathèques,
+               qui bloque l'adresse de la maison quand on lui demande des images sans « laissez-passer »
    • v1.10.0 : TÉLÉ allégée : une télé est reconnue toute seule (télécommande, pas d'écran
               tactile) même sans « ?tv » ; tâches du jour seulement ; Médiathèque = le premier
               retour attendu seulement (date + nombre si plus de 3 documents) ; devoirs sur
@@ -586,7 +589,7 @@
     /* =================================================================
        CONFIGURATION — les seules lignes à modifier en temps normal
        ================================================================= */
-    const VERSION = '1.10.0';
+    const VERSION = '1.10.1';
 
     // Google Sheet "Family tasks" publié en TSV (Fichier > Partager > Publier sur le web).
     // C'est le même lien que celui de ton Kindle.
@@ -1198,7 +1201,7 @@
       const retour = n === null ? '' : n < 0 ? `En retard de ${-n} j` : n === 0 ? "À rendre aujourd'hui" : n === 1 ? 'À rendre demain' : `À rendre dans ${n} j`;
       const couleur = n === null ? 'var(--muted)' : n <= 3 ? 'var(--bad)' : n <= 7 ? 'var(--warn)' : 'var(--muted)';
       $('loan-dialog').innerHTML =
-        (/^https:\/\//.test(p.couverture || '')
+        (/^https:\/\/biblio\.baiji\.fr\/couv\//.test(p.couverture || '')
           ? `<img src="${esc(p.couverture)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '')
         + `<h3>${esc(p.titre)}</h3>`
         + (p.auteur ? `<p>${esc(p.auteur)}</p>` : '')
@@ -1263,10 +1266,10 @@
                + `<div class="loan-date">${label}<small>${when} · ${list.length} documents</small></div></div>`;
         }
         const chips = list.map(p => {
-          // Miniature : seulement une adresse https complète. onerror : si l'image ne se charge
+          // Miniature : seulement une couverture gardée par le NAS (biblio.baiji.fr/couv/). onerror : si l'image ne se charge
           // pas, on l'enlève et la pastille garde juste le titre. no-referrer : le site de la
           // médiathèque n'a pas besoin de savoir d'où vient la demande.
-          const miniature = /^https:\/\//.test(p.couverture || '')
+          const miniature = /^https:\/\/biblio\.baiji\.fr\/couv\//.test(p.couverture || '')
             ? `<img class="loan-thumb" src="${esc(p.couverture)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
             : '';
           // Sur téléphone ou ordinateur, la pastille est un bouton qui ouvre le visuel en grand.

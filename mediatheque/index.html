@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.10.0
+  Version 1.11.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -42,6 +42,12 @@
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
    • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
               (service biblio v2.2.0)
+   • v1.11.0 : les couvertures ne sont plus JAMAIS demandées au site des médiathèques : chaque
+              image refusée (pas de « laissez-passer » anti-robots) comptait comme un mauvais
+              comportement et le site a fini par bloquer l'adresse de la maison (30/11/2026).
+              Seules les couvertures gardées par le NAS (https://biblio.baiji.fr/couv/…) sont
+              affichées ; c'est l'appli Android qui les lui envoie. Lien « Demander au NAS de
+              relire » retiré (le NAS ne lit plus le site lui-même).
    • v1.10.0 : dans l'appli Android « Médiathèque » (dépôt mediatheque-app, v1.1.0), la page est
               l'écran principal : le bouton ⟳ appelle window.MediathequeAndroid.actualiser()
               (mise à jour en coulisses par l'appli) au lieu d'ouvrir la fenêtre « Mettre à jour »
@@ -442,7 +448,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.10.0';
+    const VERSION = '1.11.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -511,8 +517,13 @@
     // La couverture, ou une tuile avec le titre s'il n'y a pas d'image.
     // no-referrer : le site de la médiathèque n'a pas besoin de savoir d'où vient la demande.
     // differe : dans la grille, on ne charge une image qu'à l'approche de l'écran ; pas dans la fiche.
+    // v1.11.0 — Une couverture n'est affichée que si elle est servie par le NAS.
+    // Surtout pas d'image venant directement du site des médiathèques : il la refuserait
+    // (contrôle anti-robots) et chaque refus le pousse à bloquer l'adresse de la maison.
+    const COUV_NAS = /^https:\/\/biblio\.baiji\.fr\/couv\//;
+
     function couverture(p, differe = true) {
-      const image = /^https:\/\//.test(p.couverture || '')
+      const image = COUV_NAS.test(p.couverture || '')
         ? `<img src="${esc(p.couverture)}" alt=""${differe ? ' loading="lazy"' : ''} referrerpolicy="no-referrer">` : '';
       return `<span class="couv" style="--t:${teinte(p.type)}"><span class="repli">${esc(p.titre)}</span>${image}`
            + '</span>';
@@ -914,8 +925,7 @@
           </ol>
           <textarea readonly id="maj-code">${esc(FAVORI)}</textarea>
           <div class="boutons"><button class="btn secondaire" id="maj-copier">Copier le favori</button></div>
-        </details>
-        <div class="boutons"><button class="lien-discret" id="maj-nas">Demander au NAS de relire (souvent bloqué)</button></div>`;
+        </details>`;
       $('maj').showModal();
       history.pushState({ fiche: true }, '');            // retour du téléphone = fermer
     }
@@ -932,7 +942,6 @@
         try { await navigator.clipboard.writeText(FAVORI); info('Favori copié ✓'); }
         catch { $('maj-code').select(); info('Sélectionné : copie-le à la main'); }
       }
-      if (e.target.closest('#maj-nas')) { $('maj').close(); relire(); }
     });
     $('maj').addEventListener('close', () => { if (history.state && history.state.fiche) history.back(); });
 
