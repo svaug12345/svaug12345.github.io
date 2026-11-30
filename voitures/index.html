@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Voitures — suivi de la batterie et de la charge de l'e-5008 et de la Corsa
-  Version 1.8.0
+  Version 1.9.0
   Données : service « voitures » du NAS (https://voitures.baiji.fr), qui interroge
   psa_car_controller à la maison et ne publie que la batterie et la charge (jamais le GPS).
   Historique :
@@ -48,6 +48,11 @@
    • v1.8.0 : TABLETTE : page élargie, les deux voitures côte à côte (une colonne
               chacune), courbe plus haute sur toute la largeur, Position et Journal
               côte à côte en paysage ; rien ne change sur téléphone
+   • v1.9.0 : carte « Heures au bureau » (service v3.7) : arrivée, départ et temps
+              de présence jour par jour, déduits des positions des voitures (peu
+              importe laquelle) ; semaine par semaine avec total, total du mois,
+              export Excel ; protégée par le code secret ; corrige aussi l'export
+              du journal (heures décalées de 1 h et 21 s dans Excel)
 -->
 <html lang="fr">
 <head>
@@ -235,6 +240,24 @@
     .where-list a { color: var(--teal); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
     .unlock { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--teal); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 
+    /* ===================== HEURES AU BUREAU ===================== */
+    .wk-nav { display: flex; align-items: center; gap: 6px; }
+    .wk-nav button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); font-size: 16px; color: var(--ink); }
+    .wk-nav button:disabled { opacity: .35; }
+    .wk-label { font-size: 13px; font-weight: 700; min-width: 120px; text-align: center; }
+    .today-box { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 12px 14px; margin-bottom: 12px; }
+    .today-box .big { font-size: 20px; font-weight: 800; }
+    .today-box .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .hrs { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .hrs td { padding: 9px 4px; border-top: 1px solid var(--line); }
+    .hrs tr:first-child td { border-top: 0; }
+    .hrs .d { font-weight: 700; white-space: nowrap; }
+    .hrs .t { font-family: var(--mono); text-align: right; white-space: nowrap; }
+    .hrs .dur { font-family: var(--mono); font-weight: 700; text-align: right; width: 70px; }
+    .hrs .off td { color: var(--muted); font-weight: 500; }
+    .hrs .total td { border-top: 2px solid var(--ink); font-weight: 800; }
+    .hrs .total .t { font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
     /* ===================== JOURNAL ===================== */
     .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .sum > div { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); padding: 10px 12px; }
@@ -346,6 +369,19 @@
       <div class="where-list rows" id="where-list"></div>
     </section>
 
+    <!-- Heures au bureau : cachée tant que le service ne propose pas /bureau.json (v3.7) -->
+    <section class="card" id="bureau" hidden>
+      <div class="chart-head">
+        <div class="title">Heures au bureau</div>
+        <div class="wk-nav" id="wk-nav" hidden>
+          <button id="wk-prev" aria-label="Semaine précédente">‹</button>
+          <span class="wk-label" id="wk-label"></span>
+          <button id="wk-next" aria-label="Semaine suivante">›</button>
+        </div>
+      </div>
+      <div id="bureau-body"></div>
+    </section>
+
     <section class="card" id="journal" hidden>
       <div class="chart-head">
         <div class="title">Journal</div>
@@ -368,7 +404,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.8.0';
+    const VERSION = '1.9.0';
     const API = 'https://voitures.baiji.fr';        // service du NAS
     const POLL_NORMAL_S = 120;    // lecture de l'état : toutes les 2 min…
     const POLL_LIVE_S = 30;       // …toutes les 30 s en mode « Suivi de charge »
@@ -452,6 +488,7 @@
       renderCars();
       if (live) autoWake();
       showWhere();
+      showBureau();
       loadPlans();
     }
 
@@ -1047,6 +1084,147 @@
       return loadScript(LEAFLET + 'leaflet.min.js');
     }
 
+    /* =================================================================
+       HEURES AU BUREAU (service v3.7)
+       -----------------------------------------------------------------
+       Le NAS repère les jours où une voiture (n'importe laquelle) s'est
+       garée au bureau, et donne pour chaque jour : arrivée, départ (marqué
+       « ≈ » quand il est estimé avec la durée habituelle du trajet) et
+       minutes passées sur place. Ici, on présente ça semaine par semaine.
+       Protégé par le même code secret que la position.
+       ================================================================= */
+    let bureau = null;          // dernière réponse de /bureau.json
+    let wkOffset = 0;           // 0 = cette semaine, -1 = la précédente…
+    let bureauAsk = false;      // afficher la case du code
+    let bureauLoadedAt = 0;     // pour ne pas relire le NAS à chaque lecture des voitures
+
+    // 8 h 05 / 9 h 53
+    const hm = (ms) => { const d = new Date(ms); return `${d.getHours()} h ${String(d.getMinutes()).padStart(2, '0')}`; };
+    const dur = (min) => { min = Math.max(0, Math.round(min)); return `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, '0')}`; };
+    // Lundi (à minuit, heure du téléphone) de la semaine qui contient d
+    function monday(d) { const m = new Date(d); m.setHours(0, 0, 0, 0); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; }
+    const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+    function showBureau() {
+      const box = $('bureau');
+      if (!data?.bureau) { box.hidden = true; return; }
+      box.hidden = false;
+      if (!store.get('chargeCode')) return renderBureauLock();
+      // Relecture au plus toutes les 5 min (le calcul relit tout le journal brut sur le NAS)
+      if (Date.now() - bureauLoadedAt > 5 * 60e3) loadBureau(); else renderBureau();
+    }
+
+    function renderBureauLock() {
+      $('wk-nav').hidden = true;
+      $('bureau-body').innerHTML = bureauAsk
+        ? `<div class="code-box"><input type="password" autocomplete="off" placeholder="Code secret du NAS" id="bureau-code">
+             <button id="bureau-ok">OK</button></div>`
+        : `<div class="note">Tes heures sont protégées par le code secret du NAS.</div>
+           <button class="unlock" id="bureau-show">Afficher mes heures</button>`;
+    }
+
+    async function loadBureau() {
+      bureauLoadedAt = Date.now();
+      try {
+        const res = await fetch(`${API}/bureau.json`, { cache: 'no-store', headers: { 'X-Code': store.get('chargeCode') || '' } });
+        const body = await res.json().catch(() => ({}));
+        if (res.status === 401) { store.set('chargeCode', ''); bureauAsk = true; renderBureauLock(); toast('Code faux'); return; }
+        if (!res.ok) { $('bureau-body').innerHTML = `<div class="note">${esc(body.error || 'Heures indisponibles pour le moment')}</div>`; return; }
+        bureau = body;
+      } catch { /* hors ligne : on garde l'affichage précédent */ }
+      renderBureau();
+    }
+
+    function renderBureau() {
+      if (!bureau) return;
+      if (!bureau.office) {
+        $('wk-nav').hidden = true;
+        $('bureau-body').innerHTML = `<div class="note">${esc(bureau.note || 'Pas encore assez de données')} : il faut au moins 3 jours au bureau en voiture.</div>`;
+        return;
+      }
+      const byDate = Object.fromEntries((bureau.days || []).map(d => [d.date, d]));
+      const now = new Date();
+
+      // --- Aujourd'hui
+      const td = byDate[ymd(now)];
+      let today = '';
+      if (td) {
+        const a = Date.parse(td.arrive);
+        today = td.ongoing
+          ? `<div class="today-box"><div class="big">Au bureau depuis ${dur((Date.now() - a) / 60e3)}</div><div class="sub">Arrivé à ${hm(a)}</div></div>`
+          : `<div class="today-box"><div class="big">${dur(td.minutes)}</div><div class="sub">Aujourd'hui : ${hm(a)} → ${td.leaveApprox ? '≈ ' : ''}${hm(Date.parse(td.leave))}</div></div>`;
+      }
+
+      // --- La semaine affichée (lundi → dimanche ; samedi et dimanche seulement s'il y a des heures)
+      const mon = monday(now); mon.setDate(mon.getDate() + wkOffset * 7);
+      const sun = new Date(mon); sun.setDate(sun.getDate() + 6);
+      const label = wkOffset === 0 ? 'Cette semaine' : wkOffset === -1 ? 'Semaine dernière'
+        : `${mon.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} – ${sun.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`;
+      let rows = '', total = 0, nb = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mon); d.setDate(d.getDate() + i);
+        const e = byDate[ymd(d)];
+        if (i >= 5 && !e) continue;                                        // week-end vide : on n'affiche pas
+        const name = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric' });
+        if (!e) { rows += `<tr class="off"><td class="d">${name}</td><td class="t" colspan="2">${d > now ? '' : 'pas au bureau'}</td><td class="dur"></td></tr>`; continue; }
+        const a = Date.parse(e.arrive);
+        const l = e.leave ? `${e.leaveApprox ? '≈ ' : ''}${hm(Date.parse(e.leave))}` : (e.ongoing ? 'en cours' : '?');
+        const m = e.ongoing ? (Date.now() - a) / 60e3 : e.minutes;
+        if (m) { total += m; nb++; }
+        rows += `<tr><td class="d">${name}</td><td class="t">${hm(a)}</td><td class="t">${l}</td><td class="dur">${m ? dur(m) : ''}</td></tr>`;
+      }
+      rows += `<tr class="total"><td>Total</td><td class="t" colspan="2">${nb ? `${nb} jour${nb > 1 ? 's' : ''} · moyenne ${dur(total / nb)}` : ''}</td><td class="dur">${dur(total)}</td></tr>`;
+
+      // --- Total du mois de la semaine affichée
+      const mKey = ymd(mon).slice(0, 7);
+      const month = (bureau.days || []).filter(d => d.date.startsWith(mKey) && d.minutes);
+      const mTot = month.reduce((s, d) => s + d.minutes, 0);
+      const mName = mon.toLocaleDateString('fr-FR', { month: 'long' });
+
+      $('wk-nav').hidden = false;
+      $('wk-label').textContent = label;
+      $('wk-next').disabled = wkOffset >= 0;
+      $('bureau-body').innerHTML = `${wkOffset === 0 ? today : ''}
+        <table class="hrs"><tbody>${rows}</tbody></table>
+        <div class="note" style="margin-top:10px">${mName.charAt(0).toUpperCase() + mName.slice(1)} : <b>${dur(mTot)}</b> sur ${month.length} jour${month.length > 1 ? 's' : ''}.
+          Départs « ≈ » : estimés avec un trajet de ${bureau.commuteMin} min${bureau.commuteMeasured ? ' (mesuré sur tes matins)' : ''}.</div>
+        <button class="export" id="bureau-export">⤓ Exporter mes heures (Excel)</button>`;
+    }
+
+    // Excel : une ligne par jour, du plus récent au plus ancien, durée en heures décimales ET en h:mm
+    async function exportBureau() {
+      try {
+        await loadScript(SHEETJS);
+        const names = { e5008: 'e-5008', corsa: 'Corsa' };
+        const rows = [['Date', 'Jour', 'Arrivée', 'Départ', 'Départ estimé', 'Durée (h)', 'Durée', 'Voiture']];
+        for (const d of bureau.days || []) {
+          const day = new Date(d.date + 'T12:00:00');
+          rows.push([xlDate(day, 'dd/mm/yyyy'), day.toLocaleDateString('fr-FR', { weekday: 'long' }),
+            xlDate(new Date(d.arrive), 'hh:mm'), d.leave ? xlDate(new Date(d.leave), 'hh:mm') : null, d.leaveApprox ? 'oui' : 'non',
+            d.minutes ? Math.round(d.minutes / 60 * 100) / 100 : null, d.minutes ? dur(d.minutes) : '',
+            (d.cars || []).map(c => names[c] || c).join(', ')]);
+        }
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        ws['!cols'] = [12, 10, 8, 8, 13, 9, 8, 12].map(w => ({ wch: w }));
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Heures');
+        XLSX.writeFile(wb, `heures-bureau-${new Date().toISOString().slice(0, 10)}.xlsx`);
+      } catch { toast('Export impossible'); }
+    }
+
+    $('bureau').addEventListener('click', (e) => {
+      const id = e.target.id;
+      if (id === 'bureau-show') { bureauAsk = true; renderBureauLock(); $('bureau-code')?.focus(); }
+      if (id === 'bureau-ok') {
+        const v = $('bureau-code').value.trim(); if (!v) return;
+        store.set('chargeCode', v); bureauAsk = false; loadBureau();
+      }
+      if (id === 'wk-prev') { wkOffset--; renderBureau(); }
+      if (id === 'wk-next' && wkOffset < 0) { wkOffset++; renderBureau(); }
+      if (id === 'bureau-export') exportBureau();
+    });
+    $('bureau').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'bureau-code') $('bureau-ok').click(); });
+
     // Appelée après chaque lecture de /cars.json
     function showWhere() {
       const box = $('where');
@@ -1237,11 +1415,18 @@
       if (/^-?\d+(,\d+)?$/.test(txt)) return Number(txt.replace(',', '.'));      // 12,6 → 12.6
       if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(txt)) {                       // date ISO → date
         const d = parseDate(txt);
-        // Excel n'a pas de fuseau horaire : on lui donne l'heure de Paris (celle du téléphone)
-        if (!isNaN(d)) return new Date(d.getTime() - d.getTimezoneOffset() * 60e3);
+        if (!isNaN(d)) return d;                    // vraie date ; xlDate() la convertit au moment d'écrire
+
       }
       return txt;
     }
+
+    /* Date → case Excel. Excel ne connaît pas les fuseaux horaires : il stocke un
+       nombre de jours depuis le 30/12/1899, dans l'heure « du mur ». On calcule ce
+       nombre nous-mêmes, à l'heure du téléphone (Paris), plutôt que de laisser
+       SheetJS convertir : sa conversion décale de 1 h et ajoute 21 secondes
+       (vieux décalage horaire de Paris en 1899). 25569 = jours entre 1899 et 1970. */
+    const xlDate = (d, z) => ({ t: 'n', z, v: d.getTime() / 86400e3 + 25569 - d.getTimezoneOffset() / 1440 });
 
     function csvToRows(csv) {
       const lines = csv.replace(/^\ufeff/, '').split(/\r?\n/).filter(Boolean);   // \ufeff = marque de début Excel
@@ -1264,7 +1449,8 @@
           const res = await fetch(`${API}/journal.csv?car=${c.id}`, { cache: 'no-store' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const rows = csvToRows(await res.text());
-          const ws = XLSX.utils.aoa_to_sheet(rows, { cellDates: true, dateNF: 'dd/mm/yyyy hh:mm' });
+          const cells = rows.map(r => r.map(v => v instanceof Date ? xlDate(v, 'dd/mm/yyyy hh:mm') : v));
+          const ws = XLSX.utils.aoa_to_sheet(cells);
           ws['!cols'] = rows[0].map(h => ({ wch: Math.max(12, h.length + 2) }));     // largeur des colonnes
           ws['!autofilter'] = { ref: ws['!ref'] };                                    // filtres sur l'en-tête
           XLSX.utils.book_append_sheet(wb, ws, c.name);                               // nom de l'onglet = nom de la voiture
