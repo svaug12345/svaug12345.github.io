@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.48.0
+  Version 1.49.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,9 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.49.0 : petit point de couleur discret en haut à droite de chaque carte =
+              visibilité vue de l'extérieur (rouge doux « code public »,
+              orange « lien ouvert », vert « privé »), comme dans Mes projets
 
   À déposer dans le dépôt GitHub : svaug12345.github.io
   → c'est le fichier "index.html" à la racine.
@@ -487,6 +490,24 @@
     }
     .aucun-resultat { color: var(--ink-muted); text-align: center; padding: 24px 0; }
 
+    /* ---------- Point de visibilité (v1.49.0) ----------
+       Petit rond dans le coin haut droit de la carte : il dit, sans
+       prendre de place, si le projet est visible de l'extérieur.
+       La carte devient le « repère » (position: relative) du rond
+       placé en absolu. Couleurs volontairement douces (discret). */
+    .carte { position: relative; }
+    .vis {
+      position: absolute; top: 9px; right: 9px;
+      width: 7px; height: 7px; border-radius: 50%;
+      opacity: .75;
+    }
+    .vis-code  { background: #d9645a; }   /* code lisible par tous   */
+    .vis-lien  { background: #e3a03c; }   /* lien ouvert, code privé */
+    .vis-prive { background: #3fa66b; }   /* rien d'ouvert           */
+    /* Légende minuscule en pied de page */
+    .legende-vis { font-size: .72rem; color: var(--ink-muted); margin-top: 4px; }
+    .legende-vis .vis { position: static; display: inline-block; margin: 0 4px 0 10px; vertical-align: 1px; }
+
     /* ---------- Micro des agents vocaux (après le nom) ---------- */
     .vocal { display: inline-flex; vertical-align: -2px; margin-left: 6px; color: var(--teal); }
     .vocal svg {
@@ -741,7 +762,9 @@
 
     <!-- ===================== PIED DE PAGE ===================== -->
     <footer>
-      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.48.0</p>
+      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.49.0</p>
+      <!-- Légende des petits points de visibilité des cartes (v1.49.0) -->
+      <p class="legende-vis"><span class="vis vis-code"></span>code public<span class="vis vis-lien"></span>lien ouvert<span class="vis vis-prive"></span>privé</p>
     </footer>
 
     <!--
@@ -1564,6 +1587,92 @@
       return grille;
     }
 
+    /* ============================================================
+       VISIBILITÉ DE CHAQUE PROJET (v1.49.0)
+       Même logique que l'appli Mes projets :
+         • « Code public » : le dépôt GitHub qui contient la page est
+           public (tout le monde peut lire le code) ;
+         • « Lien ouvert » : code privé, mais la page s'ouvre sans compte ;
+         • « Privé »       : ni le code ni la page ne sont ouverts.
+       Pour savoir si un dépôt est public, on demande à l'API GitHub
+       SANS connexion : 200 = public, 404 = privé (ou inexistant).
+       Les réponses sont gardées 24 h dans localStorage « projets.depots »,
+       la MÊME clé que Mes projets (même site, donc même mémoire) :
+       si l'une des deux pages a déjà vérifié, l'autre en profite.
+       ============================================================ */
+    const DEPOTS_LOCAL = "projets.depots";      // {"svaug12345/qr": {pub, quand}}
+    const DUREE_DEPOTS = 24 * 3600 * 1000;      // 24 h
+    // Dossiers de baiji.fr servis par un AUTRE dépôt que celui-ci
+    const DEPOTS_A_PART = {
+      "qr": "svaug12345/qr",
+      "svaug12345-revisions": "svaug12345/svaug12345-revisions",
+      "epuration": "svaug12345/epuration"
+    };
+    let depotsConnus = {};
+    try { depotsConnus = JSON.parse(localStorage.getItem(DEPOTS_LOCAL)) || {}; } catch (e) {}
+
+    // Renvoie { depot, ouvert } pour un projet :
+    //   depot  = "proprietaire/nom" du dépôt qui porte la page (ou "")
+    //   ouvert = la page s'ouvre-t-elle sans compte ?
+    function sourceDe(projet) {
+      const u = projet.url;
+      if (!u) return null;                          // « Bientôt » : rien à dire
+      if (!/^https?:/i.test(u)) {                   // lien relatif = page de baiji.fr
+        const dossier = u.split("/")[0].toLowerCase();
+        return { depot: DEPOTS_A_PART[dossier] || "svaug12345/svaug12345.github.io", ouvert: true };
+      }
+      const hote = new URL(u).hostname.replace(/^www\./, "");
+      if (hote === "tac-velo.fr") return { depot: "svaug12345/tac-velo", ouvert: true };
+      if (hote === "play.google.com")               // fiche publique ou test fermé
+        return { depot: "", ouvert: /\/store\//.test(u) };
+      return { depot: "", ouvert: false };          // ex. photos.baiji.fr (compte Immich)
+    }
+
+    // Le petit rond (ou rien si on ne sait pas encore)
+    function pointVisibilite(projet) {
+      const s = sourceDe(projet);
+      if (!s) return "";
+      let cle, nom;
+      if (s.depot) {
+        const info = depotsConnus[s.depot];
+        if (!info) return "";                       // dépôt pas encore vérifié
+        if (info.pub) { cle = "code"; nom = "Code public sur GitHub"; }
+      }
+      if (!cle) {
+        cle = s.ouvert ? "lien" : "prive";
+        nom = s.ouvert ? "Lien ouvert (code privé)" : "Privé";
+      }
+      return `<span class="vis vis-${cle}" title="${nom}" aria-label="(${nom})"></span>`;
+    }
+
+    // Vérifie les dépôts inconnus ou trop vieux, puis redessine une fois
+    async function verifierDepots() {
+      const aVoir = new Set();
+      PROJETS.forEach(p => {
+        const s = sourceDe(p);
+        const info = s && s.depot && depotsConnus[s.depot];
+        if (s && s.depot && (!info || Date.now() - info.quand > DUREE_DEPOTS)) aVoir.add(s.depot);
+      });
+      if (!aVoir.size) return;
+      let change = false;
+      for (const d of aVoir) {
+        try {
+          const r = await fetch("https://api.github.com/repos/" + d);
+          if (r.status === 200) {
+            const j = await r.json();
+            depotsConnus[d] = { pub: !j.private, quand: Date.now() };
+          } else if (r.status === 404) {
+            depotsConnus[d] = { pub: false, quand: Date.now() };
+          } else break;                             // 403 / 429 = trop de demandes : on arrête
+          change = true;
+        } catch (e) { break; }                      // hors ligne
+      }
+      if (change) {
+        try { localStorage.setItem(DEPOTS_LOCAL, JSON.stringify(depotsConnus)); } catch (e) {}
+        afficher();
+      }
+    }
+
     function dessinerCarte(projet, section, position) {
       // Carte = lien <a> si une url existe (et hors mode Rangement), sinon <div>
       const aUnLien = projet.url !== null;
@@ -1585,6 +1694,7 @@
         : "";
 
       carte.innerHTML = `
+        ${pointVisibilite(projet)}
         <div class="pastille">${dansPastille}</div>
         <div class="carte-texte">
           <div class="carte-nom">${projet.nom}${micro}</div>
@@ -1697,8 +1807,9 @@
       apresChangement();
     });
 
-    // Premier affichage
+    // Premier affichage, puis vérification (discrète) des dépôts GitHub
     afficher();
+    verifierDepots();
 
     // ---- Page installable : enregistrement du service worker ----
     // Le navigateur exige un site en https (c'est le cas de baiji.fr).
