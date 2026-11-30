@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.8.0
+  Version 1.9.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -32,6 +32,11 @@
    • v1.8.0 : le bouton ⟳ demande au service du NAS de RELIRE le site (POST /actualiser, service
               v2.0.0, qui ne lit plus le site qu'une fois par jour à 7 h), attend la fin de la
               lecture puis affiche ; petit message en bas si la relecture n'est pas possible
+   • v1.9.0 : le site bloque le NAS (anti-robots BunkerWeb) : mise à jour PAR LE NAVIGATEUR.
+              Favori « baiji » à lancer sur la page « Mes prêts en cours » → ouvre cette appli
+              avec ?import → la page lui est passée par postMessage → envoyée au NAS (POST
+              /import, service biblio v2.1.0). Le bouton ⟳ ouvre la fenêtre « Mettre à jour »
+              (marche à suivre, favori à copier, relecture par le NAS en secours)
 -->
 <html lang="fr">
 <head>
@@ -370,6 +375,14 @@
       #liste > .gros { grid-column: span 2; }
     }
 
+    /* Fenêtre « Mettre à jour mes prêts » */
+    .etapes { margin: 12px 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+    .etapes b { color: var(--accent); }
+    #maj details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    #maj summary { cursor: pointer; font-weight: 800; }
+    #maj textarea { width: 100%; height: 84px; margin-top: 8px; font: 11px 'JetBrains Mono', monospace; border-radius: 10px;
+                    border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 8px; resize: none; }
+
     /* Petit message en bas de l'écran (relecture impossible, échec…) */
     .info {
       position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 18px); transform: translateX(-50%);
@@ -414,17 +427,36 @@
   <dialog id="fiche" aria-label="Fiche du document"></dialog>
   <dialog id="bilan" aria-label="Bilan du check"></dialog>
   <dialog id="carte" aria-label="Ma carte de bibliothèque"></dialog>
+  <dialog id="maj" aria-label="Mettre à jour mes prêts"></dialog>
   <div class="info" id="info" role="status" hidden></div>
 
   <script>
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.8.0';
+    const VERSION = '1.9.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
-    const PAGE_PRETS = SITE + '/page/user/prets-en-cours?choix_tri_pret_bgm=dra';   // « Mon compte » (pied de page)
+    const PAGE_PRETS = SITE + '/page/user/prets-en-cours?choix_tri_pret_bgm=dra';   // « Mes prêts en cours »
+    const IMPORT_URL = 'https://biblio.baiji.fr/import';          // le NAS reçoit la page des prêts
+
+    /* LE FAVORI « baiji » (un « bookmarklet » : un favori dont l'adresse est du JavaScript,
+       exécuté dans la page affichée quand on le touche). Version lisible :
+
+         if (la page n'est pas « prêts en cours ») { prévenir ; arrêter }
+         html = tout le code de la page, TELLE QUE TU LA VOIS (blocs déjà remplis)
+         fenêtre = ouvrir baiji.fr/mediatheque/?import          (cette appli)
+         quand l'appli dit « prête » (message), lui passer html  (postMessage)
+
+       postMessage = moyen officiel pour deux onglets de sites différents de se parler ;
+       on précise à chaque fois le site attendu, pour que personne d'autre ne lise le message.
+       Le NAS ne va donc PAS sur le site : c'est toi qui l'as ouvert, dans ton navigateur. */
+    const FAVORI = "javascript:(function(){if(!/prets-en-cours/.test(location.pathname)){alert('Ouvre d\\'abord « Mes prêts en cours »');return}"
+      + "var h=document.documentElement.outerHTML,w=window.open('https://baiji.fr/mediatheque/?import');"
+      + "if(!w){alert('Autorise les fenêtres pour ce site');return}"
+      + "addEventListener('message',function f(e){if(e.origin!=='https://baiji.fr'||!e.data||e.data.type!=='baiji-pret')return;"
+      + "removeEventListener('message',f);w.postMessage({type:'baiji-prets',html:h},'https://baiji.fr')})})();";
     const MEMOIRE = 'mediatheque.donnees';                         // dernières données (hors ligne)
     const MEMOIRE_CARTE = 'mediatheque.carte';                    // numéro de la carte (dans le téléphone seulement)
     const MEMOIRE_CHECK = 'mediatheque.check';                    // documents cochés en mode Check
@@ -846,7 +878,73 @@
       }
       await charger();                                  // affiche ce que le service a maintenant
     }
-    $('actualiser').addEventListener('click', relire);
+    /* Bouton ⟳ : fenêtre « Mettre à jour mes prêts ». Le site bloque les lectures du NAS
+       (anti-robots) : la mise à jour fiable passe par ton navigateur et le favori « baiji ». */
+    function ouvrirMaj() {
+      $('maj').innerHTML = `
+        <button class="icon-btn fermer" data-fermer aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <div class="carte-titre">Médiathèque</div>
+        <h2 style="font-size:22px;font-weight:800;margin-top:2px">Mettre à jour mes prêts</h2>
+        <ol class="etapes">
+          <li>Ouvre <b>Mes prêts en cours</b> sur le site (connecte-toi si besoin).</li>
+          <li>Dans la barre d'adresse, tape <b>baiji</b> et touche le favori ⭐ proposé.</li>
+          <li>Cette appli s'ouvre et se met à jour toute seule.</li>
+        </ol>
+        <div class="boutons">
+          <a class="btn" href="${esc(PAGE_PRETS)}" target="_blank" rel="noopener">Ouvrir mes prêts ↗</a>
+        </div>
+        <details>
+          <summary>Installer le favori « baiji » (une seule fois)</summary>
+          <ol class="etapes">
+            <li>Touche <b>Copier le favori</b> ci-dessous.</li>
+            <li>Dans Chrome, ajoute n'importe quelle page aux favoris (☆), puis <b>Modifier</b>.</li>
+            <li>Nom : <b>baiji</b>. Adresse : efface tout et <b>colle</b>. Enregistre.</li>
+          </ol>
+          <textarea readonly id="maj-code">${esc(FAVORI)}</textarea>
+          <div class="boutons"><button class="btn secondaire" id="maj-copier">Copier le favori</button></div>
+        </details>
+        <div class="boutons"><button class="lien-discret" id="maj-nas">Demander au NAS de relire (souvent bloqué)</button></div>`;
+      $('maj').showModal();
+      history.pushState({ fiche: true }, '');            // retour du téléphone = fermer
+    }
+    $('actualiser').addEventListener('click', ouvrirMaj);
+    $('maj').addEventListener('click', async (e) => {
+      if (e.target === $('maj') || e.target.closest('[data-fermer]')) $('maj').close();
+      if (e.target.closest('#maj-copier')) {
+        try { await navigator.clipboard.writeText(FAVORI); info('Favori copié ✓'); }
+        catch { $('maj-code').select(); info('Sélectionné : copie-le à la main'); }
+      }
+      if (e.target.closest('#maj-nas')) { $('maj').close(); relire(); }
+    });
+    $('maj').addEventListener('close', () => { if (history.state && history.state.fiche) history.back(); });
+
+    /* Réception de la page envoyée par le favori (adresse ?import).
+       1) on dit au site des médiathèques « je suis prête » (il attend ce signal) ;
+       2) il nous envoie le HTML de sa page ; on vérifie bien qu'il vient de lui ;
+       3) on le transmet au NAS, qui le lit, puis on réaffiche. */
+    async function recevoirImport() {
+      history.replaceState(null, '', location.pathname);   // on retire ?import de l'adresse
+      if (!window.opener) { info('Lance le favori depuis la page « Mes prêts en cours »'); return; }
+      info('Réception des prêts…');
+      const delai = setTimeout(() => info('Rien reçu : relance le favori depuis le site'), 15000);
+      window.addEventListener('message', async function ecoute(e) {
+        if (e.origin !== SITE || !e.data || e.data.type !== 'baiji-prets') return;
+        window.removeEventListener('message', ecoute);
+        clearTimeout(delai);
+        $('actualiser').classList.add('spin');
+        try {
+          const r = await fetch(IMPORT_URL, { method: 'POST', body: e.data.html });   // text/plain : pas de pré-requête
+          const d = await r.json().catch(() => ({}));
+          info(r.ok ? `✓ ${d.nb} prêt${d.nb > 1 ? 's' : ''} à jour` : 'Pas pu lire la page : ' + (d.raison || 'erreur ' + r.status));
+        } catch {
+          info('Service de la maison injoignable');
+        }
+        await charger();
+      });
+      window.opener.postMessage({ type: 'baiji-pret' }, SITE);
+    }
+    if (new URLSearchParams(location.search).has('import')) recevoirImport();
 
     $('filtres').addEventListener('click', (e) => {
       const b = e.target.closest('.filtre');
