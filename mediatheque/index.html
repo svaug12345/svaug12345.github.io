@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.9.0
+  Version 1.9.1
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -37,6 +37,9 @@
               avec ?import → la page lui est passée par postMessage → envoyée au NAS (POST
               /import, service biblio v2.1.0). Le bouton ⟳ ouvre la fenêtre « Mettre à jour »
               (marche à suivre, favori à copier, relecture par le NAS en secours)
+   • v1.9.1 : code du favori 100 % ASCII, sans espace (%20) ni accent (\u00e9…) : l'éditeur de
+              favoris de Brave refusait l'adresse ; marche à suivre précisée (vrai favori ⭐,
+              pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
 -->
 <html lang="fr">
 <head>
@@ -434,7 +437,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.9.0';
+    const VERSION = '1.9.1';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -452,10 +455,12 @@
        postMessage = moyen officiel pour deux onglets de sites différents de se parler ;
        on précise à chaque fois le site attendu, pour que personne d'autre ne lise le message.
        Le NAS ne va donc PAS sur le site : c'est toi qui l'as ouvert, dans ton navigateur. */
-    const FAVORI = "javascript:(function(){if(!/prets-en-cours/.test(location.pathname)){alert('Ouvre d\\'abord « Mes prêts en cours »');return}"
-      + "var h=document.documentElement.outerHTML,w=window.open('https://baiji.fr/mediatheque/?import');"
-      + "if(!w){alert('Autorise les fenêtres pour ce site');return}"
-      + "addEventListener('message',function f(e){if(e.origin!=='https://baiji.fr'||!e.data||e.data.type!=='baiji-pret')return;"
+    // Écrit SANS accent ni espace (\\u00e9 = é, %20 = espace) : certains éditeurs de favoris
+    // (Brave) refusent une adresse qui en contient. Le navigateur décode tout avant d'exécuter.
+    const FAVORI = "javascript:(function(){if(!/prets-en-cours/.test(location.pathname)){alert('Ouvre%20d\\u2019abord%20la%20page%20Mes%20pr\\u00eats%20en%20cours');return}"
+      + "var%20h=document.documentElement.outerHTML,w=window.open('https://baiji.fr/mediatheque/?import');"
+      + "if(!w){alert('Autorise%20les%20fen\\u00eatres%20pour%20ce%20site');return}"
+      + "addEventListener('message',function%20f(e){if(e.origin!=='https://baiji.fr'||!e.data||e.data.type!=='baiji-pret')return;"
       + "removeEventListener('message',f);w.postMessage({type:'baiji-prets',html:h},'https://baiji.fr')})})();";
     const MEMOIRE = 'mediatheque.donnees';                         // dernières données (hors ligne)
     const MEMOIRE_CARTE = 'mediatheque.carte';                    // numéro de la carte (dans le téléphone seulement)
@@ -887,7 +892,7 @@
         <div class="carte-titre">Médiathèque</div>
         <h2 style="font-size:22px;font-weight:800;margin-top:2px">Mettre à jour mes prêts</h2>
         <ol class="etapes">
-          <li>Ouvre <b>Mes prêts en cours</b> sur le site (connecte-toi si besoin).</li>
+          <li>Ouvre <b>Mes prêts en cours</b> sur le site (connecte-toi si besoin). Si la page s'ouvre dans un onglet sans barre d'adresse : <b>⋮ → Ouvrir dans le navigateur</b>.</li>
           <li>Dans la barre d'adresse, tape <b>baiji</b> et touche le favori ⭐ proposé.</li>
           <li>Cette appli s'ouvre et se met à jour toute seule.</li>
         </ol>
@@ -898,7 +903,8 @@
           <summary>Installer le favori « baiji » (une seule fois)</summary>
           <ol class="etapes">
             <li>Touche <b>Copier le favori</b> ci-dessous.</li>
-            <li>Dans Chrome, ajoute n'importe quelle page aux favoris (☆), puis <b>Modifier</b>.</li>
+            <li>Dans ton navigateur (Brave, Chrome…), ouvre n'importe quelle page et ajoute-la aux <b>favoris</b> : ⋮ → ☆. Pas « Ajouter un raccourci ».</li>
+            <li>⋮ → <b>Favoris</b>, appui long sur ce favori → <b>Modifier</b>.</li>
             <li>Nom : <b>baiji</b>. Adresse : efface tout et <b>colle</b>. Enregistre.</li>
           </ol>
           <textarea readonly id="maj-code">${esc(FAVORI)}</textarea>
