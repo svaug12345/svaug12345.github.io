@@ -72,6 +72,13 @@
    • v1.7.0 : dans la fiche d'une idée, bouton « Google ↗ » à côté de
               l'intitulé : il lance une recherche Google sur le texte tapé
               (même si l'idée a déjà un lien). L'adresse suit ce qu'on écrit.
+   • v1.8.0 : MÉMOIRE PAR PERSONNE. Un petit carnet 📝 à côté de chaque prénom
+              (vues Idées et Noël, et dans la fiche de la personne) : ce qu'elle
+              aime, ce qu'on s'est dit en cherchant ses cadeaux (avec Seb ou avec
+              Claude), les pistes écartées. Texte libre au format Markdown, gardé
+              dans le Google Sheet avec le reste (etat.personnes[id].memoire),
+              donc Claude peut le relire et le compléter d'une discussion à
+              l'autre. Carnet plein = icône en couleur.
 -->
 <html lang="fr">
 <head>
@@ -260,6 +267,25 @@
     .groupe h2 .pousse { flex: 1; }
     /* Flèche qui replie / déplie un groupe */
     .groupe h2 .pli { border: 0; background: none; padding: 2px 4px 2px 0; color: var(--muted); font-size: .8rem; }
+
+    /* v1.8.0 — Bouton « carnet » (mémoire de la personne) à côté du prénom.
+       Gris et discret si le carnet est vide, en couleur s'il contient quelque chose. */
+    .carnet {
+      border: 0; background: none; padding: 2px 4px; line-height: 0;
+      color: var(--muted); opacity: .55; border-radius: 6px;
+    }
+    .carnet.plein { color: var(--teal); opacity: 1; }
+    .carnet svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    /* Le texte du carnet mis en forme (Markdown simple) */
+    .md { font-size: .92rem; line-height: 1.55; max-height: 55vh; overflow-y: auto; margin: 0 0 12px; }
+    .md h4 { margin: 14px 0 4px; font-size: .78rem; font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .md h4:first-child { margin-top: 0; }
+    .md p { margin: 0 0 8px; }
+    .md ul { margin: 0 0 8px; padding-left: 20px; }
+    .md li { margin: 2px 0; }
+    .md a { color: var(--teal); }
+    .md .vide { color: var(--muted); font-style: italic; }
+    #m-texte { min-height: 46vh; font-family: var(--mono); font-size: .85rem; }
     /* Ligne du bouton « Tout réduire » */
     .outils-liste { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
     .outils-liste button { border: 0; background: none; color: var(--teal); font-weight: 700; font-size: .82rem; padding: 4px 2px; }
@@ -671,6 +697,8 @@
       <span class="label">Dans mes listes</span>
       <div class="choix" id="p-archive"></div>
     </div>
+    <!-- v1.8.0 : accès au carnet (mémoire de nos échanges) -->
+    <button type="button" class="lien-btn" id="p-memoire" hidden>📝 Mémoire de nos échanges</button>
     <div class="champ" id="p-histo-champ">
       <span class="label">Déjà offert</span>
       <ul class="histo" id="p-histo"></ul>
@@ -681,6 +709,25 @@
       <button type="submit" class="btn plein">Enregistrer</button>
     </div>
   </form>
+</dialog>
+
+<!-- v1.8.0 — Carnet d'une personne : la mémoire de nos échanges (Markdown).
+     Deux modes : lecture (texte mis en forme) et écriture (texte brut). -->
+<dialog id="memoire">
+  <div class="fiche">
+    <h3 id="m-titre" tabindex="-1" autofocus>Mémoire</h3>
+    <p class="aide">Ce qu'elle ou il aime, ce qu'on s'est dit en cherchant ses cadeaux, les pistes écartées.</p>
+    <div class="md" id="m-lecture"></div>
+    <div class="champ" id="m-ecriture" hidden>
+      <textarea id="m-texte" spellcheck="true"></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn leger" id="m-fermer">Fermer</button>
+      <button type="button" class="btn plein" id="m-modifier">Modifier</button>
+      <button type="button" class="btn plein" id="m-ok" hidden>Enregistrer</button>
+    </div>
+    <div class="dates" id="m-date"></div>
+  </div>
 </dialog>
 
 <!-- Réglage de la synchro (adresse et clé du script Google) -->
@@ -710,7 +757,8 @@
    CADEAUX — le code
    Tout l'état tient dans un objet « etat », enregistré d'un bloc
    (dans le téléphone, et dans le Google Sheet si la synchro est branchée) :
-     etat.personnes = { id: { nom, rang, archive } }
+     etat.personnes = { id: { nom, rang, archive, memoire, memoireMaj } }
+                      (memoire = carnet en Markdown, memoireMaj = date de dernière modif. — v1.8.0)
      etat.idees     = { id: { texte, qui, statut, occ, annee, note, lien, cree, maj, archive } }
      etat.analyse   = { date, constats [texte], tendances [{t, s, u}], note, top [texte],
                         menage [texte], sources { clé: {n: nom, u: adresse} },
@@ -721,7 +769,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.7.0";
+const VERSION = "1.8.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1012,6 +1060,17 @@ function carteHTML(i, bouton, avecQui, libelleRetenir) {
 /* En-tête de groupe : la flèche ET le prénom replient / déplient (même action
    « replier » : après « Tout réduire », toucher un prénom ouvre sa liste). On note au passage la clé du
    groupe dans « affiches », pour que « Tout réduire » sache quoi replier. */
+/* v1.8.0 — Le bouton « carnet » placé à côté d'un prénom.
+   Classe « plein » quand la personne a déjà une mémoire (icône en couleur). */
+function carnet(pid) {
+  const p = etat.personnes[pid];
+  if (!p) return "";
+  const plein = !!(p.memoire || "").trim();
+  return `<button class="carnet${plein ? " plein" : ""}" data-action="memoire" data-p="${html(pid)}"
+    aria-label="Mémoire de nos échanges sur ${html(p.nom)}" title="Mémoire de nos échanges">
+    <svg viewBox="0 0 24 24"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/></svg></button>`;
+}
+
 function fleche(cle) {
   affiches.push(cle);
   return `<button class="pli" data-action="replier" data-g="${html(cle)}" aria-label="Replier ou déplier">${replies.has(cle) ? "▸" : "▾"}</button>`;
@@ -1028,10 +1087,10 @@ function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
   const cle = "noel:" + p.id;
   // Groupe replié : seulement la ligne du prénom, avec ses compteurs
   if (replies.has(cle)) return `<section class="groupe"><h2>${fleche(cle)}
-      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>
+      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}
       <span class="pousse"></span><small>${compte || (boite.length ? pluriel(boite.length, "idée") : "")}</small></h2></section>`;
   let h = `<section class="groupe"><h2>${fleche(cle)}
-      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>
+      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}
       <small>${html(sousTitre || "")}</small><span class="pousse"></span><small>${compte}</small></h2>
     <div class="liste">${retenus.map(i => carteHTML(i, "etat")).join("")}</div>`;
   if (!retenus.length && !modifiable) h += `<div class="rien">Rien de noté.</div>`;
@@ -1083,7 +1142,7 @@ function afficher() {
       if (!liste.length && !(toujours && !recherche)) return "";
       const cle = "idees:" + (pid || "_sans");
       const tete = `<h2>${fleche(cle)}
-        <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>
+        <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${pid ? carnet(pid) : ""}
         <span class="pousse"></span><small>${liste.length || ""}</small></h2>`;
       if (replies.has(cle)) return `<section class="groupe">${tete}</section>`;
       // Ordre : d'abord les idées sans date (l'historique, par ordre alphabétique),
@@ -1269,6 +1328,7 @@ $("contenu").addEventListener("click", ev => {
 
   if (action === "ouvrir") ouvrirFiche(id);
   else if (action === "personne") ouvrirPersonne(b.dataset.p);
+  else if (action === "memoire") ouvrirMemoire(b.dataset.p);
   else if (action === "ajouter") ouvrirFiche(null, { qui: b.dataset.p, occ: b.dataset.occ, annee: Number(b.dataset.annee), statut: "a-acheter" });
   else if (action === "remettre") {
     // Une idée archivée revient dans la boîte à idées
@@ -1400,9 +1460,22 @@ function ouvrirDialogue(d) {
   history.pushState({ fiche: 1 }, "");
   d.showModal();
 }
-["fiche", "personne", "synchro", "flash"].forEach(nom =>
-  $(nom).addEventListener("close", () => { if (history.state && history.state.fiche) history.back(); }));
-window.addEventListener("popstate", () => ["fiche", "personne", "synchro", "flash"].forEach(nom => { if ($(nom).open) $(nom).close(); }));
+/* Fenêtre fermée par un bouton : on retire nous-mêmes son étape d'historique.
+   « retourInterne » dit au popstate qui suit de ne RIEN fermer d'autre
+   (sinon, avec le carnet ouvert par-dessus la fiche d'une personne, fermer
+   le carnet fermait aussi la fiche — v1.8.0). */
+let retourInterne = false;
+["fiche", "personne", "synchro", "flash", "memoire"].forEach(nom =>
+  $(nom).addEventListener("close", () => {
+    if (history.state && history.state.fiche) { retourInterne = true; history.back(); }
+  }));
+/* Bouton retour du téléphone : on ferme la fenêtre du DESSUS seulement. */
+window.addEventListener("popstate", () => {
+  if (retourInterne) { retourInterne = false; return; }
+  for (const nom of ["memoire", "fiche", "personne", "synchro", "flash"]) {
+    if ($(nom).open) { $(nom).close(); break; }
+  }
+});
 
 function ouvrirFiche(id, depart) {
   ouvert = id || null;
@@ -1545,6 +1618,8 @@ function ouvrirPersonne(id) {
     : `<li><b>—</b><span>Rien de noté comme offert.</span></li>`;
   // On ne peut supprimer que quelqu'un qui n'a aucune ligne (sinon : « plus dans mes listes »)
   $("p-suppr").hidden = !p || siennes.length > 0;
+  // Le carnet n'existe que pour une personne déjà enregistrée
+  $("p-memoire").hidden = !p;
   ouvrirDialogue($("personne"));
   if (!p) setTimeout(() => $("p-nom").focus(), 50);
 }
@@ -1570,6 +1645,95 @@ $("p-suppr").onclick = () => {
   modifier(e => { delete e.personnes[id]; });
   afficherToast("« " + garde.nom + " » supprimé(e)", () => modifier(e => { e.personnes[id] = garde; }));
 };
+
+/* ---------- 8 bis. LE CARNET D'UNE PERSONNE (v1.8.0) ----------
+   La mémoire de nos échanges : un texte libre en Markdown, rangé dans
+   etat.personnes[id].memoire (donc dans le Google Sheet avec tout le reste).
+   Claude le lit et le complète via le Sheet ; Seb le lit et le modifie ici. */
+let memoireOuverte = null;
+
+// Modèle proposé quand le carnet est vide (Seb peut tout effacer)
+const MODELE_MEMOIRE = `## Ce qu'il ou elle aime
+-
+
+## Nos échanges
+- ${new Date().toLocaleDateString("fr-FR")} :
+
+## Pistes écartées
+- `;
+
+/* Markdown → HTML, version simple (suffisante pour un carnet) :
+   titres « # », listes « - » ou « * », **gras**, *italique*, liens [texte](https://…)
+   et adresses https://… nues. On échappe TOUT le texte d'abord (html()), puis on
+   ajoute nos propres balises : aucun HTML tapé dans le carnet ne peut s'exécuter. */
+function markdownEnHTML(texte) {
+  const enLigne = t => html(t)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  let h = "", liste = false;
+  const fermerListe = () => { if (liste) { h += "</ul>"; liste = false; } };
+  for (const ligne of texte.split(/\r?\n/)) {
+    const titre = ligne.match(/^#{1,6}\s+(.*)/);
+    const puce = ligne.match(/^\s*[-*]\s+(.*)/);
+    if (titre) { fermerListe(); h += `<h4>${enLigne(titre[1])}</h4>`; }
+    else if (puce) {
+      if (!puce[1].trim()) continue;          // puce vide du modèle : on ne l'affiche pas
+      if (!liste) { h += "<ul>"; liste = true; }
+      h += `<li>${enLigne(puce[1])}</li>`;
+    }
+    else if (!ligne.trim()) fermerListe();
+    else { fermerListe(); h += `<p>${enLigne(ligne)}</p>`; }
+  }
+  fermerListe();
+  return h;
+}
+
+// Passe le carnet en lecture (texte mis en forme) ou en écriture (texte brut)
+function modeMemoire(ecrire) {
+  $("m-lecture").hidden = ecrire;
+  $("m-ecriture").hidden = !ecrire;
+  $("m-modifier").hidden = ecrire;
+  $("m-ok").hidden = !ecrire;
+}
+
+function ouvrirMemoire(id) {
+  const p = etat.personnes[id];
+  if (!p) return;
+  memoireOuverte = id;
+  const texte = (p.memoire || "").trim();
+  $("m-titre").textContent = "Mémoire · " + p.nom;
+  $("m-lecture").innerHTML = texte
+    ? markdownEnHTML(texte)
+    : `<p class="vide">Rien pour l'instant. « Modifier » pour noter ce qu'on sait de ${html(p.nom)}.</p>`;
+  $("m-texte").value = texte || MODELE_MEMOIRE;
+  $("m-date").textContent = p.memoireMaj ? "Modifiée le " + new Date(p.memoireMaj).toLocaleDateString("fr-FR") : "";
+  modeMemoire(false);
+  ouvrirDialogue($("memoire"));
+}
+$("m-modifier").onclick = () => {
+  modeMemoire(true);
+  // Curseur à la fin du texte (là où on ajoute d'habitude)
+  const t = $("m-texte");
+  t.focus();
+  t.setSelectionRange(t.value.length, t.value.length);
+};
+$("m-fermer").onclick = () => $("memoire").close();
+$("m-ok").onclick = () => {
+  const id = memoireOuverte, texte = $("m-texte").value.trim();
+  // Le modèle laissé tel quel ne compte pas comme une mémoire
+  const vraiTexte = texte === MODELE_MEMOIRE.trim() ? "" : texte;
+  $("memoire").close();
+  modifier(e => {
+    const p = e.personnes[id];
+    if (!p) return;
+    if (vraiTexte) { p.memoire = vraiTexte; p.memoireMaj = aujourdhui(); }
+    else { delete p.memoire; delete p.memoireMaj; }
+  });
+};
+// Depuis la fiche d'une personne
+$("p-memoire").onclick = () => { if (personneOuverte) ouvrirMemoire(personneOuverte); };
 
 /* ---------- 9. MESSAGE « ANNULER » ---------- */
 let minuteurToast = null, actionAnnuler = null;
