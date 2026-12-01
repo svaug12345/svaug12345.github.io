@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-11-30T17:06+00:00",
+ "maj": "2026-12-01T07:47+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,43 @@
   }
  ],
  "articles": [
+  {
+   "id": "fcbe0e2a797e",
+   "titre": "Négociations commerciales : le monde agricole met la pression sur les distributeurs",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/negociations-commerciales-le-monde-agricole-met-la-pression-sur-les-distributeurs.NAPDPM46AZADFHA7HF4WKHDSJE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T04:59+00:00",
+   "vu_le": "2026-12-01T07:47+00:00",
+   "resume": "",
+   "enrichi": "2026-12-01"
+  },
+  {
+   "id": "8e097a9e89fb",
+   "titre": "Négociations commerciales : enquêtes, analyses, tribunes, interviews, chiffres, ce qu’il faut savoir pour préparer l’année 2027",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/negociations-commerciales-enquetes-analyses-tribunes-interviews-chiffres-ce-quil-faut-savoir-pour-preparer-lannee-2027.IRBAO6GSMVEYLITXXSCJN7WOUM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-30T17:31+00:00",
+   "vu_le": "2026-12-01T07:47+00:00",
+   "resume": "",
+   "enrichi": "2026-12-01"
+  },
+  {
+   "id": "87f79c14fbe9",
+   "titre": "Prix en supermarché : le patron de Carrefour annonce +3 à 4% pour 2027 mais alerte sur un scénario bien pire à +7%",
+   "lien": "https://bourseinside.fr/economie/prix-en-supermarche-le-patron-de-carrefour-annonce-3-a-4-pour-2027-mais-alerte-sur-un-scenario-bien-pire-a-7/",
+   "source": "autres",
+   "media": "Bourse Inside",
+   "site": "bourseinside.fr",
+   "date": "2026-11-30T17:11+00:00",
+   "vu_le": "2026-12-01T07:47+00:00",
+   "resume": "Prix en supermarché : vers 3 à 4 % de hausse dès 2027, avec un risque à 7 % selon Carrefour ; qui paiera vraiment la note au terme des négociations ?",
+   "enrichi": "2026-12-01",
+   "image": "https://bourseinside.fr/wp-content/uploads/bourseinside/2026/11/prix-en-supermarche-le-patron-de-carrefour-annonce-3-a-4-pour-2027-mais-alerte-sur-un-scenario-1200x660.jpeg"
+  },
   {
    "id": "41f2d09fefe9",
    "titre": "Grande distribution : Auchan dévoile son hypermarché « laboratoire » de Bouliac, son directeur général, Guillaume Darasse, explique les nouveaux partis pris",
@@ -159,6 +196,19 @@
    "vu_le": "2026-11-30T17:06+00:00",
    "resume": "Alors que les prix vont augmenter de 3 à 4 % dans les supermarchés au début de l’année prochaine, Alexandre Bompard, président-directeur général de Carrefour, a évoqué les produits qui subiront le plus de hausse. D’autres pourraient voir leur prix baisser.",
    "enrichi": "2026-11-30",
+   "image": "https://www.capital.fr/imgre/fit/~1~cap~2026~11~30~2b88ecbf-4f8c-4c17-a2c2-ba55a1cd9f92.png/1200x630/focus-point/758%2C481/sodas-eaux-hygiene-le-patron-de-carrefour-alexandre-bompard-cite-les-produits-qui-vont-augmenter-et-ceux-qui-devraient-baisser.jpg"
+  },
+  {
+   "id": "aa3b32697797",
+   "titre": "Sodas, eaux, hygiène… le patron de Carrefour Alexandre Bompard cite les produits qui vont augmenter, et ceux qui devraient baisser",
+   "lien": "https://www.capital.fr/conso/sodas-eaux-hygiene-le-patron-de-carrefour-cite-les-produits-qui-vont-augmenter-et-ceux-qui-devraient-baisser-1532265",
+   "source": "autres",
+   "media": "Capital.fr",
+   "site": "capital.fr",
+   "date": "2026-11-30T11:23+00:00",
+   "vu_le": "2026-12-01T07:47+00:00",
+   "resume": "Alors que les prix vont augmenter de 3 à 4 % dans les supermarchés au début de l’année prochaine, Alexandre Bompard, président-directeur général de Carrefour, a évoqué les produits qui subiront le plus de hausse. D’autres pourraient voir leur prix baisser.",
+   "enrichi": "2026-12-01",
    "image": "https://www.capital.fr/imgre/fit/~1~cap~2026~11~30~2b88ecbf-4f8c-4c17-a2c2-ba55a1cd9f92.png/1200x630/focus-point/758%2C481/sodas-eaux-hygiene-le-patron-de-carrefour-alexandre-bompard-cite-les-produits-qui-vont-augmenter-et-ceux-qui-devraient-baisser.jpg"
   },
   {
@@ -375,6 +425,19 @@
    "resume": "Carrefour affiche 271 résultats sur sa page Black Friday, qui distingue les remises immédiates des avantages fidélité.",
    "enrichi": "2026-11-29",
    "image": "https://slashmedia.ch/wp-content/uploads/2026/11/carrefour-black-friday-catalogue.webp"
+  },
+  {
+   "id": "c2b5aeae23b2",
+   "titre": "Une journée à faire les courses avec les clients d’Auchan Valenciennes Petite Forêt (59)",
+   "lien": "https://www.olivierdauvers.fr/2026/11/28/une-journee-a-faire-les-courses-avec-les-clients-dauchan-valenciennes-petite-foret-59/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-11-28T17:12+00:00",
+   "vu_le": "2026-12-01T07:47+00:00",
+   "resume": "Ça fait partie de mes p’tits plaisirs. Un samedi en hyper, quelque part en région, pour accompagner les clients. Expliquer la conso, répondre à leurs questions, s’intéresser à leur vie de consommateurs (ce qui nourrit aussi mes réflexions “professionnelles” par ailleurs). Aujourd’hui, c’était donc à Auchan France Petite Forêt, près de Valenciennes. Le maître des lieux, Didier Coue est …",
+   "enrichi": "2026-12-01",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/11/3-3-scaled.jpg"
   },
   {
    "id": "0c67843a800e",
@@ -5710,18 +5773,6 @@
    "site": "olivierdauvers.fr",
    "enrichi": "2026-11-11",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/Carrefour-Mobile.png"
-  },
-  {
-   "id": "2d4993f88fc5",
-   "titre": "Carrefour lorgne sur Codifrance : pourquoi les plus petits magasins vont rester sur le carreau",
-   "lien": "https://www.lineaires.com/la-distribution/carrefour-lorgne-sur-codifrance-pourquoi-les-plus-petits-magasins-vont-rester-sur",
-   "source": "lineaires",
-   "date": "2026-10-02T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Si Carrefour met la main sur Codifrance, les commerçants indépendants pourraient se tourner en masse vers Ségurel, autre distributeur affilié au réseau Francap. Mais",
-   "site": "lineaires.com",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-10/91a33a87-7345-42c6-b92f-5f33b962afd9.jpg.webp?itok=fOo6uit-"
   }
  ]
 }
