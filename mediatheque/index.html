@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.13.0
+  Version 1.14.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -42,6 +42,13 @@
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
    • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
               (service biblio v2.2.0)
+   • v1.14.0 : CHERCHER UN LIVRE pour le réserver : loupe dans l'en-tête → fenêtre « Chercher
+              un livre » (titre, auteur, sujet). Dans l'appli Android, la recherche s'ouvre
+              dans le vrai site des médiathèques montré par l'appli (pont
+              MediathequeAndroid.chercher, appli v1.5.0) : on choisit le livre, « Réserver »,
+              la médiathèque où le récupérer, « Valider » — c'est le site qui réserve.
+              Hors de l'appli : la recherche s'ouvre dans un nouvel onglet du navigateur.
+              Le bouton retour du téléphone ferme aussi la fenêtre « Mettre à jour »
    • v1.13.0 : « Voir dans le catalogue » sans lien de notice = recherche du titre avec le bon
               paramètre du site (`mt=`, mot clé ; `q=` était ignoré et listait tout le catalogue) ;
               bouton « Prolonger » dans la fiche, SEULEMENT dans l'appli Android (pont
@@ -407,6 +414,11 @@
     /* Fenêtre « Mettre à jour mes prêts » */
     .etapes { margin: 12px 0 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
     .etapes b { color: var(--accent); }
+    /* v1.14.0 — fenêtre « Chercher un livre » */
+    .chercher-form { display: flex; gap: 8px; margin-top: 16px; }
+    .chercher-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 12px 14px;
+                           border-radius: 12px; border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
+    .chercher-aide { margin-top: 12px; font-size: 14px; color: var(--muted); line-height: 1.5; }
     #maj details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
     #maj summary { cursor: pointer; font-weight: 800; }
     #maj textarea { width: 100%; height: 84px; margin-top: 8px; font: 11px 'JetBrains Mono', monospace; border-radius: 10px;
@@ -431,6 +443,10 @@
         <h1 class="titre" id="titre">Chargement…</h1>
       </div>
       <div style="display:flex;gap:4px">
+      <!-- v1.14.0 — Chercher un livre dans le catalogue (pour le réserver) -->
+      <button class="icon-btn" id="btn-chercher" aria-label="Chercher un livre" title="Chercher un livre">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
       <!-- Ma carte : la carte de bibliothèque à montrer au comptoir -->
       <button class="icon-btn" id="btn-carte" aria-label="Ma carte de bibliothèque" title="Ma carte">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>
@@ -457,13 +473,26 @@
   <dialog id="bilan" aria-label="Bilan du check"></dialog>
   <dialog id="carte" aria-label="Ma carte de bibliothèque"></dialog>
   <dialog id="maj" aria-label="Mettre à jour mes prêts"></dialog>
+  <!-- v1.14.0 — Chercher un livre (le formulaire est écrit ici, une fois pour toutes) -->
+  <dialog id="chercher" aria-label="Chercher un livre">
+    <button class="icon-btn fermer" data-fermer aria-label="Fermer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="carte-titre">Catalogue</div>
+    <h2 style="font-size:22px;font-weight:800;margin-top:2px">Chercher un livre</h2>
+    <form id="form-chercher" class="chercher-form">
+      <input id="q-chercher" type="search" enterkeyhint="search" autocomplete="off"
+             placeholder="Titre, auteur, sujet…" aria-label="Titre, auteur ou sujet" required>
+      <button class="btn" type="submit">Chercher</button>
+    </form>
+    <p class="chercher-aide">Sur la page du livre : « Réserver », choisis la médiathèque où le récupérer, puis « Valider ».</p>
+  </dialog>
   <div class="info" id="info" role="status" hidden></div>
 
   <script>
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.13.0';
+    const VERSION = '1.14.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -1254,7 +1283,36 @@
     // Fiche fermée (croix, touche Échap…) : on retire l'étape ajoutée à l'historique
     $('fiche').addEventListener('close', () => { if (history.state && history.state.fiche) history.back(); });
     // Bouton « retour » du téléphone : on ferme la fiche au lieu de quitter l'appli
+    /* =================================================================
+       CHERCHER UN LIVRE (v1.14.0)
+       Adresse de recherche du site : /recherche---catalogue?mt=<mots> (mt = « mot clé »).
+       Dans l'appli Android, c'est elle qui ouvre le site (vrai navigateur, déjà reconnu par
+       le contrôle anti-robots et connecté au compte) ; sinon, nouvel onglet.
+       ================================================================= */
+    $('btn-chercher').addEventListener('click', () => {
+      $('chercher').showModal();
+      history.pushState({ fiche: true }, '');            // retour du téléphone = fermer
+      $('q-chercher').focus();
+    });
+    $('chercher').addEventListener('click', (e) => {
+      if (e.target === $('chercher') || e.target.closest('[data-fermer]')) $('chercher').close();
+    });
+    $('chercher').addEventListener('close', () => { if (history.state && history.state.fiche) history.back(); });
+    $('form-chercher').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mots = $('q-chercher').value.trim();
+      if (!mots) return;
+      $('chercher').close();
+      if (window.MediathequeAndroid && typeof window.MediathequeAndroid.chercher === 'function') {
+        window.MediathequeAndroid.chercher(mots);
+      } else {
+        window.open(`${SITE}/recherche---catalogue?mt=${encodeURIComponent(mots)}`, '_blank', 'noopener');
+      }
+    });
+
     window.addEventListener('popstate', () => {
+      if ($('maj').open) $('maj').close();
+      if ($('chercher').open) $('chercher').close();
       if ($('fiche').open) $('fiche').close();
       if ($('bilan').open) $('bilan').close();
       if ($('carte').open) $('carte').close();
