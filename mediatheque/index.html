@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.11.0
+  Version 1.12.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -42,6 +42,10 @@
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
    • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
               (service biblio v2.2.0)
+   • v1.12.0 : fiche d'un document : RÉSUMÉ du livre (champ `resume`, coupé à 6 lignes avec
+              « Lire la suite ») et « Voir dans le catalogue » qui ouvre la NOTICE du livre
+              (champ `lien`) au lieu d'une recherche par titre (gardée en secours) ;
+              les deux viennent du service biblio v2.5.0 et de l'appli Android v1.3.0
    • v1.11.0 : les couvertures ne sont plus JAMAIS demandées au site des médiathèques : chaque
               image refusée (pas de « laissez-passer » anti-robots) comptait comme un mauvais
               comportement et le site a fini par bloquer l'adresse de la maison (30/11/2026).
@@ -225,6 +229,12 @@
     .fiche-visuel { width: min(300px, 78%, 38dvh); margin: 0 auto 14px; }
     .fiche-haut h2 { font-size: 18px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
     .fiche-haut p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    /* v1.12.0 — résumé du livre dans la fiche : 6 lignes, puis « Lire la suite » */
+    .resume { margin: 14px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted);
+              display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+    .resume.ouvert { -webkit-line-clamp: unset; display: block; }
+    .lire-suite { background: none; border: 0; padding: 6px 0 0; color: var(--accent); font: inherit;
+                  font-size: 14px; font-weight: 700; cursor: pointer; }
     .etiquette { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--soft); color: var(--muted); margin-top: 8px; }
     .fermer { position: absolute; top: 8px; right: 8px; z-index: 2; background: var(--soft); }
     .lignes { margin-top: 14px; }
@@ -448,7 +458,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.11.0';
+    const VERSION = '1.12.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -790,7 +800,11 @@
         part = total > 0 ? Math.min(100, Math.max(0, (aujourdhui() - enDate(p.emprunt)) / total * 100)) : 100;
       }
       const ligne = (nom, valeur) => valeur ? `<div><dt>${esc(nom)}</dt><dd>${valeur}</dd></div>` : '';
-      const catalogue = `${SITE}/recherche---catalogue?q=${encodeURIComponent(p.titre)}`;
+      // v1.12.0 : la notice du livre si le NAS la connaît (adresse du site seulement),
+      // sinon une recherche par titre dans le catalogue, comme avant
+      const catalogue = (p.lien && p.lien.startsWith(SITE + '/'))
+        ? p.lien
+        : `${SITE}/recherche---catalogue?q=${encodeURIComponent(p.titre)}`;
 
       $('fiche').innerHTML = `
         <button class="icon-btn fermer" id="fermer" aria-label="Fermer">
@@ -801,6 +815,8 @@
           <h2>${esc(p.titre)}</h2>
           ${p.auteur ? `<p>${esc(p.auteur)}</p>` : ''}
           ${p.type ? `<span class="etiquette">${esc(p.type)}</span>` : ''}
+          ${p.resume ? `<p class="resume" id="resume">${esc(p.resume)}</p>`
+                     + (p.resume.length > 260 ? '<button class="lire-suite" id="lire-suite">Lire la suite</button>' : '') : ''}
         </div>
         <dl class="lignes">
           ${plusieursCartes ? ligne('Carte', esc(p.qui)) : ''}
@@ -1030,6 +1046,11 @@
     $('fiche').addEventListener('click', (e) => {
       // Clic sur la croix, ou sur le fond sombre (la cible est alors le <dialog> lui-même)
       if (e.target === $('fiche') || e.target.closest('#fermer')) $('fiche').close();
+      // Résumé : déplier / replier (v1.12.0)
+      if (e.target.closest('#lire-suite')) {
+        const ouvert = $('resume').classList.toggle('ouvert');
+        e.target.closest('#lire-suite').textContent = ouvert ? 'Réduire' : 'Lire la suite';
+      }
       // « Récupéré » depuis la fiche (mode Check) : on coche / décoche, on ferme et on redessine
       const c = e.target.closest('#fiche-cocher');
       if (c) {
