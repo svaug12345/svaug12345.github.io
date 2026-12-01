@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.14.0
+  Version 1.14.1
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -42,6 +42,9 @@
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
    • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
               (service biblio v2.2.0)
+   • v1.14.1 : pied de page : « Mis à jour il y a … » (plus de « relecture toutes les 3 h » :
+              le NAS ne relit plus le site) et, dans l'appli Android, sa version à côté de celle
+              de la page (« page v1.14.1 · appli v1.6.0 », pont MediathequeAndroid.version())
    • v1.14.0 : CHERCHER UN LIVRE pour le réserver : loupe dans l'en-tête → fenêtre « Chercher
               un livre » (titre, auteur, sujet). Dans l'appli Android, la recherche s'ouvre
               dans le vrai site des médiathèques montré par l'appli (pont
@@ -492,7 +495,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.14.0';
+    const VERSION = '1.14.1';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -627,8 +630,15 @@
       afficherListe();
 
       const maj = donnees.updated ? new Date(donnees.updated) : null;
-      $('pied').innerHTML = (maj ? `Site relu ${esc(ilYa(maj))} · relecture toutes les 3 h<br>` : '')
-        + `<a href="${esc(PAGE_PRETS)}" target="_blank" rel="noopener" style="color:inherit">Mon compte sur le site</a> · v${VERSION}`;
+      // v1.14.1 : deux numéros dans l'appli Android — celui de cette page (mise à jour toute
+      // seule sur baiji.fr) et celui de l'appli installée (APK), qu'on ne confond plus
+      let versions = `v${VERSION}`;
+      try {
+        if (window.MediathequeAndroid && typeof window.MediathequeAndroid.version === 'function')
+          versions = `page v${VERSION} · appli v${window.MediathequeAndroid.version()}`;
+      } catch { /* appli plus ancienne : seulement la version de la page */ }
+      $('pied').innerHTML = (maj ? `Mis à jour ${esc(ilYa(maj))}<br>` : '')
+        + `<a href="${esc(PAGE_PRETS)}" target="_blank" rel="noopener" style="color:inherit">Mon compte sur le site</a> · ${versions}`;
     }
 
     function ilYa(date) {
