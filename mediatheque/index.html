@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Médiathèque — les documents empruntés aux Médiathèques de Paris-Saclay, avec leurs couvertures
-  Version 1.12.0
+  Version 1.13.0
   Les données viennent du service « biblio » du NAS (https://biblio.baiji.fr/prets.json),
   qui se connecte au compte lecteur et relit le site toutes les 3 heures.
   La page ne contient aucun identifiant et ne parle jamais directement au compte lecteur.
@@ -42,6 +42,11 @@
               pas « Ajouter un raccourci » ; ouvrir la page dans le navigateur, pas l'onglet intégré)
    • v1.9.2 : après un import, le message dit aussi combien de jaquettes ont été trouvées
               (service biblio v2.2.0)
+   • v1.13.0 : « Voir dans le catalogue » sans lien de notice = recherche du titre avec le bon
+              paramètre du site (`mt=`, mot clé ; `q=` était ignoré et listait tout le catalogue) ;
+              bouton « Prolonger » dans la fiche, SEULEMENT dans l'appli Android (pont
+              MediathequeAndroid.prolonger) : l'appli montre la vraie page des prêts du site,
+              tu touches toi-même « Prolonger », puis la liste se met à jour en fermant
    • v1.12.0 : fiche d'un document : RÉSUMÉ du livre (champ `resume`, coupé à 6 lignes avec
               « Lire la suite ») et « Voir dans le catalogue » qui ouvre la NOTICE du livre
               (champ `lien`) au lieu d'une recherche par titre (gardée en secours) ;
@@ -458,7 +463,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.12.0';
+    const VERSION = '1.13.0';
     const PRETS_URL = 'https://biblio.baiji.fr/prets.json';       // le service du NAS
     const RELIRE_URL = 'https://biblio.baiji.fr/actualiser';      // « relis le site maintenant »
     const SITE = 'https://mediatheques.paris-saclay.com';
@@ -804,7 +809,11 @@
       // sinon une recherche par titre dans le catalogue, comme avant
       const catalogue = (p.lien && p.lien.startsWith(SITE + '/'))
         ? p.lien
-        : `${SITE}/recherche---catalogue?q=${encodeURIComponent(p.titre)}`;
+        // mt = « mot clé » dans les adresses du site (q désigne la page elle-même)
+        : `${SITE}/recherche---catalogue?mt=${encodeURIComponent(p.titre)}`;
+      // v1.13.0 : prolonger se fait SUR le site, ouvert par l'appli Android (vrai navigateur,
+      // reconnu par le contrôle anti-robots) ; hors de l'appli, pas de bouton
+      const prolonger = window.MediathequeAndroid && typeof window.MediathequeAndroid.prolonger === 'function';
 
       $('fiche').innerHTML = `
         <button class="icon-btn fermer" id="fermer" aria-label="Fermer">
@@ -829,6 +838,7 @@
           ${enCheck ? (coches.has(cleDoc(p))
               ? `<button class="btn secondaire" id="fiche-cocher" data-i="${tous.indexOf(p)}">Pas récupéré finalement</button>`
               : `<button class="btn" id="fiche-cocher" data-i="${tous.indexOf(p)}" style="background:var(--good)">✓ Récupéré</button>`) : ''}
+          ${prolonger ? `<button class="btn" id="fiche-prolonger" data-titre="${esc(p.titre)}">Prolonger</button>` : ''}
           <a class="btn secondaire" href="${esc(catalogue)}" target="_blank" rel="noopener">Voir dans le catalogue ↗</a>
         </div>`;
       $('fiche').showModal();
@@ -1046,6 +1056,9 @@
     $('fiche').addEventListener('click', (e) => {
       // Clic sur la croix, ou sur le fond sombre (la cible est alors le <dialog> lui-même)
       if (e.target === $('fiche') || e.target.closest('#fermer')) $('fiche').close();
+      // Prolonger (v1.13.0) : l'appli Android montre la page des prêts du site
+      const pro = e.target.closest('#fiche-prolonger');
+      if (pro) { $('fiche').close(); window.MediathequeAndroid.prolonger(pro.dataset.titre); return; }
       // Résumé : déplier / replier (v1.12.0)
       if (e.target.closest('#lire-suite')) {
         const ouvert = $('resume').classList.toggle('ouvert');
