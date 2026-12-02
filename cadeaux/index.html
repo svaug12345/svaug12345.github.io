@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.9.0
+  Version 1.10.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -84,6 +84,12 @@
               étiquettes et le fil de l'analyse sont masqués. Les boutons
               (statut, Noël ▸, lien) restent. Choix gardé sur l'appareil.
               Convention : une idée = un titre COURT + le détail dans la note.
+   • v1.10.0 : statut « INSPIRATION » (rose) pour les idées très incertaines :
+              il se comporte comme « Idée » (reste dans la boîte, sans occasion).
+              PAR DÉFAUT on n'affiche que Reçu, Acheté, À acheter et Idée : les
+              « Inspiration » et les « Pas acheté » sont masqués. Le bouton
+              « Tout afficher (n) » au-dessus des listes les montre ; choix
+              gardé sur l'appareil. Le mode Flash suit le même réglage.
 -->
 <html lang="fr">
 <head>
@@ -136,6 +142,7 @@
       /* Une couleur par statut : les mêmes que dans le classeur d'origine
          (orange = à acheter, bleu = acheté, vert = reçu, gris = pas acheté) */
       --s-idee: #8a6fd1;
+      --s-inspi: #c2578f;   /* rose : simple inspiration, très incertaine */
       --s-acheter: #d9660b;
       --s-achete: #2f6fb5;
       --s-recu: #2f8f4e;
@@ -157,6 +164,7 @@
         --alerte-fond: #3a2c10;
         --alerte-texte: #f2cf8a;
         --s-idee: #a993e6;
+        --s-inspi: #e58fbd;
         --s-acheter: #f08a52;
         --s-achete: #6ea6e6;
         --s-recu: #5cc07c;
@@ -292,7 +300,10 @@
     .md .vide { color: var(--muted); font-style: italic; }
     #m-texte { min-height: 46vh; font-family: var(--mono); font-size: .85rem; }
     /* Ligne du bouton « Tout réduire » */
-    .outils-liste { display: flex; justify-content: flex-end; margin: -4px 0 8px; }
+    .outils-liste { display: flex; justify-content: flex-end; gap: 14px; flex-wrap: wrap; margin: -4px 0 8px; }
+    /* « Tout afficher » se cale à gauche, « Tout réduire » reste à droite */
+    #btn-tout { margin-right: auto; }
+    .tag.inspi { background: var(--s-inspi); color: #fff; }
     .outils-liste button { border: 0; background: none; color: var(--teal); font-weight: 700; font-size: .82rem; padding: 4px 2px; }
     .point { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
     .liste { display: grid; gap: 8px; }
@@ -620,7 +631,7 @@
   <div class="filtres" id="filtres" role="group" aria-label="Filtre"></div>
 
   <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
-  <div class="outils-liste" id="outils-liste" hidden><button id="btn-replier"></button></div>
+  <div class="outils-liste" id="outils-liste" hidden><button id="btn-tout" hidden></button><button id="btn-replier"></button></div>
 
   <main id="contenu"></main>
 
@@ -793,7 +804,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.9.0";
+const VERSION = "1.10.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -809,6 +820,7 @@ const REPLIS_LOCAL = "cadeaux.replis"; // groupes repliés (gardés d'une visite
 
 /* Les statuts d'une idée. « c » = couleur (variables CSS). */
 const STATUTS = [
+  { id: "inspiration", nom: "Inspiration", c: "var(--s-inspi)" },   // v1.10.0 : très incertain
   { id: "idee",      nom: "Idée",       c: "var(--s-idee)" },
   { id: "a-acheter", nom: "À acheter",  c: "var(--s-acheter)" },
   { id: "achete",    nom: "Acheté",     c: "var(--s-achete)" },
@@ -818,7 +830,16 @@ const STATUTS = [
 const STATUT = Object.fromEntries(STATUTS.map(s => [s.id, s]));
 const RANG_STATUT = Object.fromEntries(STATUTS.map((s, i) => [s.id, i]));
 // Un appui sur le bouton de statut d'une carte fait avancer d'une étape
-const SUIVANT = { "idee": "a-acheter", "a-acheter": "achete", "achete": "recu", "recu": "a-acheter", "abandonne": "a-acheter" };
+const SUIVANT = { "inspiration": "idee", "idee": "a-acheter", "a-acheter": "achete", "achete": "recu", "recu": "a-acheter", "abandonne": "a-acheter" };
+/* v1.10.0 — « En boîte » : les deux statuts d'avant la décision (une simple
+   inspiration, ou une vraie idée). Ils n'ont pas besoin d'occasion. */
+const enBoite = statut => statut === "idee" || statut === "inspiration";
+/* Statuts MASQUÉS par défaut : on ne voit que Reçu, Acheté, À acheter, Idée.
+   « toutVoir » (bouton « Tout afficher ») les montre ; choix gardé sur l'appareil. */
+const MASQUES = new Set(["inspiration", "abandonne"]);
+const TOUT_LOCAL = "cadeaux.tout";       // "1" = tout afficher
+let toutVoir = false;                    // lu au démarrage, plus bas (reglerTout)
+const estMasquee = i => !toutVoir && MASQUES.has(i.statut);
 // « Fait » = le cadeau est en main (acheté ou reçu)
 const estFait = i => i.statut === "achete" || i.statut === "recu";
 
@@ -985,6 +1006,7 @@ function idees() {
   const mots = simple(recherche).split(/\s+/).filter(Boolean);
   return Object.entries(etat.idees)
     .map(([id, i], rang) => ({ id, ...i, rang }))   // rang = ordre d'arrivée dans les données
+    .filter(i => !estMasquee(i))                    // v1.10.0 : Inspiration et Pas acheté masqués par défaut
     .filter(i => {
       if (!mots.length) return true;
       const texte = simple(i.texte + " " + (i.note || "") + " " + nomDe(i.qui));
@@ -992,9 +1014,9 @@ function idees() {
     });
 }
 // La boîte à idées : pas encore retenues pour une occasion
-const dansBoite = i => i.statut === "idee" && !i.occ && !i.archive;
+const dansBoite = i => enBoite(i.statut) && !i.occ && !i.archive;
 // Une idée archivée : mise de côté, ni supprimée ni proposée (elle garde sa fiche)
-const estArchivee = i => i.statut === "idee" && !i.occ && !!i.archive;
+const estArchivee = i => enBoite(i.statut) && !i.occ && !!i.archive;
 // Les lignes d'une occasion donnée (ex. Noël 2026), les plus avancées en dernier
 const pourOccasion = (liste, occ, annee) => liste
   .filter(i => i.occ === occ && i.annee === annee)
@@ -1076,7 +1098,7 @@ function carteHTML(i, bouton, avecQui, libelleRetenir) {
   return `<div class="carte ${i.statut === "abandonne" ? "barre" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
       <div class="nom">${html(i.texte)}</div>
-      <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
+      <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${i.statut === "inspiration" ? `<span class="tag inspi">inspiration</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
       ${i.note ? `<div class="note">${html(i.note)}</div>` : ""}
     </button>${lienHTML(i.texte, i.lien)}${droite}
   </div>`;
@@ -1212,7 +1234,7 @@ function afficher() {
     /* ----- Noël d'une année ----- */
     const lignes = pourOccasion(toutes, "noel", anneeNoel);
     const courant = anneeNoel >= noelCourant();          // passé = lecture de l'historique
-    const retenus = lignes.filter(i => i.statut !== "abandonne" && i.statut !== "idee");
+    const retenus = lignes.filter(i => i.statut !== "abandonne" && !enBoite(i.statut));
     const faits = lignes.filter(estFait).length;
     const annees = Object.values(etat.idees).filter(i => i.occ === "noel" && i.annee).map(i => i.annee);
     const mini = Math.min(anneeNoel, ...annees), maxi = Math.max(noelCourant() + 1, ...annees);
@@ -1327,7 +1349,13 @@ function afficher() {
   const ar = $("archivees");
   if (ar) ar.addEventListener("toggle", () => { archiveesOuvertes = ar.open; });
   // Bouton « Tout réduire » : devient « Tout déplier » quand tout est déjà replié
-  $("outils-liste").hidden = vue === "gens" || affiches.length < 2;   // Idées, Noël, Analyse
+  // v1.10.0 : « Tout afficher (n) » = n idées masquées (Inspiration, Pas acheté)
+  const nbMasquables = Object.values(etat.idees).filter(i => MASQUES.has(i.statut)).length;
+  const avecTout = (vue === "idees" || vue === "noel") && nbMasquables > 0;
+  $("btn-tout").hidden = !avecTout;
+  $("btn-tout").textContent = toutVoir ? "Masquer inspirations et pas achetés" : `Tout afficher (${nbMasquables} masqué${nbMasquables > 1 ? "s" : ""})`;
+  $("btn-replier").hidden = affiches.length < 2;
+  $("outils-liste").hidden = vue === "gens" || (affiches.length < 2 && !avecTout);   // Idées, Noël, Analyse
   $("btn-replier").textContent = affiches.every(c => replies.has(c)) ? "Tout déplier ▾" : "Tout réduire ▸";
   // Le mode Flash, s'il est ouvert, suit les données (une idée retenue disparaît de la pile)
   if ($("flash").open) dessinerFlash();
@@ -1342,6 +1370,14 @@ function reglerCompact(oui) {
   $("btn-compact").setAttribute("aria-pressed", oui ? "true" : "false");
   garder(COMPACT_LOCAL, oui ? "1" : "");
 }
+/* v1.10.0 — Tout afficher / masquer les statuts « Inspiration » et « Pas acheté » */
+function reglerTout(oui) {
+  toutVoir = !!oui;
+  garder(TOUT_LOCAL, toutVoir ? "1" : "");
+  afficher();
+}
+$("btn-tout").onclick = () => reglerTout(!toutVoir);
+toutVoir = lire(TOUT_LOCAL) === "1";   // l'affichage se fait au chargement des données
 $("btn-compact").onclick = () => reglerCompact(!document.body.classList.contains("compact"));
 reglerCompact(lire(COMPACT_LOCAL) === "1");
 
@@ -1533,7 +1569,7 @@ function ouvrirFiche(id, depart) {
   remplirChoix($("f-statut"), STATUTS, brouillon.statut, v => {
     brouillon.statut = v;
     // « À acheter » sans occasion n'a pas de sens : on propose le Noël en cours
-    if (v !== "idee" && !brouillon.occ) { brouillon.occ = "noel"; brouillon.annee = noelCourant(); majOccasion(); }
+    if (!enBoite(v) && !brouillon.occ) { brouillon.occ = "noel"; brouillon.annee = noelCourant(); majOccasion(); }
   });
   majOccasion();
   majAlerte();
@@ -1552,7 +1588,7 @@ function majOccasion() {
   remplirChoix($("f-occ"), OCCASIONS, brouillon.occ || "", v => {
     brouillon.occ = v;
     if (v && !brouillon.annee) brouillon.annee = noelCourant();
-    if (v && brouillon.statut === "idee") { brouillon.statut = "a-acheter"; remplirStatut(); }
+    if (v && enBoite(brouillon.statut)) { brouillon.statut = "a-acheter"; remplirStatut(); }
     if (!v) { brouillon.statut = "idee"; remplirStatut(); }
     $("f-annee").hidden = !v;
     $("f-annee").value = brouillon.annee || "";
@@ -1600,13 +1636,15 @@ $("form-fiche").addEventListener("submit", ev => {
   if (!b.cree) b.cree = jour;
   if (!b.occ) { b.occ = ""; b.annee = null; }
   // Une idée qu'on retient pour un Noël sort des archives
-  if (b.occ || b.statut !== "idee") delete b.archive;
+  if (b.occ || !enBoite(b.statut)) delete b.archive;
   // On ne garde pas les champs vides : le Sheet reste léger
   for (const k of ["note", "lien", "occ", "annee"]) if (!b[k]) delete b[k];
   delete b.id;
   const id = ouvert || nouvelId(texte);
   $("fiche").close();
   modifier(e => { e.idees[id] = b; });
+  // v1.10.0 : on prévient quand l'idée part dans un statut masqué (sinon elle « disparaît »)
+  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. « Tout afficher » pour la revoir.`);
 });
 
 // Archiver / remettre depuis la fiche (sans enregistrer les autres champs), avec « Annuler »
@@ -1812,7 +1850,7 @@ function pileFlash(qui) {
   const cartes = [];
   // 1) sa boîte à idées, la plus récente d'abord
   Object.entries(etat.idees).map(([id, i], rang) => ({ id, ...i, rang }))
-    .filter(i => i.qui === qui && dansBoite(i)).sort((a, b) => b.rang - a.rang)
+    .filter(i => i.qui === qui && dansBoite(i) && !estMasquee(i)).sort((a, b) => b.rang - a.rang)
     .forEach(i => cartes.push({ cle: "b:" + i.id, id: i.id, t: i.texte, p: i.note || "", u: i.lien || "", boite: true }));
   // 2) les suggestions de l'analyse, sauf celles déjà dans ses listes
   const deja = new Set(Object.values(etat.idees).filter(i => i.qui === qui).map(i => simple(i.texte)));

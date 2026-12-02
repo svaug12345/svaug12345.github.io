@@ -84,7 +84,7 @@ const COLONNES_IDEES = [
   ["Pour (id)", "qui"],
   ["Pour (prénom)", null],                  // colonne d'aide à la lecture, ignorée en lecture
   ["Idée", "texte"],
-  ["Statut", "statut"],                     // idee / a-acheter / achete / recu / abandonne
+  ["Statut", "statut"],                     // inspiration / idee / a-acheter / achete / recu / abandonne
   ["Occasion", "occ"],                      // noel / anniv
   ["Année", "annee", "nombre"],
   ["Note", "note"],
