@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.13.0
+  Version 1.14.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -130,6 +130,12 @@
               cours, puis l'historique année par année, y compris les
               inspirations et les « pas achetés ») ; toucher une ligne ouvre
               l'idée.
+   • v1.14.0 : « IDÉES AVEC L'IA » dans la fiche d'une personne. La page envoie
+              à Claude (API d'Anthropic) ce qu'on sait d'elle — mémoire, cadeaux
+              déjà offerts, idées en cours, pistes écartées — et affiche une
+              dizaine de suggestions à noter d'un appui. La CLÉ API est saisie
+              une fois et gardée SUR L'APPAREIL (jamais dans ce dépôt public ni
+              dans le Google Sheet).
 -->
 <html lang="fr">
 <head>
@@ -637,6 +643,18 @@
       body.selection #toast { bottom: 90px; }
     }
 
+    /* =========================================================
+       v1.14.0 — IDÉES AVEC L'IA (fenêtre ouverte depuis la fiche d'une personne)
+       ========================================================= */
+    .ia-note { font-size: .8rem; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
+    #ia-etat { font-size: .88rem; color: var(--muted); margin: 10px 0; min-height: 1.2em; }
+    #ia-etat.erreur { color: #c0392b; }
+    #ia-liste { display: grid; gap: 8px; margin-bottom: 10px; }
+    #ia-liste .carte .corps { cursor: default; }
+    #ia-liste .prix { font-family: var(--mono); font-size: .72rem; color: var(--muted); margin-top: 4px; }
+    #ia-liste .carte .note { -webkit-line-clamp: 6; }      /* dans cette fenêtre on lit tout le détail */
+    body.compact #ia-liste .carte .note { display: -webkit-box; }
+
     /* Message « Annuler » en bas */
     #toast {
       position: fixed; left: 50%; transform: translateX(-50%);
@@ -794,6 +812,8 @@
     </div>
     <!-- v1.8.0 : accès au carnet (mémoire de nos échanges) -->
     <button type="button" class="lien-btn" id="p-memoire" hidden>📝 Mémoire de nos échanges</button>
+    <!-- v1.14.0 : suggestions par l'IA (section 12 du script) -->
+    <button type="button" class="lien-btn" id="p-ia" hidden>✨ Idées avec l'IA</button>
     <div class="champ" id="p-histo-champ">
       <span class="label">Ses idées et ses cadeaux</span>
       <ul class="histo" id="p-histo"></ul>
@@ -808,6 +828,45 @@
 
 <!-- v1.8.0 — Carnet d'une personne : la mémoire de nos échanges (Markdown).
      Deux modes : lecture (texte mis en forme) et écriture (texte brut). -->
+<!-- v1.14.0 — IDÉES AVEC L'IA. Deux états :
+     - pas de clé sur cet appareil : on la demande (bloc #ia-cle-bloc) ;
+     - clé connue : une précision facultative, le bouton, puis les suggestions. -->
+<dialog id="ia">
+  <div class="fiche">
+    <h3 id="ia-titre" tabindex="-1" autofocus>Idées avec l'IA</h3>
+    <div id="ia-cle-bloc" hidden>
+      <p class="ia-note">Colle ta clé API Claude (elle commence par « sk-ant- »). Elle reste dans ce navigateur,
+        sur cet appareil : elle n'est envoyée qu'à l'API d'Anthropic, jamais ailleurs.</p>
+      <div class="champ">
+        <span class="label">Clé API Claude</span>
+        <input type="password" id="ia-cle" autocomplete="off" placeholder="sk-ant-…">
+      </div>
+      <div class="champ">
+        <span class="label">Modèle</span>
+        <input type="text" id="ia-modele" autocomplete="off">
+      </div>
+      <div class="actions">
+        <button type="button" class="btn leger" id="ia-cle-annuler">Fermer</button>
+        <button type="button" class="btn plein" id="ia-cle-ok">Enregistrer la clé</button>
+      </div>
+    </div>
+    <div id="ia-bloc">
+      <p class="ia-note">Sont envoyés à Claude : le prénom, le groupe, la mémoire, les cadeaux déjà offerts et les idées en cours de cette personne.</p>
+      <div class="champ">
+        <span class="label">Une précision ? (budget, occasion, envie… facultatif)</span>
+        <input type="text" id="ia-demande" autocomplete="off" enterkeyhint="go" placeholder="ex. moins de 40 €, plutôt une sortie">
+      </div>
+      <div id="ia-etat" role="status"></div>
+      <div id="ia-liste"></div>
+      <div class="actions">
+        <button type="button" class="btn leger" id="ia-fermer">Fermer</button>
+        <button type="button" class="btn plein" id="ia-go">Proposer des idées</button>
+      </div>
+      <button type="button" class="lien-btn" id="ia-changer">Changer la clé ou le modèle</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="memoire">
   <div class="fiche">
     <h3 id="m-titre" tabindex="-1" autofocus>Mémoire</h3>
@@ -876,7 +935,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.13.0";
+const VERSION = "1.14.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1475,6 +1534,7 @@ function afficher() {
   $("btn-replier").textContent = affiches.every(c => replies.has(c)) ? "Tout déplier ▾" : "Tout réduire ▸";
   majSelection();   // v1.12.0 : la barre de sélection suit les données
   if ($("personne").open) dessinerIdeesPersonne();   // v1.13.0 : la fiche personne ouverte suit aussi
+  if ($("ia").open && iaIdees.length) iaDessiner();   // v1.14.0 : « Notée ✓ » à jour
 }
 
 // Les groupes repliés sont gardés dans l'appareil (pas dans le Sheet : c'est de l'affichage)
@@ -1674,14 +1734,14 @@ function ouvrirDialogue(d) {
    (sinon, avec le carnet ouvert par-dessus la fiche d'une personne, fermer
    le carnet fermait aussi la fiche — v1.8.0). */
 let retourInterne = false;
-["fiche", "personne", "synchro", "memoire"].forEach(nom =>
+["fiche", "personne", "synchro", "memoire", "ia"].forEach(nom =>
   $(nom).addEventListener("close", () => {
     if (history.state && history.state.fiche) { retourInterne = true; history.back(); }
   }));
 /* Bouton retour du téléphone : on ferme la fenêtre du DESSUS seulement. */
 window.addEventListener("popstate", () => {
   if (retourInterne) { retourInterne = false; return; }
-  for (const nom of ["memoire", "fiche", "personne", "synchro"]) {
+  for (const nom of ["memoire", "fiche", "ia", "personne", "synchro"]) {
     if ($(nom).open) { $(nom).close(); break; }
   }
 });
@@ -1868,6 +1928,7 @@ function ouvrirPersonne(id) {
   $("p-suppr").hidden = !p || siennes.length > 0;
   // Le carnet n'existe que pour une personne déjà enregistrée
   $("p-memoire").hidden = !p;
+  $("p-ia").hidden = !p;
   ouvrirDialogue($("personne"));
   if (!p) setTimeout(() => $("p-nom").focus(), 50);
 }
@@ -2098,6 +2159,163 @@ $("sel-suppr").onclick = () => {
   modifier(e => ids.forEach(id => { delete e.idees[id]; }));
   afficherToast(`${pluriel(ids.length, "idée")} ${ids.length > 1 ? "supprimées" : "supprimée"}`,
     () => modifier(e => Object.assign(e.idees, structuredClone(avant))));
+};
+
+/* ---------- 12. IDÉES AVEC L'IA (v1.14.0) ----------
+   La page parle DIRECTEMENT à l'API d'Anthropic (Claude), depuis le navigateur :
+     POST https://api.anthropic.com/v1/messages
+   - « x-api-key » : ta clé. Elle vit dans localStorage (cet appareil seulement).
+     Elle n'est NI dans cette page (le dépôt est public) NI dans le Google Sheet.
+   - « anthropic-dangerous-direct-browser-access » : l'en-tête qu'Anthropic exige
+     pour accepter un appel venant d'un navigateur. « dangerous » rappelle qu'une
+     clé posée dans un navigateur est lisible par qui utilise cet appareil :
+     acceptable pour un outil perso avec SA clé, pas pour un site public.
+   On demande à Claude de répondre en JSON, pour pouvoir fabriquer des cartes. */
+const IA_URL = "https://api.anthropic.com/v1/messages";
+const IA_CLE_LOCAL = "cadeaux.ia.cle";         // la clé API (cet appareil)
+const IA_MODELE_LOCAL = "cadeaux.ia.modele";   // le modèle choisi
+const IA_MODELE_DEFAUT = "claude-sonnet-5-5";
+let iaPersonne = null;       // la personne pour qui on cherche
+let iaIdees = [];            // les suggestions affichées [{titre, detail, prix}]
+let iaEnCours = false;       // une demande est partie : on bloque le bouton
+
+function iaEtat(texte, erreur) {
+  $("ia-etat").textContent = texte;
+  $("ia-etat").className = erreur ? "erreur" : "";
+}
+// Affiche soit le bloc « clé », soit le bloc « demande »
+function iaMontrerCle(oui) {
+  $("ia-cle-bloc").hidden = !oui;
+  $("ia-bloc").hidden = oui;
+  if (oui) {
+    $("ia-cle").value = "";
+    $("ia-modele").value = lire(IA_MODELE_LOCAL) || IA_MODELE_DEFAUT;
+  }
+}
+function ouvrirIA(pid) {
+  const p = etat.personnes[pid];
+  if (!p) return;
+  iaPersonne = pid; iaIdees = [];
+  $("ia-titre").textContent = "Idées pour " + p.nom;
+  $("ia-demande").value = "";
+  $("ia-liste").innerHTML = "";
+  iaEtat("");
+  iaMontrerCle(!lire(IA_CLE_LOCAL));
+  ouvrirDialogue($("ia"));
+}
+
+/* Ce qu'on dit à Claude sur la personne. Tout vient de ce qui est déjà noté. */
+function iaContexte(pid, demande) {
+  const p = etat.personnes[pid];
+  const siennes = Object.values(etat.idees).filter(i => i.qui === pid);
+  const offerts = siennes.filter(estFait).sort((a, b) => (b.annee || 0) - (a.annee || 0)).slice(0, 60)
+    .map(i => `- ${i.annee || "?"} : ${i.texte}`);
+  const enCours = siennes.filter(i => !estFait(i) && i.statut !== "abandonne")
+    .map(i => `- ${i.texte} (${(STATUT[i.statut] || STATUT.idee).nom})`);
+  const ecartes = siennes.filter(i => i.statut === "abandonne").slice(0, 30).map(i => `- ${i.texte}`);
+  return [
+    `Prénom : ${p.nom}` + (p.groupe ? ` (groupe : ${p.groupe})` : ""),
+    `Date du jour : ${aujourdhui()}`,
+    "", "Ce que je sais d'elle ou de lui (mes notes) :", (p.memoire || "").trim() || "(rien de noté)",
+    "", "Cadeaux déjà offerts :", offerts.join("\n") || "(aucun noté)",
+    "", "Idées déjà dans ma liste :", enCours.join("\n") || "(aucune)",
+    "", "Pistes écartées :", ecartes.join("\n") || "(aucune)",
+    "", "Ma demande : " + (demande || "propose-moi des idées de cadeaux variées."),
+  ].join("\n");
+}
+const IA_CONSIGNE = `Tu aides à trouver des idées de cadeaux pour une personne précise.
+Propose 10 idées concrètes et variées (objets, sorties, expériences, abonnements, faits main), adaptées à ce qu'on sait de la personne.
+Ne repropose ni ce qui a déjà été offert, ni ce qui est déjà dans la liste, ni les pistes écartées.
+N'invente ni adresse de site ni référence précise dont tu n'es pas sûr.
+Réponds UNIQUEMENT par un objet JSON, sans texte autour, de la forme :
+{"idees":[{"titre":"…","detail":"…","prix":"…"}]}
+- "titre" : quelques mots, juste l'objet (6 mots au plus) ;
+- "detail" : une ou deux phrases — pourquoi ça lui irait, quel modèle ou quelle variante choisir ;
+- "prix" : un ordre de grandeur en euros (ex. "20 à 30 €").
+Tout en français.`;
+
+async function iaDemander() {
+  if (iaEnCours || !iaPersonne) return;
+  const cle = lire(IA_CLE_LOCAL);
+  if (!cle) return iaMontrerCle(true);
+  iaEnCours = true; $("ia-go").disabled = true;
+  iaEtat("Claude réfléchit… (une dizaine de secondes)");
+  try {
+    const reponse = await fetch(IA_URL, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": cle,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({
+        model: lire(IA_MODELE_LOCAL) || IA_MODELE_DEFAUT,
+        max_tokens: 2000,
+        system: IA_CONSIGNE,
+        messages: [{ role: "user", content: iaContexte(iaPersonne, $("ia-demande").value.trim()) }],
+      }),
+    });
+    const donnees = await reponse.json().catch(() => ({}));
+    if (!reponse.ok) {
+      // Erreurs courantes, dites simplement
+      const detail = (donnees.error && donnees.error.message) || ("erreur " + reponse.status);
+      if (reponse.status === 401) throw new Error("Clé refusée par Anthropic. « Changer la clé » pour la corriger.");
+      if (reponse.status === 404) throw new Error("Modèle inconnu : « Changer la clé ou le modèle ». (" + detail + ")");
+      if (reponse.status === 429) throw new Error("Trop de demandes ou crédit épuisé : réessaie plus tard. (" + detail + ")");
+      throw new Error(detail);
+    }
+    // La réponse est une liste de blocs ; on recolle les blocs de texte
+    const texte = (donnees.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+    // On ne garde que ce qui est entre la première « { » et la dernière « } »
+    const debut = texte.indexOf("{"), fin = texte.lastIndexOf("}");
+    let liste = [];
+    try { liste = JSON.parse(texte.slice(debut, fin + 1)).idees || []; } catch { liste = []; }
+    iaIdees = liste.filter(x => x && typeof x.titre === "string" && x.titre.trim())
+      .map(x => ({ titre: x.titre.trim(), detail: String(x.detail || "").trim(), prix: String(x.prix || "").trim() }));
+    if (!iaIdees.length) throw new Error("Réponse illisible : réessaie.");
+    iaEtat(pluriel(iaIdees.length, "idée") + " — « ＋ Noter » range celles qui te plaisent dans sa liste.");
+    iaDessiner();
+  } catch (e) {
+    iaEtat(e instanceof TypeError ? "Impossible de joindre l'API (réseau coupé ?)." : e.message, true);
+  } finally {
+    iaEnCours = false; $("ia-go").disabled = false;
+    $("ia-go").textContent = iaIdees.length ? "D'autres idées" : "Proposer des idées";
+  }
+}
+function iaDessiner() {
+  // « Notée ✓ » si la personne a déjà une idée du même intitulé
+  const deja = new Set(Object.values(etat.idees).filter(i => i.qui === iaPersonne).map(i => simple(i.texte)));
+  $("ia-liste").innerHTML = iaIdees.map((x, n) => {
+    const notee = deja.has(simple(x.titre));
+    return `<div class="carte propo ${notee ? "notee" : ""}" style="--c:var(--violet)">
+      <div class="corps"><div class="nom">${html(x.titre)}</div>
+        ${x.detail ? `<div class="note">${html(x.detail)}</div>` : ""}
+        ${x.prix ? `<div class="prix">${html(x.prix)}</div>` : ""}</div>
+      <button class="retenir" data-n="${n}" style="--c:var(--violet)" ${notee ? "disabled" : ""}>${notee ? "Notée ✓" : "＋ Noter"}</button>
+    </div>`;
+  }).join("");
+}
+// « ＋ Noter » : titre court dans l'idée, détail et prix dans la note (convention de Seb)
+$("ia-liste").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-n]");
+  if (!b) return;
+  const x = iaIdees[Number(b.dataset.n)];
+  noterIdee(x.titre, iaPersonne, "", [x.detail, x.prix].filter(Boolean).join(" · "));
+  iaDessiner();
+});
+$("p-ia").onclick = () => { if (personneOuverte) ouvrirIA(personneOuverte); };
+$("ia-go").onclick = iaDemander;
+$("ia-demande").addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); iaDemander(); } });
+$("ia-fermer").onclick = $("ia-cle-annuler").onclick = () => $("ia").close();
+$("ia-changer").onclick = () => iaMontrerCle(true);
+$("ia-cle-ok").onclick = () => {
+  const cle = $("ia-cle").value.trim(), modele = $("ia-modele").value.trim();
+  // Champ clé laissé vide = on garde la clé déjà enregistrée (on change juste le modèle)
+  if (!cle && !lire(IA_CLE_LOCAL)) { $("ia-cle").focus(); return; }
+  if (cle) garder(IA_CLE_LOCAL, cle);
+  garder(IA_MODELE_LOCAL, modele || IA_MODELE_DEFAUT);
+  iaMontrerCle(false);
 };
 
 /* ---------- 10. EXPORT TEXTE ----------
