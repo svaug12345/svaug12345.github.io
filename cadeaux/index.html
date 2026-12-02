@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.15.0
+  Version 1.16.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -150,6 +150,11 @@
               (prénom, groupe, listes) repliés derrière « Modifier la personne ».
               Les ronds « G » (Google) et « a » (Amazon) reviennent sur TOUTES
               les cartes (pratique pour faire du tri) et sur les idées de l'IA.
+   • v1.16.0 : le STATUT d'une carte est un PICTOGRAMME dans un rond de couleur
+              (étoile = inspiration, ampoule = idée, caddie = à acheter, coche =
+              acheté, cadeau = reçu, croix = pas acheté), avec une LÉGENDE en
+              haut des listes et de la page d'une personne. Un appui fait
+              toujours passer au statut suivant.
 -->
 <html lang="fr">
 <head>
@@ -440,6 +445,16 @@
     .etat.plein { background: var(--c); color: #fff; }
     /* v1.11.0 : sur une idée (gris discret), le texte du bouton reste lisible */
     .etat.discret { color: var(--muted); }
+    /* v1.16.0 — Le statut en PICTOGRAMME : un rond à la couleur du statut.
+       Rond plein (pictogramme blanc) quand le cadeau est en main (acheté, reçu). */
+    .etat.picto { width: 36px; height: 36px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+    .etat.picto svg, .legende svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    /* La légende : chaque pictogramme et son nom, sur une ligne qui passe à la suivante au besoin */
+    .legende { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 2px 10px; font-size: .74rem; font-weight: 700; color: var(--muted); }
+    .legende span { display: inline-flex; align-items: center; gap: 4px; }
+    .legende i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--c); color: var(--c); }
+    .legende i.plein { background: var(--c); color: #fff; }
+    .legende svg { width: 12px; height: 12px; stroke-width: 2.4; }
 
     /* La ligne vide en fin de liste : une carte en pointillés dans laquelle on écrit */
     .ajout { display: flex; gap: 6px; }
@@ -772,6 +787,8 @@
   <div class="filtres" id="filtres" role="group" aria-label="Filtre"></div>
 
   <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
+  <!-- v1.16.0 : la légende des pictogrammes de statut (remplie par le script) -->
+  <div class="legende" id="legende" hidden></div>
   <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
 
   <main id="contenu"></main>
@@ -989,7 +1006,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.15.0";
+const VERSION = "1.16.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1028,6 +1045,20 @@ const VOIR_LOCAL = "cadeaux.voir";
 const TOUT_LOCAL = "cadeaux.tout";       // ancien réglage (v1.10 à v1.12) : "1" = tout afficher
 let visibles = new Set();                // lu au démarrage, plus bas
 const estMasquee = i => MASQUES.has(i.statut) && !visibles.has(i.statut);
+/* v1.16.0 — Un PICTOGRAMME par statut (petits dessins au trait, faits maison).
+   Chaque entrée est le contenu d'un <svg> de 24 × 24. */
+const PICTOS_STATUT = {
+  "inspiration": `<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>`,                    // étoile
+  "idee":        `<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>`,   // ampoule
+  "a-acheter":   `<path d="M3 4h2.2l2.3 10.5h10L20 7.5H6.4"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/>`,     // caddie
+  "achete":      `<path d="M5 12.5l4.5 4.5L19 7.5"/>`,                                                         // coche
+  "recu":        `<path d="M4 11.5h16V20H4zM3 8h18v3.5H3zM12 8v12"/><path d="M12 8c-1.6-3.2-5-3.2-5-1.2S10 8 12 8zm0 0c1.6-3.2 5-3.2 5-1.2S14 8 12 8z"/>`,   // cadeau
+  "abandonne":   `<path d="M6 6l12 12M18 6L6 18"/>`,                                                           // croix
+};
+const pictoStatut = statut => `<svg viewBox="0 0 24 24" aria-hidden="true">${PICTOS_STATUT[statut] || PICTOS_STATUT.idee}</svg>`;
+// La légende : les six pictogrammes avec leur nom (affichée au-dessus des listes)
+const legendeHTML = () => STATUTS.map(x =>
+  `<span><i class="${x.id === "achete" || x.id === "recu" ? "plein" : ""}" style="--c:${x.c}">${pictoStatut(x.id)}</i>${x.nom}</span>`).join("");
 // « Fait » = le cadeau est en main (acheté ou reçu)
 const estFait = i => i.statut === "achete" || i.statut === "recu";
 
@@ -1317,7 +1348,7 @@ function lienHTML(texte, lien) {
 function carteHTML(i, bouton, avecQui) {
   const s = STATUT[i.statut] || STATUT.idee;
   const droite = bouton === "etat"
-    ? `<button class="etat ${estFait(i) ? "plein" : i.statut === "idee" ? "discret" : ""}" data-action="cycle" title="Étape suivante">${s.nom}</button>`
+    ? `<button class="etat picto ${estFait(i) ? "plein" : i.statut === "idee" ? "discret" : ""}" data-action="cycle" title="${s.nom} — toucher pour passer à l'étape suivante" aria-label="Statut : ${s.nom}">${pictoStatut(i.statut)}</button>`
     : bouton === "remettre"
         ? `<button class="retenir" data-action="remettre" style="--c:var(--muted)">Remettre</button>`
         : "";
@@ -1592,6 +1623,9 @@ function afficher() {
   }
   $("btn-replier").hidden = affiches.length < 2;
   $("btn-choisir").hidden = !avecChoix;
+  // v1.16.0 : la légende des pictogrammes, dans les vues qui montrent des cartes à statut
+  $("legende").hidden = !avecChoix;
+  if (avecChoix && !$("legende").innerHTML) $("legende").innerHTML = legendeHTML();
   $("outils-liste").hidden = vue === "gens" || (affiches.length < 2 && !avecTout && !avecChoix);   // Idées, Noël, Analyse
   $("btn-replier").textContent = affiches.every(c => replies.has(c)) ? "Tout déplier ▾" : "Tout réduire ▸";
   majSelection();   // v1.12.0 : la barre de sélection suit les données
@@ -1963,7 +1997,7 @@ function dessinerIdeesPersonne() {
   const parStatut = (a, b) => RANG_STATUT[b.statut] - RANG_STATUT[a.statut] || a.texte.localeCompare(b.texte, "fr");
   const enCours = siennes.filter(i => !passe(i)).sort(parStatut);
   // data-annee : le bouton de statut sait dans quel Noël ranger une idée qui passe « À acheter »
-  let h = `<div class="pp-bloc">En cours <small>${pluriel(enCours.length, "idée")}</small></div>
+  let h = `<div class="legende">${legendeHTML()}</div><div class="pp-bloc">En cours <small>${pluriel(enCours.length, "idée")}</small></div>
     <div class="liste" data-annee="${anneeEnCours}">${enCours.map(i => carteHTML(i, "etat")).join("")}
       <form class="ajout" data-p="${html(id)}">
         <input type="text" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle idée pour ${html(nom)}" placeholder="Nouvelle idée pour ${html(nom)}…">
