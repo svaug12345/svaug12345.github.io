@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.17.0
+  Version 1.18.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -158,6 +158,12 @@
    • v1.17.0 : dans chaque liste, les cartes sont TRIÉES du plus certain au moins
               certain : Reçu, Acheté, À acheter, Idée, Inspiration, Pas acheté
               (puis de la plus ancienne à la plus récente à statut égal).
+   • v1.18.0 : DRAPEAU « ATTENTION » pour les idées sur lesquelles se concentrer.
+     Champ facultatif « attention: 1 » sur l'idée (rien à changer dans le script
+     Google). On le pose dans la fiche d'une idée (« ⚑ Marquer Attention ») ou
+     sur plusieurs à la fois (Sélectionner → « ⚑ Attention »). Les cartes
+     marquées ont un drapeau orange et un fond teinté ; le bouton
+     « ⚑ Attention (n) » au-dessus des listes ne montre plus qu'elles.
 -->
 <html lang="fr">
 <head>
@@ -404,6 +410,15 @@
       border: 1px solid var(--c); color: var(--c); border-radius: 999px; padding: 3px 10px; font-size: .76rem;
     }
     .outils-liste button.voir-statut[aria-pressed="true"] { background: var(--c); color: #fff; }
+    /* v1.18.0 — Drapeau « Attention » : orange, la couleur qui attire l'œil sans
+       être celle d'un statut. --attention sert au drapeau, au fond teinté de la
+       carte et au bouton-filtre. color-mix mélange l'orange avec le fond de la
+       carte : la teinte marche donc aussi en mode sombre. */
+    :root { --attention: #e07a00; }
+    .drapeau { color: var(--attention); font-style: normal; font-weight: 800; }
+    .carte.attention { border-color: var(--attention); background: color-mix(in srgb, var(--attention) 9%, var(--card, #fff)); }
+    .carte.attention .nom .drapeau { margin-right: 5px; }
+    .lien-btn.actif { color: var(--attention); }
     #btn-choisir { margin-left: auto; }      /* « Sélectionner » et « Tout réduire » restent à droite */
     /* Les deux ronds de recherche de la fiche (Google, Amazon) */
     .ligne-lien a.rond { width: 44px; padding: 0; border-radius: 50%; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
@@ -681,11 +696,11 @@
       box-shadow: 0 -8px 24px rgba(0, 0, 0, .12);
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     }
-    /* Téléphone : 3 lignes — le compte, les 2 listes déroulantes, les 3 boutons */
+    /* Téléphone : 4 lignes — le compte, les 2 listes déroulantes, puis les 4 boutons deux par deux (v1.18.0) */
     #barre-selection .dedans { max-width: 1124px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: center; }
     #barre-selection b { grid-column: span 6; font-size: .9rem; }
     #barre-selection select { grid-column: span 3; }
-    #barre-selection button { grid-column: span 2; }
+    #barre-selection button { grid-column: span 3; }
     #barre-selection select, #barre-selection button {
       min-width: 0; height: 42px; border-radius: 10px; border: 1px solid var(--line);
       background: var(--bg); color: var(--ink); font-weight: 700; font-size: .84rem; padding: 0 8px; font-family: inherit;
@@ -693,8 +708,8 @@
     #barre-selection .rouge { color: #c0392b; border-color: #c0392b; }
     #barre-selection .fin { background: var(--teal); border-color: var(--teal); color: #fff; }
     #barre-selection :disabled { opacity: .4; }
-    body.selection .page { padding-bottom: 210px; }
-    body.selection #toast { bottom: calc(175px + env(safe-area-inset-bottom)); }
+    body.selection .page { padding-bottom: 260px; }
+    body.selection #toast { bottom: calc(225px + env(safe-area-inset-bottom)); }
     @media (min-width: 760px) {     /* grand écran : tout sur une ligne */
       #barre-selection .dedans { display: flex; }
       #barre-selection b { flex: 0 0 auto; margin-right: 8px; }
@@ -792,7 +807,7 @@
   <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
   <!-- v1.16.0 : la légende des pictogrammes de statut (remplie par le script) -->
   <div class="legende" id="legende" hidden></div>
-  <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
+  <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
 
   <main id="contenu"></main>
 
@@ -849,6 +864,8 @@
         <a id="f-ouvrir" target="_blank" rel="noopener">Ouvrir</a>
       </div>
     </div>
+    <!-- v1.18.0 : le drapeau « Attention » (texte posé par majAttention()) -->
+    <button type="button" class="lien-btn" id="f-attention"></button>
     <button type="button" class="lien-btn" id="f-archiver" hidden></button>
     <div class="actions">
       <button type="button" class="btn rouge" id="f-suppr">Supprimer</button>
@@ -984,6 +1001,7 @@
     <b id="sel-compte"></b>
     <select id="sel-statut" aria-label="Changer le statut"></select>
     <select id="sel-qui" aria-label="Changer le destinataire"></select>
+    <button id="sel-attention">⚑ Attention</button>
     <button id="sel-archiver">Archiver</button>
     <button id="sel-suppr" class="rouge">Supprimer</button>
     <button id="sel-fin" class="fin">Terminer</button>
@@ -1009,7 +1027,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.17.0";
+const VERSION = "1.18.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1056,6 +1074,9 @@ const MASQUES = new Set(["inspiration", "abandonne"]);
 const VOIR_LOCAL = "cadeaux.voir";
 const TOUT_LOCAL = "cadeaux.tout";       // ancien réglage (v1.10 à v1.12) : "1" = tout afficher
 let visibles = new Set();                // lu au démarrage, plus bas
+// v1.18.0 — « Attention » : vrai = on ne montre que les idées marquées d'un drapeau.
+// Pas gardé d'une ouverture à l'autre : on retrouve toujours la liste complète en arrivant.
+let seulAttention = false;
 const estMasquee = i => MASQUES.has(i.statut) && !visibles.has(i.statut);
 /* v1.16.0 — Un PICTOGRAMME par statut (petits dessins au trait, faits maison).
    Chaque entrée est le contenu d'un <svg> de 24 × 24. */
@@ -1070,7 +1091,8 @@ const PICTOS_STATUT = {
 const pictoStatut = statut => `<svg viewBox="0 0 24 24" aria-hidden="true">${PICTOS_STATUT[statut] || PICTOS_STATUT.idee}</svg>`;
 // La légende : les six pictogrammes avec leur nom (affichée au-dessus des listes)
 const legendeHTML = () => STATUTS.map(x =>
-  `<span><i class="${x.id === "achete" || x.id === "recu" ? "plein" : ""}" style="--c:${x.c}">${pictoStatut(x.id)}</i>${x.nom}</span>`).join("");
+  `<span><i class="${x.id === "achete" || x.id === "recu" ? "plein" : ""}" style="--c:${x.c}">${pictoStatut(x.id)}</i>${x.nom}</span>`).join("")
+  + `<span><b class="drapeau">⚑</b>Attention</span>`;      // v1.18.0
 // « Fait » = le cadeau est en main (acheté ou reçu)
 const estFait = i => i.statut === "achete" || i.statut === "recu";
 
@@ -1268,6 +1290,7 @@ function idees() {
   return Object.entries(etat.idees)
     .map(([id, i], rang) => ({ id, ...i, rang }))   // rang = ordre d'arrivée dans les données
     .filter(i => !estMasquee(i))                    // v1.10.0 : Inspiration et Pas acheté masqués par défaut
+    .filter(i => !seulAttention || i.attention)     // v1.18.0 : filtre « Attention »
     .filter(i => {
       if (!mots.length) return true;
       const texte = simple(i.texte + " " + (i.note || "") + " " + nomDe(i.qui));
@@ -1364,9 +1387,9 @@ function carteHTML(i, bouton, avecQui) {
     : bouton === "remettre"
         ? `<button class="retenir" data-action="remettre" style="--c:var(--muted)">Remettre</button>`
         : "";
-  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
+  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${i.attention ? "attention" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
-      <div class="nom">${html(i.texte)}</div>
+      <div class="nom">${i.attention ? `<span class="drapeau" title="Attention">⚑</span>` : ""}${html(i.texte)}</div>
       <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
       ${i.note ? `<div class="note">${html(i.note)}</div>` : ""}
     </button>${rechercheHTML(i.texte)}${droite}
@@ -1450,7 +1473,7 @@ function afficher() {
     /* Un groupe = une personne. « toujours » = on l'affiche même sans idée, pour
        sa ligne vide (pas pendant une recherche : on ne montre que ce qui est trouvé). */
     const groupe = (titre, liste, pid, toujours) => {
-      if (!liste.length && !(toujours && !recherche)) return "";
+      if (!liste.length && !(toujours && !recherche && !seulAttention)) return "";   // v1.18.0 : ni pendant le filtre « Attention »
       const cle = "idees:" + (pid || "_sans");
       const tete = `<h2>${fleche(cle)}
         <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${boutonTout()}
@@ -1486,7 +1509,9 @@ function afficher() {
         <summary>Plus dans mes listes · ${pluriel(anciens.length, "personne")}, ${pluriel(nb, "idée")}</summary>
         <div class="cols">${anciens.map(p => groupe(p.nom, boite.filter(i => i.qui === p.id), p.id)).join("")}</div></details>`;
     }
-    if (!h) h = recherche
+    if (!h) h = seulAttention
+      ? `<div class="vide"><b>Aucune idée marquée ici</b>Les idées avec un drapeau sont peut-être dans l'onglet Noël, ou dans un statut masqué.</div>`
+      : recherche
       ? `<div class="vide"><b>Rien trouvé</b>Essaie un autre mot.</div>`
       : `<div class="vide"><b>La boîte à idées est vide</b>Note une idée juste au-dessus : « Prénom - idée », ou l'idée seule.</div>`;
     // Tout en bas : les idées archivées (celles de la personne filtrée, s'il y a un filtre)
@@ -1532,10 +1557,14 @@ function afficher() {
         if (filtre === "_sans" && siens.some(i => i.statut !== "abandonne")) continue;
         if (!dansGroupeFiltre(p)) continue;
         if (recherche && !siens.length && !simple(p.nom).includes(simple(recherche))) continue;
+        // v1.18.0 : filtre « Attention » → seulement les personnes qui ont une idée marquée
+        if (seulAttention && !toutes.some(i => i.qui === p.id)) continue;
         blocs.push(blocPersonne(p, "noel", anneeNoel, "", toutes, courant));
       }
       if (blocs.length) h += titreGroupe(nomG, blocs.length) + blocs.join("");
     }
+    // v1.18.0 : avec le filtre « Attention », on dit pourquoi la page est vide
+    if (!h && seulAttention) h = `<div class="vide"><b>Aucune idée marquée ici</b>Touche « ✓ ⚑ Attention » pour revoir toute la liste.</div>`;
     if (!h) h = `<div class="vide"><b>Rien ici</b>${courant ? "Ajoute d'abord des personnes dans l'onglet Personnes." : "Aucun cadeau noté pour ce Noël."}</div>`;
 
   } else if (vue === "analyse") {
@@ -1639,6 +1668,16 @@ function afficher() {
     b.setAttribute("aria-pressed", vu ? "true" : "false");
     if (!b.hidden) avecTout = true;
   }
+  // v1.18.0 : le bouton « ⚑ Attention (n) » — n = idées marquées, tous statuts confondus
+  {
+    const n = Object.values(etat.idees).filter(i => i.attention).length;
+    const b = $("btn-attention");
+    b.hidden = !avecChoix || (!n && !seulAttention);
+    b.textContent = (seulAttention ? "✓ " : "") + "⚑ Attention (" + n + ")";
+    b.title = seulAttention ? "Seules les idées marquées sont affichées : toucher pour tout revoir" : "Ne montrer que les idées marquées";
+    b.setAttribute("aria-pressed", seulAttention ? "true" : "false");
+    if (!b.hidden) avecTout = true;
+  }
   $("btn-replier").hidden = affiches.length < 2;
   $("btn-choisir").hidden = !avecChoix;
   // v1.16.0 : la légende des pictogrammes, dans les vues qui montrent des cartes à statut
@@ -1660,8 +1699,12 @@ function reglerCompact(oui) {
   $("btn-compact").setAttribute("aria-pressed", oui ? "true" : "false");
   garder(COMPACT_LOCAL, oui ? "1" : "");
 }
+/* v1.18.0 — Le filtre « Attention » : un simple interrupteur, puis on redessine.
+   (Défini AVANT la boucle ci-dessous, qui ne doit pas le prendre : il a la classe
+   « voir-statut » pour le style, mais pas de data-statut.) */
+$("btn-attention").onclick = () => { seulAttention = !seulAttention; afficher(); };
 /* v1.13.0 — Afficher / masquer « Inspiration » et « Pas acheté », chacun son bouton */
-document.querySelectorAll(".voir-statut").forEach(b => b.onclick = () => {
+document.querySelectorAll(".voir-statut[data-statut]").forEach(b => b.onclick = () => {
   const statut = b.dataset.statut;
   visibles.has(statut) ? visibles.delete(statut) : visibles.add(statut);
   garder(VOIR_LOCAL, JSON.stringify([...visibles]));
@@ -1896,6 +1939,7 @@ function ouvrirFiche(id, depart) {
   $("f-suppr").hidden = !i;
   // « Archiver » : seulement pour une idée déjà enregistrée et encore dans la boîte
   // (une idée retenue pour un Noël a son statut « Pas acheté » pour ça)
+  majAttention();
   $("f-archiver").hidden = !i || !(dansBoite(i) || estArchivee(i));
   $("f-archiver").textContent = i && i.archive ? "Remettre dans la boîte à idées" : "Archiver cette idée";
   // v1.13.0 — Date d'ajout, et de dernière modification si elle est différente.
@@ -1972,6 +2016,27 @@ $("form-fiche").addEventListener("submit", ev => {
   // v1.10.0 : on prévient quand l'idée part dans un statut masqué (sinon elle « disparaît »)
   if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. Bouton « ${b.statut === "inspiration" ? "Inspirations" : "Pas achetés"} » au-dessus des listes pour la revoir.`);
 });
+
+/* v1.18.0 — Drapeau « Attention » dans la fiche.
+   majAttention() écrit le texte du bouton d'après le brouillon.
+   Le clic change le brouillon (pour une nouvelle idée, il partira avec
+   « Enregistrer ») ET, pour une idée déjà enregistrée, l'écrit tout de suite :
+   pas besoin d'appuyer sur « Enregistrer » juste pour un drapeau. */
+function majAttention() {
+  const oui = !!(brouillon && brouillon.attention);
+  $("f-attention").textContent = oui ? "⚑ Attention — retirer le drapeau" : "⚑ Marquer « Attention »";
+  $("f-attention").classList.toggle("actif", oui);
+}
+$("f-attention").onclick = () => {
+  const oui = !brouillon.attention;
+  if (oui) brouillon.attention = 1; else delete brouillon.attention;
+  majAttention();
+  const id = ouvert;
+  if (id && etat.idees[id]) modifier(e => {
+    if (!e.idees[id]) return;
+    if (oui) e.idees[id].attention = 1; else delete e.idees[id].attention;   // champ absent = pas de drapeau
+  });
+};
 
 // Archiver / remettre depuis la fiche (sans enregistrer les autres champs), avec « Annuler »
 $("f-archiver").onclick = () => {
@@ -2215,7 +2280,7 @@ function majSelection() {
   for (const id of [...selection]) if (!etat.idees[id]) selection.delete(id);
   const n = selection.size;
   $("sel-compte").textContent = n ? pluriel(n, "idée") + (n > 1 ? " cochées" : " cochée") : "Touche les idées à cocher";
-  for (const id of ["sel-statut", "sel-qui", "sel-archiver", "sel-suppr"]) $(id).disabled = !n;
+  for (const id of ["sel-statut", "sel-qui", "sel-attention", "sel-archiver", "sel-suppr"]) $(id).disabled = !n;
 }
 
 function reglerSelection(oui) {
@@ -2269,6 +2334,15 @@ $("sel-qui").onchange = ev => {
   if (!v) return;
   const qui = v === "_sans" ? "" : v;
   agirSurSelection(i => { i.qui = qui; }, n => `${pluriel(n, "idée")} → ${qui ? nomDe(qui) : "sans destinataire"}`);
+};
+
+// v1.18.0 — Drapeau « Attention » sur toute la sélection.
+// Si toutes les idées cochées l'ont déjà, on le retire ; sinon on le pose partout.
+$("sel-attention").onclick = () => {
+  const ids = [...selection].filter(id => etat.idees[id]);
+  const retirer = ids.length > 0 && ids.every(id => etat.idees[id].attention);
+  agirSurSelection(i => { if (retirer) delete i.attention; else i.attention = 1; },
+    n => `${pluriel(n, "idée")} : drapeau « Attention » ${retirer ? "retiré" : "posé"}`);
 };
 
 // Archiver : seulement les idées encore dans la boîte (pas celles d'un Noël)
