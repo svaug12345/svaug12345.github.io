@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.14.1
+  Version 1.15.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -143,6 +143,13 @@
               (« Rien trouvé »). Les clés sont maintenant des champs texte
               masqués par CSS (classe « secret »), que le gestionnaire de mots
               de passe ignore, et la recherche refuse une adresse de script.
+   • v1.15.0 : PAGE D'UNE PERSONNE REFAITE, dans le style de la page principale :
+              grande fenêtre, ses idées en CARTES (avec le bouton de statut, la
+              ligne « Nouvelle idée… », puis l'historique année par année), deux
+              gros boutons « Idées avec l'IA » et « Mémoire », et les réglages
+              (prénom, groupe, listes) repliés derrière « Modifier la personne ».
+              Les ronds « G » (Google) et « a » (Amazon) reviennent sur TOUTES
+              les cartes (pratique pour faire du tri) et sur les idées de l'IA.
 -->
 <html lang="fr">
 <head>
@@ -547,6 +554,30 @@
     .dates { font-size: .78rem; color: var(--muted); margin: -6px 0 12px; }
     .aide { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
     /* Historique d'une personne : une ligne par année */
+    /* =========================================================
+       v1.15.0 — PAGE D'UNE PERSONNE (fenêtre « personne »)
+       Même vocabulaire que la page principale : un panneau, des cartes.
+       ========================================================= */
+    dialog#personne { max-width: 720px; height: 92vh; background: var(--bg); }
+    .pp-tete { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .pp-tete h3 { flex: 1; margin: 0; font-size: 1.5rem; color: var(--teal); letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .pp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .pp-actions button {
+      height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+      font-weight: 700; font-size: .9rem; font-family: inherit;
+    }
+    .pp-actions #p-ia { background: var(--teal); border-color: var(--teal); color: #fff; }
+    details.pp-reglages { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; margin-bottom: 14px; }
+    details.pp-reglages summary { padding: 11px 0; font-weight: 700; font-size: .88rem; color: var(--muted); cursor: pointer; }
+    details.pp-reglages[open] { padding-bottom: 12px; }
+    .pp-bloc { display: flex; align-items: baseline; gap: 8px; margin: 16px 2px 8px; font-size: 1.05rem; font-weight: 800; }
+    .pp-bloc small { font-family: var(--mono); font-size: .7rem; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+    @media (min-width: 760px) {
+      dialog#personne { max-width: min(1040px, 94vw); }
+      #p-histo .liste { grid-template-columns: 1fr 1fr; }       /* cartes sur 2 colonnes */
+      #p-histo .liste form.ajout { grid-column: 1 / -1; }
+      .pp-actions { grid-template-columns: 220px 220px; }
+    }
     .histo { margin: 0 0 6px; padding: 0; list-style: none; font-size: .88rem; }
     /* v1.13.0 — Fiche personne : toutes ses idées, une ligne chacune (pastille de
        couleur + statut + intitulé). Un titre par bloc : « En cours », puis les années. */
@@ -583,6 +614,10 @@
       border: 1.5px solid var(--line, #d5dedd); color: var(--muted); text-decoration: none;
     }
     .carte .voir.exact { border-color: var(--violet); color: var(--violet); }
+    /* v1.15.0 — Les deux ronds de recherche « G » (Google) et « a » (Amazon) d'une carte :
+       de simples lettres, plus petits que le rond « voir », collés l'un à l'autre. */
+    .carte .voir.site { width: 30px; height: 30px; margin-right: 0; font-weight: 800; font-size: .82rem; color: var(--ink); }
+    .carte .voir.site + .voir.site { margin-right: 4px; }
     .carte .voir svg { width: 17px; height: 17px; }
     a.tag { text-decoration: none; }
     .carte.propo .retenir:disabled { border-style: dashed; }
@@ -804,38 +839,45 @@
 </dialog>
 
 <!-- Fiche d'une personne : nom, dans mes listes ou non, ce qu'on lui a déjà offert -->
+<!-- v1.15.0 — PAGE D'UNE PERSONNE. De haut en bas : son prénom, deux actions
+     (IA, mémoire), les réglages repliés (un vrai formulaire), puis ses idées en
+     cartes. Les cartes sont HORS du formulaire : un bouton placé dans un <form>
+     l'enverrait à chaque appui. -->
 <dialog id="personne">
-  <form class="fiche" id="form-personne" method="dialog">
-    <h3 id="p-titre" tabindex="-1" autofocus>Personne</h3>
-    <div class="champ">
-      <span class="label">Prénom</span>
-      <input type="text" id="p-nom" required autocomplete="off">
+  <div class="fiche">
+    <div class="pp-tete">
+      <h3 id="p-titre" tabindex="-1" autofocus>Personne</h3>
+      <button type="button" class="icone-btn" id="p-fermer" aria-label="Fermer">✕</button>
     </div>
-    <div class="champ">
-      <span class="label">Dans mes listes</span>
-      <div class="choix" id="p-archive"></div>
+    <div class="pp-actions" id="p-actions">
+      <button type="button" id="p-ia">✨ Idées avec l'IA</button>
+      <button type="button" id="p-memoire">📝 Mémoire</button>
     </div>
-    <!-- v1.13.0 : le groupe de la personne. On tape ce qu'on veut ; la liste
-         propose les groupes déjà utilisés et quelques idées. -->
-    <div class="champ">
-      <span class="label">Groupe (Famille, Parents, Filleuls, Divers…)</span>
-      <input type="text" id="p-groupe" list="liste-groupes" autocomplete="off" placeholder="Aucun">
-      <datalist id="liste-groupes"></datalist>
-    </div>
-    <!-- v1.8.0 : accès au carnet (mémoire de nos échanges) -->
-    <button type="button" class="lien-btn" id="p-memoire" hidden>📝 Mémoire de nos échanges</button>
-    <!-- v1.14.0 : suggestions par l'IA (section 12 du script) -->
-    <button type="button" class="lien-btn" id="p-ia" hidden>✨ Idées avec l'IA</button>
-    <div class="champ" id="p-histo-champ">
-      <span class="label">Ses idées et ses cadeaux</span>
-      <ul class="histo" id="p-histo"></ul>
-    </div>
-    <div class="actions">
-      <button type="button" class="btn rouge" id="p-suppr">Supprimer</button>
-      <button type="button" class="btn leger" id="p-fermer">Fermer</button>
-      <button type="submit" class="btn plein">Enregistrer</button>
-    </div>
-  </form>
+    <details class="pp-reglages" id="p-reglages">
+      <summary>Modifier la personne (prénom, groupe, listes)</summary>
+      <form id="form-personne" method="dialog">
+        <div class="champ">
+          <span class="label">Prénom</span>
+          <input type="text" id="p-nom" required autocomplete="off">
+        </div>
+        <div class="champ">
+          <span class="label">Groupe (Famille, Parents, Filleuls, Divers…)</span>
+          <input type="text" id="p-groupe" list="liste-groupes" autocomplete="off" placeholder="Aucun">
+          <datalist id="liste-groupes"></datalist>
+        </div>
+        <div class="champ">
+          <span class="label">Dans mes listes</span>
+          <div class="choix" id="p-archive"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn rouge" id="p-suppr">Supprimer</button>
+          <button type="submit" class="btn plein">Enregistrer</button>
+        </div>
+      </form>
+    </details>
+    <!-- Ses idées et ses cadeaux, en cartes (remplies par dessinerIdeesPersonne) -->
+    <div id="p-histo-champ"><div id="p-histo"></div></div>
+  </div>
 </dialog>
 
 <!-- v1.8.0 — Carnet d'une personne : la mémoire de nos échanges (Markdown).
@@ -947,7 +989,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.14.1";
+const VERSION = "1.15.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1253,6 +1295,14 @@ function quiDe(g) {
    l'écouteur de clics de la page (il n'a pas de data-action). */
 const PICTO_FLECHE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
 const PICTO_LOUPE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`;
+/* v1.15.0 — Les deux ronds de recherche d'une idée : « G » = Google, « a » = Amazon.
+   Les adresses sont fabriquées à l'affichage à partir de l'intitulé ; rien n'est
+   enregistré. (De simples lettres : pas les logos des marques.) */
+function rechercheHTML(texte) {
+  const q = encodeURIComponent(texte);
+  return `<a class="voir site" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener" title="Chercher sur Google" aria-label="Chercher sur Google">G</a>` +
+         `<a class="voir site" href="https://www.amazon.fr/s?k=${q}" target="_blank" rel="noopener" title="Chercher sur Amazon" aria-label="Chercher sur Amazon">a</a>`;
+}
 function lienHTML(texte, lien) {
   const exact = /^https?:\/\//.test(lien || "");
   const adresse = exact ? lien : "https://www.google.com/search?q=" + encodeURIComponent(texte);
@@ -1276,7 +1326,7 @@ function carteHTML(i, bouton, avecQui) {
       <div class="nom">${html(i.texte)}</div>
       <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
       ${i.note ? `<div class="note">${html(i.note)}</div>` : ""}
-    </button>${droite}
+    </button>${rechercheHTML(i.texte)}${droite}
   </div>`;
 }
 
@@ -1582,7 +1632,9 @@ $("btn-replier").onclick = () => {
 /* ---------- 6. ACTIONS ---------- */
 
 // Un seul écouteur pour tout le contenu (délégation : les cartes sont redessinées souvent)
-$("contenu").addEventListener("click", ev => {
+/* v1.15.0 : la même fonction sert pour la page principale (#contenu) ET pour la
+   page d'une personne (#p-histo) — voir les deux addEventListener plus bas. */
+function clicListe(ev) {
   const b = ev.target.closest("[data-action]");
   if (!b) return;
   const carte = b.closest(".carte"), id = carte && carte.dataset.id;
@@ -1647,7 +1699,8 @@ $("contenu").addEventListener("click", ev => {
     });
     if (entre) afficherToast(`« ${avant.texte} » : à acheter pour Noël ${annee}`, () => modifier(e => { e.idees[id] = avant; }));
   }
-});
+}
+$("contenu").addEventListener("click", clicListe);
 
 document.querySelector(".segments").addEventListener("click", ev => {
   const b = ev.target.closest("button");
@@ -1711,7 +1764,7 @@ $("vite").addEventListener("submit", ev => {
    d'où un seul écouteur sur tout le contenu (délégation). Après l'ajout, le
    curseur reste dans la ligne vide de la même personne (voir le début et la
    fin de afficher()) : on peut enchaîner les idées. */
-$("contenu").addEventListener("submit", ev => {
+function ajoutListe(ev) {
   const f = ev.target.closest("form.ajout");
   if (!f) return;
   ev.preventDefault();
@@ -1723,7 +1776,8 @@ $("contenu").addEventListener("submit", ev => {
   // On vide la ligne AVANT d'ajouter : afficher() la retrouvera vide, curseur dedans
   f.querySelector("input").value = "";
   noterIdee(texte[0].toUpperCase() + texte.slice(1), qui, lien);
-});
+}
+$("contenu").addEventListener("submit", ajoutListe);
 
 /* ---------- 7. LA FICHE D'UNE IDÉE ---------- */
 
@@ -1893,38 +1947,40 @@ $("fab").onclick = () => {
 
 /* ---------- 8. LA FICHE D'UNE PERSONNE ---------- */
 let archivee = false;
-/* v1.13.0 — Dans la fiche d'une personne : TOUTES ses idées avec leur statut.
-   - « En cours » : la boîte à idées, les autres occasions et ce qui est prévu
-     pour le Noël en cours ou à venir ;
+/* v1.15.0 — La page d'une personne : TOUTES ses idées, en cartes comme sur la
+   page principale (toucher = ouvrir l'idée, bouton de droite = statut suivant).
+   - « En cours » : sa boîte à idées, les autres occasions et ce qui est prévu
+     pour le Noël en cours ou à venir, avec la ligne « Nouvelle idée… » ;
    - puis l'historique, année par année (la plus récente d'abord), y compris
-     ce qui n'a finalement pas été acheté.
-   Toucher une ligne ouvre la fiche de l'idée par-dessus. */
+     ce qui n'a finalement pas été acheté. Ici RIEN n'est masqué. */
 function dessinerIdeesPersonne() {
   const id = personneOuverte;
   if (!id || !etat.personnes[id]) return;
+  const nom = etat.personnes[id].nom;
   const siennes = Object.entries(etat.idees).map(([k, i]) => ({ id: k, ...i })).filter(i => i.qui === id);
   const anneeEnCours = noelCourant();
   const passe = i => !!i.annee && i.annee < anneeEnCours;          // un Noël déjà passé
-  const ligne = i => {
-    const st = STATUT[i.statut] || STATUT.idee;
-    const plus = horsNoel(i) ? ` <span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}</span>`
-               : i.archive ? ` <span class="tag">archivée</span>` : "";
-    return `<li class="ligne ${i.statut === "abandonne" ? "rayee" : ""}" data-id="${html(i.id)}" style="--c:${st.c}">
-      <span class="st">${st.nom}</span><span class="tx">${html(i.texte)}${plus}</span></li>`;
-  };
   const parStatut = (a, b) => RANG_STATUT[b.statut] - RANG_STATUT[a.statut] || a.texte.localeCompare(b.texte, "fr");
   const enCours = siennes.filter(i => !passe(i)).sort(parStatut);
-  let h = `<li class="bloc">En cours · ${enCours.length}</li>` + (enCours.map(ligne).join("") || `<li><b>—</b><span>Aucune idée pour l'instant.</span></li>`);
+  // data-annee : le bouton de statut sait dans quel Noël ranger une idée qui passe « À acheter »
+  let h = `<div class="pp-bloc">En cours <small>${pluriel(enCours.length, "idée")}</small></div>
+    <div class="liste" data-annee="${anneeEnCours}">${enCours.map(i => carteHTML(i, "etat")).join("")}
+      <form class="ajout" data-p="${html(id)}">
+        <input type="text" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle idée pour ${html(nom)}" placeholder="Nouvelle idée pour ${html(nom)}…">
+        <button type="submit" aria-label="Ajouter">+</button>
+      </form></div>`;
   const annees = [...new Set(siennes.filter(passe).map(i => i.annee))].sort((a, b) => b - a);
-  for (const a of annees)
-    h += `<li class="bloc">${a}</li>` + siennes.filter(i => passe(i) && i.annee === a).sort(parStatut).map(ligne).join("");
+  for (const a of annees) {
+    const lot = siennes.filter(i => passe(i) && i.annee === a).sort(parStatut);
+    const offerts = lot.filter(estFait).length;
+    h += `<div class="pp-bloc">${a} <small>${offerts} offert${offerts > 1 ? "s" : ""}</small></div>
+      <div class="liste" data-annee="${a}">${lot.map(i => carteHTML(i, "etat")).join("")}</div>`;
+  }
   $("p-histo").innerHTML = h;
 }
-// Une ligne touchée = la fiche de l'idée s'ouvre par-dessus celle de la personne
-$("p-histo").addEventListener("click", ev => {
-  const li = ev.target.closest("li.ligne");
-  if (li && etat.idees[li.dataset.id]) ouvrirFiche(li.dataset.id);
-});
+// Mêmes gestes que sur la page principale (ouvrir une idée, changer son statut, ajouter)
+$("p-histo").addEventListener("click", clicListe);
+$("p-histo").addEventListener("submit", ajoutListe);
 
 function ouvrirPersonne(id) {
   personneOuverte = id || null;
@@ -1944,8 +2000,9 @@ function ouvrirPersonne(id) {
   // On ne peut supprimer que quelqu'un qui n'a aucune ligne (sinon : « plus dans mes listes »)
   $("p-suppr").hidden = !p || siennes.length > 0;
   // Le carnet n'existe que pour une personne déjà enregistrée
-  $("p-memoire").hidden = !p;
-  $("p-ia").hidden = !p;
+  $("p-actions").hidden = !p;
+  $("p-reglages").open = !p;            // nouvelle personne : on arrive directement sur le formulaire
+  $("p-memoire").textContent = p && (p.memoire || "").trim() ? "📝 Mémoire" : "📝 Mémoire (vide)";
   ouvrirDialogue($("personne"));
   if (!p) setTimeout(() => $("p-nom").focus(), 50);
 }
@@ -2309,7 +2366,7 @@ function iaDessiner() {
       <div class="corps"><div class="nom">${html(x.titre)}</div>
         ${x.detail ? `<div class="note">${html(x.detail)}</div>` : ""}
         ${x.prix ? `<div class="prix">${html(x.prix)}</div>` : ""}</div>
-      <button class="retenir" data-n="${n}" style="--c:var(--violet)" ${notee ? "disabled" : ""}>${notee ? "Notée ✓" : "＋ Noter"}</button>
+      ${rechercheHTML(x.titre)}<button class="retenir" data-n="${n}" style="--c:var(--violet)" ${notee ? "disabled" : ""}>${notee ? "Notée ✓" : "＋ Noter"}</button>
     </div>`;
   }).join("");
 }
