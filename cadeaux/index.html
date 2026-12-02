@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.14.0
+  Version 1.14.1
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -136,6 +136,13 @@
               dizaine de suggestions à noter d'un appui. La CLÉ API est saisie
               une fois et gardée SUR L'APPAREIL (jamais dans ce dépôt public ni
               dans le Google Sheet).
+   • v1.14.1 : CORRECTION — le navigateur (Chrome) prenait la page pour un
+              formulaire de connexion à cause des champs « mot de passe » (clé
+              de synchro, clé API) et recopiait tout seul l'adresse du script
+              Google dans la case de RECHERCHE : la liste paraissait vide
+              (« Rien trouvé »). Les clés sont maintenant des champs texte
+              masqués par CSS (classe « secret »), que le gestionnaire de mots
+              de passe ignore, et la recherche refuse une adresse de script.
 -->
 <html lang="fr">
 <head>
@@ -655,6 +662,11 @@
     #ia-liste .carte .note { -webkit-line-clamp: 6; }      /* dans cette fenêtre on lit tout le détail */
     body.compact #ia-liste .carte .note { display: -webkit-box; }
 
+    /* v1.14.1 — Champ « secret » : un champ TEXTE dont les caractères sont remplacés
+       par des points à l'affichage. Ce n'est pas un type="password" : le navigateur
+       ne propose donc ni d'enregistrer ni de pré-remplir un « identifiant » ailleurs. */
+    input.secret { -webkit-text-security: disc; }
+
     /* Message « Annuler » en bas */
     #toast {
       position: fixed; left: 50%; transform: translateX(-50%);
@@ -839,7 +851,7 @@
         sur cet appareil : elle n'est envoyée qu'à l'API d'Anthropic, jamais ailleurs.</p>
       <div class="champ">
         <span class="label">Clé API Claude</span>
-        <input type="password" id="ia-cle" autocomplete="off" placeholder="sk-ant-…">
+        <input type="text" class="secret" id="ia-cle" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…">
       </div>
       <div class="champ">
         <span class="label">Modèle</span>
@@ -895,7 +907,7 @@
     </div>
     <div class="champ">
       <span class="label">Clé</span>
-      <input type="password" id="s-cle" autocomplete="off">
+      <input type="text" class="secret" id="s-cle" autocomplete="off" autocapitalize="off" spellcheck="false">
     </div>
     <div class="actions">
       <button type="button" class="btn leger" id="s-fermer">Fermer</button>
@@ -935,7 +947,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.14.0";
+const VERSION = "1.14.1";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1658,7 +1670,12 @@ $("annee").addEventListener("click", ev => {
   anneeNoel += Number(b.dataset.pas); filtre = "";
   afficher();
 });
-$("recherche").addEventListener("input", ev => { recherche = ev.target.value; afficher(); });
+$("recherche").addEventListener("input", ev => {
+  // v1.14.1 : si le navigateur glisse ici l'adresse du script (pré-remplissage
+  // intempestif), on l'efface au lieu de lancer une recherche qui ne trouve rien.
+  if (/^https?:\/\/script\.google\.com\//.test(ev.target.value.trim())) ev.target.value = "";
+  recherche = ev.target.value; afficher();
+});
 
 // Saisie rapide : pendant qu'on tape, on dit pour qui l'idée sera rangée
 $("vite-texte").addEventListener("input", ev => {
