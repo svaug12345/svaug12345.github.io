@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.19.0
+  Version 1.19.1
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -170,6 +170,11 @@
      de la personne. Le bouton « ⚑ Attention (n) » ne montre que ces personnes.
      Les ronds « G » et « a » (Google, Amazon) quittent les cartes des listes :
      ils restent dans la fiche d'une idée et sur les idées de l'IA.
+   • v1.19.1 : correction du TRI dans l'onglet Noël. Une idée (ou une inspiration)
+     déjà rattachée au Noël affiché restait dans la liste du haut, au-dessus des
+     idées de la boîte : on voyait Idée, Inspiration, puis de nouveau Idée.
+     Toutes les idées et inspirations vont maintenant dans la même liste
+     « réserve », triée d'un seul tenant.
 -->
 <html lang="fr">
 <head>
@@ -1040,7 +1045,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.19.0";
+const VERSION = "1.19.1";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1445,8 +1450,13 @@ function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
   // v1.17.0 : ordre Reçu, Acheté, À acheter, Idée, Inspiration, Pas acheté —
   // les « pas achetés » de l'occasion descendent donc sous les idées en réserve.
   // (Année passée, « modifiable » faux : pas de réserve affichée, tout reste dans la 1re liste.)
-  const retenus = modifiable ? lignesOcc.filter(i => i.statut !== "abandonne") : lignesOcc;
-  const boite = toutes.filter(i => i.qui === p.id && dansBoite(i)).sort(parCertitude)
+  // v1.19.1 : la liste du haut ne garde que le « décidé » (À acheter, Acheté, Reçu).
+  // Une idée ou une inspiration déjà rattachée à ce Noël rejoint celles de la boîte
+  // dans la réserve : UNE seule liste triée, sinon on voyait Idée, Inspiration, Idée…
+  const enReserve = i => modifiable && (enBoite(i.statut) || i.statut === "abandonne");
+  const retenus = lignesOcc.filter(i => !enReserve(i));
+  const boite = toutes.filter(i => i.qui === p.id && dansBoite(i))
+    .concat(lignesOcc.filter(i => modifiable && enBoite(i.statut))).sort(parCertitude)
     .concat(modifiable ? lignesOcc.filter(i => i.statut === "abandonne") : []);
   const fait = retenus.filter(estFait).length;
   const compte = retenus.length ? `${fait}/${retenus.filter(i => i.statut !== "abandonne").length}` : "";
