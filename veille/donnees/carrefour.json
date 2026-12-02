@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-01T07:47+00:00",
+ "maj": "2026-12-02T07:03+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,153 @@
   }
  ],
  "articles": [
+  {
+   "id": "96ea5de2f5e7",
+   "titre": "Toc Toc, y’a quelqu’un chez Intersport à Marmande ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/01/toc-toc-ya-quelquun-chez-intersport-a-marmande/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-01T18:58+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "Toc Toc, y’a quelqu’un chez Intersport à Marmande ? Parce que j’ai une question sur vos prix promo (qui n’ont pas vraiment l’air d’en être)… Ici >>",
+   "enrichi": "2026-12-02",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/OD-TOCTOCINTERSPORT.jpg"
+  },
+  {
+   "id": "a8a1bfba573c",
+   "titre": "Fêtes de fin d’année : les Français achètent moins d’alcool, mais dépensent plus que leurs voisins européens",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/fetes-de-fin-dannee-les-francais-achetent-moins-dalcool-mais-depensent-plus-que-leurs-voisins-europeens.SG5HH54KHZCB7GWHGRYOBLXO3I.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T18:06+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "fbdd5bcf0801",
+   "titre": "Du drive à l’IA : vers des courses toujours plus personnalisées [Tribune]",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/tribune-d-experts/du-drive-a-lia-vers-des-courses-toujours-plus-personnalisees-tribune.TOLCVM35WVAC3GSZB2ZTKAHW3E.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T17:53+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "baaa81d8b295",
+   "titre": "Carrefour lance Gus & Mia, sa nouvelle enseigne de restauration, à Toulouse : dates, adresses et concept, ce que l’on sait du projet",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour-lance-gus-mia-sa-nouvelle-enseigne-de-restauration-a-toulouse-dates-adresses-et-concept-ce-que-lon-sait-du-projet.QE4D7ZXRMNBBFLY63RZDB3DARI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T16:58+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "b6e7927c51d8",
+   "titre": "Négociations commerciales : les industriels laitiers réclament une meilleure reconnaissance de leurs coûts",
+   "lien": "https://www.lsa-conso.fr/legislation/negociations-commerciales/negociations-commerciales-les-industriels-laitiers-reclament-une-meilleure-reconnaissance-de-leurs-couts.H6OV42IHXZCYRLTGVY7W2WYPII.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T16:29+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "b8f065f728c3",
+   "titre": "Alexandre Bompard, PDG de Carrefour, avance dans l’IA avec Walmart comme inspiration",
+   "lien": "https://www.larevuedudigital.com/alexandre-bompard-pdg-de-carrefour-avance-dans-lia-avec-walmart-comme-inspiration/",
+   "source": "autres",
+   "media": "La Revue du Digital",
+   "site": "larevuedudigital.com",
+   "date": "2026-12-01T15:47+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "La rédaction vous propose par secteur d'activité : Luxe Les recettes de LVMH pour déployer l’IA en préserv… Le futur du groupe de luxe Kering passe par la tec… Luxe : Kering s’appuiera sur l’analyse de Bain et … Banque La banque en ligne Revolut obtient sa licence banc… Crédit Agricole prêt à redévelopper ses […]",
+   "enrichi": "2026-12-02",
+   "image": "https://www.larevuedudigital.com/wp-content/uploads/2026/12/Alexandre-Bompard-20-BF2-.jpg"
+  },
+  {
+   "id": "cf45470b7cf6",
+   "titre": "Boissons fonctionnelles : les marques Buddy et Perfect Ted feront leur entrée chez Carrefour dès 2027",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-fonctionnelles-les-marques-buddy-et-perfect-ted-feront-leur-entree-chez-carrefour-des-2027.PXVH27ZZHZB4LMTOUXXIQEEXGE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T15:38+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "1edf583c6696",
+   "titre": "Eaux minérales : les ambitions du groupe Elior avec la marque provençale 808",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/eaux-minerales-les-ambitions-du-groupe-elior-avec-la-marque-provencale-808-qui-signe-le-retour-des-eaux-en-bouteille-chez-biocoop.ATJQ647ZXNADVOU3MA55PLLVSY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T14:23+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "c0d6f210fa3d",
+   "titre": "Les huîtres de La Cancalaise se gratinent pour les fêtes",
+   "lien": "https://www.lineaires.com/les-produits/les-huitres-de-la-cancalaise-se-gratinent-pour-les-fetes",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-01T11:11+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "Marque du groupe Mytilimer, La Cancalaise revêt ses habits de fête. Dès aujourd'hui, en magasin, elle propose des huîtres gratinées crème & vin.",
+   "enrichi": "2026-12-02",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/f58b0de6-aa2a-48f1-8f2f-afb3462a2a3a.jpg.webp?itok=0ocF3t_y"
+  },
+  {
+   "id": "5a6e6a736416",
+   "titre": "Grande distribution : Intermarché est en passe de racheter Chronodrive, en quoi sont-ils complémentaires ? [Analyse et chiffres]",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/auchan/chronodrive/grande-distribution-intermarche-vient-de-racheter-chronodrive-en-quoi-sont-ils-complementaires-analyse-et-chiffres.S4SAV2NDBZCI7NOGBXENTV6O4U.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T10:32+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "66e6e75848d8",
+   "titre": "Centre commercial : Westfield Rosny 2 change de direction et muscle son offre commerciale",
+   "lien": "https://www.lsa-conso.fr/immobilier-commercial/centre-commercial-westfield-rosny-2-change-de-direction-et-muscle-son-offre-commerciale.DAONNTREANECBK4MBYKCQHXVWE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T09:26+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
+  {
+   "id": "6f86fea0e669",
+   "titre": "Mode : joli coup pour Besson, qui devient partenaire officiel de Miss France",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/mode-sport/mode-joli-coup-pour-besson-qui-devient-partenaire-officiel-de-miss-france.PJHQ3N3QKBFUXBKTYKBS35QBWY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-01T09:24+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "",
+   "enrichi": "2026-12-02"
+  },
   {
    "id": "fcbe0e2a797e",
    "titre": "Négociations commerciales : le monde agricole met la pression sur les distributeurs",
@@ -147,6 +294,19 @@
    "resume": "Les ouvertures dominicales continuent de gagner du terrain en Belgique. Après avoir mené une phase de test concluante, la chaîne de magasins de repas préparés Bon’Ap ouvrira 64 de ses 65 établissements en Flandre chaque dimanche à partir du 6 décembre.",
    "enrichi": "2026-11-30",
    "image": "https://spgeng.rosselcdn.net/sites/default/files/dpistyles_v2/FirstImageUrl/2026/11/30/node_1233731/58003212/public/2026/11/30/116861607.png?itok=pEaC7SBx1796053902"
+  },
+  {
+   "id": "b30a66208583",
+   "titre": "26 Recruteurs",
+   "lien": "https://emploi.lsa-conso.fr/organisations",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "emploi.lsa-conso.fr",
+   "date": "2026-11-30T15:48+00:00",
+   "vu_le": "2026-12-02T07:03+00:00",
+   "resume": "26 Recruteurs - Tous les recruteurs | LSA Emploi",
+   "enrichi": "2026-12-02",
+   "image": "https://emploi.lsa-conso.fr/static/lsaconso/og-image.jpg"
   },
   {
    "id": "41b0d8b20d5a",
@@ -5761,18 +5921,6 @@
    "resume": "La grande distribution entre dans une nouvelle phase. Entre ralentissement de la croissance, consolidation accélérée et modèles sous tension, les dynamiques divergent fortement. Certains acteurs tirent parti du marché, quand d’autres cherchent encore leur équilibre. Qui sont les gagnants et les perdants de l’année ?",
    "enrichi": "2026-11-25",
    "image": "https://static.inwink.com/a37e7b3a-3c11-444e-8684-39edf2ad3de3/836fa240-11a3-447f-9fc8-309f035b3e3a"
-  },
-  {
-   "id": "f58b60389534",
-   "titre": "Téléphonie mobile : Carrefour remet ça à partir de lundi",
-   "lien": "https://www.olivierdauvers.fr/2026/10/03/telephonie-mobile-carrefour-remet-ca-a-partir-de-lundi/",
-   "source": "dauvers",
-   "date": "2026-10-03T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Il n’y a encore rien d’officiel, mais c’est bien un secret de polichinelle 😉 Lundi, Carrefour reviendra sur le marché de la téléphonie mobile, 14 ans après l’avoir quitté. L’enseigne s’appuiera sur le réseau d’Orange et – sans surprise – attaquera le marché par le prix. C’est l’argument n°1 à faire valoir face à la …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/Carrefour-Mobile.png"
   }
  ]
 }
