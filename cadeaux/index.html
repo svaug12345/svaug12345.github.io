@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.19.1
+  Version 1.20.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -175,6 +175,12 @@
      idées de la boîte : on voyait Idée, Inspiration, puis de nouveau Idée.
      Toutes les idées et inspirations vont maintenant dans la même liste
      « réserve », triée d'un seul tenant.
+   • v1.20.0 : COCHE « OK » sur une personne, dans le même style que le drapeau
+     Attention : petit ✓ à côté du prénom (gris = éteint, vert = « c'est bon pour
+     elle »), aussi dans la page de la personne. Le bouton « Masquer les OK (n) »
+     au-dessus des listes cache ces personnes (choix gardé sur l'appareil).
+     La coche vaut pour le Noël en cours : elle retient l'année, et s'éteint donc
+     toute seule l'année suivante.
 -->
 <html lang="fr">
 <head>
@@ -433,10 +439,18 @@
     .fanion { border: 0; background: none; padding: 2px 6px; font-size: 1rem; line-height: 1; color: var(--muted); opacity: .35; }
     .fanion.actif { color: var(--attention); opacity: 1; }
     .groupe.attention { border-color: var(--attention); box-shadow: inset 4px 0 0 var(--attention); }
+    /* v1.20.0 — La coche « OK » : même petit bouton que le drapeau, mais vert (la
+       couleur du statut « Acheté »). Le panneau d'une personne OK s'estompe un peu :
+       on voit d'un coup d'œil qu'il n'y a plus à s'en occuper. */
+    :root { --ok: var(--s-achete); }
+    .fanion.ok.actif { color: var(--ok); }
+    .groupe.fait { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); opacity: .72; }
+    .gens button.fait { border-color: var(--ok); }
+    .coche-ok { color: var(--ok); font-weight: 800; }
+    #p-ok.actif { border-color: var(--ok); color: var(--ok); }
     body.selection .fanion { display: none; }      /* pendant une sélection, on ne touche qu'aux idées */
     .gens button.attention { border-color: var(--attention); }
     #p-attention.actif { border-color: var(--attention); color: var(--attention); }
-    .pp-actions #p-attention { grid-column: 1 / -1; }
     #btn-choisir { margin-left: auto; }      /* « Sélectionner » et « Tout réduire » restent à droite */
     /* Les deux ronds de recherche de la fiche (Google, Amazon) */
     .ligne-lien a.rond { width: 44px; padding: 0; border-radius: 50%; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
@@ -627,8 +641,7 @@
       dialog#personne { max-width: min(1040px, 94vw); }
       #p-histo .liste { grid-template-columns: 1fr 1fr; }       /* cartes sur 2 colonnes */
       #p-histo .liste form.ajout { grid-column: 1 / -1; }
-      .pp-actions { grid-template-columns: 220px 220px 220px; }
-      .pp-actions #p-attention { grid-column: auto; }
+      .pp-actions { grid-template-columns: repeat(4, 200px); }
     }
     .histo { margin: 0 0 6px; padding: 0; list-style: none; font-size: .88rem; }
     /* v1.13.0 — Fiche personne : toutes ses idées, une ligne chacune (pastille de
@@ -826,7 +839,7 @@
   <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
   <!-- v1.16.0 : la légende des pictogrammes de statut (remplie par le script) -->
   <div class="legende" id="legende" hidden></div>
-  <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
+  <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
 
   <main id="contenu"></main>
 
@@ -908,6 +921,8 @@
       <button type="button" id="p-memoire">📝 Mémoire</button>
       <!-- v1.19.0 : drapeau « Attention » de la personne (texte posé par majAttentionPersonne()) -->
       <button type="button" id="p-attention"></button>
+      <!-- v1.20.0 : coche « OK » de la personne (texte posé par majAttentionPersonne()) -->
+      <button type="button" id="p-ok"></button>
     </div>
     <details class="pp-reglages" id="p-reglages">
       <summary>Modifier la personne (prénom, groupe, listes)</summary>
@@ -1045,7 +1060,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.19.1";
+const VERSION = "1.20.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1095,6 +1110,13 @@ let visibles = new Set();                // lu au démarrage, plus bas
 // v1.19.0 — « Attention » : vrai = on ne montre que les PERSONNES marquées d'un drapeau.
 // Pas gardé d'une ouverture à l'autre : on retrouve toujours la liste complète en arrivant.
 let seulAttention = false;
+/* v1.20.0 — Coche « OK » d'une personne.
+   On range dans la personne l'ANNÉE du Noël pour lequel on est OK (ok: 2026) et
+   pas un simple « oui » : l'an prochain, noelCourant() donnera 2027, estOk()
+   répondra non, et la coche sera éteinte sans qu'on ait rien à remettre à zéro. */
+const estOk = q => !!q && Number(q.ok) === noelCourant();   // Number() : tolère « 2026 » revenu en texte du Sheet
+const OK_LOCAL = "cadeaux.masquerOk";
+let masquerOk = false;                    // vrai = les personnes OK sont cachées (lu au démarrage, plus bas)
 const estMasquee = i => MASQUES.has(i.statut) && !visibles.has(i.statut);
 /* v1.16.0 — Un PICTOGRAMME par statut (petits dessins au trait, faits maison).
    Chaque entrée est le contenu d'un <svg> de 24 × 24. */
@@ -1427,8 +1449,26 @@ function fleche(cle) {
 function fanionHTML(p) {
   if (!p) return "";
   return `<button class="fanion ${p.attention ? "actif" : ""}" data-action="attention" data-p="${html(p.id)}" aria-pressed="${p.attention ? "true" : "false"}"
-    title="${p.attention ? "Attention : toucher pour retirer le drapeau" : "Marquer « Attention »"}" aria-label="Attention : ${html(p.nom)}">⚑</button>`;
+    title="${p.attention ? "Attention : toucher pour retirer le drapeau" : "Marquer « Attention »"}" aria-label="Attention : ${html(p.nom)}">⚑</button>`
+    // v1.20.0 : la coche « OK », juste après le drapeau
+    + `<button class="fanion ok ${estOk(p) ? "actif" : ""}" data-action="ok" data-p="${html(p.id)}" aria-pressed="${estOk(p) ? "true" : "false"}"
+    title="${estOk(p) ? "OK : toucher pour retirer la coche" : "Marquer « OK » : c'est bon pour cette personne"}" aria-label="OK : ${html(p.nom)}">✓</button>`;
 }
+// v1.20.0 — Coche / décoche « OK ». Comme pour le drapeau, on décide avant ce qu'on veut.
+// Si les OK sont masqués, la personne disparaît aussitôt : on le dit, avec « Annuler ».
+function basculerOk(pid) {
+  if (!etat.personnes[pid]) return;
+  const oui = !estOk(etat.personnes[pid]), annee = noelCourant(), nom = etat.personnes[pid].nom;
+  const poser = v => modifier(e => {
+    const q = e.personnes[pid];
+    if (!q) return;
+    if (v) q.ok = annee; else delete q.ok;
+  });
+  poser(oui);
+  if (oui && masquerOk) afficherToast(nom + " : OK, masqué(e)", () => poser(false));
+}
+// Les classes du panneau d'une personne : bord orange (Attention), bord vert estompé (OK)
+const classesPersonne = q => "groupe" + (q && q.attention ? " attention" : "") + (estOk(q) ? " fait" : "");
 // Allume / éteint le drapeau d'une personne (champ absent = pas de drapeau)
 function basculerAttention(pid) {
   if (!etat.personnes[pid]) return;
@@ -1462,10 +1502,10 @@ function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
   const compte = retenus.length ? `${fait}/${retenus.filter(i => i.statut !== "abandonne").length}` : "";
   const cle = "noel:" + p.id;
   // Groupe replié : seulement la ligne du prénom, avec ses compteurs
-  if (replies.has(cle)) return `<section class="groupe ${p.attention ? "attention" : ""}"><h2>${fleche(cle)}
+  if (replies.has(cle)) return `<section class="${classesPersonne(p)}"><h2>${fleche(cle)}
       <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${fanionHTML(p)}
       <span class="pousse"></span><small>${compte || (boite.length ? pluriel(boite.length, "idée") : "")}</small></h2></section>`;
-  let h = `<section class="groupe ${p.attention ? "attention" : ""}"><h2>${fleche(cle)}
+  let h = `<section class="${classesPersonne(p)}"><h2>${fleche(cle)}
       <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${fanionHTML(p)}${boutonTout()}
       <small>${html(sousTitre || "")}</small><span class="pousse"></span><small>${compte}</small></h2>
     <div class="liste">${retenus.map(i => carteHTML(i, "etat")).join("")}</div>`;
@@ -1520,9 +1560,10 @@ function afficher() {
       // v1.19.0 : la personne de ce groupe (rien pour « Sans destinataire »), avec son id pour le drapeau
       const pers = pid && etat.personnes[pid] ? { id: pid, ...etat.personnes[pid] } : null;
       if (seulAttention && !(pers && pers.attention)) return "";     // filtre « Attention » : seulement les personnes marquées
+      if (masquerOk && estOk(pers)) return "";                       // v1.20.0 : personnes OK masquées
       if (!liste.length && !(toujours && !recherche)) return "";
       const cle = "idees:" + (pid || "_sans");
-      const classe = "groupe" + (pers && pers.attention ? " attention" : "");
+      const classe = classesPersonne(pers);
       const tete = `<h2>${fleche(cle)}
         <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${fanionHTML(pers)}${boutonTout()}
         <span class="pousse"></span><small>${liste.length || ""}</small></h2>`;
@@ -1607,11 +1648,13 @@ function afficher() {
         if (recherche && !siens.length && !simple(p.nom).includes(simple(recherche))) continue;
         // v1.19.0 : filtre « Attention » → seulement les personnes marquées d'un drapeau
         if (seulAttention && !p.attention) continue;
+        if (masquerOk && courant && estOk(p)) continue;      // v1.20.0 : personnes OK masquées (pas dans les Noëls passés)
         blocs.push(blocPersonne(p, "noel", anneeNoel, "", toutes, courant));
       }
       if (blocs.length) h += titreGroupe(nomG, blocs.length) + blocs.join("");
     }
     // v1.18.0 : avec le filtre « Attention », on dit pourquoi la page est vide
+    if (!h && masquerOk && !seulAttention && courant) h = `<div class="vide"><b>Tout le monde est OK 🎉</b>« Afficher les OK » pour revoir les listes.</div>`;
     if (!h && seulAttention) h = `<div class="vide"><b>Personne n'a de drapeau ici</b>Touche « ✓ ⚑ Attention » pour revoir tout le monde.</div>`;
     if (!h) h = `<div class="vide"><b>Rien ici</b>${courant ? "Ajoute d'abord des personnes dans l'onglet Personnes." : "Aucun cadeau noté pour ce Noël."}</div>`;
 
@@ -1678,7 +1721,7 @@ function afficher() {
     const carte = p => {
       const siennes = tout.filter(i => i.qui === p.id);
       const nbIdees = siennes.filter(dansBoite).length, nbFaits = siennes.filter(estFait).length;
-      return `<button data-action="personne" data-p="${html(p.id)}" class="${p.attention ? "attention" : ""}"><b>${p.attention ? `<span class="drapeau">⚑</span> ` : ""}${html(p.nom)}</b>
+      return `<button data-action="personne" data-p="${html(p.id)}" class="${p.attention ? "attention" : ""} ${estOk(p) ? "fait" : ""}"><b>${p.attention ? `<span class="drapeau">⚑</span> ` : ""}${estOk(p) ? `<span class="coche-ok">✓</span> ` : ""}${html(p.nom)}</b>
         <span>${pluriel(nbIdees, "idée")} · ${nbFaits} offert${nbFaits > 1 ? "s" : ""}</span></button>`;
     };
     const filtrees = personnes(true).filter(p => !recherche || simple(p.nom).includes(simple(recherche)));
@@ -1716,6 +1759,15 @@ function afficher() {
     b.setAttribute("aria-pressed", vu ? "true" : "false");
     if (!b.hidden) avecTout = true;
   }
+  // v1.20.0 : le bouton « Masquer les OK (n) » / « Afficher les OK (n) »
+  {
+    const n = Object.values(etat.personnes).filter(estOk).length;
+    const b = $("btn-ok");
+    b.hidden = !avecChoix || (!n && !masquerOk);
+    b.textContent = (masquerOk ? "Afficher" : "Masquer") + " les OK (" + n + ")";
+    b.setAttribute("aria-pressed", masquerOk ? "true" : "false");
+    if (!b.hidden) avecTout = true;
+  }
   // v1.19.0 : le bouton « ⚑ Attention (n) » — n = personnes marquées d'un drapeau
   {
     const n = Object.values(etat.personnes).filter(q => q.attention).length;
@@ -1751,6 +1803,9 @@ function reglerCompact(oui) {
    (Défini AVANT la boucle ci-dessous, qui ne doit pas le prendre : il a la classe
    « voir-statut » pour le style, mais pas de data-statut.) */
 $("btn-attention").onclick = () => { seulAttention = !seulAttention; afficher(); };
+// v1.20.0 — Masquer / afficher les personnes OK ; le choix est gardé sur l'appareil
+masquerOk = lire(OK_LOCAL) === "1";
+$("btn-ok").onclick = () => { masquerOk = !masquerOk; garder(OK_LOCAL, masquerOk ? "1" : ""); afficher(); };
 /* v1.13.0 — Afficher / masquer « Inspiration » et « Pas acheté », chacun son bouton */
 document.querySelectorAll(".voir-statut[data-statut]").forEach(b => b.onclick = () => {
   const statut = b.dataset.statut;
@@ -1802,6 +1857,7 @@ function clicListe(ev) {
   if (action === "ouvrir") ouvrirFiche(id);
   else if (action === "personne") ouvrirPersonne(b.dataset.p);
   else if (action === "attention") basculerAttention(b.dataset.p);      // v1.19.0 : drapeau d'une personne
+  else if (action === "ok") basculerOk(b.dataset.p);                    // v1.20.0 : coche « OK » d'une personne
   else if (action === "memoire") ouvrirMemoire(b.dataset.p);
   else if (action === "ajouter") ouvrirFiche(null, { qui: b.dataset.p, occ: b.dataset.occ, annee: Number(b.dataset.annee), statut: "a-acheter" });
   else if (action === "remettre") {
@@ -2159,7 +2215,15 @@ function majAttentionPersonne() {
   const oui = !!(q && q.attention);
   $("p-attention").textContent = oui ? "⚑ Attention — retirer" : "⚑ Marquer Attention";
   $("p-attention").classList.toggle("actif", oui);
+  // v1.20.0 : la coche « OK », même principe
+  $("p-ok").textContent = estOk(q) ? "✓ OK — retirer" : "✓ Marquer OK";
+  $("p-ok").classList.toggle("actif", estOk(q));
 }
+$("p-ok").onclick = () => {
+  if (!personneOuverte) return;
+  basculerOk(personneOuverte);
+  majAttentionPersonne();
+};
 $("p-attention").onclick = () => {
   if (!personneOuverte) return;
   basculerAttention(personneOuverte);     // modifier() change l'état tout de suite…
