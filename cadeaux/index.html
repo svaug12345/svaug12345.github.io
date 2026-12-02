@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.7.0
+  Version 1.9.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -79,6 +79,11 @@
               dans le Google Sheet avec le reste (etat.personnes[id].memoire),
               donc Claude peut le relire et le compléter d'une discussion à
               l'autre. Carnet plein = icône en couleur.
+   • v1.9.0 : VUE COMPACTE (bouton « lignes » en haut) : on ne voit plus que le
+              TITRE de chaque cadeau, sur une ligne ; la description, les
+              étiquettes et le fil de l'analyse sont masqués. Les boutons
+              (statut, Noël ▸, lien) restent. Choix gardé sur l'appareil.
+              Convention : une idée = un titre COURT + le détail dans la note.
 -->
 <html lang="fr">
 <head>
@@ -526,6 +531,22 @@
     /* En mode Flash le message « Annuler » s'affiche EN HAUT, pour ne pas cacher les boutons */
     dialog#flash #toast { bottom: auto; top: calc(70px + env(safe-area-inset-top)); }
 
+    /* =========================================================
+       VUE COMPACTE — seulement le titre de chaque cadeau
+       La classe « compact » est posée sur <body> par le bouton du haut.
+       On ne touche pas au HTML des cartes : on masque juste en CSS.
+       (Le mode Flash n'est pas concerné : ses cartes s'appellent .fl-carte.)
+       ========================================================= */
+    #btn-compact[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+    body.compact .carte .note,
+    body.compact .carte .meta,
+    body.compact .fil { display: none !important; }
+    body.compact .carte .corps { padding-top: 8px; padding-bottom: 8px; }
+    /* Le titre tient sur UNE ligne ; s'il est trop long il finit par « … » */
+    body.compact .carte .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    body.compact .carte .corps { min-width: 0; }
+    body.compact .liste { gap: 6px; }
+
     /* Message « Annuler » en bas */
     #toast {
       position: fixed; left: 50%; transform: translateX(-50%);
@@ -564,6 +585,9 @@
 <div class="page">
   <header>
     <h1>Cadeaux</h1>
+    <button class="icone-btn" id="btn-compact" aria-pressed="false" aria-label="Vue compacte : seulement les titres" title="Vue compacte : seulement les titres">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <button class="icone-btn" id="btn-flash" aria-label="Mode Flash : une idée à la fois" title="Mode Flash : une personne, une idée à la fois">
       <svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
     </button>
@@ -769,7 +793,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.8.0";
+const VERSION = "1.9.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -780,6 +804,7 @@ const URL_LOCALE = "cadeaux.url";     // adresse du script, si elle n'est pas é
 const CLE_LOCALE = "cadeaux.cle";     // la clé, gardée dans l'appareil
 const CACHE_LOCAL = "cadeaux.etat";   // dernière copie des données (marche hors ligne)
 const VUE_LOCALE = "cadeaux.vue";     // dernière vue choisie
+const COMPACT_LOCAL = "cadeaux.compact"; // "1" = vue compacte (titres seuls)
 const REPLIS_LOCAL = "cadeaux.replis"; // groupes repliés (gardés d'une visite à l'autre)
 
 /* Les statuts d'une idée. « c » = couleur (variables CSS). */
@@ -1309,6 +1334,17 @@ function afficher() {
 }
 
 // Les groupes repliés sont gardés dans l'appareil (pas dans le Sheet : c'est de l'affichage)
+/* Vue compacte : on pose (ou on retire) la classe « compact » sur <body>, et le
+   CSS fait le reste. aria-pressed dit aux lecteurs d'écran — et à notre CSS —
+   que le bouton est enfoncé. Le choix est gardé sur l'appareil. */
+function reglerCompact(oui) {
+  document.body.classList.toggle("compact", oui);
+  $("btn-compact").setAttribute("aria-pressed", oui ? "true" : "false");
+  garder(COMPACT_LOCAL, oui ? "1" : "");
+}
+$("btn-compact").onclick = () => reglerCompact(!document.body.classList.contains("compact"));
+reglerCompact(lire(COMPACT_LOCAL) === "1");
+
 function garderReplis() { garder(REPLIS_LOCAL, JSON.stringify([...replies])); }
 $("btn-replier").onclick = () => {
   const toutReplie = affiches.every(c => replies.has(c));
