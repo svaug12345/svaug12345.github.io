@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.12.0
+  Version 1.13.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -108,6 +108,28 @@
               du bas change leur statut, leur destinataire, les archive ou
               les supprime d'un coup (avec « Annuler »).
               MODE FLASH RETIRÉ (pas utilisé).
+   • v1.13.0 : plus de loupe ni de lien sur les cartes des listes : les
+              recherches se font DANS la fiche d'une idée, avec deux ronds
+              « G » (Google) et « a » (Amazon) à côté de l'intitulé.
+              Statuts masqués : deux boutons séparés « Inspirations (n) » et
+              « Pas achetés (n) » au-dessus des listes (au lieu de « Tout
+              afficher »), et chaque carte montre son statut sur son bouton.
+              Plus de bulle « n idées » ni de bouton « Retenir ▸ » / « Noël ▸ » :
+              le bouton de statut fait tout (Inspiration → Idée → À acheter →
+              Acheté → Reçu) ; passer une idée « À acheter » la range dans le
+              Noël affiché. Fiche : date d'ajout (et de modification) sous le
+              titre. Occasion : « Anniv » et « Autre » en plus de « Noël »
+              (ces idées-là restent visibles dans l'onglet Idées).
+              GROUPES DE PERSONNES (Famille, Parents, Filleuls, Divers… au
+              choix) : champ « Groupe » dans la fiche d'une personne ; les
+              listes sont alors découpées par groupe, avec un titre, et une
+              pastille par groupe permet de n'afficher que celui-là.
+              Le bouton « carnet » (mémoire) n'est plus dans les listes : il
+              reste dans la fiche de la personne.
+              FICHE D'UNE PERSONNE : toutes ses idées avec leur statut (en
+              cours, puis l'historique année par année, y compris les
+              inspirations et les « pas achetés ») ; toucher une ligne ouvre
+              l'idée.
 -->
 <html lang="fr">
 <head>
@@ -302,6 +324,16 @@
       -webkit-box-decoration-break: clone; box-decoration-break: clone;   /* coupé entre 2 colonnes : chaque morceau garde son cadre */
     }
     .groupe h2 .qui { font-size: 1.12rem; color: var(--teal); letter-spacing: -.01em; }
+    /* v1.13.0 — Titre d'un GROUPE DE PERSONNES (Famille, Parents…). Il prend toute
+       la largeur : sur grand écran, chaque groupe a ainsi ses propres colonnes. */
+    .titre-groupe {
+      column-span: all; display: flex; align-items: baseline; gap: 8px;
+      margin: 18px 2px 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink);
+      font-size: 1.25rem; font-weight: 800; letter-spacing: -.01em;
+    }
+    .titre-groupe:first-child { margin-top: 4px; }
+    .titre-groupe small { font-family: var(--mono); font-size: .7rem; color: var(--muted); font-weight: 500; }
+    .gens-groupe { margin-bottom: 14px; }
     /* Idées « en réserve » dans la vue Noël : plus légères que les cadeaux retenus */
     .liste.reserve .carte { background: none; border-style: dashed; }
     .liste.reserve .carte .corps { padding-top: 8px; padding-bottom: 8px; }
@@ -337,8 +369,17 @@
     /* Ligne du bouton « Tout réduire » */
     .outils-liste { display: flex; justify-content: flex-end; gap: 14px; flex-wrap: wrap; margin: -4px 0 8px; }
     /* « Tout afficher » se cale à gauche, « Tout réduire » reste à droite */
-    #btn-tout { margin-right: auto; }
-    #btn-tout[hidden] + #btn-choisir { margin-right: auto; }   /* sans « Tout afficher », c'est « Sélectionner » qui se cale à gauche */
+    /* v1.13.0 — Les deux boutons « Inspirations (n) » / « Pas achetés (n) » : des
+       pastilles ; pleines quand le statut est affiché. */
+    .outils-liste { align-items: center; }
+    .outils-liste button.voir-statut {
+      border: 1px solid var(--c); color: var(--c); border-radius: 999px; padding: 3px 10px; font-size: .76rem;
+    }
+    .outils-liste button.voir-statut[aria-pressed="true"] { background: var(--c); color: #fff; }
+    #btn-choisir { margin-left: auto; }      /* « Sélectionner » et « Tout réduire » restent à droite */
+    /* Les deux ronds de recherche de la fiche (Google, Amazon) */
+    .ligne-lien a.rond { width: 44px; padding: 0; border-radius: 50%; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
+    .dates:empty { display: none; }
     .tag.inspi { background: var(--s-inspi); color: #fff; }
     .outils-liste button { border: 0; background: none; color: var(--teal); font-weight: 700; font-size: .82rem; padding: 4px 2px; }
     .point { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
@@ -490,10 +531,18 @@
     .btn.plein { background: var(--teal); color: var(--on-teal); flex: 1; }
     .btn.leger { background: var(--bg); border: 1px solid var(--line); }
     .btn.rouge { background: none; color: var(--danger); border: 1px solid var(--danger); }
-    .dates { font-size: .75rem; color: var(--muted); margin-top: 10px; }
+    .dates { font-size: .78rem; color: var(--muted); margin: -6px 0 12px; }
     .aide { font-size: .85rem; color: var(--muted); margin: 0 0 12px; }
     /* Historique d'une personne : une ligne par année */
     .histo { margin: 0 0 6px; padding: 0; list-style: none; font-size: .88rem; }
+    /* v1.13.0 — Fiche personne : toutes ses idées, une ligne chacune (pastille de
+       couleur + statut + intitulé). Un titre par bloc : « En cours », puis les années. */
+    .histo li.bloc { display: block; border-top: 0; padding: 12px 0 2px; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+    .histo li.ligne { grid-template-columns: 92px 1fr; align-items: baseline; cursor: pointer; }
+    .histo li.ligne .st { display: flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 700; color: var(--c); }
+    .histo li.ligne .st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+    .histo li.ligne.rayee .tx { text-decoration: line-through; color: var(--muted); }
+    .histo li.ligne .tx { overflow-wrap: anywhere; }
     .histo li { padding: 6px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr; gap: 8px; }
     .histo b { font-family: var(--mono); font-size: .76rem; color: var(--muted); padding-top: 2px; }
 
@@ -658,7 +707,7 @@
   <div class="filtres" id="filtres" role="group" aria-label="Filtre"></div>
 
   <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
-  <div class="outils-liste" id="outils-liste" hidden><button id="btn-tout" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
+  <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
 
   <main id="contenu"></main>
 
@@ -676,12 +725,16 @@
 <dialog id="fiche">
   <form class="fiche" id="form-fiche" method="dialog">
     <h3 id="fiche-titre" tabindex="-1" autofocus>Idée</h3>
+    <!-- v1.13.0 : date d'ajout (et de dernière modification) de l'idée -->
+    <div class="dates" id="f-dates"></div>
     <div class="champ">
       <span class="label">Idée de cadeau</span>
-      <!-- L'intitulé + le bouton de recherche Google (même mise en page que le champ « Lien ») -->
+      <!-- L'intitulé + deux ronds de recherche : « G » = Google, « a » = Amazon
+           (de simples lettres, pas les logos des marques) -->
       <div class="ligne-lien">
         <input type="text" id="f-texte" required autocomplete="off">
-        <a id="f-google" target="_blank" rel="noopener" title="Chercher cet intitulé sur Google">Google&nbsp;↗</a>
+        <a id="f-google" class="rond" target="_blank" rel="noopener" title="Chercher sur Google" aria-label="Chercher sur Google">G</a>
+        <a id="f-amazon" class="rond" target="_blank" rel="noopener" title="Chercher sur Amazon" aria-label="Chercher sur Amazon">a</a>
       </div>
     </div>
     <div class="champ">
@@ -717,7 +770,6 @@
       <button type="button" class="btn leger" id="f-fermer">Fermer</button>
       <button type="submit" class="btn plein" id="f-ok">Enregistrer</button>
     </div>
-    <div class="dates" id="f-dates"></div>
   </form>
 </dialog>
 
@@ -733,10 +785,17 @@
       <span class="label">Dans mes listes</span>
       <div class="choix" id="p-archive"></div>
     </div>
+    <!-- v1.13.0 : le groupe de la personne. On tape ce qu'on veut ; la liste
+         propose les groupes déjà utilisés et quelques idées. -->
+    <div class="champ">
+      <span class="label">Groupe (Famille, Parents, Filleuls, Divers…)</span>
+      <input type="text" id="p-groupe" list="liste-groupes" autocomplete="off" placeholder="Aucun">
+      <datalist id="liste-groupes"></datalist>
+    </div>
     <!-- v1.8.0 : accès au carnet (mémoire de nos échanges) -->
     <button type="button" class="lien-btn" id="p-memoire" hidden>📝 Mémoire de nos échanges</button>
     <div class="champ" id="p-histo-champ">
-      <span class="label">Déjà offert</span>
+      <span class="label">Ses idées et ses cadeaux</span>
       <ul class="histo" id="p-histo"></ul>
     </div>
     <div class="actions">
@@ -817,7 +876,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.12.0";
+const VERSION = "1.13.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -848,18 +907,27 @@ const SUIVANT = { "inspiration": "idee", "idee": "a-acheter", "a-acheter": "ache
    inspiration, ou une vraie idée). Ils n'ont pas besoin d'occasion. */
 const enBoite = statut => statut === "idee" || statut === "inspiration";
 /* Statuts MASQUÉS par défaut : on ne voit que Reçu, Acheté, À acheter, Idée.
-   « toutVoir » (bouton « Tout afficher ») les montre ; choix gardé sur l'appareil. */
+   Deux boutons au-dessus des listes les montrent ; choix gardé sur l'appareil. */
 const MASQUES = new Set(["inspiration", "abandonne"]);
-const TOUT_LOCAL = "cadeaux.tout";       // "1" = tout afficher
-let toutVoir = false;                    // lu au démarrage, plus bas (reglerTout)
-const estMasquee = i => !toutVoir && MASQUES.has(i.statut);
+/* v1.13.0 : chacun des deux a SON bouton. « visibles » = ceux qu'on a choisi
+   d'afficher ; gardé sur l'appareil (liste JSON, ex. ["inspiration"]). */
+const VOIR_LOCAL = "cadeaux.voir";
+const TOUT_LOCAL = "cadeaux.tout";       // ancien réglage (v1.10 à v1.12) : "1" = tout afficher
+let visibles = new Set();                // lu au démarrage, plus bas
+const estMasquee = i => MASQUES.has(i.statut) && !visibles.has(i.statut);
 // « Fait » = le cadeau est en main (acheté ou reçu)
 const estFait = i => i.statut === "achete" || i.statut === "recu";
 
 const OCCASIONS = [
   { id: "",      nom: "Boîte à idées" },
   { id: "noel",  nom: "Noël" },
+  { id: "anniv", nom: "Anniv" },     // v1.13.0
+  { id: "autre", nom: "Autre" },     // v1.13.0 (fête, naissance, remerciement…)
 ];
+const OCCASION = Object.fromEntries(OCCASIONS.map(o => [o.id, o]));
+// Une idée rattachée à une occasion qui n'est PAS un Noël : elle n'a pas sa place
+// dans l'onglet Noël, on la montre donc dans l'onglet Idées, avec une étiquette.
+const horsNoel = i => !!i.occ && i.occ !== "noel";
 
 let etat = null;                 // les données affichées
 let vue = "idees";               // idees | noel | gens | analyse
@@ -867,7 +935,6 @@ let selection = null;            // v1.12.0 : null = pas de sélection multiple,
 let filtre = "";                 // pastille choisie (dépend de la vue)
 let recherche = "";
 let anneeNoel = noelCourant();   // l'année affichée dans la vue Noël
-let ideesPliees = new Set();     // v1.11.0 : personnes dont on a REPLIÉ les idées (vue Noël) ; dépliées par défaut
 let replies = new Set();         // groupes repliés, ex. "idees:juju" ou "noel:juju"
 let affiches = [];               // clés des groupes dessinés à l'écran (pour « Tout réduire »)
 let anciensOuverts = false;      // section « Plus dans mes listes » ouverte ?
@@ -1008,6 +1075,30 @@ async function actualiser() {
 /* ---------- 4. LIRE LES DONNÉES ---------- */
 
 // Les personnes, dans l'ordre de la liste (rang), puis par prénom
+/* v1.13.0 — GROUPES DE PERSONNES.
+   Chaque personne peut avoir un champ « groupe » (texte libre : Famille,
+   Parents, Filleuls, Divers…). Rien n'est imposé : sans aucun groupe, les
+   listes s'affichent comme avant, sans titre. */
+const GROUPES_IDEES = ["Famille", "Parents", "Filleuls", "Amis", "Divers"];   // simples propositions
+// Les noms de groupes utilisés, dans l'ordre des personnes (le groupe de la 1re personne d'abord)
+function nomsGroupes() {
+  return [...new Set(personnes(true).map(p => (p.groupe || "").trim()).filter(Boolean))];
+}
+/* Découpe une liste de personnes en [[nomDuGroupe, [personnes…]], …].
+   Les personnes sans groupe vont à la fin, sous « Autres ».
+   Si personne n'a de groupe : un seul paquet au nom vide (= pas de titre). */
+function parGroupe(liste) {
+  const noms = nomsGroupes();
+  if (!noms.length) return [["", liste]];
+  const paquets = noms.map(g => [g, liste.filter(p => (p.groupe || "").trim() === g)]);
+  paquets.push(["Autres", liste.filter(p => !(p.groupe || "").trim())]);
+  return paquets.filter(([, ps]) => ps.length);
+}
+const titreGroupe = (nom, n) => nom ? `<h3 class="titre-groupe">${html(nom)}<small>${n}</small></h3>` : "";
+// Le filtre « g:Famille » (pastille d'un groupe) : la personne en fait-elle partie ?
+const groupeFiltre = () => filtre.startsWith("g:") ? filtre.slice(2) : "";
+const dansGroupeFiltre = p => !groupeFiltre() || (p.groupe || "").trim() === groupeFiltre();
+
 function personnes(avecArchives) {
   return Object.entries(etat.personnes)
     .map(([id, p]) => ({ id, ...p }))
@@ -1070,7 +1161,7 @@ function ressemblants(texte, qui, saufId) {
     .map(([, i]) => i)
     .sort((a, b) => (b.annee || 0) - (a.annee || 0));
 }
-const quand = i => i.occ === "noel" && i.annee ? "Noël " + i.annee : i.occ === "anniv" && i.annee ? "anniv. " + i.annee : "sans date";
+const quand = i => i.occ === "noel" && i.annee ? "Noël " + i.annee : i.occ === "anniv" && i.annee ? "anniv. " + i.annee : i.occ === "autre" && i.annee ? "autre occasion " + i.annee : "sans date";
 
 /* La personne d'un groupe de l'analyse : son identifiant s'il existe encore,
    sinon quelqu'un qui porte ce prénom, sinon "" (idée sans destinataire). */
@@ -1099,39 +1190,28 @@ function lienHTML(texte, lien) {
 }
 
 /* Une carte d'idée. « bouton » dit ce qu'on met à droite :
-   "etat" = le statut (un appui = étape suivante), "retenir" = « Noël ▸ ». */
-function carteHTML(i, bouton, avecQui, libelleRetenir) {
+   "etat" = le statut (un appui = étape suivante), "remettre" = sortir des archives.
+   (v1.13.0 : plus de bouton « Retenir ▸ » / « Noël ▸ », ni de loupe : les
+   recherches Google / Amazon sont dans la fiche.) */
+function carteHTML(i, bouton, avecQui) {
   const s = STATUT[i.statut] || STATUT.idee;
   const droite = bouton === "etat"
     ? `<button class="etat ${estFait(i) ? "plein" : i.statut === "idee" ? "discret" : ""}" data-action="cycle" title="Étape suivante">${s.nom}</button>`
-    : bouton === "retenir"
-      ? `<button class="retenir" data-action="retenir" style="--c:var(--violet)">${libelleRetenir || "Noël ▸"}</button>`
-      : bouton === "remettre"
+    : bouton === "remettre"
         ? `<button class="retenir" data-action="remettre" style="--c:var(--muted)">Remettre</button>`
         : "";
   return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
       <div class="nom">${html(i.texte)}</div>
-      <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${i.statut === "inspiration" ? `<span class="tag inspi">inspiration</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
+      <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
       ${i.note ? `<div class="note">${html(i.note)}</div>` : ""}
-    </button>${lienHTML(i.texte, i.lien)}${droite}
+    </button>${droite}
   </div>`;
 }
 
 /* En-tête de groupe : la flèche ET le prénom replient / déplient (même action
    « replier » : après « Tout réduire », toucher un prénom ouvre sa liste). On note au passage la clé du
    groupe dans « affiches », pour que « Tout réduire » sache quoi replier. */
-/* v1.8.0 — Le bouton « carnet » placé à côté d'un prénom.
-   Classe « plein » quand la personne a déjà une mémoire (icône en couleur). */
-function carnet(pid) {
-  const p = etat.personnes[pid];
-  if (!p) return "";
-  const plein = !!(p.memoire || "").trim();
-  return `<button class="carnet${plein ? " plein" : ""}" data-action="memoire" data-p="${html(pid)}"
-    aria-label="Mémoire de nos échanges sur ${html(p.nom)}" title="Mémoire de nos échanges">
-    <svg viewBox="0 0 24 24"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12H16"/><path d="M9.5 16H14"/></svg></button>`;
-}
-
 function fleche(cle) {
   affiches.push(cle);
   return `<button class="pli" data-action="replier" data-g="${html(cle)}" aria-label="Replier ou déplier">${replies.has(cle) ? "▸" : "▾"}</button>`;
@@ -1142,28 +1222,27 @@ function fleche(cle) {
 function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
   const retenus = pourOccasion(toutes, occ, annee).filter(i => i.qui === p.id);
   const boite = toutes.filter(i => i.qui === p.id && dansBoite(i));
-  const ouvertIci = !ideesPliees.has(p.id);
   const fait = retenus.filter(estFait).length;
   const compte = retenus.length ? `${fait}/${retenus.filter(i => i.statut !== "abandonne").length}` : "";
   const cle = "noel:" + p.id;
   // Groupe replié : seulement la ligne du prénom, avec ses compteurs
   if (replies.has(cle)) return `<section class="groupe"><h2>${fleche(cle)}
-      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}
+      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>
       <span class="pousse"></span><small>${compte || (boite.length ? pluriel(boite.length, "idée") : "")}</small></h2></section>`;
   let h = `<section class="groupe"><h2>${fleche(cle)}
-      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}${boutonTout()}
+      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${boutonTout()}
       <small>${html(sousTitre || "")}</small><span class="pousse"></span><small>${compte}</small></h2>
     <div class="liste">${retenus.map(i => carteHTML(i, "etat")).join("")}</div>`;
   if (!retenus.length && !modifiable) h += `<div class="rien">Rien de noté.</div>`;
   if (modifiable) {
+    // v1.13.0 : les idées en réserve sont toujours là (plus de bulle « n idées » à déplier)
+    if (boite.length) {
+      h += `<div class="liste reserve" style="margin-top:8px" data-occ="${occ}" data-annee="${annee}">
+        ${boite.map(i => carteHTML(i, "etat")).join("")}</div>`;
+    }
     h += `<div class="sous">
-        ${boite.length ? `<button class="idees" data-action="deplier" data-p="${html(p.id)}">${ouvertIci ? "▾" : "▸"} ${pluriel(boite.length, "idée")}</button>` : ""}
         <button data-action="ajouter" data-p="${html(p.id)}" data-occ="${occ}" data-annee="${annee}">+ Ajouter</button>
       </div>`;
-    if (ouvertIci && boite.length) {
-      h += `<div class="liste reserve" style="margin-top:8px" data-occ="${occ}" data-annee="${annee}">
-        ${boite.map(i => carteHTML(i, "retenir", false, "Retenir ▸")).join("")}</div>`;
-    }
   }
   return h + `</section>`;
 }
@@ -1187,15 +1266,17 @@ function afficher() {
 
   if (vue === "idees") {
     /* ----- Boîte à idées : groupée par personne ----- */
-    const boite = toutes.filter(dansBoite);
+    const boite = toutes.filter(i => dansBoite(i) || horsNoel(i));   // + anniversaires et autres occasions
     const gens = personnes(true);
     const actifs = gens.filter(p => !p.archive && boite.some(i => i.qui === p.id));
     const nbSans = boite.filter(i => !i.qui || !etat.personnes[i.qui]).length;
     const anciens = gens.filter(p => p.archive && boite.some(i => i.qui === p.id));
     pastilles = [{ id: "", nom: "Tout" }];
     if (nbSans) pastilles.push({ id: "_sans", nom: "Sans destinataire " + nbSans });
+    nomsGroupes().forEach(g => pastilles.push({ id: "g:" + g, nom: g }));        // v1.13.0 : une pastille par groupe
     actifs.forEach(p => pastilles.push({ id: p.id, nom: p.nom + " " + boite.filter(i => i.qui === p.id).length }));
     if (!pastilles.some(x => x.id === filtre)) filtre = "";
+    const unGroupe = groupeFiltre();
 
     /* Un groupe = une personne. « toujours » = on l'affiche même sans idée, pour
        sa ligne vide (pas pendant une recherche : on ne montre que ce qui est trouvé). */
@@ -1203,7 +1284,7 @@ function afficher() {
       if (!liste.length && !(toujours && !recherche)) return "";
       const cle = "idees:" + (pid || "_sans");
       const tete = `<h2>${fleche(cle)}
-        <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${pid ? carnet(pid) : ""}${boutonTout()}
+        <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${boutonTout()}
         <span class="pousse"></span><small>${liste.length || ""}</small></h2>`;
       if (replies.has(cle)) return `<section class="groupe">${tete}</section>`;
       // Ordre : d'abord les idées sans date (l'historique, par ordre alphabétique),
@@ -1213,7 +1294,7 @@ function afficher() {
       liste.sort((a, b) => (a.cree || "").localeCompare(b.cree || "")
         || (a.cree ? a.rang - b.rang : a.texte.localeCompare(b.texte, "fr")));
       return `<section class="groupe">${tete}
-        <div class="liste">${liste.map(i => carteHTML(i, i.qui ? "retenir" : "")).join("")}
+        <div class="liste">${liste.map(i => carteHTML(i, "etat")).join("")}
           <form class="ajout" data-p="${html(pid || "")}">
             <input type="text" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle idée${pid ? " pour " + html(titre) : ""}"
               placeholder="${pid ? "Nouvelle idée pour " + html(titre) + "…" : "Nouvelle idée sans destinataire…"}">
@@ -1221,8 +1302,12 @@ function afficher() {
           </form></div></section>`;
     };
     if (!filtre || filtre === "_sans") h += groupe("Sans destinataire", boite.filter(i => !i.qui || !etat.personnes[i.qui]), "", true);
-    for (const p of gens) {
-      if (!p.archive && (!filtre || filtre === p.id)) h += groupe(p.nom, boite.filter(i => i.qui === p.id), p.id, true);
+    // v1.13.0 : personnes rangées par groupe (Famille, Parents…), un titre par groupe
+    for (const [nomG, membres] of parGroupe(gens.filter(p => !p.archive))) {
+      const blocs = membres
+        .filter(p => !filtre || filtre === p.id || (unGroupe && dansGroupeFiltre(p)))
+        .map(p => groupe(p.nom, boite.filter(i => i.qui === p.id), p.id, true)).filter(Boolean);
+      if (blocs.length) h += titreGroupe(nomG, blocs.length) + blocs.join("");
     }
     // En fin de page : les idées des personnes « plus dans mes listes », repliées
     if (!filtre && anciens.length) {
@@ -1236,7 +1321,7 @@ function afficher() {
       : `<div class="vide"><b>La boîte à idées est vide</b>Note une idée juste au-dessus : « Prénom - idée », ou l'idée seule.</div>`;
     // Tout en bas : les idées archivées (celles de la personne filtrée, s'il y a un filtre)
     const archivees = toutes.filter(estArchivee).filter(i =>
-      !filtre || (filtre === "_sans" ? !i.qui : i.qui === filtre));
+      !filtre || (filtre === "_sans" ? !i.qui : unGroupe ? dansGroupeFiltre(etat.personnes[i.qui] || {}) : i.qui === filtre));
     if (archivees.length) {
       h += `<details class="anciens" id="archivees" ${archiveesOuvertes || recherche ? "open" : ""}>
         <summary>Idées archivées · ${archivees.length}</summary>
@@ -1263,16 +1348,23 @@ function afficher() {
     const aAcheter = lignes.filter(i => i.statut === "a-acheter").length;
     pastilles = [{ id: "", nom: "Tout le monde" }];
     if (courant) pastilles.push({ id: "_acheter", nom: "À acheter " + aAcheter }, { id: "_sans", nom: "Sans cadeau" });
+    nomsGroupes().forEach(g => pastilles.push({ id: "g:" + g, nom: g }));        // v1.13.0 : une pastille par groupe
     if (!pastilles.some(x => x.id === filtre)) filtre = "";
 
-    for (const p of personnes(true)) {
-      const siens = lignes.filter(i => i.qui === p.id);
-      // Année en cours : toutes les personnes de la liste ; année passée : celles qui ont eu quelque chose
-      if (!siens.length && (!courant || p.archive)) continue;
-      if (filtre === "_acheter" && !siens.some(i => i.statut === "a-acheter")) continue;
-      if (filtre === "_sans" && siens.some(i => i.statut !== "abandonne")) continue;
-      if (recherche && !siens.length && !simple(p.nom).includes(simple(recherche))) continue;
-      h += blocPersonne(p, "noel", anneeNoel, "", toutes, courant);
+    // v1.13.0 : personnes rangées par groupe, un titre par groupe
+    for (const [nomG, membres] of parGroupe(personnes(true))) {
+      const blocs = [];
+      for (const p of membres) {
+        const siens = lignes.filter(i => i.qui === p.id);
+        // Année en cours : toutes les personnes de la liste ; année passée : celles qui ont eu quelque chose
+        if (!siens.length && (!courant || p.archive)) continue;
+        if (filtre === "_acheter" && !siens.some(i => i.statut === "a-acheter")) continue;
+        if (filtre === "_sans" && siens.some(i => i.statut !== "abandonne")) continue;
+        if (!dansGroupeFiltre(p)) continue;
+        if (recherche && !siens.length && !simple(p.nom).includes(simple(recherche))) continue;
+        blocs.push(blocPersonne(p, "noel", anneeNoel, "", toutes, courant));
+      }
+      if (blocs.length) h += titreGroupe(nomG, blocs.length) + blocs.join("");
     }
     if (!h) h = `<div class="vide"><b>Rien ici</b>${courant ? "Ajoute d'abord des personnes dans l'onglet Personnes." : "Aucun cadeau noté pour ce Noël."}</div>`;
 
@@ -1344,7 +1436,9 @@ function afficher() {
     };
     const filtrees = personnes(true).filter(p => !recherche || simple(p.nom).includes(simple(recherche)));
     const actifs = filtrees.filter(p => !p.archive), anciens = filtrees.filter(p => p.archive);
-    if (actifs.length) h += `<div class="gens">${actifs.map(carte).join("")}</div>`;
+    // v1.13.0 : par groupe, avec un titre (rien ne change si aucun groupe n'est défini)
+    for (const [nomG, membres] of parGroupe(actifs))
+      h += titreGroupe(nomG, membres.length) + `<div class="gens gens-groupe">${membres.map(carte).join("")}</div>`;
     if (anciens.length) h += `<details class="anciens" ${recherche ? "open" : ""}><summary>Plus dans mes listes · ${anciens.length}</summary>
         <div class="gens">${anciens.map(carte).join("")}</div></details>`;
     if (!h) h = `<div class="vide"><b>Personne pour l'instant</b>Le bouton + ajoute quelqu'un.</div>`;
@@ -1363,17 +1457,24 @@ function afficher() {
   const ar = $("archivees");
   if (ar) ar.addEventListener("toggle", () => { archiveesOuvertes = ar.open; });
   // Bouton « Tout réduire » : devient « Tout déplier » quand tout est déjà replié
-  // v1.10.0 : « Tout afficher (n) » = n idées masquées (Inspiration, Pas acheté)
-  const nbMasquables = Object.values(etat.idees).filter(i => MASQUES.has(i.statut)).length;
-  const avecTout = (vue === "idees" || vue === "noel") && nbMasquables > 0;
-  $("btn-tout").hidden = !avecTout;
-  $("btn-tout").textContent = toutVoir ? "Masquer inspirations et pas achetés" : `Tout afficher (${nbMasquables} masqué${nbMasquables > 1 ? "s" : ""})`;
-  $("btn-replier").hidden = affiches.length < 2;
+  // v1.13.0 : un bouton par statut masquable — « Inspirations (n) », « Pas achetés (n) »
   const avecChoix = vue === "idees" || vue === "noel";
+  let avecTout = false;
+  for (const [statut, nom] of [["inspiration", "Inspirations"], ["abandonne", "Pas achetés"]]) {
+    const n = Object.values(etat.idees).filter(i => i.statut === statut).length;
+    const b = $("btn-voir-" + statut), vu = visibles.has(statut);
+    b.hidden = !avecChoix || !n;
+    b.textContent = (vu ? "✓ " : "+ ") + nom + " (" + n + ")";
+    b.title = vu ? "Affichées : toucher pour les masquer" : "Masquées : toucher pour les afficher";
+    b.setAttribute("aria-pressed", vu ? "true" : "false");
+    if (!b.hidden) avecTout = true;
+  }
+  $("btn-replier").hidden = affiches.length < 2;
   $("btn-choisir").hidden = !avecChoix;
   $("outils-liste").hidden = vue === "gens" || (affiches.length < 2 && !avecTout && !avecChoix);   // Idées, Noël, Analyse
   $("btn-replier").textContent = affiches.every(c => replies.has(c)) ? "Tout déplier ▾" : "Tout réduire ▸";
   majSelection();   // v1.12.0 : la barre de sélection suit les données
+  if ($("personne").open) dessinerIdeesPersonne();   // v1.13.0 : la fiche personne ouverte suit aussi
 }
 
 // Les groupes repliés sont gardés dans l'appareil (pas dans le Sheet : c'est de l'affichage)
@@ -1385,14 +1486,16 @@ function reglerCompact(oui) {
   $("btn-compact").setAttribute("aria-pressed", oui ? "true" : "false");
   garder(COMPACT_LOCAL, oui ? "1" : "");
 }
-/* v1.10.0 — Tout afficher / masquer les statuts « Inspiration » et « Pas acheté » */
-function reglerTout(oui) {
-  toutVoir = !!oui;
-  garder(TOUT_LOCAL, toutVoir ? "1" : "");
+/* v1.13.0 — Afficher / masquer « Inspiration » et « Pas acheté », chacun son bouton */
+document.querySelectorAll(".voir-statut").forEach(b => b.onclick = () => {
+  const statut = b.dataset.statut;
+  visibles.has(statut) ? visibles.delete(statut) : visibles.add(statut);
+  garder(VOIR_LOCAL, JSON.stringify([...visibles]));
   afficher();
-}
-$("btn-tout").onclick = () => reglerTout(!toutVoir);
-toutVoir = lire(TOUT_LOCAL) === "1";   // l'affichage se fait au chargement des données
+});
+try { visibles = new Set(JSON.parse(lire(VOIR_LOCAL) || "[]")); } catch { visibles = new Set(); }
+// Qui avait choisi « Tout afficher » avant la v1.13 garde tout affiché
+if (!lire(VOIR_LOCAL) && lire(TOUT_LOCAL) === "1") visibles = new Set(MASQUES);
 $("btn-compact").onclick = () => reglerCompact(!document.body.classList.contains("compact"));
 reglerCompact(lire(COMPACT_LOCAL) === "1");
 
@@ -1426,7 +1529,7 @@ $("contenu").addEventListener("click", ev => {
       carte.classList.toggle("choisie", selection.has(id));
       return majSelection();
     }
-    if (action !== "replier" && action !== "deplier") return;
+    if (action !== "replier") return;
   }
 
   if (action === "ouvrir") ouvrirFiche(id);
@@ -1454,21 +1557,23 @@ $("contenu").addEventListener("click", ev => {
     garderReplis();
     afficher();
   }
-  else if (action === "deplier") { ideesPliees.has(b.dataset.p) ? ideesPliees.delete(b.dataset.p) : ideesPliees.add(b.dataset.p); afficher(); }
   else if (action === "cycle") {
-    // Le bouton de statut : à acheter → acheté → reçu → à acheter
-    const suivant = SUIVANT[etat.idees[id].statut];
-    modifier(e => { if (e.idees[id]) { e.idees[id].statut = suivant; e.idees[id].maj = aujourdhui(); } });
-  }
-  else if (action === "retenir") {
-    // Une idée de la boîte est retenue pour un Noël : celui de la liste où elle
-    // est dépliée (vue Noël), sinon le Noël en cours (vue Idées).
-    const zone = b.closest("[data-occ]");
-    const occ = zone ? zone.dataset.occ : "noel", annee = zone ? Number(zone.dataset.annee) : noelCourant();
+    /* Le bouton de statut : Inspiration → Idée → À acheter → Acheté → Reçu → À acheter.
+       v1.13.0 : il remplace « Retenir ▸ ». Une idée de la boîte qui passe « À acheter »
+       a besoin d'une occasion : on prend le Noël de la liste où elle se trouve
+       (vue Noël), sinon le Noël en cours — et on propose « Annuler ». */
     const avant = structuredClone(etat.idees[id]);
-    modifier(e => { if (e.idees[id]) Object.assign(e.idees[id], { occ, annee, statut: "a-acheter", maj: aujourdhui() }); });
-    afficherToast(`« ${avant.texte} » : à acheter pour Noël ${annee}`,
-      () => modifier(e => { e.idees[id] = avant; }));
+    const suivant = SUIVANT[avant.statut] || "idee";
+    const zone = b.closest("[data-annee]");
+    const annee = zone ? Number(zone.dataset.annee) : noelCourant();
+    const entre = !enBoite(suivant) && !avant.occ;        // elle entre dans un Noël
+    modifier(e => {
+      const i = e.idees[id];
+      if (!i) return;
+      i.statut = suivant; i.maj = aujourdhui();
+      if (entre) { i.occ = "noel"; i.annee = annee; delete i.archive; }
+    });
+    if (entre) afficherToast(`« ${avant.texte} » : à acheter pour Noël ${annee}`, () => modifier(e => { e.idees[id] = avant; }));
   }
 });
 
@@ -1610,7 +1715,12 @@ function ouvrirFiche(id, depart) {
   // (une idée retenue pour un Noël a son statut « Pas acheté » pour ça)
   $("f-archiver").hidden = !i || !(dansBoite(i) || estArchivee(i));
   $("f-archiver").textContent = i && i.archive ? "Remettre dans la boîte à idées" : "Archiver cette idée";
-  $("f-dates").textContent = i && i.cree ? "Notée le " + new Date(i.cree).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+  // v1.13.0 — Date d'ajout, et de dernière modification si elle est différente.
+  // Les idées reprises de l'ancien classeur n'ont pas de date d'ajout.
+  const enClair = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  $("f-dates").textContent = !i ? ""
+    : (i.cree ? "Ajoutée le " + enClair(i.cree) : "Date d'ajout inconnue (ancien historique)")
+      + (i.maj && i.maj !== i.cree ? " · modifiée le " + enClair(i.maj) : "");
   ouvrirDialogue($("fiche"));
   if (!i) setTimeout(() => $("f-texte").focus(), 50);
 }
@@ -1652,8 +1762,9 @@ function majLien() {
   // moment. encodeURIComponent rend le texte sûr dans une adresse (espaces,
   // accents, « & »…). Caché tant que l'intitulé est vide.
   const t = $("f-texte").value.trim();
-  $("f-google").hidden = !t;
+  $("f-google").hidden = $("f-amazon").hidden = !t;
   $("f-google").href = t ? "https://www.google.com/search?q=" + encodeURIComponent(t) : "#";
+  $("f-amazon").href = t ? "https://www.amazon.fr/s?k=" + encodeURIComponent(t) : "#";   // v1.13.0
 }
 $("f-lien").addEventListener("input", majLien);
 $("f-texte").addEventListener("input", majLien);   // l'adresse Google suit la frappe
@@ -1676,7 +1787,7 @@ $("form-fiche").addEventListener("submit", ev => {
   $("fiche").close();
   modifier(e => { e.idees[id] = b; });
   // v1.10.0 : on prévient quand l'idée part dans un statut masqué (sinon elle « disparaît »)
-  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. « Tout afficher » pour la revoir.`);
+  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. Bouton « ${b.statut === "inspiration" ? "Inspirations" : "Pas achetés"} » au-dessus des listes pour la revoir.`);
 });
 
 // Archiver / remettre depuis la fiche (sans enregistrer les autres champs), avec « Annuler »
@@ -1705,23 +1816,54 @@ $("fab").onclick = () => {
 
 /* ---------- 8. LA FICHE D'UNE PERSONNE ---------- */
 let archivee = false;
+/* v1.13.0 — Dans la fiche d'une personne : TOUTES ses idées avec leur statut.
+   - « En cours » : la boîte à idées, les autres occasions et ce qui est prévu
+     pour le Noël en cours ou à venir ;
+   - puis l'historique, année par année (la plus récente d'abord), y compris
+     ce qui n'a finalement pas été acheté.
+   Toucher une ligne ouvre la fiche de l'idée par-dessus. */
+function dessinerIdeesPersonne() {
+  const id = personneOuverte;
+  if (!id || !etat.personnes[id]) return;
+  const siennes = Object.entries(etat.idees).map(([k, i]) => ({ id: k, ...i })).filter(i => i.qui === id);
+  const anneeEnCours = noelCourant();
+  const passe = i => !!i.annee && i.annee < anneeEnCours;          // un Noël déjà passé
+  const ligne = i => {
+    const st = STATUT[i.statut] || STATUT.idee;
+    const plus = horsNoel(i) ? ` <span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}</span>`
+               : i.archive ? ` <span class="tag">archivée</span>` : "";
+    return `<li class="ligne ${i.statut === "abandonne" ? "rayee" : ""}" data-id="${html(i.id)}" style="--c:${st.c}">
+      <span class="st">${st.nom}</span><span class="tx">${html(i.texte)}${plus}</span></li>`;
+  };
+  const parStatut = (a, b) => RANG_STATUT[b.statut] - RANG_STATUT[a.statut] || a.texte.localeCompare(b.texte, "fr");
+  const enCours = siennes.filter(i => !passe(i)).sort(parStatut);
+  let h = `<li class="bloc">En cours · ${enCours.length}</li>` + (enCours.map(ligne).join("") || `<li><b>—</b><span>Aucune idée pour l'instant.</span></li>`);
+  const annees = [...new Set(siennes.filter(passe).map(i => i.annee))].sort((a, b) => b - a);
+  for (const a of annees)
+    h += `<li class="bloc">${a}</li>` + siennes.filter(i => passe(i) && i.annee === a).sort(parStatut).map(ligne).join("");
+  $("p-histo").innerHTML = h;
+}
+// Une ligne touchée = la fiche de l'idée s'ouvre par-dessus celle de la personne
+$("p-histo").addEventListener("click", ev => {
+  const li = ev.target.closest("li.ligne");
+  if (li && etat.idees[li.dataset.id]) ouvrirFiche(li.dataset.id);
+});
+
 function ouvrirPersonne(id) {
   personneOuverte = id || null;
   const p = id ? etat.personnes[id] : null;
   $("p-titre").textContent = p ? p.nom : "Nouvelle personne";
   $("p-nom").value = p ? p.nom : "";
+  $("p-groupe").value = p && p.groupe ? p.groupe : "";
+  // Propositions : les groupes déjà utilisés, puis quelques idées de départ
+  const propositions = [...new Set([...nomsGroupes(), ...GROUPES_IDEES])];
+  $("liste-groupes").innerHTML = propositions.map(g => `<option value="${html(g)}">`).join("");
   archivee = !!(p && p.archive);
   remplirChoix($("p-archive"), [{ id: "oui", nom: "Oui" }, { id: "non", nom: "Non, plus maintenant" }], archivee ? "non" : "oui", v => archivee = v === "non");
 
-  // Historique : ce qui a été acheté ou reçu, année par année (la plus récente d'abord)
   const siennes = p ? Object.values(etat.idees).filter(i => i.qui === id) : [];
-  const parAnnee = {};
-  siennes.filter(estFait).forEach(i => (parAnnee[i.annee || "—"] = parAnnee[i.annee || "—"] || []).push(i.texte));
-  const annees = Object.keys(parAnnee).sort((a, b) => (Number(b) || 0) - (Number(a) || 0));
   $("p-histo-champ").hidden = !p;
-  $("p-histo").innerHTML = annees.length
-    ? annees.map(a => `<li><b>${a}</b><span>${parAnnee[a].map(html).join(" · ")}</span></li>`).join("")
-    : `<li><b>—</b><span>Rien de noté comme offert.</span></li>`;
+  dessinerIdeesPersonne();
   // On ne peut supprimer que quelqu'un qui n'a aucune ligne (sinon : « plus dans mes listes »)
   $("p-suppr").hidden = !p || siennes.length > 0;
   // Le carnet n'existe que pour une personne déjà enregistrée
@@ -1735,12 +1877,14 @@ $("form-personne").addEventListener("submit", ev => {
   const nom = $("p-nom").value.trim();
   if (!nom) { $("p-nom").focus(); return; }
   const id = personneOuverte || nouvelId(nom);
+  const groupeSaisi = $("p-groupe").value.trim();
   $("personne").close();
   modifier(e => {
     // Nouvelle personne : rangée à la fin de la liste
     const rangs = Object.values(e.personnes).map(p => p.rang ?? 0);
     const p = e.personnes[id] || { rang: rangs.length ? Math.max(...rangs) + 1 : 0 };
     p.nom = nom;
+    if (groupeSaisi) p.groupe = groupeSaisi; else delete p.groupe;   // v1.13.0
     if (archivee) p.archive = 1; else delete p.archive;
     e.personnes[id] = p;
   });
@@ -1929,7 +2073,7 @@ $("sel-statut").onchange = ev => {
     // « À acheter », « Acheté »… n'ont pas de sens sans occasion : on prend le Noël affiché
     if (!enBoite(statut) && !i.occ) { i.occ = "noel"; i.annee = annee; }
     if (i.occ || !enBoite(statut)) delete i.archive;
-  }, n => `${pluriel(n, "idée")} → ${STATUT[statut].nom}` + (MASQUES.has(statut) && !toutVoir ? " (masquées : « Tout afficher »)" : ""));
+  }, n => `${pluriel(n, "idée")} → ${STATUT[statut].nom}` + (MASQUES.has(statut) && !visibles.has(statut) ? " (masquées : bouton au-dessus des listes)" : ""));
 };
 
 // Changer le destinataire
