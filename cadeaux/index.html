@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.16.0
+  Version 1.17.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -155,6 +155,9 @@
               acheté, cadeau = reçu, croix = pas acheté), avec une LÉGENDE en
               haut des listes et de la page d'une personne. Un appui fait
               toujours passer au statut suivant.
+   • v1.17.0 : dans chaque liste, les cartes sont TRIÉES du plus certain au moins
+              certain : Reçu, Acheté, À acheter, Idée, Inspiration, Pas acheté
+              (puis de la plus ancienne à la plus récente à statut égal).
 -->
 <html lang="fr">
 <head>
@@ -1006,7 +1009,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.16.0";
+const VERSION = "1.17.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1031,6 +1034,15 @@ const STATUTS = [
 ];
 const STATUT = Object.fromEntries(STATUTS.map(s => [s.id, s]));
 const RANG_STATUT = Object.fromEntries(STATUTS.map((s, i) => [s.id, i]));
+/* v1.17.0 — L'ORDRE D'AFFICHAGE voulu par Seb : du plus certain au moins certain.
+   « parCertitude » se donne à .sort() ; à statut égal : la plus ancienne d'abord
+   (date d'ajout), puis l'ordre alphabétique. */
+const ORDRE_TRI = ["recu", "achete", "a-acheter", "idee", "inspiration", "abandonne"];
+const RANG_TRI = Object.fromEntries(ORDRE_TRI.map((id, n) => [id, n]));
+const rangTri = i => RANG_TRI[i.statut] ?? 3;          // statut inconnu : rangé avec les idées
+const parCertitude = (a, b) => rangTri(a) - rangTri(b)
+  || (a.cree || "").localeCompare(b.cree || "")
+  || a.texte.localeCompare(b.texte, "fr");
 // Un appui sur le bouton de statut d'une carte fait avancer d'une étape
 const SUIVANT = { "inspiration": "idee", "idee": "a-acheter", "a-acheter": "achete", "achete": "recu", "recu": "a-acheter", "abandonne": "a-acheter" };
 /* v1.10.0 — « En boîte » : les deux statuts d'avant la décision (une simple
@@ -1266,10 +1278,10 @@ function idees() {
 const dansBoite = i => enBoite(i.statut) && !i.occ && !i.archive;
 // Une idée archivée : mise de côté, ni supprimée ni proposée (elle garde sa fiche)
 const estArchivee = i => enBoite(i.statut) && !i.occ && !!i.archive;
-// Les lignes d'une occasion donnée (ex. Noël 2026), les plus avancées en dernier
+// Les lignes d'une occasion donnée (ex. Noël 2026), du plus certain au moins certain
 const pourOccasion = (liste, occ, annee) => liste
   .filter(i => i.occ === occ && i.annee === annee)
-  .sort((a, b) => RANG_STATUT[a.statut] - RANG_STATUT[b.statut] || a.texte.localeCompare(b.texte, "fr"));
+  .sort(parCertitude);
 
 /* Reconnaît « Juju - défonceuse », « Juju défonceuse » ou « Juju : défonceuse » :
    si le début du texte est le prénom d'une personne connue, l'idée est pour elle.
@@ -1372,8 +1384,13 @@ function fleche(cle) {
 /* Le bloc d'une personne pour un Noël :
    ses cadeaux retenus, puis ses idées à déplier et le bouton « + Ajouter ». */
 function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
-  const retenus = pourOccasion(toutes, occ, annee).filter(i => i.qui === p.id);
-  const boite = toutes.filter(i => i.qui === p.id && dansBoite(i));
+  const lignesOcc = pourOccasion(toutes, occ, annee).filter(i => i.qui === p.id);
+  // v1.17.0 : ordre Reçu, Acheté, À acheter, Idée, Inspiration, Pas acheté —
+  // les « pas achetés » de l'occasion descendent donc sous les idées en réserve.
+  // (Année passée, « modifiable » faux : pas de réserve affichée, tout reste dans la 1re liste.)
+  const retenus = modifiable ? lignesOcc.filter(i => i.statut !== "abandonne") : lignesOcc;
+  const boite = toutes.filter(i => i.qui === p.id && dansBoite(i)).sort(parCertitude)
+    .concat(modifiable ? lignesOcc.filter(i => i.statut === "abandonne") : []);
   const fait = retenus.filter(estFait).length;
   const compte = retenus.length ? `${fait}/${retenus.filter(i => i.statut !== "abandonne").length}` : "";
   const cle = "noel:" + p.id;
@@ -1443,7 +1460,8 @@ function afficher() {
       // puis de la plus ancienne à la plus récente : la dernière notée arrive en
       // bas, juste au-dessus de la ligne vide.
       // Deux idées notées le même jour restent dans leur ordre d'arrivée (rang).
-      liste.sort((a, b) => (a.cree || "").localeCompare(b.cree || "")
+      // v1.17.0 : d'abord par statut (du plus certain au moins certain)
+      liste.sort((a, b) => rangTri(a) - rangTri(b) || (a.cree || "").localeCompare(b.cree || "")
         || (a.cree ? a.rang - b.rang : a.texte.localeCompare(b.texte, "fr")));
       return `<section class="groupe">${tete}
         <div class="liste">${liste.map(i => carteHTML(i, "etat")).join("")}
@@ -1994,7 +2012,7 @@ function dessinerIdeesPersonne() {
   const siennes = Object.entries(etat.idees).map(([k, i]) => ({ id: k, ...i })).filter(i => i.qui === id);
   const anneeEnCours = noelCourant();
   const passe = i => !!i.annee && i.annee < anneeEnCours;          // un Noël déjà passé
-  const parStatut = (a, b) => RANG_STATUT[b.statut] - RANG_STATUT[a.statut] || a.texte.localeCompare(b.texte, "fr");
+  const parStatut = parCertitude;      // v1.17.0 : même tri que partout ailleurs
   const enCours = siennes.filter(i => !passe(i)).sort(parStatut);
   // data-annee : le bouton de statut sait dans quel Noël ranger une idée qui passe « À acheter »
   let h = `<div class="legende">${legendeHTML()}</div><div class="pp-bloc">En cours <small>${pluriel(enCours.length, "idée")}</small></div>
