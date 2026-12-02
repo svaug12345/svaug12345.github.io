@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.11.0
+  Version 1.12.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -99,6 +99,15 @@
               plus jamais coupée en deux entre deux colonnes. Les cartes
               « Pas acheté » ne sont plus cassées sur grand écran (leur classe
               « barre » portait le même nom que la barre d'onglets).
+   • v1.12.0 : ERGONOMIE — chaque PERSONNE est un panneau teinté avec son prénom
+              en grand : on distingue d'un coup d'œil les personnes des idées.
+              Dans Noël, les idées « en réserve » (pas encore retenues) sont
+              en cartes légères à bord pointillé, sous les cadeaux retenus.
+              SÉLECTION MULTIPLE : « Sélectionner » au-dessus des listes, on
+              coche plusieurs idées (ou « Tout » sur un prénom), puis la barre
+              du bas change leur statut, leur destinataire, les archive ou
+              les supprime d'un coup (avec « Annuler »).
+              MODE FLASH RETIRÉ (pas utilisé).
 -->
 <html lang="fr">
 <head>
@@ -282,10 +291,24 @@
     /* =========================================================
        4. GROUPES ET CARTES
        ========================================================= */
-    .groupe { margin-bottom: 18px; break-inside: avoid; }
+    /* v1.12.0 — Une PERSONNE = un panneau teinté : on voit tout de suite où
+       commence et où finit ce qui la concerne. Les idées sont les cartes
+       blanches posées dedans. */
+    .groupe {
+      margin-bottom: 14px; break-inside: avoid;
+      background: color-mix(in srgb, var(--teal) 7%, var(--bg));
+      border: 1px solid color-mix(in srgb, var(--teal) 16%, var(--line));
+      border-radius: 16px; padding: 10px 10px 12px;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;   /* coupé entre 2 colonnes : chaque morceau garde son cadre */
+    }
+    .groupe h2 .qui { font-size: 1.12rem; color: var(--teal); letter-spacing: -.01em; }
+    /* Idées « en réserve » dans la vue Noël : plus légères que les cadeaux retenus */
+    .liste.reserve .carte { background: none; border-style: dashed; }
+    .liste.reserve .carte .corps { padding-top: 8px; padding-bottom: 8px; }
+    .liste.reserve .carte .nom { font-weight: 600; font-size: .92rem; }
     .groupe h2 {
       display: flex; align-items: center; gap: 8px;
-      margin: 0 2px 8px; font-size: .95rem; font-weight: 800;
+      margin: 0 2px 10px; font-size: .95rem; font-weight: 800;
     }
     .groupe h2 .qui { background: none; border: 0; padding: 0; font-weight: 800; text-align: left; }
     .groupe h2 small { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 500; }
@@ -315,6 +338,7 @@
     .outils-liste { display: flex; justify-content: flex-end; gap: 14px; flex-wrap: wrap; margin: -4px 0 8px; }
     /* « Tout afficher » se cale à gauche, « Tout réduire » reste à droite */
     #btn-tout { margin-right: auto; }
+    #btn-tout[hidden] + #btn-choisir { margin-right: auto; }   /* sans « Tout afficher », c'est « Sélectionner » qui se cale à gauche */
     .tag.inspi { background: var(--s-inspi); color: #fff; }
     .outils-liste button { border: 0; background: none; color: var(--teal); font-weight: 700; font-size: .82rem; padding: 4px 2px; }
     .point { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
@@ -502,69 +526,9 @@
     .carte.propo .retenir:disabled { border-style: dashed; }
 
     /* =========================================================
-       MODE FLASH — plein écran sur téléphone, tout sous le pouce
-       ========================================================= */
-    #btn-flash { background: var(--teal); color: #fff; border-color: var(--teal); }
-    dialog#flash {                  /* plein écran : on annule la « feuille du bas » */
-      width: 100%; max-width: 560px; height: 100dvh; max-height: 100dvh;
-      margin: 0 auto; border-radius: 0; background: var(--bg);
-    }
-    .flash { height: 100%; display: flex; flex-direction: column;
-             padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); gap: 10px; }
-    .fl-tete { display: flex; align-items: center; gap: 10px; }
-    .fl-tete .fl-qui { flex: 1; min-width: 0; }
-    .fl-tete b { display: block; font-size: 1.45rem; line-height: 1.15; overflow-wrap: anywhere; }
-    .fl-tete small { color: var(--muted); font-size: .8rem; }
-    #fl-compte { font-family: "JetBrains Mono", monospace; font-size: .8rem; color: var(--muted); }
-    .fl-jauge { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
-    .fl-jauge i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .25s; }
-    .fl-prevu { font-size: .82rem; color: var(--muted); min-height: 1.2em; overflow-wrap: anywhere; }
-    .fl-prevu b { color: var(--ink); font-weight: 700; }
-    /* La scène : la carte prend toute la place qui reste */
-    .fl-scene { flex: 1; min-height: 0; display: flex; position: relative; }
-    .fl-carte {
-      flex: 1; display: flex; flex-direction: column; gap: 10px; overflow: auto;
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-      padding: 18px; touch-action: pan-y;        /* le doigt peut glisser de côté */
-      box-shadow: 0 6px 20px rgba(5, 20, 20, .08); will-change: transform;
-    }
-    .fl-carte .fl-texte { font-size: 1.35rem; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
-    .fl-carte .fl-pourquoi { color: var(--muted); font-size: .98rem; line-height: 1.45; }
-    .fl-carte .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .fl-carte .fl-lien { margin-top: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .85rem; }
-    .fl-carte .voir { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
-                      border: 1.5px solid var(--line); color: var(--muted); text-decoration: none; }
-    .fl-carte .voir.exact { border-color: var(--violet); color: var(--violet); }
-    .fl-carte .voir svg { width: 19px; height: 19px; }
-    .fl-carte.vide { align-items: center; justify-content: center; text-align: center; color: var(--muted); }
-    .fl-carte.vide .gros { font-size: 2.2rem; }
-    /* Pendant le glissement : le bord annonce ce qui va se passer */
-    .fl-carte.vers-oui { border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 30%, transparent); }
-    .fl-carte.vers-non { opacity: .6; }
-    .fl-ajout { display: flex; gap: 8px; }
-    .fl-ajout input { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-                      border-radius: 12px; padding: 12px 14px; font-size: 1rem; outline: none; }
-    .fl-ajout input:focus { border-color: var(--teal); }
-    .fl-ajout button, .fl-actions button, .fl-bas button {
-      border-radius: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .82rem;
-    }
-    .fl-ajout button { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 0 16px; }
-    /* Les deux gros boutons : 60 px de haut, faciles au pouce */
-    .fl-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
-    .fl-actions button { height: 60px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
-    .fl-actions #fl-retenir { background: var(--teal); border-color: var(--teal); color: #fff; }
-    .fl-actions button:disabled { opacity: .35; }
-    .fl-bas { display: flex; justify-content: space-between; gap: 10px; }
-    .fl-bas button { border: 0; background: none; color: var(--muted); padding: 10px 6px; }
-    .fl-bas #fl-suiv { color: var(--teal); }
-    /* En mode Flash le message « Annuler » s'affiche EN HAUT, pour ne pas cacher les boutons */
-    dialog#flash #toast { bottom: auto; top: calc(70px + env(safe-area-inset-top)); }
-
-    /* =========================================================
        VUE COMPACTE — seulement le titre de chaque cadeau
        La classe « compact » est posée sur <body> par le bouton du haut.
        On ne touche pas au HTML des cartes : on masque juste en CSS.
-       (Le mode Flash n'est pas concerné : ses cartes s'appellent .fl-carte.)
        ========================================================= */
     #btn-compact[aria-pressed="true"] { background: var(--teal); color: #fff; border-color: var(--teal); }
     body.compact .carte .note,
@@ -575,6 +539,54 @@
     body.compact .carte .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     body.compact .carte .corps { min-width: 0; }
     body.compact .liste { gap: 6px; }
+
+    /* =========================================================
+       v1.12.0 — SÉLECTION MULTIPLE
+       La classe « selection » est posée sur <body>. Les boutons des cartes
+       s'effacent, un rond à cocher apparaît à droite, et une barre d'actions
+       se fixe en bas de l'écran.
+       ========================================================= */
+    #btn-choisir[aria-pressed="true"] { color: var(--ink); }
+    body.selection .carte[data-id] { cursor: pointer; }
+    body.selection .carte .voir, body.selection .carte .retenir,
+    body.selection .ajout, body.selection .sous, body.selection .fab,
+    body.selection .vite, body.selection .vite-aide { display: none; }
+    body.selection .carte .etat { pointer-events: none; }
+    body.selection .carte[data-id]::after {          /* le rond à cocher */
+      content: ""; flex: none; width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid var(--line); background: var(--card);
+      display: grid; place-items: center; font-size: .85rem; font-weight: 800; color: #fff;
+    }
+    body.selection .carte.choisie { border-color: var(--teal); box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 30%, transparent); }
+    body.selection .carte.choisie::after { content: "✓"; background: var(--teal); border-color: var(--teal); }
+    .tout-groupe { border: 1px solid var(--teal); color: var(--teal); background: none; border-radius: 8px; padding: 2px 8px; font-size: .72rem; font-weight: 700; }
+    #barre-selection {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+      background: var(--card); border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, .12);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    }
+    /* Téléphone : 3 lignes — le compte, les 2 listes déroulantes, les 3 boutons */
+    #barre-selection .dedans { max-width: 1124px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: center; }
+    #barre-selection b { grid-column: span 6; font-size: .9rem; }
+    #barre-selection select { grid-column: span 3; }
+    #barre-selection button { grid-column: span 2; }
+    #barre-selection select, #barre-selection button {
+      min-width: 0; height: 42px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font-weight: 700; font-size: .84rem; padding: 0 8px; font-family: inherit;
+    }
+    #barre-selection .rouge { color: #c0392b; border-color: #c0392b; }
+    #barre-selection .fin { background: var(--teal); border-color: var(--teal); color: #fff; }
+    #barre-selection :disabled { opacity: .4; }
+    body.selection .page { padding-bottom: 210px; }
+    body.selection #toast { bottom: calc(175px + env(safe-area-inset-bottom)); }
+    @media (min-width: 760px) {     /* grand écran : tout sur une ligne */
+      #barre-selection .dedans { display: flex; }
+      #barre-selection b { flex: 0 0 auto; margin-right: 8px; }
+      #barre-selection select, #barre-selection button { flex: 0 1 190px; }
+      body.selection .page { padding-bottom: 110px; }
+      body.selection #toast { bottom: 90px; }
+    }
 
     /* Message « Annuler » en bas */
     #toast {
@@ -617,9 +629,6 @@
     <button class="icone-btn" id="btn-compact" aria-pressed="false" aria-label="Vue compacte : seulement les titres" title="Vue compacte : seulement les titres">
       <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <button class="icone-btn" id="btn-flash" aria-label="Mode Flash : une idée à la fois" title="Mode Flash : une personne, une idée à la fois">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
-    </button>
     <button class="icone-btn" id="btn-export" aria-label="Exporter la liste" title="Exporter la liste (texte)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></svg>
     </button>
@@ -649,7 +658,7 @@
   <div class="filtres" id="filtres" role="group" aria-label="Filtre"></div>
 
   <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
-  <div class="outils-liste" id="outils-liste" hidden><button id="btn-tout" hidden></button><button id="btn-replier"></button></div>
+  <div class="outils-liste" id="outils-liste" hidden><button id="btn-tout" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
 
   <main id="contenu"></main>
 
@@ -664,32 +673,6 @@
 </button>
 
 <!-- Fiche d'une idée (création et modification) -->
-<!-- MODE FLASH : plein écran, une personne et une idée à la fois (voir section 11 du script) -->
-<dialog id="flash">
-  <div class="flash">
-    <div class="fl-tete">
-      <button class="icone-btn" id="fl-fermer" aria-label="Fermer le mode Flash">✕</button>
-      <div class="fl-qui"><b id="fl-nom"></b><small id="fl-etat"></small></div>
-      <span id="fl-compte"></span>
-    </div>
-    <div class="fl-jauge"><i id="fl-barre"></i></div>
-    <div class="fl-prevu" id="fl-prevu"></div>
-    <div class="fl-scene" id="fl-scene"></div>
-    <form class="fl-ajout" id="fl-ajout" autocomplete="off">
-      <input type="text" id="fl-idee" placeholder="Une idée qui te vient…" enterkeyhint="done">
-      <button>Noter</button>
-    </form>
-    <div class="fl-actions">
-      <button id="fl-passer">Passer</button>
-      <button id="fl-retenir">Retenir pour Noël</button>
-    </div>
-    <div class="fl-bas">
-      <button id="fl-prec">‹ Précédente</button>
-      <button id="fl-suiv">Personne suivante ›</button>
-    </div>
-  </div>
-</dialog>
-
 <dialog id="fiche">
   <form class="fiche" id="form-fiche" method="dialog">
     <h3 id="fiche-titre" tabindex="-1" autofocus>Idée</h3>
@@ -803,6 +786,18 @@
   </form>
 </dialog>
 
+<!-- v1.12.0 — Barre d'actions de la sélection multiple (voir section 11 du script) -->
+<div id="barre-selection" hidden>
+  <div class="dedans">
+    <b id="sel-compte"></b>
+    <select id="sel-statut" aria-label="Changer le statut"></select>
+    <select id="sel-qui" aria-label="Changer le destinataire"></select>
+    <button id="sel-archiver">Archiver</button>
+    <button id="sel-suppr" class="rouge">Supprimer</button>
+    <button id="sel-fin" class="fin">Terminer</button>
+  </div>
+</div>
+
 <div id="toast" hidden role="status"><span id="toast-texte"></span><button id="toast-annuler">Annuler</button></div>
 
 <script>
@@ -822,7 +817,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.11.0";
+const VERSION = "1.12.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -868,6 +863,7 @@ const OCCASIONS = [
 
 let etat = null;                 // les données affichées
 let vue = "idees";               // idees | noel | gens | analyse
+let selection = null;            // v1.12.0 : null = pas de sélection multiple, sinon Set des idées cochées (section 11)
 let filtre = "";                 // pastille choisie (dépend de la vue)
 let recherche = "";
 let anneeNoel = noelCourant();   // l'année affichée dans la vue Noël
@@ -1113,7 +1109,7 @@ function carteHTML(i, bouton, avecQui, libelleRetenir) {
       : bouton === "remettre"
         ? `<button class="retenir" data-action="remettre" style="--c:var(--muted)">Remettre</button>`
         : "";
-  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
+  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
       <div class="nom">${html(i.texte)}</div>
       <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${i.statut === "inspiration" ? `<span class="tag inspi">inspiration</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
@@ -1155,7 +1151,7 @@ function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
       <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}
       <span class="pousse"></span><small>${compte || (boite.length ? pluriel(boite.length, "idée") : "")}</small></h2></section>`;
   let h = `<section class="groupe"><h2>${fleche(cle)}
-      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}
+      <button class="qui" data-action="replier" data-g="${html(cle)}">${html(p.nom)}</button>${carnet(p.id)}${boutonTout()}
       <small>${html(sousTitre || "")}</small><span class="pousse"></span><small>${compte}</small></h2>
     <div class="liste">${retenus.map(i => carteHTML(i, "etat")).join("")}</div>`;
   if (!retenus.length && !modifiable) h += `<div class="rien">Rien de noté.</div>`;
@@ -1165,7 +1161,7 @@ function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
         <button data-action="ajouter" data-p="${html(p.id)}" data-occ="${occ}" data-annee="${annee}">+ Ajouter</button>
       </div>`;
     if (ouvertIci && boite.length) {
-      h += `<div class="liste" style="margin-top:8px" data-occ="${occ}" data-annee="${annee}">
+      h += `<div class="liste reserve" style="margin-top:8px" data-occ="${occ}" data-annee="${annee}">
         ${boite.map(i => carteHTML(i, "retenir", false, "Retenir ▸")).join("")}</div>`;
     }
   }
@@ -1207,7 +1203,7 @@ function afficher() {
       if (!liste.length && !(toujours && !recherche)) return "";
       const cle = "idees:" + (pid || "_sans");
       const tete = `<h2>${fleche(cle)}
-        <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${pid ? carnet(pid) : ""}
+        <button class="qui" data-action="replier" data-g="${html(cle)}">${html(titre)}</button>${pid ? carnet(pid) : ""}${boutonTout()}
         <span class="pousse"></span><small>${liste.length || ""}</small></h2>`;
       if (replies.has(cle)) return `<section class="groupe">${tete}</section>`;
       // Ordre : d'abord les idées sans date (l'historique, par ordre alphabétique),
@@ -1373,10 +1369,11 @@ function afficher() {
   $("btn-tout").hidden = !avecTout;
   $("btn-tout").textContent = toutVoir ? "Masquer inspirations et pas achetés" : `Tout afficher (${nbMasquables} masqué${nbMasquables > 1 ? "s" : ""})`;
   $("btn-replier").hidden = affiches.length < 2;
-  $("outils-liste").hidden = vue === "gens" || (affiches.length < 2 && !avecTout);   // Idées, Noël, Analyse
+  const avecChoix = vue === "idees" || vue === "noel";
+  $("btn-choisir").hidden = !avecChoix;
+  $("outils-liste").hidden = vue === "gens" || (affiches.length < 2 && !avecTout && !avecChoix);   // Idées, Noël, Analyse
   $("btn-replier").textContent = affiches.every(c => replies.has(c)) ? "Tout déplier ▾" : "Tout réduire ▸";
-  // Le mode Flash, s'il est ouvert, suit les données (une idée retenue disparaît de la pile)
-  if ($("flash").open) dessinerFlash();
+  majSelection();   // v1.12.0 : la barre de sélection suit les données
 }
 
 // Les groupes repliés sont gardés dans l'appareil (pas dans le Sheet : c'est de l'affichage)
@@ -1415,6 +1412,22 @@ $("contenu").addEventListener("click", ev => {
   if (!b) return;
   const carte = b.closest(".carte"), id = carte && carte.dataset.id;
   const action = b.dataset.action;
+  // v1.12.0 — Sélection multiple : toucher une carte la coche (ou la décoche),
+  // « Tout » coche le groupe ; replier un groupe reste possible, rien d'autre.
+  if (selection) {
+    if (action === "tout-groupe") {
+      const cartes = [...b.closest("section").querySelectorAll(".carte[data-id]")];
+      const toutes = cartes.every(c => selection.has(c.dataset.id));    // tout est déjà coché → on décoche
+      cartes.forEach(c => { toutes ? selection.delete(c.dataset.id) : selection.add(c.dataset.id); c.classList.toggle("choisie", !toutes); });
+      return majSelection();
+    }
+    if (id) {
+      selection.has(id) ? selection.delete(id) : selection.add(id);
+      carte.classList.toggle("choisie", selection.has(id));
+      return majSelection();
+    }
+    if (action !== "replier" && action !== "deplier") return;
+  }
 
   if (action === "ouvrir") ouvrirFiche(id);
   else if (action === "personne") ouvrirPersonne(b.dataset.p);
@@ -1463,6 +1476,7 @@ document.querySelector(".segments").addEventListener("click", ev => {
   const b = ev.target.closest("button");
   if (!b) return;
   vue = b.dataset.vue; filtre = "";
+  selection = null;                       // v1.12.0 : on quitte la sélection en changeant d'onglet
   garder(VUE_LOCALE, vue);
   afficher();
   window.scrollTo(0, 0);
@@ -1555,14 +1569,14 @@ function ouvrirDialogue(d) {
    (sinon, avec le carnet ouvert par-dessus la fiche d'une personne, fermer
    le carnet fermait aussi la fiche — v1.8.0). */
 let retourInterne = false;
-["fiche", "personne", "synchro", "flash", "memoire"].forEach(nom =>
+["fiche", "personne", "synchro", "memoire"].forEach(nom =>
   $(nom).addEventListener("close", () => {
     if (history.state && history.state.fiche) { retourInterne = true; history.back(); }
   }));
 /* Bouton retour du téléphone : on ferme la fenêtre du DESSUS seulement. */
 window.addEventListener("popstate", () => {
   if (retourInterne) { retourInterne = false; return; }
-  for (const nom of ["memoire", "fiche", "personne", "synchro", "flash"]) {
+  for (const nom of ["memoire", "fiche", "personne", "synchro"]) {
     if ($(nom).open) { $(nom).close(); break; }
   }
 });
@@ -1844,196 +1858,103 @@ $("toast-annuler").onclick = () => {
   actionAnnuler = null;
 };
 
-/* ---------- 11. MODE FLASH ----------
-   La réflexion rapide sur téléphone : UNE personne et UNE idée à la fois.
-   - flashGens  : la liste des personnes, photographiée à l'ouverture (elle ne
-                  bouge plus pendant le tour) ; celles qui n'ont encore rien
-                  pour ce Noël passent en premier ;
-   - flashRang  : où on en est dans cette liste ;
-   - flashVues  : les idées « passées » pendant ce tour (oubliées à la fermeture :
-                  passer n'efface rien, l'idée reste dans la boîte ou l'analyse).
-   La « pile » d'une personne = ses idées de la boîte (les plus récentes d'abord)
-   puis les suggestions de l'onglet Analyse qu'elle n'a pas déjà dans ses listes. */
-let flashGens = [], flashRang = 0, flashRetenues = 0;
-const flashVues = new Set();
+/* ---------- 11. SÉLECTION MULTIPLE (v1.12.0) ----------
+   Plusieurs actions d'un coup. « selection » vaut null (mode éteint) ou un
+   Set des identifiants cochés. Chaque action :
+     1. garde une copie des idées touchées (« avant ») pour pouvoir annuler ;
+     2. passe par modifier(), donc UN seul enregistrement pour tout le lot ;
+     3. quitte le mode et propose « Annuler ».
+   (La variable « selection » est déclarée en haut, avec « vue ».) */
 
-// Ce qui est déjà prévu pour une personne au Noël en cours (hors « abandonné »)
-function prevuPour(qui) {
-  const annee = noelCourant();
-  return Object.values(etat.idees).filter(i => i.qui === qui && i.occ === "noel" && i.annee === annee && i.statut !== "abandonne");
+// Le bouton « Tout » à côté d'un prénom (seulement en mode sélection)
+function boutonTout() {
+  return selection ? `<button class="tout-groupe" data-action="tout-groupe">Tout</button>` : "";
 }
 
-// La pile d'idées à passer en revue pour une personne
-function pileFlash(qui) {
-  const cartes = [];
-  // 1) sa boîte à idées, la plus récente d'abord
-  Object.entries(etat.idees).map(([id, i], rang) => ({ id, ...i, rang }))
-    .filter(i => i.qui === qui && dansBoite(i) && !estMasquee(i)).sort((a, b) => b.rang - a.rang)
-    .forEach(i => cartes.push({ cle: "b:" + i.id, id: i.id, t: i.texte, p: i.note || "", u: i.lien || "", boite: true }));
-  // 2) les suggestions de l'analyse, sauf celles déjà dans ses listes
-  const deja = new Set(Object.values(etat.idees).filter(i => i.qui === qui).map(i => simple(i.texte)));
-  ((etat.analyse || {}).groupes || []).forEach(g => {
-    if (quiDe(g) !== qui) return;
-    (g.idees || []).forEach(x => {
-      if (!deja.has(simple(x.t))) cartes.push({ cle: "a:" + qui + ":" + simple(x.t), t: x.t, p: x.p || "", prix: x.prix || "", u: x.u || "", neuf: !!x.n });
-    });
-  });
-  return cartes.filter(c => !flashVues.has(c.cle));
+// Met la barre du bas à jour (nombre coché, boutons actifs ou non)
+function majSelection() {
+  const actif = !!selection && (vue === "idees" || vue === "noel");
+  if (!actif) selection = null;
+  document.body.classList.toggle("selection", actif);
+  $("barre-selection").hidden = !actif;
+  $("btn-choisir").setAttribute("aria-pressed", actif ? "true" : "false");
+  $("btn-choisir").textContent = actif ? "Sélection en cours" : "Sélectionner";
+  if (!actif) return;
+  // une idée supprimée ailleurs entre-temps sort de la sélection
+  for (const id of [...selection]) if (!etat.idees[id]) selection.delete(id);
+  const n = selection.size;
+  $("sel-compte").textContent = n ? pluriel(n, "idée") + (n > 1 ? " cochées" : " cochée") : "Touche les idées à cocher";
+  for (const id of ["sel-statut", "sel-qui", "sel-archiver", "sel-suppr"]) $(id).disabled = !n;
 }
 
-function ouvrirFlash() {
-  // Sans cadeau d'abord, puis les autres ; dans chaque groupe, l'ordre habituel
-  const gens = personnes(false);
-  flashGens = [...gens.filter(p => !prevuPour(p.id).length), ...gens.filter(p => prevuPour(p.id).length)].map(p => p.id);
-  if (!flashGens.length) { afficherToast("Ajoute d'abord des personnes (onglet Personnes)"); return; }
-  flashRang = 0; flashRetenues = 0; flashVues.clear();
-  ouvrirDialogue($("flash"));
-  // Une <dialog> ouverte passe au-dessus de TOUTE la page : le message « Annuler »
-  // doit donc être rangé dedans pour rester visible et cliquable ; on le rend à
-  // la page à la fermeture (voir l'écouteur « close » plus bas).
-  $("flash").appendChild($("toast"));
-  dessinerFlash();
-}
-
-let carteFlash = null;            // la carte affichée (null = pile vide ou tour fini)
-function dessinerFlash() {
-  const fini = flashRang >= flashGens.length;
-  const scene = $("fl-scene");
-  $("fl-ajout").hidden = fini;
-  $("fl-prec").disabled = flashRang === 0;
-  $("fl-barre").style.width = Math.round(100 * Math.min(flashRang, flashGens.length) / flashGens.length) + "%";
-  if (fini) {
-    // Bilan du tour : ce qui a été retenu, et qui reste sans rien
-    const sans = personnes(false).filter(p => !prevuPour(p.id).length);
-    carteFlash = null;
-    $("fl-nom").textContent = "Tour terminé";
-    $("fl-etat").textContent = "Noël " + noelCourant();
-    $("fl-compte").textContent = "";
-    $("fl-prevu").textContent = "";
-    scene.innerHTML = `<div class="fl-carte vide"><div class="gros">🎁</div>
-      <div class="fl-texte">${pluriel(flashRetenues, "idée")} ${flashRetenues > 1 ? "retenues" : "retenue"}</div>
-      <div class="fl-pourquoi">${sans.length ? "Encore sans cadeau : " + html(sans.map(p => p.nom).join(", ")) : "Tout le monde a au moins une idée retenue."}</div></div>`;
-    $("fl-passer").disabled = true;
-    $("fl-retenir").disabled = false; $("fl-retenir").textContent = "Voir le Noël";
-    $("fl-suiv").textContent = "Recommencer ›";
-    return;
+function reglerSelection(oui) {
+  selection = oui ? new Set() : null;
+  if (oui) {
+    // Les deux listes déroulantes sont remplies à l'ouverture du mode
+    $("sel-statut").innerHTML = `<option value="">Statut…</option>` +
+      STATUTS.map(x => `<option value="${x.id}">${x.nom}</option>`).join("");
+    $("sel-qui").innerHTML = `<option value="">Pour…</option><option value="_sans">Sans destinataire</option>` +
+      personnes(false).map(q => `<option value="${html(q.id)}">${html(q.nom)}</option>`).join("");
   }
-  const qui = flashGens[flashRang], pile = pileFlash(qui), prevu = prevuPour(qui);
-  carteFlash = pile[0] || null;
-  $("fl-nom").textContent = nomDe(qui);
-  $("fl-etat").textContent = pile.length ? pluriel(pile.length, "idée") + " à voir" : "plus d'idée à voir";
-  $("fl-compte").textContent = (flashRang + 1) + " / " + flashGens.length;
-  $("fl-prevu").innerHTML = prevu.length ? "Déjà prévu : <b>" + html(prevu.map(i => i.texte).join(" · ")) + "</b>" : "Rien de prévu pour l'instant";
-  $("fl-idee").placeholder = "Une idée pour " + nomDe(qui) + "…";
-  $("fl-suiv").textContent = flashRang === flashGens.length - 1 ? "Terminer ›" : "Personne suivante ›";
-  $("fl-retenir").textContent = "Retenir pour Noël";
-  $("fl-passer").disabled = $("fl-retenir").disabled = !carteFlash;
-  if (!carteFlash) {
-    scene.innerHTML = `<div class="fl-carte vide"><div class="gros">💡</div>
-      <div class="fl-pourquoi">Plus d'idée à voir pour ${html(nomDe(qui))}.<br>Note-en une ci-dessous, ou passe à la personne suivante.</div></div>`;
-    return;
-  }
-  const c = carteFlash;
-  scene.innerHTML = `<div class="fl-carte" id="fl-carte">
-      <div class="meta"><span class="tag">${c.boite ? "Ta liste" : "Suggestion"}</span>${c.neuf ? `<span class="tag neuf">nouveau</span>` : ""}${c.prix ? `<span class="tag">${html(c.prix)}</span>` : ""}</div>
-      <div class="fl-texte">${html(c.t)}</div>
-      ${c.p ? `<div class="fl-pourquoi">${html(c.p)}</div>` : ""}
-      <div class="fl-lien">${lienHTML(c.t, c.u)}<span>${/^https?:\/\//.test(c.u) ? "Voir la page" : "Chercher sur le web"}</span></div>
-    </div>`;
-  glisserFlash($("fl-carte"));
+  afficher();          // redessine (boutons « Tout », cartes) et appelle majSelection()
 }
 
-// « Retenir » : l'idée devient « à acheter » pour le Noël en cours
-function retenirFlash() {
-  if (flashRang >= flashGens.length) {          // écran de bilan : le bouton mène à la vue Noël
-    $("flash").close();
-    vue = "noel"; anneeNoel = noelCourant(); filtre = ""; garder(VUE_LOCALE, vue); afficher();
-    return;
-  }
-  const c = carteFlash, qui = flashGens[flashRang], annee = noelCourant(), jour = aujourdhui();
-  if (!c) return;
-  flashRetenues++;
-  if (c.boite) {
-    const avant = structuredClone(etat.idees[c.id]);
-    modifier(e => { if (e.idees[c.id]) { Object.assign(e.idees[c.id], { occ: "noel", annee, statut: "a-acheter", maj: jour }); delete e.idees[c.id].archive; } });
-    afficherToast(`${nomDe(qui)} : « ${c.t} » à acheter`, () => { flashRetenues--; modifier(e => { e.idees[c.id] = avant; }); });
-  } else {
-    // Une suggestion de l'analyse : on crée la ligne directement « à acheter »
-    const id = nouvelId(c.t), ligne = { texte: c.t, qui, statut: "a-acheter", occ: "noel", annee, cree: jour, maj: jour };
-    const note = [c.p, c.prix].filter(Boolean).join(" · ");
-    if (note) ligne.note = note;
-    if (/^https:\/\//.test(c.u)) ligne.lien = c.u;
-    modifier(e => { e.idees[id] = ligne; });
-    afficherToast(`${nomDe(qui)} : « ${c.t} » à acheter`, () => { flashRetenues--; modifier(e => { delete e.idees[id]; }); });
-  }
-}
-// « Passer » : on ne touche à rien, la carte sort juste de la pile de ce tour
-function passerFlash() {
-  if (!carteFlash) return;
-  flashVues.add(carteFlash.cle);
-  dessinerFlash();
-}
-function allerFlash(pas) {
-  if (flashRang >= flashGens.length && pas > 0) { ouvrirFlashRecommencer(); return; }
-  flashRang = Math.max(0, Math.min(flashGens.length, flashRang + pas));
-  dessinerFlash();
-}
-function ouvrirFlashRecommencer() { flashRang = 0; flashVues.clear(); dessinerFlash(); }
-
-/* Glisser la carte : à droite = retenir, à gauche = passer.
-   Pointer events = un seul code pour le doigt et la souris. On ne retient le
-   geste que s'il est surtout horizontal (sinon c'est un défilement du texte). */
-const SEUIL_FLASH = 80;           // pixels à parcourir pour valider le geste
-function glisserFlash(carte) {
-  let x0 = null, y0 = 0, dx = 0;
-  carte.addEventListener("pointerdown", ev => {
-    if (ev.target.closest("a")) return;       // le bouton lien reste un lien
-    x0 = ev.clientX; y0 = ev.clientY; dx = 0;
-  });
-  carte.addEventListener("pointermove", ev => {
-    if (x0 === null) return;
-    dx = ev.clientX - x0;
-    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(ev.clientY - y0)) return;
-    carte.setPointerCapture(ev.pointerId);
-    carte.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`;
-    carte.classList.toggle("vers-oui", dx > SEUIL_FLASH);
-    carte.classList.toggle("vers-non", dx < -SEUIL_FLASH);
-  });
-  const fin = () => {
-    if (x0 === null) return;
-    x0 = null;
-    if (dx > SEUIL_FLASH) retenirFlash();
-    else if (dx < -SEUIL_FLASH) passerFlash();
-    else { carte.style.transform = ""; carte.classList.remove("vers-oui", "vers-non"); }
-  };
-  carte.addEventListener("pointerup", fin);
-  carte.addEventListener("pointercancel", fin);
+/* Applique « changer(idée) » à toutes les idées cochées.
+   « changer » peut renvoyer false pour dire « celle-ci n'est pas concernée ». */
+function agirSurSelection(changer, message) {
+  const ids = [...selection].filter(id => etat.idees[id]);
+  const avant = {};                                   // copies pour « Annuler »
+  ids.forEach(id => { avant[id] = structuredClone(etat.idees[id]); });
+  const jour = aujourdhui();
+  let n = 0;
+  ids.forEach(id => { if (changer(structuredClone(etat.idees[id])) !== false) n++; });   // on compte d'abord, sur des copies
+  selection = null;
+  modifier(e => ids.forEach(id => {
+    if (!e.idees[id]) return;
+    if (changer(e.idees[id]) !== false) e.idees[id].maj = jour;
+  }));
+  afficherToast(message(n), () => modifier(e => Object.assign(e.idees, structuredClone(avant))));
 }
 
-$("btn-flash").onclick = ouvrirFlash;
-$("fl-fermer").onclick = () => $("flash").close();
-$("flash").addEventListener("close", () => document.body.appendChild($("toast")));
-$("fl-retenir").onclick = retenirFlash;
-$("fl-passer").onclick = passerFlash;
-$("fl-suiv").onclick = () => allerFlash(1);
-$("fl-prec").onclick = () => allerFlash(-1);
-// Une idée qui vient pendant le tour : notée dans la boîte de la personne,
-// elle arrive en haut de sa pile (prête à être retenue)
-$("fl-ajout").addEventListener("submit", ev => {
-  ev.preventDefault();
-  const texte = $("fl-idee").value.trim();
-  if (!texte || flashRang >= flashGens.length) return;
-  noterIdee(texte[0].toUpperCase() + texte.slice(1), flashGens[flashRang]);
-  $("fl-idee").value = ""; $("fl-idee").blur();
-});
-// Au clavier (ordinateur) : ← passer, → retenir, ↓ personne suivante, ↑ précédente
-$("flash").addEventListener("keydown", ev => {
-  if (ev.target.tagName === "INPUT") return;
-  if (ev.key === "ArrowRight") retenirFlash();
-  else if (ev.key === "ArrowLeft") passerFlash();
-  else if (ev.key === "ArrowDown") allerFlash(1);
-  else if (ev.key === "ArrowUp") allerFlash(-1);
-});
+$("btn-choisir").onclick = () => reglerSelection(!selection);
+$("sel-fin").onclick = () => reglerSelection(false);
+
+// Changer le statut (mêmes règles que dans la fiche d'une idée)
+$("sel-statut").onchange = ev => {
+  const statut = ev.target.value;
+  if (!statut) return;
+  const annee = vue === "noel" ? anneeNoel : noelCourant();
+  agirSurSelection(i => {
+    i.statut = statut;
+    // « À acheter », « Acheté »… n'ont pas de sens sans occasion : on prend le Noël affiché
+    if (!enBoite(statut) && !i.occ) { i.occ = "noel"; i.annee = annee; }
+    if (i.occ || !enBoite(statut)) delete i.archive;
+  }, n => `${pluriel(n, "idée")} → ${STATUT[statut].nom}` + (MASQUES.has(statut) && !toutVoir ? " (masquées : « Tout afficher »)" : ""));
+};
+
+// Changer le destinataire
+$("sel-qui").onchange = ev => {
+  const v = ev.target.value;
+  if (!v) return;
+  const qui = v === "_sans" ? "" : v;
+  agirSurSelection(i => { i.qui = qui; }, n => `${pluriel(n, "idée")} → ${qui ? nomDe(qui) : "sans destinataire"}`);
+};
+
+// Archiver : seulement les idées encore dans la boîte (pas celles d'un Noël)
+$("sel-archiver").onclick = () =>
+  agirSurSelection(i => { if (!dansBoite(i)) return false; i.archive = 1; },
+    n => n ? `${pluriel(n, "idée")} ${n > 1 ? "archivées" : "archivée"}` : "Rien à archiver : seules les idées de la boîte s'archivent");
+
+// Supprimer (avec « Annuler », comme dans la fiche)
+$("sel-suppr").onclick = () => {
+  const ids = [...selection].filter(id => etat.idees[id]);
+  const avant = {};
+  ids.forEach(id => { avant[id] = structuredClone(etat.idees[id]); });
+  selection = null;
+  modifier(e => ids.forEach(id => { delete e.idees[id]; }));
+  afficherToast(`${pluriel(ids.length, "idée")} ${ids.length > 1 ? "supprimées" : "supprimée"}`,
+    () => modifier(e => Object.assign(e.idees, structuredClone(avant))));
+};
 
 /* ---------- 10. EXPORT TEXTE ----------
    La liste du Noël affiché (ou en cours), personne par personne, ouverte dans
