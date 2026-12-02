@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.10.0
+  Version 1.11.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -90,6 +90,15 @@
               « Inspiration » et les « Pas acheté » sont masqués. Le bouton
               « Tout afficher (n) » au-dessus des listes les montre ; choix
               gardé sur l'appareil. Le mode Flash suit le même réglage.
+   • v1.11.0 : NOUVEAU CODE COULEUR des statuts : Reçu = vert foncé, Acheté =
+              vert plus clair, À acheter = bleu, Idée = gris discret (le violet
+              reste la couleur des boutons de la boîte à idées : --violet).
+              Vue Noël : les idées de chaque personne sont DÉPLIÉES par défaut
+              (on replie avec « ▾ n idées »). Mise en forme sur grand écran :
+              bandeau « Noël 2026 » sur toute la largeur, et une carte n'est
+              plus jamais coupée en deux entre deux colonnes. Les cartes
+              « Pas acheté » ne sont plus cassées sur grand écran (leur classe
+              « barre » portait le même nom que la barre d'onglets).
 -->
 <html lang="fr">
 <head>
@@ -140,12 +149,14 @@
       --alerte-fond: #fdf1dc;
       --alerte-texte: #7a4a00;
       /* Une couleur par statut : les mêmes que dans le classeur d'origine
-         (orange = à acheter, bleu = acheté, vert = reçu, gris = pas acheté) */
-      --s-idee: #8a6fd1;
+         v1.11.0 : vert foncé = reçu, vert plus clair = acheté, bleu = à acheter,
+         gris discret = idée, gris barré = pas acheté, rose = inspiration */
+      --violet: #8a6fd1;    /* accent de la boîte à idées (boutons Noter, Retenir, liens) */
+      --s-idee: #a3adac;    /* v1.11.0 : gris discret */
       --s-inspi: #c2578f;   /* rose : simple inspiration, très incertaine */
-      --s-acheter: #d9660b;
-      --s-achete: #2f6fb5;
-      --s-recu: #2f8f4e;
+      --s-acheter: #2f6fb5;   /* bleu */
+      --s-achete: #3f9a5f;    /* vert moyen */
+      --s-recu: #17603a;      /* vert foncé */
       --s-abandon: #9a9f9e;
       --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
@@ -163,11 +174,12 @@
         --on-teal: #062222;
         --alerte-fond: #3a2c10;
         --alerte-texte: #f2cf8a;
-        --s-idee: #a993e6;
+        --violet: #a993e6;
+        --s-idee: #7d8a89;
         --s-inspi: #e58fbd;
-        --s-acheter: #f08a52;
-        --s-achete: #6ea6e6;
-        --s-recu: #5cc07c;
+        --s-acheter: #6ea6e6;
+        --s-achete: #6fc48c;
+        --s-recu: #2f8a55;
         --s-abandon: #7f8c8b;
       }
     }
@@ -244,15 +256,15 @@
     /* Saisie rapide d'une idée */
     .vite { display: flex; gap: 8px; margin-bottom: 6px; }
     .vite input {
-      flex: 1; min-width: 0; border: 1px dashed var(--s-idee); background: var(--card);
+      flex: 1; min-width: 0; border: 1px dashed var(--violet); background: var(--card);
       border-radius: 12px; padding: 11px 12px; outline: none;
     }
     .vite button {
-      border: 0; border-radius: 12px; padding: 0 16px; background: var(--s-idee); color: #fff;
+      border: 0; border-radius: 12px; padding: 0 16px; background: var(--violet); color: #fff;
       font-weight: 800; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase;
     }
     .vite-aide { font-size: .78rem; color: var(--muted); margin: 0 2px 14px; min-height: 1.2em; }
-    .vite-aide b { color: var(--s-idee); }
+    .vite-aide b { color: var(--violet); }
 
     /* Bandeau de l'année de Noël : flèches, titre, avancement */
     .annee {
@@ -312,6 +324,7 @@
       position: relative; display: flex; gap: 8px; align-items: center;
       background: var(--card); border: 1px solid var(--line); border-radius: 12px;
       padding: 0 10px 0 5px; overflow: hidden;
+      break-inside: avoid;   /* v1.11.0 : jamais coupée entre deux colonnes (tablette, ordinateur) */
     }
     .carte::before {               /* bande de couleur du statut, à gauche */
       content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--c);
@@ -320,11 +333,14 @@
       flex: 1; min-width: 0; text-align: left; border: 0; background: none; padding: 11px 4px 11px 11px;
     }
     .carte .nom { font-weight: 700; font-size: .96rem; overflow-wrap: anywhere; }
-    .carte.barre .nom { text-decoration: line-through; color: var(--muted); font-weight: 600; }
+    /* « rayee » et non « barre » : ce nom-là est déjà celui de la barre d'onglets,
+       dont la grille (tablette) cassait les cartes « Pas acheté » (corrigé en v1.11.0) */
+    .carte.rayee .nom { text-decoration: line-through; color: var(--muted); font-weight: 600; }
     .carte .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; align-items: center; }
     .carte .meta:empty { display: none; }
     .carte .note {
       margin-top: 5px; font-size: .84rem; color: var(--muted);
+      overflow-wrap: anywhere;   /* v1.11.0 : une longue adresse ne fait plus déborder la carte */
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .tag {
@@ -337,6 +353,8 @@
       border-radius: 10px; padding: 6px 9px; font-weight: 700; font-size: .76rem;
     }
     .etat.plein { background: var(--c); color: #fff; }
+    /* v1.11.0 : sur une idée (gris discret), le texte du bouton reste lisible */
+    .etat.discret { color: var(--muted); }
 
     /* La ligne vide en fin de liste : une carte en pointillés dans laquelle on écrit */
     .ajout { display: flex; gap: 6px; }
@@ -344,9 +362,9 @@
       flex: 1; min-width: 0; border: 1px dashed var(--line); background: none;
       border-radius: 12px; padding: 10px 12px; outline: none; font-size: .95rem;
     }
-    .ajout input:focus { border-color: var(--s-idee); background: var(--card); }
+    .ajout input:focus { border-color: var(--violet); background: var(--card); }
     .ajout button {
-      border: 0; border-radius: 12px; padding: 0 12px; background: var(--s-idee); color: #fff;
+      border: 0; border-radius: 12px; padding: 0 12px; background: var(--violet); color: #fff;
       font-weight: 800; font-size: 1.1rem; display: none;
     }
     .ajout:focus-within button { display: block; }   /* le « + » n'apparaît que quand on écrit */
@@ -357,7 +375,7 @@
       border: 1px dashed var(--line); background: none; border-radius: 10px;
       padding: 7px 10px; font-size: .82rem; font-weight: 700; color: var(--muted);
     }
-    .sous button.idees { border-color: var(--s-idee); color: var(--s-idee); }
+    .sous button.idees { border-color: var(--violet); color: var(--violet); }
     .rien { font-size: .85rem; color: var(--muted); padding: 2px; }
 
     /* Vue Personnes : petites cartes */
@@ -471,14 +489,14 @@
     /* Dans l'analyse, le « pourquoi » se lit en entier (pas coupé à 2 lignes) */
     .carte.propo .note { display: block; }
     .carte.propo.notee { opacity: .6; }
-    .tag.neuf { background: var(--s-idee); color: #fff; }
+    .tag.neuf { background: var(--violet); color: #fff; }
     /* Bouton rond « voir » d'une carte : flèche = page exacte, loupe = recherche */
     .carte .voir {
       flex: none; align-self: center; width: 38px; height: 38px; margin-right: 6px;
       display: grid; place-items: center; border-radius: 50%;
       border: 1.5px solid var(--line, #d5dedd); color: var(--muted); text-decoration: none;
     }
-    .carte .voir.exact { border-color: var(--s-idee); color: var(--s-idee); }
+    .carte .voir.exact { border-color: var(--violet); color: var(--violet); }
     .carte .voir svg { width: 17px; height: 17px; }
     a.tag { text-decoration: none; }
     .carte.propo .retenir:disabled { border-style: dashed; }
@@ -516,7 +534,7 @@
     .fl-carte .fl-lien { margin-top: auto; display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .85rem; }
     .fl-carte .voir { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
                       border: 1.5px solid var(--line); color: var(--muted); text-decoration: none; }
-    .fl-carte .voir.exact { border-color: var(--s-idee); color: var(--s-idee); }
+    .fl-carte .voir.exact { border-color: var(--violet); color: var(--violet); }
     .fl-carte .voir svg { width: 19px; height: 19px; }
     .fl-carte.vide { align-items: center; justify-content: center; text-align: center; color: var(--muted); }
     .fl-carte.vide .gros { font-size: 2.2rem; }
@@ -575,7 +593,7 @@
       .page { max-width: 1180px; padding-left: 28px; padding-right: 28px; }
       .barre { display: grid; grid-template-columns: 420px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
       .barre .segments, .barre .recherche { margin-bottom: 0; }
-      .vite, .annee { max-width: 640px; }
+      .vite { max-width: 640px; }   /* v1.11.0 : le bandeau du Noël prend toute la largeur */
       /* Les groupes (une personne = un groupe) se rangent en colonnes */
       #contenu.colonnes { column-count: 2; column-gap: 20px; }
       #contenu.colonnes .vide, #contenu.colonnes details.anciens { column-span: all; }
@@ -804,7 +822,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.10.0";
+const VERSION = "1.11.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -853,7 +871,7 @@ let vue = "idees";               // idees | noel | gens | analyse
 let filtre = "";                 // pastille choisie (dépend de la vue)
 let recherche = "";
 let anneeNoel = noelCourant();   // l'année affichée dans la vue Noël
-let deplie = new Set();          // personnes dont les idées sont dépliées (vue Noël)
+let ideesPliees = new Set();     // v1.11.0 : personnes dont on a REPLIÉ les idées (vue Noël) ; dépliées par défaut
 let replies = new Set();         // groupes repliés, ex. "idees:juju" ou "noel:juju"
 let affiches = [];               // clés des groupes dessinés à l'écran (pour « Tout réduire »)
 let anciensOuverts = false;      // section « Plus dans mes listes » ouverte ?
@@ -1089,13 +1107,13 @@ function lienHTML(texte, lien) {
 function carteHTML(i, bouton, avecQui, libelleRetenir) {
   const s = STATUT[i.statut] || STATUT.idee;
   const droite = bouton === "etat"
-    ? `<button class="etat ${estFait(i) ? "plein" : ""}" data-action="cycle" title="Étape suivante">${s.nom}</button>`
+    ? `<button class="etat ${estFait(i) ? "plein" : i.statut === "idee" ? "discret" : ""}" data-action="cycle" title="Étape suivante">${s.nom}</button>`
     : bouton === "retenir"
-      ? `<button class="retenir" data-action="retenir" style="--c:var(--s-idee)">${libelleRetenir || "Noël ▸"}</button>`
+      ? `<button class="retenir" data-action="retenir" style="--c:var(--violet)">${libelleRetenir || "Noël ▸"}</button>`
       : bouton === "remettre"
         ? `<button class="retenir" data-action="remettre" style="--c:var(--muted)">Remettre</button>`
         : "";
-  return `<div class="carte ${i.statut === "abandonne" ? "barre" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
+  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
       <div class="nom">${html(i.texte)}</div>
       <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${i.statut === "inspiration" ? `<span class="tag inspi">inspiration</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
@@ -1128,7 +1146,7 @@ function fleche(cle) {
 function blocPersonne(p, occ, annee, sousTitre, toutes, modifiable) {
   const retenus = pourOccasion(toutes, occ, annee).filter(i => i.qui === p.id);
   const boite = toutes.filter(i => i.qui === p.id && dansBoite(i));
-  const ouvertIci = deplie.has(p.id);
+  const ouvertIci = !ideesPliees.has(p.id);
   const fait = retenus.filter(estFait).length;
   const compte = retenus.length ? `${fait}/${retenus.filter(i => i.statut !== "abandonne").length}` : "";
   const cle = "noel:" + p.id;
@@ -1306,12 +1324,12 @@ function afficher() {
         if (!replies.has(cle)) {
           h += `${g.fil ? `<p class="fil">${html(g.fil)}</p>` : ""}<div class="liste">` + idees.map(x => {
             const notee = dejaLa.has(qui + "|" + simple(x.t));
-            return `<div class="carte propo ${notee ? "notee" : ""}" style="--c:var(--s-idee)">
+            return `<div class="carte propo ${notee ? "notee" : ""}" style="--c:var(--violet)">
               <div class="corps"><div class="nom">${html(x.t)}</div>
                 <div class="meta">${x.n ? `<span class="tag neuf">nouveau</span>` : ""}${x.prix ? `<span class="tag">${html(x.prix)}</span>` : ""}${source(x)}</div>
                 ${x.p ? `<div class="note">${html(x.p)}</div>` : ""}</div>
               ${lienHTML(x.t, x.u)}
-              <button class="retenir" data-action="noter" data-g="${n}" data-k="${x.k}" style="--c:var(--s-idee)" ${notee ? "disabled" : ""}>${notee ? "Notée ✓" : "＋ Noter"}</button>
+              <button class="retenir" data-action="noter" data-g="${n}" data-k="${x.k}" style="--c:var(--violet)" ${notee ? "disabled" : ""}>${notee ? "Notée ✓" : "＋ Noter"}</button>
             </div>`;
           }).join("") + `</div>`;
         }
@@ -1423,7 +1441,7 @@ $("contenu").addEventListener("click", ev => {
     garderReplis();
     afficher();
   }
-  else if (action === "deplier") { deplie.has(b.dataset.p) ? deplie.delete(b.dataset.p) : deplie.add(b.dataset.p); afficher(); }
+  else if (action === "deplier") { ideesPliees.has(b.dataset.p) ? ideesPliees.delete(b.dataset.p) : ideesPliees.add(b.dataset.p); afficher(); }
   else if (action === "cycle") {
     // Le bouton de statut : à acheter → acheté → reçu → à acheter
     const suivant = SUIVANT[etat.idees[id].statut];
