@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.22.1
+  Version 1.23.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -202,6 +202,11 @@
    • v1.22.1 : une étoile « * » à la fin du titre des cadeaux qui ne sont pas
                offerts par moi, pour les repérer d'un coup d'œil (même en vue
                compacte, où les étiquettes sont masquées).
+   • v1.23.0 : - on peut MASQUER le statut « Idée » : nouveau bouton « Idées (n) »
+                 dans « Affichage », à côté de « Inspi » et « Pas achetés ».
+                 Les idées restent affichées par défaut ; masquées, il ne reste
+                 que ce qui est décidé (à acheter, acheté, reçu) ;
+               - « Inspiration » s'écrit maintenant « Inspi » (plus court).
 -->
 <html lang="fr">
 <head>
@@ -885,7 +890,7 @@
   <!-- Le panneau « Affichage » : réglages d'affichage + légende des pictogrammes -->
   <div class="panneau" id="panneau" hidden>
     <p class="aide">Ce qu'on montre dans les listes :</p>
-    <div class="reglages-liste"><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-autres" style="--c:var(--violet)" aria-pressed="false" hidden></button></div>
+    <div class="reglages-liste"><button class="voir-statut" id="btn-voir-idee" data-statut="idee" style="--c:var(--s-idee)" hidden></button><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-autres" style="--c:var(--violet)" aria-pressed="false" hidden></button></div>
     <div class="legende" id="legende"></div>
     <p class="aide">* = cadeau offert par quelqu'un d'autre</p>
   </div>
@@ -1116,7 +1121,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.22.1";
+const VERSION = "1.23.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1132,7 +1137,7 @@ const REPLIS_LOCAL = "cadeaux.replis"; // groupes repliés (gardés d'une visite
 
 /* Les statuts d'une idée. « c » = couleur (variables CSS). */
 const STATUTS = [
-  { id: "inspiration", nom: "Inspiration", c: "var(--s-inspi)" },   // v1.10.0 : très incertain
+  { id: "inspiration", nom: "Inspi", c: "var(--s-inspi)" },   // v1.10.0 : très incertain
   { id: "idee",      nom: "Idée",       c: "var(--s-idee)" },
   { id: "a-acheter", nom: "À acheter",  c: "var(--s-acheter)" },
   { id: "achete",    nom: "Acheté",     c: "var(--s-achete)" },
@@ -1174,7 +1179,16 @@ let panneauOuvert = false;                // v1.21.0 : le panneau « Affichage �
 const estOk = q => !!q && Number(q.ok) === noelCourant();   // Number() : tolère « 2026 » revenu en texte du Sheet
 const OK_LOCAL = "cadeaux.masquerOk";
 let masquerOk = false;                    // vrai = les personnes OK sont cachées (lu au démarrage, plus bas)
-const estMasquee = i => MASQUES.has(i.statut) && !visibles.has(i.statut);
+/* v1.23.0 — Le statut « Idée » peut lui aussi être masqué, mais dans l'autre sens :
+   il est AFFICHÉ par défaut. On garde donc une deuxième liste, « caches » = les
+   statuts normalement visibles que l'on a choisi de cacher (aujourd'hui : idee).
+   statutVu() répond pour les deux familles :
+     - statut de MASQUES (inspi, pas acheté) : vu seulement s'il est dans « visibles » ;
+     - les autres                            : vu sauf s'il est dans « caches ». */
+const CACHER_LOCAL = "cadeaux.cacher";
+let caches = new Set();                  // lu au démarrage, plus bas
+const statutVu = statut => MASQUES.has(statut) ? visibles.has(statut) : !caches.has(statut);
+const estMasquee = i => !statutVu(i.statut);
 /* v1.22.0 — « Offert par ».
    Une idée peut porter un champ facultatif « par » = le nom de la personne qui
    offre le cadeau. Pas de champ (ou vide) = c'est moi : rien à saisir dans le cas
@@ -1818,9 +1832,9 @@ function afficher() {
   // v1.13.0 : un bouton par statut masquable — « Inspirations (n) », « Pas achetés (n) »
   const avecChoix = vue === "idees" || vue === "noel";
   let avecTout = false;
-  for (const [statut, nom] of [["inspiration", "Inspirations"], ["abandonne", "Pas achetés"]]) {
+  for (const [statut, nom] of [["idee", "Idées"], ["inspiration", "Inspi"], ["abandonne", "Pas achetés"]]) {
     const n = Object.values(etat.idees).filter(i => i.statut === statut).length;
-    const b = $("btn-voir-" + statut), vu = visibles.has(statut);
+    const b = $("btn-voir-" + statut), vu = statutVu(statut);
     b.hidden = !avecChoix || !n;
     b.textContent = (vu ? "✓ " : "+ ") + nom + " (" + n + ")";
     b.title = vu ? "Affichées : toucher pour les masquer" : "Masquées : toucher pour les afficher";
@@ -1863,7 +1877,7 @@ function afficher() {
      « filtres » compte ce qui CACHE des personnes (Attention seule, OK masqués) :
      tant que le panneau est fermé, c'est le bouton qui le signale. */
   {
-    const filtres = (seulAttention ? 1 : 0) + (masquerOk ? 1 : 0) + (masquerAutres ? 1 : 0);
+    const filtres = (seulAttention ? 1 : 0) + (masquerOk ? 1 : 0) + (masquerAutres ? 1 : 0) + (statutVu("idee") ? 0 : 1);
     const b = $("btn-affichage");
     b.hidden = !avecChoix;
     b.textContent = "Affichage" + (filtres ? " · " + pluriel(filtres, "filtre") : "") + (panneauOuvert ? " ▴" : " ▾");
@@ -1901,10 +1915,16 @@ $("btn-autres").onclick = () => { masquerAutres = !masquerAutres; garder(AUTRES_
 /* v1.13.0 — Afficher / masquer « Inspiration » et « Pas acheté », chacun son bouton */
 document.querySelectorAll(".voir-statut[data-statut]").forEach(b => b.onclick = () => {
   const statut = b.dataset.statut;
-  visibles.has(statut) ? visibles.delete(statut) : visibles.add(statut);
-  garder(VOIR_LOCAL, JSON.stringify([...visibles]));
+  if (MASQUES.has(statut)) {            // masqué par défaut : on note ceux qu'on veut VOIR
+    visibles.has(statut) ? visibles.delete(statut) : visibles.add(statut);
+    garder(VOIR_LOCAL, JSON.stringify([...visibles]));
+  } else {                              // v1.23.0 — affiché par défaut : on note ceux qu'on veut CACHER
+    caches.has(statut) ? caches.delete(statut) : caches.add(statut);
+    garder(CACHER_LOCAL, JSON.stringify([...caches]));
+  }
   afficher();
 });
+try { caches = new Set(JSON.parse(lire(CACHER_LOCAL) || "[]")); } catch { caches = new Set(); }
 try { visibles = new Set(JSON.parse(lire(VOIR_LOCAL) || "[]")); } catch { visibles = new Set(); }
 // Qui avait choisi « Tout afficher » avant la v1.13 garde tout affiché
 if (!lire(VOIR_LOCAL) && lire(TOUT_LOCAL) === "1") visibles = new Set(MASQUES);
@@ -2034,6 +2054,8 @@ function noterIdee(texte, qui, lien, note) {
   const deja = ressemblants(texte, qui, id);
   modifier(e => { e.idees[id] = ligne; });
   if (deja.length) afficherToast(`${nomDe(qui)} : déjà « ${deja[0].texte} » (${quand(deja[0])})`);
+  // v1.23.0 : si les idées sont masquées, on prévient — sinon l'idée semblerait perdue
+  else if (!statutVu("idee")) afficherToast("Idée notée, mais les idées sont masquées : bouton « Idées » dans « Affichage ».");
   return id;
 }
 
@@ -2209,7 +2231,7 @@ $("form-fiche").addEventListener("submit", ev => {
   $("fiche").close();
   modifier(e => { e.idees[id] = b; });
   // v1.10.0 : on prévient quand l'idée part dans un statut masqué (sinon elle « disparaît »)
-  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. Bouton « ${b.statut === "inspiration" ? "Inspirations" : "Pas achetés"} » dans « Affichage » pour la revoir.`);
+  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. Bouton « ${{ idee: "Idées", inspiration: "Inspi" }[b.statut] || "Pas achetés"} » dans « Affichage » pour la revoir.`);
 });
 
 // Archiver / remettre depuis la fiche (sans enregistrer les autres champs), avec « Annuler »
@@ -2522,7 +2544,7 @@ $("sel-statut").onchange = ev => {
     // « À acheter », « Acheté »… n'ont pas de sens sans occasion : on prend le Noël affiché
     if (!enBoite(statut) && !i.occ) { i.occ = "noel"; i.annee = annee; }
     if (i.occ || !enBoite(statut)) delete i.archive;
-  }, n => `${pluriel(n, "idée")} → ${STATUT[statut].nom}` + (MASQUES.has(statut) && !visibles.has(statut) ? " (masquées : bouton au-dessus des listes)" : ""));
+  }, n => `${pluriel(n, "idée")} → ${STATUT[statut].nom}` + (!statutVu(statut) ? " (masquées : bouton au-dessus des listes)" : ""));
 };
 
 // Changer le destinataire
