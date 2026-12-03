@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.21.0
+  Version 1.21.1
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -191,6 +191,9 @@
        cachées (Attention seule, ou OK masqués) ;
      - le bandeau « Noël 2026 » est un peu moins haut ;
      - dans la page d'une personne, la légende est repliée sous « Légende ».
+   • v1.21.1 : le texte des lignes au statut « Idée » (et « Inspiration », encore
+     moins certaine) est écrit plus pâle, pour que Reçu / Acheté / À acheter
+     ressortent mieux dans les listes.
 -->
 <html lang="fr">
 <head>
@@ -465,6 +468,9 @@
     .fanion { border: 0; background: none; padding: 2px 6px; font-size: 1rem; line-height: 1; color: var(--muted); opacity: .35; }
     .fanion.actif { color: var(--attention); opacity: 1; }
     .groupe.attention { border-color: var(--attention); box-shadow: inset 4px 0 0 var(--attention); }
+    /* v1.21.1 — Lignes « Idée » et « Inspiration » : titre plus pâle et moins gras.
+       var(--muted) est le gris des textes secondaires, il suit le mode sombre. */
+    .carte.pale .nom { color: var(--muted); font-weight: 600; }
     /* v1.20.0 — La coche « OK » : même petit bouton que le drapeau, mais vert (la
        couleur du statut « Acheté »). Le panneau d'une personne OK s'estompe un peu :
        on voit d'un coup d'œil qu'il n'y a plus à s'en occuper. */
@@ -1090,7 +1096,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.21.0";
+const VERSION = "1.21.1";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1458,7 +1464,8 @@ function carteHTML(i, bouton, avecQui) {
     : bouton === "remettre"
         ? `<button class="retenir" data-action="remettre" style="--c:var(--muted)">Remettre</button>`
         : "";
-  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
+  // v1.21.1 : « pale » = idée ou inspiration, écrite moins fort que ce qui est décidé
+  return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${enBoite(i.statut) ? "pale" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
       <div class="nom">${html(i.texte)}</div>
       <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
