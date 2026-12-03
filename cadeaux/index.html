@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.20.0
+  Version 1.21.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -181,6 +181,16 @@
      au-dessus des listes cache ces personnes (choix gardé sur l'appareil).
      La coche vaut pour le Noël en cours : elle retient l'année, et s'éteint donc
      toute seule l'année suivante.
+   • v1.21.0 : HAUT DE PAGE ALLÉGÉ (il était très chargé sur téléphone).
+     - la case de recherche est retirée ;
+     - les pastilles de filtre (Tout le monde, À acheter, Sans cadeau, groupes…)
+       sont retirées des onglets Idées et Noël ;
+     - la légende et les boutons Inspirations / Pas achetés / Attention / OK sont
+       rangés dans un panneau qui ne s'ouvre qu'en touchant « Affichage » ;
+       ce bouton passe en orange et dit « 1 filtre » quand des personnes sont
+       cachées (Attention seule, ou OK masqués) ;
+     - le bandeau « Noël 2026 » est un peu moins haut ;
+     - dans la page d'une personne, la légende est repliée sous « Légende ».
 -->
 <html lang="fr">
 <head>
@@ -351,12 +361,12 @@
     /* Bandeau de l'année de Noël : flèches, titre, avancement */
     .annee {
       display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 8px;
-      background: var(--teal-deep); color: #fff; border-radius: 16px; padding: 12px; margin-bottom: 12px;
+      background: var(--teal-deep); color: #fff; border-radius: 16px; padding: 8px 10px 10px; margin-bottom: 10px;
     }
-    .annee button { width: 40px; height: 40px; border-radius: 12px; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 1.2rem; }
+    .annee button { width: 36px; height: 36px; border-radius: 12px; border: 0; background: rgba(255,255,255,.12); color: #fff; font-size: 1.2rem; }
     .annee button:disabled { opacity: .3; }
     .annee .titre { text-align: center; }
-    .annee .titre b { display: block; font-size: 1.25rem; font-weight: 800; }
+    .annee .titre b { display: block; font-size: 1.1rem; font-weight: 800; }
     .annee .titre span { font-size: .8rem; opacity: .85; }
     .jauge { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
     .jauge i { display: block; height: 100%; background: #7fe0c0; border-radius: 3px; }
@@ -423,10 +433,26 @@
     /* v1.13.0 — Les deux boutons « Inspirations (n) » / « Pas achetés (n) » : des
        pastilles ; pleines quand le statut est affiché. */
     .outils-liste { align-items: center; }
-    .outils-liste button.voir-statut {
-      border: 1px solid var(--c); color: var(--c); border-radius: 999px; padding: 3px 10px; font-size: .76rem;
+    button.voir-statut {
+      border: 1px solid var(--c); background: none; color: var(--c); border-radius: 999px;
+      padding: 7px 12px; font-size: .8rem; font-weight: 700;
     }
-    .outils-liste button.voir-statut[aria-pressed="true"] { background: var(--c); color: #fff; }
+    button.voir-statut[aria-pressed="true"] { background: var(--c); color: #fff; }
+    /* v1.21.0 — Le panneau « Affichage » : fermé par défaut, il regroupe les
+       réglages d'affichage et la légende, pour libérer le haut de la page.
+       #btn-affichage se cale à gauche (margin-right: auto pousse les autres à
+       droite) ; il devient orange quand un filtre cache des personnes. */
+    #btn-affichage { margin-right: auto; }
+    #btn-affichage.actif { color: var(--attention); }
+    .panneau { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 12px; margin: 0 0 12px; }
+    .panneau .reglages-liste { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .panneau .reglages-liste:empty { display: none; }
+    .panneau .legende { margin: 0; }
+    .panneau .aide { font-size: .74rem; color: var(--muted); margin: 0 0 8px; }
+    /* Légende repliée de la page d'une personne */
+    details.legende-pli { margin: 0 2px 10px; }
+    details.legende-pli summary { font-size: .78rem; font-weight: 700; color: var(--teal); cursor: pointer; padding: 4px 0; }
+    details.legende-pli .legende { margin: 8px 0 0; }
     /* v1.18.0 — Drapeau « Attention » : orange, la couleur qui attire l'œil sans
        être celle d'un statut. --attention sert au drapeau, au fond teinté de la
        carte et au bouton-filtre. color-mix mélange l'orange avec le fond de la
@@ -451,7 +477,7 @@
     body.selection .fanion { display: none; }      /* pendant une sélection, on ne touche qu'aux idées */
     .gens button.attention { border-color: var(--attention); }
     #p-attention.actif { border-color: var(--attention); color: var(--attention); }
-    #btn-choisir { margin-left: auto; }      /* « Sélectionner » et « Tout réduire » restent à droite */
+    /* (v1.21.0 : c'est #btn-affichage, à gauche, qui pousse les autres boutons à droite) */
     /* Les deux ronds de recherche de la fiche (Google, Amazon) */
     .ligne-lien a.rond { width: 44px; padding: 0; border-radius: 50%; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
     .dates:empty { display: none; }
@@ -782,8 +808,9 @@
        ========================================================= */
     @media (min-width: 760px) {
       .page { max-width: 1180px; padding-left: 28px; padding-right: 28px; }
-      .barre { display: grid; grid-template-columns: 420px 1fr; gap: 12px; align-items: center; margin-bottom: 14px; }
-      .barre .segments, .barre .recherche { margin-bottom: 0; }
+      .barre { max-width: 520px; margin-bottom: 14px; }        /* v1.21.0 : les onglets seuls, plus de recherche à côté */
+      .barre .segments { margin-bottom: 0; }
+      .panneau { max-width: 640px; }
       .vite { max-width: 640px; }   /* v1.11.0 : le bandeau du Noël prend toute la largeur */
       /* Les groupes (une personne = un groupe) se rangent en colonnes */
       #contenu.colonnes { column-count: 2; column-gap: 20px; }
@@ -820,7 +847,6 @@
       <button data-vue="gens">Personnes</button>
       <button data-vue="analyse">Analyse</button>
     </div>
-    <input class="recherche" id="recherche" type="search" placeholder="Chercher une idée, une personne…" autocomplete="off">
   </div>
 
   <!-- Saisie rapide : seulement dans la vue Idées -->
@@ -836,10 +862,14 @@
   <!-- Pastilles de filtre (personnes dans Idées, statuts dans Noël) -->
   <div class="filtres" id="filtres" role="group" aria-label="Filtre"></div>
 
-  <!-- « Tout réduire / Tout déplier » (vues Idées et Noël) -->
-  <!-- v1.16.0 : la légende des pictogrammes de statut (remplie par le script) -->
-  <div class="legende" id="legende" hidden></div>
-  <div class="outils-liste" id="outils-liste" hidden><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
+  <!-- v1.21.0 : UNE ligne d'outils — « Affichage » ouvre le panneau juste dessous -->
+  <div class="outils-liste" id="outils-liste" hidden><button id="btn-affichage" aria-expanded="false" aria-controls="panneau" hidden></button><button id="btn-choisir" aria-pressed="false">Sélectionner</button><button id="btn-replier"></button></div>
+  <!-- Le panneau « Affichage » : réglages d'affichage + légende des pictogrammes -->
+  <div class="panneau" id="panneau" hidden>
+    <p class="aide">Ce qu'on montre dans les listes :</p>
+    <div class="reglages-liste"><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button></div>
+    <div class="legende" id="legende"></div>
+  </div>
 
   <main id="contenu"></main>
 
@@ -1060,7 +1090,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.20.0";
+const VERSION = "1.21.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1110,6 +1140,7 @@ let visibles = new Set();                // lu au démarrage, plus bas
 // v1.19.0 — « Attention » : vrai = on ne montre que les PERSONNES marquées d'un drapeau.
 // Pas gardé d'une ouverture à l'autre : on retrouve toujours la liste complète en arrivant.
 let seulAttention = false;
+let panneauOuvert = false;                // v1.21.0 : le panneau « Affichage » (fermé à chaque ouverture de l'appli)
 /* v1.20.0 — Coche « OK » d'une personne.
    On range dans la personne l'ANNÉE du Noël pour lequel on est OK (ok: 2026) et
    pas un simple « oui » : l'an prochain, noelCourant() donnera 2027, estOk()
@@ -1132,7 +1163,8 @@ const pictoStatut = statut => `<svg viewBox="0 0 24 24" aria-hidden="true">${PIC
 // La légende : les six pictogrammes avec leur nom (affichée au-dessus des listes)
 const legendeHTML = () => STATUTS.map(x =>
   `<span><i class="${x.id === "achete" || x.id === "recu" ? "plein" : ""}" style="--c:${x.c}">${pictoStatut(x.id)}</i>${x.nom}</span>`).join("")
-  + `<span><b class="drapeau">⚑</b>Attention</span>`;      // v1.18.0
+  + `<span><b class="drapeau">⚑</b>Attention</span>`      // v1.18.0
+  + `<span><b class="coche-ok">✓</b>OK</span>`;             // v1.21.0 : la coche d'une personne
 // « Fait » = le cadeau est en main (acheté ou reçu)
 const estFait = i => i.statut === "achete" || i.statut === "recu";
 
@@ -1654,8 +1686,8 @@ function afficher() {
       if (blocs.length) h += titreGroupe(nomG, blocs.length) + blocs.join("");
     }
     // v1.18.0 : avec le filtre « Attention », on dit pourquoi la page est vide
-    if (!h && masquerOk && !seulAttention && courant) h = `<div class="vide"><b>Tout le monde est OK 🎉</b>« Afficher les OK » pour revoir les listes.</div>`;
-    if (!h && seulAttention) h = `<div class="vide"><b>Personne n'a de drapeau ici</b>Touche « ✓ ⚑ Attention » pour revoir tout le monde.</div>`;
+    if (!h && masquerOk && !seulAttention && courant) h = `<div class="vide"><b>Tout le monde est OK 🎉</b>« Affichage », puis « Afficher les OK », pour revoir les listes.</div>`;
+    if (!h && seulAttention) h = `<div class="vide"><b>Personne n'a de drapeau ici</b>« Affichage », puis « ⚑ Attention », pour revoir tout le monde.</div>`;
     if (!h) h = `<div class="vide"><b>Rien ici</b>${courant ? "Ajoute d'abord des personnes dans l'onglet Personnes." : "Aucun cadeau noté pour ce Noël."}</div>`;
 
   } else if (vue === "analyse") {
@@ -1734,7 +1766,8 @@ function afficher() {
     if (!h) h = `<div class="vide"><b>Personne pour l'instant</b>Le bouton + ajoute quelqu'un.</div>`;
   }
 
-  $("filtres").innerHTML = pastilles.length > 1 ? pastilles.map(x =>
+  // v1.21.0 : plus de pastilles dans Idées ni Noël (elles restent dans Analyse)
+  $("filtres").innerHTML = pastilles.length > 1 && vue !== "idees" && vue !== "noel" ? pastilles.map(x =>
     `<button class="pastille" data-f="${html(x.id)}" aria-pressed="${filtre === x.id}">${html(x.nom)}</button>`).join("") : "";
   $("contenu").innerHTML = h;
   if (saisie) {
@@ -1781,8 +1814,19 @@ function afficher() {
   $("btn-replier").hidden = affiches.length < 2;
   $("btn-choisir").hidden = !avecChoix;
   // v1.16.0 : la légende des pictogrammes, dans les vues qui montrent des cartes à statut
-  $("legende").hidden = !avecChoix;
-  if (avecChoix && !$("legende").innerHTML) $("legende").innerHTML = legendeHTML();
+  if (!$("legende").innerHTML) $("legende").innerHTML = legendeHTML();
+  /* v1.21.0 — Le bouton « Affichage » et son panneau.
+     « filtres » compte ce qui CACHE des personnes (Attention seule, OK masqués) :
+     tant que le panneau est fermé, c'est le bouton qui le signale. */
+  {
+    const filtres = (seulAttention ? 1 : 0) + (masquerOk ? 1 : 0);
+    const b = $("btn-affichage");
+    b.hidden = !avecChoix;
+    b.textContent = "Affichage" + (filtres ? " · " + pluriel(filtres, "filtre") : "") + (panneauOuvert ? " ▴" : " ▾");
+    b.classList.toggle("actif", filtres > 0);
+    b.setAttribute("aria-expanded", panneauOuvert ? "true" : "false");
+    $("panneau").hidden = !avecChoix || !panneauOuvert;
+  }
   $("outils-liste").hidden = vue === "gens" || (affiches.length < 2 && !avecTout && !avecChoix);   // Idées, Noël, Analyse
   $("btn-replier").textContent = affiches.every(c => replies.has(c)) ? "Tout déplier ▾" : "Tout réduire ▸";
   majSelection();   // v1.12.0 : la barre de sélection suit les données
@@ -1803,6 +1847,7 @@ function reglerCompact(oui) {
    (Défini AVANT la boucle ci-dessous, qui ne doit pas le prendre : il a la classe
    « voir-statut » pour le style, mais pas de data-statut.) */
 $("btn-attention").onclick = () => { seulAttention = !seulAttention; afficher(); };
+$("btn-affichage").onclick = () => { panneauOuvert = !panneauOuvert; afficher(); };      // v1.21.0
 // v1.20.0 — Masquer / afficher les personnes OK ; le choix est gardé sur l'appareil
 masquerOk = lire(OK_LOCAL) === "1";
 $("btn-ok").onclick = () => { masquerOk = !masquerOk; garder(OK_LOCAL, masquerOk ? "1" : ""); afficher(); };
@@ -1923,12 +1968,7 @@ $("annee").addEventListener("click", ev => {
   anneeNoel += Number(b.dataset.pas); filtre = "";
   afficher();
 });
-$("recherche").addEventListener("input", ev => {
-  // v1.14.1 : si le navigateur glisse ici l'adresse du script (pré-remplissage
-  // intempestif), on l'efface au lieu de lancer une recherche qui ne trouve rien.
-  if (/^https?:\/\/script\.google\.com\//.test(ev.target.value.trim())) ev.target.value = "";
-  recherche = ev.target.value; afficher();
-});
+// (v1.21.0 : la case de recherche est retirée ; la variable « recherche » reste vide.)
 
 // Saisie rapide : pendant qu'on tape, on dit pour qui l'idée sera rangée
 $("vite-texte").addEventListener("input", ev => {
@@ -2118,7 +2158,7 @@ $("form-fiche").addEventListener("submit", ev => {
   $("fiche").close();
   modifier(e => { e.idees[id] = b; });
   // v1.10.0 : on prévient quand l'idée part dans un statut masqué (sinon elle « disparaît »)
-  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. Bouton « ${b.statut === "inspiration" ? "Inspirations" : "Pas achetés"} » au-dessus des listes pour la revoir.`);
+  if (estMasquee(b)) afficherToast(`Rangée en « ${STATUT[b.statut].nom} » : masquée. Bouton « ${b.statut === "inspiration" ? "Inspirations" : "Pas achetés"} » dans « Affichage » pour la revoir.`);
 });
 
 // Archiver / remettre depuis la fiche (sans enregistrer les autres champs), avec « Annuler »
@@ -2163,7 +2203,7 @@ function dessinerIdeesPersonne() {
   const parStatut = parCertitude;      // v1.17.0 : même tri que partout ailleurs
   const enCours = siennes.filter(i => !passe(i)).sort(parStatut);
   // data-annee : le bouton de statut sait dans quel Noël ranger une idée qui passe « À acheter »
-  let h = `<div class="legende">${legendeHTML()}</div><div class="pp-bloc">En cours <small>${pluriel(enCours.length, "idée")}</small></div>
+  let h = `<details class="legende-pli"><summary>Légende</summary><div class="legende">${legendeHTML()}</div></details><div class="pp-bloc">En cours <small>${pluriel(enCours.length, "idée")}</small></div>
     <div class="liste" data-annee="${anneeEnCours}">${enCours.map(i => carteHTML(i, "etat")).join("")}
       <form class="ajout" data-p="${html(id)}">
         <input type="text" autocomplete="off" enterkeyhint="done" aria-label="Nouvelle idée pour ${html(nom)}" placeholder="Nouvelle idée pour ${html(nom)}…">
