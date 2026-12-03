@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.22.0
+  Version 1.22.1
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -199,6 +199,9 @@
                d'autre (ou à plusieurs). La carte porte alors une étiquette
                « de … ». Dans « Affichage », un bouton masque / affiche les
                cadeaux des autres, pour ne garder que ma propre liste.
+   • v1.22.1 : une étoile « * » à la fin du titre des cadeaux qui ne sont pas
+               offerts par moi, pour les repérer d'un coup d'œil (même en vue
+               compacte, où les étiquettes sont masquées).
 -->
 <html lang="fr">
 <head>
@@ -724,6 +727,8 @@
     a.tag { text-decoration: none; }
     /* v1.22.0 : étiquette « de … » = cadeau offert par quelqu'un d'autre */
     .tag.par { color: var(--violet); border-color: var(--violet); }
+    /* v1.22.1 : l'étoile du titre = « pas offert par moi » (même violet que l'étiquette) */
+    .carte .nom .etoile { color: var(--violet); font-weight: 800; }
     .carte.propo .retenir:disabled { border-style: dashed; }
 
     /* =========================================================
@@ -882,6 +887,7 @@
     <p class="aide">Ce qu'on montre dans les listes :</p>
     <div class="reglages-liste"><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-autres" style="--c:var(--violet)" aria-pressed="false" hidden></button></div>
     <div class="legende" id="legende"></div>
+    <p class="aide">* = cadeau offert par quelqu'un d'autre</p>
   </div>
 
   <main id="contenu"></main>
@@ -1110,7 +1116,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.22.0";
+const VERSION = "1.22.1";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1489,7 +1495,7 @@ function carteHTML(i, bouton, avecQui) {
   // v1.21.1 : « pale » = idée ou inspiration, écrite moins fort que ce qui est décidé
   return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${enBoite(i.statut) ? "pale" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
-      <div class="nom">${html(i.texte)}</div>
+      <div class="nom">${html(i.texte)}${offertParAutre(i) ? `<span class="etoile" title="Offert par ${html(String(i.par).trim())}"> *</span>` : ""}</div>
       <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${offertParAutre(i) ? `<span class="tag par">de ${html(String(i.par).trim())}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
       ${i.note ? `<div class="note">${html(i.note)}</div>` : ""}
     </button>${droite}
