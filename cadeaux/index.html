@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Cadeaux — idées de cadeaux et Noëls
-  Version 1.21.1
+  Version 1.22.0
   ------------------------------------------------------------
   Quatre vues (contrôle en haut) :
    • Idées     : la boîte à idées. On note en vitesse (« Juju - défonceuse » range
@@ -194,6 +194,11 @@
    • v1.21.1 : le texte des lignes au statut « Idée » (et « Inspiration », encore
      moins certaine) est écrit plus pâle, pour que Reçu / Acheté / À acheter
      ressortent mieux dans les listes.
+   • v1.22.0 : « OFFERT PAR ». Dans la fiche d'une idée, une case « Offert par »
+               (vide = moi) pour noter que le cadeau est offert par quelqu'un
+               d'autre (ou à plusieurs). La carte porte alors une étiquette
+               « de … ». Dans « Affichage », un bouton masque / affiche les
+               cadeaux des autres, pour ne garder que ma propre liste.
 -->
 <html lang="fr">
 <head>
@@ -717,6 +722,8 @@
     .carte .voir.site + .voir.site { margin-right: 4px; }
     .carte .voir svg { width: 17px; height: 17px; }
     a.tag { text-decoration: none; }
+    /* v1.22.0 : étiquette « de … » = cadeau offert par quelqu'un d'autre */
+    .tag.par { color: var(--violet); border-color: var(--violet); }
     .carte.propo .retenir:disabled { border-style: dashed; }
 
     /* =========================================================
@@ -873,7 +880,7 @@
   <!-- Le panneau « Affichage » : réglages d'affichage + légende des pictogrammes -->
   <div class="panneau" id="panneau" hidden>
     <p class="aide">Ce qu'on montre dans les listes :</p>
-    <div class="reglages-liste"><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button></div>
+    <div class="reglages-liste"><button class="voir-statut" id="btn-voir-inspiration" data-statut="inspiration" style="--c:var(--s-inspi)" hidden></button><button class="voir-statut" id="btn-voir-abandonne" data-statut="abandonne" style="--c:var(--s-abandon)" hidden></button><button class="voir-statut" id="btn-attention" style="--c:var(--attention)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-ok" style="--c:var(--ok)" aria-pressed="false" hidden></button><button class="voir-statut" id="btn-autres" style="--c:var(--violet)" aria-pressed="false" hidden></button></div>
     <div class="legende" id="legende"></div>
   </div>
 
@@ -908,6 +915,13 @@
     <div class="champ">
       <span class="label">Pour qui</span>
       <select id="f-qui"></select>
+    </div>
+    <!-- v1.22.0 : qui offre ce cadeau ? Vide = moi. La liste déroulante propose
+         les noms déjà utilisés (elle est remplie par ouvrirFiche). -->
+    <div class="champ">
+      <span class="label">Offert par (vide = moi)</span>
+      <input type="text" id="f-par" list="liste-par" placeholder="Moi" autocomplete="off">
+      <datalist id="liste-par"></datalist>
     </div>
     <div class="alerte" id="f-alerte" hidden></div>
     <div class="champ">
@@ -1096,7 +1110,7 @@
      • retenue pour un Noël : occ = "noel", annee = 2026… ;
        son statut suit alors l'achat (à acheter → acheté → reçu).
    ============================================================== */
-const VERSION = "1.21.1";
+const VERSION = "1.22.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Cadeaux » (code dans outils/cadeaux.gs).
@@ -1155,6 +1169,13 @@ const estOk = q => !!q && Number(q.ok) === noelCourant();   // Number() : tolèr
 const OK_LOCAL = "cadeaux.masquerOk";
 let masquerOk = false;                    // vrai = les personnes OK sont cachées (lu au démarrage, plus bas)
 const estMasquee = i => MASQUES.has(i.statut) && !visibles.has(i.statut);
+/* v1.22.0 — « Offert par ».
+   Une idée peut porter un champ facultatif « par » = le nom de la personne qui
+   offre le cadeau. Pas de champ (ou vide) = c'est moi : rien à saisir dans le cas
+   le plus courant. offertParAutre() répond vrai pour les cadeaux des autres. */
+const offertParAutre = i => !!(i.par && String(i.par).trim());
+const AUTRES_LOCAL = "cadeaux.masquerAutres";
+let masquerAutres = false;                // vrai = les cadeaux des autres sont cachés (lu au démarrage, plus bas)
 /* v1.16.0 — Un PICTOGRAMME par statut (petits dessins au trait, faits maison).
    Chaque entrée est le contenu d'un <svg> de 24 × 24. */
 const PICTOS_STATUT = {
@@ -1368,6 +1389,7 @@ function idees() {
   return Object.entries(etat.idees)
     .map(([id, i], rang) => ({ id, ...i, rang }))   // rang = ordre d'arrivée dans les données
     .filter(i => !estMasquee(i))                    // v1.10.0 : Inspiration et Pas acheté masqués par défaut
+    .filter(i => !(masquerAutres && offertParAutre(i)))   // v1.22.0 : cadeaux offerts par quelqu'un d'autre
     .filter(i => {
       if (!mots.length) return true;
       const texte = simple(i.texte + " " + (i.note || "") + " " + nomDe(i.qui));
@@ -1468,7 +1490,7 @@ function carteHTML(i, bouton, avecQui) {
   return `<div class="carte ${i.statut === "abandonne" ? "rayee" : ""} ${enBoite(i.statut) ? "pale" : ""} ${selection && selection.has(i.id) ? "choisie" : ""}" data-id="${html(i.id)}" style="--c:${s.c}">
     <button class="corps" data-action="ouvrir">
       <div class="nom">${html(i.texte)}</div>
-      <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
+      <div class="meta">${avecQui && i.qui ? `<span class="tag">${html(nomDe(i.qui))}</span>` : ""}${horsNoel(i) ? `<span class="tag">${html((OCCASION[i.occ] || OCCASION.autre).nom)}${i.annee ? " " + i.annee : ""}</span>` : ""}${offertParAutre(i) ? `<span class="tag par">de ${html(String(i.par).trim())}</span>` : ""}${i.lien ? `<span class="tag">lien</span>` : ""}</div>
       ${i.note ? `<div class="note">${html(i.note)}</div>` : ""}
     </button>${droite}
   </div>`;
@@ -1808,6 +1830,15 @@ function afficher() {
     b.setAttribute("aria-pressed", masquerOk ? "true" : "false");
     if (!b.hidden) avecTout = true;
   }
+  // v1.22.0 : le bouton « Masquer / Afficher les cadeaux des autres (n) »
+  {
+    const n = Object.values(etat.idees).filter(offertParAutre).length;
+    const b = $("btn-autres");
+    b.hidden = !avecChoix || (!n && !masquerAutres);   // inutile tant qu'aucun cadeau n'est offert par un autre
+    b.textContent = (masquerAutres ? "Afficher" : "Masquer") + " les cadeaux des autres (" + n + ")";
+    b.setAttribute("aria-pressed", masquerAutres ? "true" : "false");
+    if (!b.hidden) avecTout = true;
+  }
   // v1.19.0 : le bouton « ⚑ Attention (n) » — n = personnes marquées d'un drapeau
   {
     const n = Object.values(etat.personnes).filter(q => q.attention).length;
@@ -1826,7 +1857,7 @@ function afficher() {
      « filtres » compte ce qui CACHE des personnes (Attention seule, OK masqués) :
      tant que le panneau est fermé, c'est le bouton qui le signale. */
   {
-    const filtres = (seulAttention ? 1 : 0) + (masquerOk ? 1 : 0);
+    const filtres = (seulAttention ? 1 : 0) + (masquerOk ? 1 : 0) + (masquerAutres ? 1 : 0);
     const b = $("btn-affichage");
     b.hidden = !avecChoix;
     b.textContent = "Affichage" + (filtres ? " · " + pluriel(filtres, "filtre") : "") + (panneauOuvert ? " ▴" : " ▾");
@@ -1858,6 +1889,9 @@ $("btn-affichage").onclick = () => { panneauOuvert = !panneauOuvert; afficher();
 // v1.20.0 — Masquer / afficher les personnes OK ; le choix est gardé sur l'appareil
 masquerOk = lire(OK_LOCAL) === "1";
 $("btn-ok").onclick = () => { masquerOk = !masquerOk; garder(OK_LOCAL, masquerOk ? "1" : ""); afficher(); };
+// v1.22.0 — Masquer / afficher les cadeaux offerts par d'autres ; choix gardé sur l'appareil
+masquerAutres = lire(AUTRES_LOCAL) === "1";
+$("btn-autres").onclick = () => { masquerAutres = !masquerAutres; garder(AUTRES_LOCAL, masquerAutres ? "1" : ""); afficher(); };
 /* v1.13.0 — Afficher / masquer « Inspiration » et « Pas acheté », chacun son bouton */
 document.querySelectorAll(".voir-statut[data-statut]").forEach(b => b.onclick = () => {
   const statut = b.dataset.statut;
@@ -2081,6 +2115,10 @@ function ouvrirFiche(id, depart) {
     `<optgroup label="Plus dans mes listes">` +
     gens.filter(p => p.archive).map(p => `<option value="${html(p.id)}">${html(p.nom)}</option>`).join("") + `</optgroup>`;
   $("f-qui").value = brouillon.qui || "";
+  // v1.22.0 : « Offert par » + propositions = les noms déjà saisis sur d'autres idées
+  $("f-par").value = brouillon.par || "";
+  $("liste-par").innerHTML = [...new Set(Object.values(etat.idees).filter(offertParAutre).map(x => String(x.par).trim()))]
+    .sort((a, b) => a.localeCompare(b, "fr")).map(n => `<option value="${html(n)}">`).join("");
   remplirChoix($("f-statut"), STATUTS, brouillon.statut, v => {
     brouillon.statut = v;
     // « À acheter » sans occasion n'a pas de sens : on propose le Noël en cours
@@ -2153,13 +2191,13 @@ $("form-fiche").addEventListener("submit", ev => {
   const texte = $("f-texte").value.trim();
   if (!texte) { $("f-texte").focus(); return; }
   const jour = aujourdhui();
-  const b = { ...brouillon, texte, qui: $("f-qui").value, note: $("f-note").value.trim(), lien: $("f-lien").value.trim(), maj: jour };
+  const b = { ...brouillon, texte, qui: $("f-qui").value, par: $("f-par").value.trim(), note: $("f-note").value.trim(), lien: $("f-lien").value.trim(), maj: jour };
   if (!b.cree) b.cree = jour;
   if (!b.occ) { b.occ = ""; b.annee = null; }
   // Une idée qu'on retient pour un Noël sort des archives
   if (b.occ || !enBoite(b.statut)) delete b.archive;
   // On ne garde pas les champs vides : le Sheet reste léger
-  for (const k of ["note", "lien", "occ", "annee"]) if (!b[k]) delete b[k];
+  for (const k of ["note", "lien", "occ", "annee", "par"]) if (!b[k]) delete b[k];   // « par » vide = moi : on ne garde pas le champ
   delete b.id;
   const id = ouvert || nouvelId(texte);
   $("fiche").close();
