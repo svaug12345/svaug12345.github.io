@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-02T07:03+00:00",
+ "maj": "2026-12-03T09:10+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,8 +14,10 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:olivierdauvers.fr : HTTP Error 429: Too Many Requests"
+   ]
   },
   {
    "id": "lsa",
@@ -49,6 +51,352 @@
   }
  ],
  "articles": [
+  {
+   "id": "10370be78a52",
+   "titre": "Picnic va recruter plus de 230 personnes d'ici fin janvier",
+   "lien": "https://www.lineaires.com/la-distribution/picnic-va-recruter-plus-de-230-personnes-d-ici-fin-janvier",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-03T09:05+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Picnic, le supermarché en ligne avec livraison à domicile, a lancé une campagne de recrutement pour soutenir ses ambitions de croissance en France. L'entreprise",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/c3da8509-9f30-45fb-ba54-a6cf0d96ec45.jpg.webp?itok=Fh7YaWCu"
+  },
+  {
+   "id": "cf8beec2374a",
+   "titre": "Magret de canard : la France vaut-elle 2 € le kilo ? Chacun répondra comme il veut (mais au moins c’est clair !)",
+   "lien": "https://www.olivierdauvers.fr/2026/12/03/magret-de-canard-la-france-vaut-elle-2-e-le-kilo-chacun-repondra-comme-il-veut-mais-au-moins-cest-clair/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-03T08:12+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Je sais, je vais surprendre… J’adore cette “tranche de vie commerciale” observée il y a quelques jours dans un Carrefour Market. Les Gersois (mes compatriotes !) m’en voudront : comment s’extasier devant du magret… bulgare ? Quel reniement, penseront-ils ! Que nenni ! Depuis que je me bats pour l’affichage clair de l’origine, je prends …",
+   "enrichi": "2026-12-03",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-10-scaled.jpg"
+  },
+  {
+   "id": "b8f4e16aee4d",
+   "titre": "Négociations commerciales: déréférencements en période de négociations annuelles : que dit la loi ? [Tribune]",
+   "lien": "https://www.lsa-conso.fr/legislation/negociations-commerciales/negociations-commerciales-dereferencements-en-periode-de-negociations-annuelles-que-dit-la-loi-tribune.HZXIEHE3MJH6RCBPFBIEKSXWWA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T07:10+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "93d0679088a0",
+   "titre": "Le prix du bien et le bien du prix, ou la bataille du « juste prix » [Tribune]",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/le-prix-du-bien-et-le-bien-du-prix-ou-la-bataille-du-juste-prix-tribune.O5FLOVSNNJF7VP6PNZ5BND6YJA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T06:52+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "07a4aa80bd8a",
+   "titre": "Grande distribution : le détail des 91 impôts et taxes auxquels les distributeurs sont soumis et que le secteur dénonce",
+   "lien": "https://www.lsa-conso.fr/economie/consommation/taxes/grande-distribution-le-detail-des-91-impots-et-taxes-auxquels-les-distributeurs-sont-soumis-et-que-le-secteur-denonce.6EZX3EH33JDMFDFHVFL3DFQCIE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T06:02+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "795c18eff919",
+   "titre": "Retail media : E.Leclerc, Carrefour, Fnac ... quelles enseignes ont le plus investi dans les écrans publicitaires en magasin ?",
+   "lien": "https://www.lsa-conso.fr/data/etudes/retail-media-eleclerc-carrefour-fnac-quelles-enseignes-ont-le-plus-investi-dans-les-ecrans-publicitaires-en-magasin.GDN3ZEBCDZH35NDVL5K7JPAUZI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T04:18+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "3cd73b9ec662",
+   "titre": "Carrefour : vers un projet de reprise du magasin Atacadão d’Aulnay-sous-Bois sous une nouvelle enseigne ?",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour-vers-un-projet-de-reprise-du-magasin-atacadao-daulnay-sous-bois-sous-une-nouvelle-enseigne.ZMY5J2DNXBDEXD2WQJ7OS3TCAA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T04:11+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "56cf7c00c3a5",
+   "titre": "Lidl condamné à payer plus de 23 millions d'euros à Carrefour pour des publicités trompeuses",
+   "lien": "https://www.cnews.fr/france/2026-12-02/lidl-condamne-payer-plus-de-23-millions-deuros-carrefour-pour-des-publicites",
+   "source": "autres",
+   "media": "CNews",
+   "site": "cnews.fr",
+   "date": "2026-12-02T21:42+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Lidl condamné à verser 23,05 millions d'euros à Carrefour pour des publicités trompeuses sur la disponibilité de produits promotionnels.",
+   "enrichi": "2026-12-03",
+   "image": "https://static.cnews.fr/sites/default/files/styles/image_1160_652/public/adobestock_428215649_editorial_use_only-taille1200_6b108d8647998.jpg?itok=wdDC7rNv"
+  },
+  {
+   "id": "63c2662b3a05",
+   "titre": "Publicité : Carrefour fait condamner Lidl à 23 millions d'euros de dommages et intérêts",
+   "lien": "https://www.lesechos.fr/industrie-services/conso-distribution/publicite-carrefour-fait-condamner-lidl-a-23-millions-deuros-de-dommages-et-interets-2265867",
+   "source": "autres",
+   "media": "Les Echos",
+   "site": "lesechos.fr",
+   "date": "2026-12-02T19:32+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "75732cda3be1",
+   "titre": "Shein : ventes en baisse, image écornée... Le site chinois nomme son premier directeur général en France. Découvrez son portrait",
+   "lien": "https://www.lsa-conso.fr/e-commerce/shein/shein-quentin-ruffat-devient-le-premier-directeur-general-en-france-portrait-dun-communicant-devenu-patron.5PI3DGHNQVGTDLVA2JGXOFSTSI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T17:29+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "16bca6c7d8b4",
+   "titre": "Les TPE-PME-ETI dans la grande distribution en dix chiffres clés",
+   "lien": "https://www.lineaires.com/la-distribution/les-tpe-pme-eti-dans-la-grande-distribution-en-dix-chiffres-cles",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-02T16:53+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Au lendemain de l'ouverture des négociations commerciales entre les enseignes et leurs fournisseurs, la Fédération du commerce et de la distribution (FCD), la",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/869346ef-bd68-4bd0-aab6-067897e5feb5.jpg.webp?itok=8_sgwa-U"
+  },
+  {
+   "id": "83a34f6227b8",
+   "titre": "Aliments ultra-transformés : un rapport transpartisan veut s’attaquer au marketing, aux promotions et aux importations de ces produits",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/agroalimentaire/aliments-ultra-transformes-un-rapport-transpartisan-veut-sattaquer-au-marketing-aux-promotions-et-aux-importations-de-ces-produits.52H2HPKFOBDOPBQBDRED3NLTPE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T16:14+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "c3c6e59e9286",
+   "titre": "IA générative : Avec Dots d’OpenIA, Carrefour va proposer à ses clients de faire leurs courses via des assistants agentiques. Mais comment ?",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/ia-generative-avec-dots-dopenia-carrefour-va-proposer-a-ses-clients-de-faire-leurs-courses-via-des-assistants-agentiques-mais-comment.IMIUE4J7MVHF7LJXPBI2JGSRME.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T16:06+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "758a089c66a3",
+   "titre": "Distribution bio : L’Eau Vive en redressement judiciaire pour 6 structures",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/distribution-bio-leau-vive-en-redressement-judiciaire-pour-6-structures.ZHSDIFHQ3VDBXGJPAZUT5QGUWU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T15:02+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "a57e1f563c6a",
+   "titre": "Azura sort une édition limitée hivernale pour sa barquette 1kg",
+   "lien": "https://www.lineaires.com/les-produits/azura-sort-une-edition-limitee-hivernale-pour-sa-barquette-1kg",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-02T14:25+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Dans la foulée de sa nouvelle barquette de tomates cerises jaunes, Azura annonce la sortie d'un pack spécial pour l'hiver : la Winter Box. Cette cagette de 1kg de",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/456db8e4-5dae-4333-b44f-aed368513827.jpg.webp?itok=g6fNKw8L"
+  },
+  {
+   "id": "3ec282ad86ba",
+   "titre": "Carrefour remet l'hypermarché au coeur de sa stratégie",
+   "lien": "https://investir.lesechos.fr/conseils-boursiers/conseils-actions/carrefour-remet-lhypermarche-au-coeur-de-sa-strategie-2265759",
+   "source": "autres",
+   "media": "Les Echos",
+   "site": "investir.lesechos.fr",
+   "date": "2026-12-02T14:24+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "f8a10237bea9",
+   "titre": "Chronodrive et Meert cocréent une bûche de Noël",
+   "lien": "https://www.lineaires.com/les-produits/chronodrive-et-meert-cocreent-une-buche-de-noel",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-02T13:45+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Après cinq ans de partenariat autour de la distribution des produits de la maison pâtissière lilloise, Chronodrive et Meert franchissent une nouvelle étape. Les deux",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/35128987-0ab8-43f1-a886-c06e1e58aa40.jpg.webp?itok=0TiEwW0z"
+  },
+  {
+   "id": "0d9b9ad392d6",
+   "titre": "Lidl condamné à verser 23 millions d’euros à Carrefour : les dessous d’une bataille publicitaire",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/lidl-condamne-a-verser-23-millions-deuros-a-carrefour-les-dessous-dune-bataille-publicitaire.OAZOLXO2I5BEFII63HFO5XG4WQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T13:38+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "91fc24e52620",
+   "titre": "Grande distribution : les PME françaises assurent 57% des ventes de MDD et contribuent à près de 60% de la croissance des PGC [Baromètre FCD-Feef-NielsenIQ]",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-les-pme-francaises-assurent-57-des-ventes-de-mdd-et-contribuent-a-pres-de-60-de-la-croissance-des-pgc-barometre.QMV3MWGUERD3ZHNKRRLNJIJIVY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T13:31+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "f6fd6d1caf37",
+   "titre": "Cuisines en hypermarchés : pourquoi Easy Cuisine installe ses showrooms chez Carrefour et Auchan",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/maison/cuisines-en-hypermarches-pourquoi-easy-cuisine-installe-ses-showrooms-chez-carrefour-et-auchan.ZPLOUDY6W5DEBIPM6VEHQQW7Z4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T12:08+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "c722abda1d7e",
+   "titre": "Easy Cuisine s'implante chez Carrefour et Auchan à Paris",
+   "lien": "https://presseagence.fr/paris-grande-distribution-easy-cuisine-implante-ses-showrooms-chez-carrefour-et-auchan/",
+   "source": "autres",
+   "media": "Presse Agence",
+   "site": "presseagence.fr",
+   "date": "2026-12-02T12:00+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "L'enseigne Easy Cuisine installe ses showrooms en hypermarché pour proposer des cuisines équipées à prix accessibles. Découvrez le concept.",
+   "enrichi": "2026-12-03",
+   "image": "https://presseagence.fr/wp-content/uploads/PARIS_GRANDE_DISTRIBUTION_EASY_CUISINE_img_01_paysage.webp"
+  },
+  {
+   "id": "e48edf98a382",
+   "titre": "Le Miel des Landes obtient l’IGP",
+   "lien": "https://www.lineaires.com/les-produits/le-miel-des-landes-obtient-l-igp",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-02T10:46+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Depuis le 15 octobre 2026, c’est officiel : la dénomination « Miel des Landes » est enregistrée en Indication géographique protégée (IGP). Son aire",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/830b24d4-c189-401d-a0fa-3bc3138c0b26.jpg.webp?itok=_CIR7d6C"
+  },
+  {
+   "id": "92323cd1ec0f",
+   "titre": "Mode : la marque 1083 de textile française demande son placement en redressement judiciaire",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/mode-sport/mode-la-marque-1083-de-textile-francaise-demande-son-placement-en-redressement-judiciaire.TIN53KAOMZCT5OGYEH2PXGP3RE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T10:41+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "eea3a86617dd",
+   "titre": "Listeria : un fromage vendu à la coupe dans les magasins Carrefour fait l’objet d’un rappel national",
+   "lien": "https://www.ouest-france.fr/economie/consommation/rappel-produit/listeria-un-fromage-vendu-a-la-coupe-dans-les-magasins-carrefour-fait-lobjet-dun-rappel-national-5d30eb04-ee37-11f1-a537-0ce2713191ee",
+   "source": "autres",
+   "media": "Ouest-France",
+   "site": "ouest-france.fr",
+   "date": "2026-12-02T10:36+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "20393ecbc710",
+   "titre": "Reprise d’entreprise : 75 % des salariés y voient des avantages mais les attentes pour passer à l’acte sont nombreuses (sondage Opinion Way/FFF)",
+   "lien": "https://www.lsa-conso.fr/franchise/reprise-dentreprise-75-des-salaries-y-voient-des-avantages-mais-les-attentes-pour-passer-a-lacte-sont-nombreuses-sondage-opinion-wayfff.BDBHX2OFRNAZHMAXALEKJSK7EE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T10:00+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "67485a1746bb",
+   "titre": "Carrefour accepte désormais Wero, voici les clients qui peuvent en profiter",
+   "lien": "https://www.moneyvox.fr/banque/actualites/111516/carrefour-accepte-desormais-wero-voici-les-clients-qui-peuvent-en-profiter",
+   "source": "autres",
+   "media": "MoneyVox",
+   "site": "moneyvox.fr",
+   "date": "2026-12-02T09:50+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "La solution européenne de paiement mobile Wero poursuit son déploiement en France. Carrefour devient la première enseigne française de la grande distribution alimentaire à proposer ce moyen de paiement à ses clients. Dans un premier temps, seuls certains achats sont concernés.",
+   "enrichi": "2026-12-03",
+   "image": "https://assets.moneyvox.fr/image/upload/f_jpg,q_85,c_fill,w_1600,ar_16:9/illustrations/20200812_000077_1.jpg"
+  },
+  {
+   "id": "64af5e7209eb",
+   "titre": "L’IA dans les achats : le temps gagné ne doit pas devenir du temps supprimé ! [Tribune]",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/tribune-d-experts/lia-dans-les-achats-le-temps-gagne-ne-doit-pas-devenir-du-temps-supprime-tribune.OOMNSUQXEZBQTNQUQNI47QZBSA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-02T09:36+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
+   "id": "f03ae9880288",
+   "titre": "Le mont d'or fait des envieux",
+   "lien": "https://www.lineaires.com/les-produits/le-mont-d-or-fait-des-envieux",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-02T08:32+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Porté par des ventes en hausse, le mont d'or confirme son succès. Une dynamique qui inspire les industriels et les distributeurs, bien décidés à investir le créneau",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/cc370e42-3050-4d84-8a9a-46d8b08b68b0.jpg.webp?itok=60ajTkng"
+  },
   {
    "id": "96ea5de2f5e7",
    "titre": "Toc Toc, y’a quelqu’un chez Intersport à Marmande ?",
@@ -246,6 +594,18 @@
    "enrichi": "2026-11-30"
   },
   {
+   "id": "522e1bd50fa0",
+   "titre": "Grande distribution : Auchan dévoile son hypermarché « laboratoire » de Bouliac, son directeur général, Guillaume Darrasse, explique les nouveaux partis pris",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/auchan/grande-distribution-auchan-devoile-son-hypermarche-laboratoire-de-bouliac-son-directeur-general-guillaume-darasse-explique-les-nouveaux-partis-pris.J5ORX3GC5FDRNO2TLHICK6HXB4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-11-30T16:45+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-03"
+  },
+  {
    "id": "6c33853c3ec4",
    "titre": "Le PDG de Carrefour, Alexandre Bompard, estime que les prix dans les supermarchés pourraient augmenter de 3 à 4 % en moyenne en avril prochain",
    "lien": "https://www.jeanmarcmorandini.com/article-658724-le-pdg-de-carrefour-alexandre-bompard-estime-que-les-prix-dans-les-supermarches-pourraient-augmenter-de-3-a-4-en-moyenne-en-avril-prochain.html",
@@ -306,6 +666,19 @@
    "vu_le": "2026-12-02T07:03+00:00",
    "resume": "26 Recruteurs - Tous les recruteurs | LSA Emploi",
    "enrichi": "2026-12-02",
+   "image": "https://emploi.lsa-conso.fr/static/lsaconso/og-image.jpg"
+  },
+  {
+   "id": "19de712d1cd1",
+   "titre": "27 Recruteurs",
+   "lien": "https://emploi.lsa-conso.fr/organisations",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "emploi.lsa-conso.fr",
+   "date": "2026-11-30T15:48+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "27 Recruteurs - Tous les recruteurs | LSA Emploi",
+   "enrichi": "2026-12-03",
    "image": "https://emploi.lsa-conso.fr/static/lsaconso/og-image.jpg"
   },
   {
@@ -2388,6 +2761,19 @@
    "vu_le": "2026-11-18T14:16+00:00",
    "resume": "",
    "enrichi": "2026-11-18"
+  },
+  {
+   "id": "26a62142927b",
+   "titre": "Intermarché : le gros raté de sa peluche du loup mal-aimé",
+   "lien": "https://www.lineaires.com/la-distribution/intermarche-le-gros-rate-de-sa-peluche-du-loup-mal-aime",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-11-18T08:00+00:00",
+   "vu_le": "2026-12-03T09:10+00:00",
+   "resume": "Il était difficile en fin d’année dernière de passer à côté vu le carton réalisé par la publicité d’Intermarché, qui a dépassé le milliard de vues dans le",
+   "enrichi": "2026-12-03",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-11/c7f30878-837a-449e-82dc-94f81a961df8.jpg.webp?itok=t3d0mCEy"
   },
   {
    "id": "40f82997be64",
@@ -5872,55 +6258,6 @@
    "resume": "Carrefour est en négociations pour racheter Codifrance, entreprise de distribution comptant près de 800 magasins, dont des enseignes Coccinelle, CocciMarket ou encore VivEco. Carrefour pourrait ainsi renforcer sa position dans les zones touristiques et rurales, en y développant ses enseignes...",
    "enrichi": "2026-11-25",
    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/ntez3MB6GuD0HaRDZRNJHc1XvYY=/0x106:2048x1258/2048x0/images/enseigne-Cocci-marlet-2359605.jpg"
-  },
-  {
-   "id": "86f05a497e61",
-   "titre": "J-1 pour Carrefour mobile. On en sait plus sur… “le forfait des pinces” !",
-   "lien": "https://www.olivierdauvers.fr/2026/10/04/j-1-pour-carrefour-mobile-on-en-sait-plus-sur-le-forfait-des-pinces/",
-   "source": "dauvers",
-   "date": "2026-10-04T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "C’est demain le D-day… : le retour de Carrefour sur la téléphonie mobile (via Orange), 14 ans après avoir quitté le marché. A la veille du lancement, j’en sais déjà pas mal. Déjà sur les forfaits… Selon mes informations, trois formules : 20 Go (à 6,90 € en 4G), 130 Go (à 10,90 €) et …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/CarrefourMobile-3.jpg"
-  },
-  {
-   "id": "3904d6ecbb4d",
-   "titre": "Pourquoi Damart fait son entrée en grande distribution, chez Carrefour, E. Leclerc, U ou encore La Halle ?",
-   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/mode-sport/pourquoi-damart-fait-son-entree-en-grande-distribution-chez-carrefour-e-leclerc-u-ou-encore-la-halle.MZAJKDGV55FPDBB67ZL2XLSZQI.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "date": "2026-10-04T07:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "d8e43833edf2",
-   "titre": "Produits dérivés : comment Carrefour travaille les licences pour créer des temps forts commerciaux dans ses magasins",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/produits-derives-comment-carrefour-travaille-les-licences-pour-creer-des-temps-forts-commerciaux-dans-ses-magasins.BVUC6KGLTJA43JBTZJSL6YSJYY.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-10-04T07:00+00:00",
-   "vu_le": "2026-11-14T12:17+00:00",
-   "resume": "",
-   "enrichi": "2026-11-14"
-  },
-  {
-   "id": "1b3210c28ebf",
-   "titre": "Grande distribution 2025 : quels gagnants et perdants du secteur ?",
-   "lien": "https://www.republikgroup.com/articles/917e8991-b6b2-f111-a6a7-6045bd9f5987/grande-distribution-2025-quels-gagnants-et-perdants-du-secteur-",
-   "source": "autres",
-   "media": "www.republikgroup.com",
-   "site": "republikgroup.com",
-   "date": "2026-10-04T02:50+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "La grande distribution entre dans une nouvelle phase. Entre ralentissement de la croissance, consolidation accélérée et modèles sous tension, les dynamiques divergent fortement. Certains acteurs tirent parti du marché, quand d’autres cherchent encore leur équilibre. Qui sont les gagnants et les perdants de l’année ?",
-   "enrichi": "2026-11-25",
-   "image": "https://static.inwink.com/a37e7b3a-3c11-444e-8684-39edf2ad3de3/836fa240-11a3-447f-9fc8-309f035b3e3a"
   }
  ]
 }
