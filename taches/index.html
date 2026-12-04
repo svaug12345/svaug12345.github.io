@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  « Qui fait quoi ? » — planning des tâches des enfants à imprimer
+  baiji.fr/taches/
+  Version 1.4.0 (04/12/2026)
+  ------------------------------------------------------------
+  Historique :
+   • 1.0.0 : décembre 2026 en dur, une page A4 paysage par enfant.
+   • 1.1.0 : feuille commune « les 3 sur une feuille ».
+   • 1.2.0 : 3 couloirs fixes par case (Gaby / Nanon / Tom), ☀️ midi / 🌙 soir.
+   • 1.3.0 : prénom au début de chaque bande, bandeau gai + décor du mois.
+   • 1.4.0 : mise en ligne sur baiji.fr : les tâches sont lues EN DIRECT dans
+             le Google Sheet « Family tasks » (même adresse TSV publiée que le
+             dashboard famille/), navigation de mois en mois, bouton Imprimer,
+             dernière lecture gardée pour le hors-ligne, appli installable.
+  ------------------------------------------------------------
+  D'où viennent les données ?
+   Le Google Sheet « 2026-09 - Family tasks », onglet BDD, est « publié sur le
+   web » en TSV (texte séparé par des tabulations). Colonnes :
+   Mois | Jour | Date (JJ/MM/AAAA) | Qui | Tâches.
+   Modifier une tâche dans le Sheet suffit : la page la reprend toute seule
+   (Google met parfois quelques minutes à republier).
+  ============================================================
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Qui fait quoi ?</title>
+<!-- PWA : rend la page installable sur téléphone
+     • manifest.webmanifest : nom, couleurs, icônes de l'appli ;
+     • icones/ : les icônes (apple-touch-icon = celle des iPhone) ;
+     • sw.js : le service worker, enregistré en bas de page. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="icon" href="icones/icone-192.png">
+<meta name="theme-color" content="#ffb347">
+<script src="/journal.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Réglages d'impression ----------
+     A4 paysage, petites marges : une feuille = un mois. */
+  @page { size: A4 landscape; margin: 8mm; }
+
+  :root {
+    --encre: #1f2430;
+    --gris: #8a90a0;
+    --trait: #d9dce3;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: var(--encre);
+    background: #eef0f4;
+    /* Force l'impression des couleurs de fond (bandeaux, bandes) */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- Barre d'outils (écran seulement) ---------- */
+  .outils {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 12px; background: #fff;
+    border-bottom: 1px solid var(--trait);
+  }
+  .outils button {
+    font: 600 15px "DM Sans", sans-serif;
+    border: 2px solid var(--c, #1f2430); color: var(--c, #1f2430);
+    background: #fff; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    min-height: 40px;
+  }
+  .outils button.actif { background: var(--c, #1f2430); color: #fff; }
+  .outils .imprimer { background: #1f2430; color: #fff; border-color: #1f2430; }
+  /* Sélecteur de mois : ‹ décembre 2026 › */
+  .mois-nav { display: flex; align-items: center; gap: 4px; }
+  .mois-nav button { padding: 6px 12px; }
+  .mois-nav strong { min-width: 130px; text-align: center; font-size: 16px; }
+  .droite { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .etat { font-size: 12px; color: var(--gris); }
+  .etat.alerte { color: #c2410c; font-weight: 700; }
+
+  /* ---------- Une page = une feuille A4 ----------
+     Sur écran : carte au format A4 paysage ; à l'impression : saut de page après chaque feuille. */
+  #pages { overflow-x: auto; padding: 0 8px; }
+  .page {
+    width: 281mm; height: 194mm;        /* A4 paysage moins les marges */
+    margin: 16px auto;
+    background: #fff; border-radius: 6px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .page.cachee { display: none; }
+  .message {
+    max-width: 520px; margin: 40px auto; padding: 20px;
+    background: #fff; border-radius: 10px; text-align: center; font-size: 16px;
+  }
+
+  /* Bandeau du haut d'une page enfant : prénom + mois, à la couleur de l'enfant */
+  .bandeau {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--c); color: #fff;
+    padding: 8px 16px;
+  }
+  .bandeau h1 { margin: 0; font: 800 30px/1 "Bricolage Grotesque", sans-serif; }
+  .bandeau .mois { font: 600 18px "DM Sans", sans-serif; opacity: .9; }
+  .bandeau .total {
+    margin-left: auto; font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,.22); padding: 4px 10px; border-radius: 999px;
+  }
+
+  /* Grille du calendrier : 7 colonnes (lundi → dimanche) */
+  .entetes, .grille { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .entetes div {
+    text-align: center; font-weight: 700; font-size: 12px;
+    text-transform: uppercase; letter-spacing: .04em;
+    color: var(--c); padding: 5px 0;
+    border-bottom: 2px solid var(--c);
+  }
+  .entetes small { text-transform: none; font-weight: 600; letter-spacing: 0; opacity: .8; }
+  .grille { flex: 1; grid-auto-rows: 1fr; border-left: 1px solid var(--trait); min-height: 0; }
+  .case {
+    border-right: 1px solid var(--trait);
+    border-bottom: 1px solid var(--trait);
+    padding: 4px 5px;
+    display: flex; flex-direction: column; gap: 3px;
+    min-height: 0; overflow: hidden;
+  }
+  .case.vide { background: #f6f7f9; }
+  .case.weekend { background: color-mix(in srgb, var(--c) 6%, #fff); }
+  .num { font: 800 15px "Bricolage Grotesque", sans-serif; color: var(--gris); }
+  .case.a-faire .num { color: var(--encre); }
+
+  /* Une tâche : case à cocher dessinée + icône + nom */
+  .tache {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 600; line-height: 1.15;
+    background: color-mix(in srgb, var(--c) 13%, #fff);
+    border-radius: 5px; padding: 3px 5px;
+  }
+  .tache::before {                        /* case vide à cocher au crayon */
+    content: ""; flex: none;
+    width: 11px; height: 11px;
+    border: 1.5px solid var(--c); border-radius: 3px; background: #fff;
+  }
+  .ico { flex: none; }
+
+  /* Légende en bas de page */
+  .legende {
+    display: flex; flex-wrap: wrap; gap: 4px 14px;
+    font-size: 11px; color: var(--gris);
+    padding: 5px 12px;
+  }
+
+  /* ---------- Feuille commune : 3 couloirs par case ----------
+     Chaque case = numéro du jour + une bande par enfant, toujours dans le
+     même ordre. Un enfant suit « sa » bande du regard sur tout le mois. */
+  .commune .case { padding: 0; gap: 0; }
+  .commune .num { align-self: flex-start; font-size: 12px; line-height: 1; padding: 3px 6px 2px; }
+  .couloir {
+    flex: 1;                               /* toutes les bandes ont la même hauteur */
+    display: grid;
+    grid-template-columns: 33px minmax(0, 1fr);   /* colonne prénom | colonne tâches */
+    align-items: center; column-gap: 4px;
+    padding: 1px 4px;
+    border-left: 4px solid var(--c);       /* trait de couleur = repère de l'enfant */
+    background: color-mix(in srgb, var(--c) 9%, #fff);
+    min-height: 0;
+  }
+  .couloir + .couloir { border-top: 1px solid #fff; }
+  .couloir.libre { background: #fff; border-left-color: color-mix(in srgb, var(--c) 30%, #fff); }
+  .commune .case.weekend .couloir.libre { background: #fafafa; }
+  /* Prénom au début de la bande, en couleur de l'enfant */
+  .prenom { font: 800 10.5px/1 "DM Sans", sans-serif; color: var(--c); overflow: hidden; }
+  .couloir.libre .prenom { opacity: .45; }   /* rien ce jour-là : prénom estompé */
+  .taches-couloir { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .commune .tache {
+    background: none; padding: 0; gap: 3px;
+    font-size: 11.5px; white-space: nowrap;
+  }
+  .commune .case.vide { background: #f3f4f6; }
+  /* Aujourd'hui (à l'écran seulement) */
+  .case.aujourdhui { outline: 3px solid #f5b400; outline-offset: -3px; }
+  .pastille {
+    background: var(--c); color: #fff; border-radius: 999px;
+    margin-left: 5px; font-weight: 700;
+    font-size: 15px; padding: 4px 14px; border: 2px solid #fff;
+    box-shadow: 0 1px 0 rgba(0,0,0,.15);
+  }
+  .commune .total { background: none; padding: 0; }
+  .commune .legende { font-size: 11.5px; color: #555b68; }
+
+  /* ---------- Bandeau gai de la feuille commune ---------- */
+  .commune .bandeau {
+    position: relative;
+    background: linear-gradient(100deg, #ffd23f 0%, #ffb347 55%, #ff8f6b 100%);
+    color: #2a1a05;
+    padding: 9px 16px 14px;              /* place pour la guirlande en bas */
+  }
+  .commune .bandeau h1 { font-size: 32px; }
+  .commune .bandeau .mois {
+    font-weight: 700; font-size: 17px; opacity: 1;
+    background: #fff; color: #c2410c;
+    padding: 3px 12px; border-radius: 999px;
+  }
+  .deco { font-size: 22px; letter-spacing: 6px; }
+  /* Guirlande : petites boules aux 3 couleurs, en bas du bandeau */
+  .guirlande {
+    position: absolute; left: 0; right: 0; bottom: 3px; height: 7px;
+    background:
+      radial-gradient(circle, #d6457a 3px, transparent 3.5px) 0 0 / 36px 7px repeat-x,
+      radial-gradient(circle, #2f6fd6 3px, transparent 3.5px) 12px 0 / 36px 7px repeat-x,
+      radial-gradient(circle, #2e9e5b 3px, transparent 3.5px) 24px 0 / 36px 7px repeat-x;
+  }
+  .commune .entetes div { color: #9a3412; border-bottom-color: #ffb347; }
+
+  @media print {
+    body { background: #fff; }
+    .outils, .message { display: none; }
+    #pages { overflow: visible; padding: 0; }
+    .page {
+      margin: 0; border-radius: 0; box-shadow: none;
+      break-after: page; page-break-after: always;
+    }
+    .page:last-of-type { break-after: auto; page-break-after: auto; }
+    .case.aujourdhui { outline: none; }   /* pas de surlignage sur papier */
+  }
+</style>
+</head>
+<body>
+
+<div class="outils" id="outils">
+  <div class="mois-nav">
+    <button id="precedent" aria-label="Mois précédent">‹</button>
+    <strong id="titre-mois">…</strong>
+    <button id="suivant" aria-label="Mois suivant">›</button>
+  </div>
+  <span id="vues"></span>
+  <div class="droite">
+    <span class="etat" id="etat"></span>
+    <button class="imprimer" id="imprimer">🖨️ Imprimer</button>
+  </div>
+</div>
+
+<main id="pages"><p class="message">Chargement des tâches…</p></main>
+
+<script>
+{ /* Tout le script est dans un bloc { } : ses variables ne fuient pas dans la page */
+
+/* =====================================================================
+   1) RÉGLAGES
+   ===================================================================== */
+const VERSION = "1.4.0";
+
+// Même adresse que le dashboard famille/ (Sheet « Family tasks » publié en TSV).
+// Si elle change, la changer aussi dans famille/index.html et famille/kindle.html.
+const SHEET_TSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRGC5e1KLZdKKeTUSLC8aqJXHvPphh1ceso4-yYJAUtbyZGPPhriMMtEQpeL4cjcrbQfcp6WOM_RUT2/pub?gid=647675679&single=true&output=tsv";
+
+// Chaque enfant a sa couleur (Gaby rose, Nanon bleu, Tom vert).
+// Un prénom inconnu trouvé dans le Sheet est ajouté à la fin, en gris.
+const COULEURS = { Gaby: "#d6457a", Nanon: "#2f6fd6", Tom: "#2e9e5b" };
+const COULEUR_AUTRE = "#6b7280";
+
+// Une petite icône par tâche, pour que Tom s'y retrouve sans lire.
+// On cherche un morceau du nom (en minuscules), dans cet ordre.
+const ICONES = [
+  ["table dej", "☀️"], ["table déj", "☀️"], ["table d", "🌙"],   // midi / soir
+  ["tizouk", "🐾"], ["linge", "👕"], ["saucisson", "🥖"], ["poule", "🐔"],
+  ["jardin", "🌿"], ["courses", "🛒"], ["poubelle", "♻️"], ["compost", "♻️"],
+  ["lettre", "📬"], ["boite", "📬"], ["cuisine", "🍳"], ["repas", "🍳"],
+];
+function icone(tache) {
+  const t = tache.toLowerCase();
+  const trouve = ICONES.find(([mot]) => t.includes(mot));
+  return trouve ? trouve[1] : "⭐";
+}
+
+// Petit décor du bandeau selon le mois (décembre = flocons et sapin)
+const DECO = { 1:"⛄❄️", 2:"❄️💌", 3:"🌱🌷", 4:"🌷🐣", 5:"🌸🐝", 6:"☀️🍓",
+               7:"🏖️☀️", 8:"🌻🍉", 9:"🎒🍎", 10:"🍂🎃", 11:"🍁🌰", 12:"❄️🎄❄️" };
+
+const NOMS_MOIS = ["janvier","février","mars","avril","mai","juin","juillet",
+                   "août","septembre","octobre","novembre","décembre"];
+const JOURS = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+
+/* =====================================================================
+   2) PETITS OUTILS
+   ===================================================================== */
+// Les textes du Sheet passent dans du HTML : on neutralise < > & " '
+const echapper = (s) => String(s).replace(/[&<>"']/g,
+  (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// localStorage peut être absent ou plein : on ne plante jamais pour ça
+const memoire = {
+  lire(cle) { try { return JSON.parse(localStorage.getItem(cle)); } catch { return null; } },
+  ecrire(cle, val) { try { localStorage.setItem(cle, JSON.stringify(val)); } catch {} },
+};
+
+// Clé d'un jour : "2026-12-05"
+const cleJour = (a, m, j) => `${a}-${String(m).padStart(2, "0")}-${String(j).padStart(2, "0")}`;
+
+/* =====================================================================
+   3) LECTURE DU SHEET
+   Résultat : { "2026-12-05": [ {qui: "Tom", tache: "Saucisson"}, … ], … }
+   ===================================================================== */
+function lireTSV(tsv) {
+  const parJour = {};
+  const lignes = tsv.split("\n").map((l) => l.replace("\r", "").split("\t"));
+  for (const col of lignes.slice(1)) {           // slice(1) : on saute les en-têtes
+    if (col.length < 5) continue;
+    const [jj, mm, aaaa] = col[2].trim().split("/");
+    if (!aaaa) continue;                         // ligne sans date valide
+    const qui = col[3].trim(), tache = col[4].trim();
+    if (!qui || !tache) continue;
+    (parJour[cleJour(aaaa, +mm, +jj)] ||= []).push({ qui, tache });
+  }
+  return parJour;
+}
+
+let donnees = null;          // tâches par jour (null = pas encore chargées)
+
+async function charger() {
+  const etat = document.getElementById("etat");
+  try {
+    const ctrl = new AbortController();
+    const minuteur = setTimeout(() => ctrl.abort(), 15000);
+    const rep = await fetch(SHEET_TSV_URL, { cache: "no-store", signal: ctrl.signal });
+    clearTimeout(minuteur);
+    if (!rep.ok) throw new Error("HTTP " + rep.status);
+    donnees = lireTSV(await rep.text());
+    memoire.ecrire("taches.donnees", { t: Date.now(), donnees });   // copie pour le hors-ligne
+    etat.textContent = "À jour · " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+    etat.classList.remove("alerte");
+  } catch (e) {
+    console.warn("Sheet injoignable", e);
+    const copie = memoire.lire("taches.donnees");
+    if (copie) {
+      donnees = copie.donnees;
+      etat.textContent = "Hors ligne · copie du " + new Date(copie.t).toLocaleDateString("fr-FR");
+    } else {
+      etat.textContent = "Sheet injoignable";
+    }
+    etat.classList.add("alerte");
+  }
+  afficher();
+}
+
+/* =====================================================================
+   4) LE MOIS AFFICHÉ
+   Par défaut le mois en cours ; ?mois=2027-01 dans l'adresse pour un autre.
+   ===================================================================== */
+const auj = new Date();
+let annee = auj.getFullYear(), mois = auj.getMonth() + 1;   // mois de 1 à 12
+const demande = new URLSearchParams(location.search).get("mois");
+if (/^\d{4}-\d{2}$/.test(demande || "")) [annee, mois] = demande.split("-").map(Number);
+
+function changerMois(pas) {
+  mois += pas;
+  if (mois < 1) { mois = 12; annee--; }
+  if (mois > 12) { mois = 1; annee++; }
+  history.replaceState(null, "", "?mois=" + cleJour(annee, mois, 1).slice(0, 7));
+  afficher();
+}
+
+/* =====================================================================
+   5) CONSTRUCTION DES FEUILLES
+   ===================================================================== */
+// Infos du mois : nombre de jours, décalage du 1er (lundi = 0), enfants présents
+function infosMois() {
+  const nbJours = new Date(annee, mois, 0).getDate();
+  const decalage = (new Date(annee, mois - 1, 1).getDay() + 6) % 7;
+  // Enfants : Gaby, Nanon, Tom d'abord (même s'ils n'ont rien), puis les autres prénoms du mois
+  const noms = Object.keys(COULEURS);
+  for (let j = 1; j <= nbJours; j++)
+    for (const t of donnees[cleJour(annee, mois, j)] || [])
+      if (!noms.includes(t.qui)) noms.push(t.qui);
+  const enfants = noms.map((nom) => ({ nom, couleur: COULEURS[nom] || COULEUR_AUTRE }));
+  return { nbJours, decalage, enfants };
+}
+
+const tachesDe = (nom, j) =>
+  (donnees[cleJour(annee, mois, j)] || []).filter((t) => t.qui === nom).map((t) => t.tache);
+
+const estAujourdhui = (j) =>
+  auj.getFullYear() === annee && auj.getMonth() + 1 === mois && auj.getDate() === j;
+
+// Cases vides avant le 1er et après le dernier jour, pour finir les semaines
+const casesVides = (n) => `<div class="case vide"></div>`.repeat(n);
+
+// En-tête des 7 colonnes ; le lundi rappelle la règle « chambre nikel »
+// (même règle que le dashboard et le planning Apps Script)
+const entetes = () => `<div class="entetes">${JOURS.map((d, i) =>
+  `<div>${d}${i === 0 ? " <small>· 🧽 chambre</small>" : ""}</div>`).join("")}</div>`;
+
+const ligneTache = (t) => `<span class="tache"><span class="ico">${icone(t)}</span>${echapper(t)}</span>`;
+
+/* --- Feuille commune : les enfants sur UNE feuille --- */
+function feuilleCommune() {
+  const { nbJours, decalage, enfants } = infosMois();
+  let cases = casesVides(decalage);
+  for (let j = 1; j <= nbJours; j++) {
+    const colonne = (decalage + j - 1) % 7;          // 5 = samedi, 6 = dimanche
+    // Une bande par enfant, TOUJOURS présente (même vide) et toujours dans le même ordre
+    let nb = 0;
+    const couloirs = enfants.map((e) => {
+      const liste = tachesDe(e.nom, j);
+      nb += liste.length;
+      return `<div class="couloir${liste.length ? "" : " libre"}" style="--c:${e.couleur}">
+        <span class="prenom">${echapper(e.nom)}</span>
+        <span class="taches-couloir">${liste.map(ligneTache).join("")}</span></div>`;
+    }).join("");
+    const classes = ["case", colonne >= 5 && "weekend", nb && "a-faire", estAujourdhui(j) && "aujourdhui"]
+      .filter(Boolean).join(" ");
+    cases += `<div class="${classes}"><span class="num">${j}</span>${couloirs}</div>`;
+  }
+  cases += casesVides((7 - (decalage + nbJours) % 7) % 7);
+
+  const pastilles = enfants.map((e) =>
+    `<span class="pastille" style="--c:${e.couleur}">${echapper(e.nom)}</span>`).join("");
+  // Légende : seulement les tâches présentes ce mois-ci
+  const vues = new Set();
+  for (let j = 1; j <= nbJours; j++) (donnees[cleJour(annee, mois, j)] || []).forEach((t) => vues.add(t.tache));
+
+  return `<section class="page commune" data-vue="commune" style="--c:#1f2430">
+    <div class="bandeau">
+      <h1>Qui fait quoi ?</h1>
+      <span class="mois">${NOMS_MOIS[mois - 1]} ${annee}</span>
+      <span class="deco">${DECO[mois] || ""}</span>
+      <span class="total">${pastilles}</span>
+      <span class="guirlande"></span>
+    </div>
+    ${entetes()}
+    <div class="grille">${cases}</div>
+    <div class="legende"><span>Je coche ma case quand c'est fait ✔</span>
+      ${[...vues].map((t) => `<span>${icone(t)} ${echapper(t)}</span>`).join("")}
+      <span>🧽 Le lundi : chambre nikel pour tout le monde</span>
+      <span style="margin-left:auto">v${VERSION}</span></div>
+  </section>`;
+}
+
+/* --- Une feuille par enfant --- */
+function feuilleEnfant(e) {
+  const { nbJours, decalage } = infosMois();
+  let total = 0, cases = casesVides(decalage);
+  const vues = new Set();
+  for (let j = 1; j <= nbJours; j++) {
+    const liste = tachesDe(e.nom, j);
+    total += liste.length;
+    liste.forEach((t) => vues.add(t));
+    const colonne = (decalage + j - 1) % 7;
+    const classes = ["case", colonne >= 5 && "weekend", liste.length && "a-faire", estAujourdhui(j) && "aujourdhui"]
+      .filter(Boolean).join(" ");
+    cases += `<div class="${classes}"><span class="num">${j}</span>${liste.map(ligneTache).join("")}</div>`;
+  }
+  cases += casesVides((7 - (decalage + nbJours) % 7) % 7);
+
+  return `<section class="page" data-vue="${echapper(e.nom)}" style="--c:${e.couleur}">
+    <div class="bandeau">
+      <h1>${echapper(e.nom)}</h1>
+      <span class="mois">Mes tâches de ${NOMS_MOIS[mois - 1]} ${annee}</span>
+      <span class="total">${total} tâches · je coche quand c'est fait ✔</span>
+    </div>
+    ${entetes()}
+    <div class="grille">${cases}</div>
+    <div class="legende">${[...vues].map((t) => `<span>${icone(t)} ${echapper(t)}</span>`).join("")}
+      <span>🧽 Le lundi : chambre nikel</span>
+      <span style="margin-left:auto">v${VERSION}</span></div>
+  </section>`;
+}
+
+/* =====================================================================
+   6) AFFICHAGE + CHOIX DE LA VUE
+   « Imprimer » ne sort que les feuilles affichées.
+   ===================================================================== */
+let vue = memoire.lire("taches.vue") || "commune";   // "commune", "chacun" ou un prénom
+
+function afficher() {
+  document.getElementById("titre-mois").textContent = `${NOMS_MOIS[mois - 1]} ${annee}`;
+  const pages = document.getElementById("pages");
+  if (!donnees) return;                               // pas encore chargé
+
+  const { enfants, nbJours } = infosMois();
+  let rien = true;
+  for (let j = 1; j <= nbJours && rien; j++) if (donnees[cleJour(annee, mois, j)]) rien = false;
+  if (rien) {
+    pages.innerHTML = `<p class="message">Aucune tâche dans le Sheet pour ${NOMS_MOIS[mois - 1]} ${annee}.</p>`;
+    document.getElementById("vues").innerHTML = "";
+    return;
+  }
+  pages.innerHTML = feuilleCommune() + enfants.map(feuilleEnfant).join("");
+
+  // Boutons de vue (recréés car la liste des enfants peut changer d'un mois à l'autre)
+  const choix = [["commune", "Tous sur une feuille", "#1f2430"],
+                 ...enfants.map((e) => [e.nom, e.nom, e.couleur]),
+                 ["chacun", "Une feuille chacun", "#5b6170"]];
+  if (!choix.some(([c]) => c === vue)) vue = "commune";
+  document.getElementById("vues").innerHTML = choix.map(([c, libelle, couleur]) =>
+    `<button data-vue="${echapper(c)}" style="--c:${couleur}" class="${c === vue ? "actif" : ""}">${echapper(libelle)}</button>`).join(" ");
+
+  pages.querySelectorAll(".page").forEach((p) => p.classList.toggle("cachee",
+    vue === "chacun" ? p.dataset.vue === "commune" : p.dataset.vue !== vue));
+}
+
+// Un seul écouteur pour tous les boutons de vue (délégation)
+document.getElementById("vues").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-vue]");
+  if (!b) return;
+  vue = b.dataset.vue;
+  memoire.ecrire("taches.vue", vue);
+  afficher();
+});
+document.getElementById("precedent").addEventListener("click", () => changerMois(-1));
+document.getElementById("suivant").addEventListener("click", () => changerMois(1));
+document.getElementById("imprimer").addEventListener("click", () => window.print());
+// Flèches du clavier sur ordinateur : mois précédent / suivant
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "ArrowLeft") changerMois(-1);
+  if (ev.key === "ArrowRight") changerMois(1);
+});
+
+afficher();      // titre du mois tout de suite
+charger();       // puis les tâches
+}
+</script>
+<script>
+// PWA : enregistrement du service worker (rend la page installable et utilisable hors ligne)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

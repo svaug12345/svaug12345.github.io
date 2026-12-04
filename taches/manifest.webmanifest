@@ -1,0 +1,39 @@
+{
+  "name": "Qui fait quoi ?",
+  "short_name": "Tâches",
+  "description": "Le planning des tâches des enfants, à imprimer",
+  "id": "/taches/",
+  "start_url": "/taches/",
+  "scope": "/taches/",
+  "display": "standalone",
+  "background_color": "#eef0f4",
+  "theme_color": "#ffb347",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-masquable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/icone-masquable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
