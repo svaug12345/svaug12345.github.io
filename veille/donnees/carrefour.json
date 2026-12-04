@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-04T16:04+00:00",
+ "maj": "2026-12-04T23:58+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,18 @@
   }
  ],
  "articles": [
+  {
+   "id": "d673fa4e3791",
+   "titre": "Noël : qui de Carrefour, E.Leclerc, Auchan, U, Intermarché proposent les jouets les moins chers ? [Etude exclusive]",
+   "lien": "https://www.lsa-conso.fr/data/etudes/noel-qui-de-carrefour-eleclerc-auchan-u-intermarche-proposent-les-jouets-les-moins-chers-etude-exclusive.JC5OUTEYWBHO5FZFD3MYAE6NGY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T16:25+00:00",
+   "vu_le": "2026-12-04T23:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
   {
    "id": "16b724569a52",
    "titre": "Gus & Mia, Étape Express : zoom sur les nouvelles enseignes de Carrefour Proximité",
@@ -109,6 +121,18 @@
    "site": "lsa-conso.fr",
    "date": "2026-12-04T11:20+00:00",
    "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "8420423b26c4",
+   "titre": "L’Assemblée nationale adopte le principe de 100 produits sains à prix coûtant dans les grandes surfaces",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/lassemblee-nationale-adopte-le-principe-de-100-produits-sains-a-prix-coutant-dans-les-grandes-surfaces.NGHPIJOIPFA4HHXQUMLLZNNABY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T09:35+00:00",
+   "vu_le": "2026-12-04T23:58+00:00",
    "resume": "",
    "enrichi": "2026-12-04"
   },
