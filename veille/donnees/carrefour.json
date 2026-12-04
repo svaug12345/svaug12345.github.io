@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-03T09:10+00:00",
+ "maj": "2026-12-04T06:58+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,10 +14,8 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "Carrefour site:olivierdauvers.fr : HTTP Error 429: Too Many Requests"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "lsa",
@@ -52,6 +50,91 @@
  ],
  "articles": [
   {
+   "id": "b27020c282a5",
+   "titre": "Bricolage : tout sur le succès fou du magasin éphémère Lidl Parkside des Pennes-Mirabeau, près de Marseille",
+   "lien": "https://www.lsa-conso.fr/marches/bricolage-jardinage/bricolage-tout-sur-le-succes-fou-du-magasin-ephemere-lidl-parkside-des-pennes-mirabeau-pres-de-marseille.ZXXGS4TERBBYRANRSO4D2MKZUA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T05:45+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "1c8b59fbd06d",
+   "titre": "Le commerce, une course permanente… [Edito]",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/le-commerce-une-course-permanente-edito.EPT3DHEGYJMM5AKVYCTLKFKLWA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T05:00+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "dbbea62027c4",
+   "titre": "Sapins de Noël : tous les chiffres sur ce marché de plus de 150 millions d’euros",
+   "lien": "https://www.lsa-conso.fr/marches/bricolage-jardinage/sapins-de-noel-tous-les-chiffres-sur-ce-marche-de-plus-de-150-millions-deuros.OPDJO2FEGRHTZKRJK6BBMM373A.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T04:40+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "28e9226c076a",
+   "titre": "Ramens, gyozas, nems, mochis...les marques de produits asiatiques cultivent leur différence face aux MDD",
+   "lien": "https://www.lsa-conso.fr/marches/epicerie-salee/ramens-gyozas-nems-mochisles-marques-de-produits-asiatiques-cultivent-leur-difference-face-aux-mdd.WH6RIDDWOJKBXODJOILNGY5SSY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T04:30+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "fb2b0d86165d",
+   "titre": "Grande distribution : le E.Leclerc de Tourlaville livre les résultats de son drive automatisé nouvelle génération avec une supérette intégrée [Reportage]",
+   "lien": "https://www.lsa-conso.fr/secteurs/services-livraison/drive/grande-distribution-le-eleclerc-de-tourlaville-livre-les-resultats-de-son-drive-automatise-nouvelle-generation-avec-une-superette-integree-reportage.7DVFNJER2JD6RAKMW24OT7473M.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T04:00+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "5f8bb7cc8321",
+   "titre": "Bricolage : ça bouge en Allemagne avec la fusion annoncée des enseignes OBI et Toom, qui vient donner naissance à un nouveau n°1 dans le pays",
+   "lien": "https://www.lsa-conso.fr/marches/bricolage-jardinage/bricolage-ca-bouge-en-allemagne-avec-la-fusion-annoncee-des-enseignes-obi-et-toom-qui-vient-donner-naissance-a-un-nouveau-n1-dans-le-pays.I7MHQMPAFVFDZKYP5MCXTFBEDI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T14:37+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "c9767abff6da",
+   "titre": "Lidl doit verser 23 millions d’euros à Carrefour pour des pubs trompeuses",
+   "lien": "https://www.20minutes.fr/justice/4267548-20261203-grande-distribution-lidl-condamne-payer-23-millions-euros-carrefour-publicites-trompeuses",
+   "source": "autres",
+   "media": "20 Minutes",
+   "site": "20minutes.fr",
+   "date": "2026-12-03T10:57+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "Attaqué par Carrefour pour avoir fait la pub d'articles indisponibles, le discounter Lidl devra verser à son concurrent une compensation 17 fois supérieure à celle qui avait été décidée en première instance",
+   "enrichi": "2026-12-04",
+   "image": "https://img.20mn.fr/g6mGJ6raQ3ipjxi2t5v9wyk/1444x920_photo-illustration-magasin-exterieur-lidl-photo-illustration-of-exterior-store-lidl-greuezfrancois-nkt-244-credit-francois-greuez-sipa-2502071445"
+  },
+  {
    "id": "10370be78a52",
    "titre": "Picnic va recruter plus de 230 personnes d'ici fin janvier",
    "lien": "https://www.lineaires.com/la-distribution/picnic-va-recruter-plus-de-230-personnes-d-ici-fin-janvier",
@@ -65,6 +148,18 @@
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/c3da8509-9f30-45fb-ba54-a6cf0d96ec45.jpg.webp?itok=Fh7YaWCu"
   },
   {
+   "id": "f574bfa23a3b",
+   "titre": "Burgers : avec le youtubeur Michou, le patron de BChef et des Burgers de Papa part à la conquête de la génération Z pour relancer le concept Mealy",
+   "lien": "https://www.lsa-conso.fr/franchise/burgers-avec-le-youtubeur-michou-le-patron-de-bchef-et-des-burgers-de-papa-part-a-la-conquete-de-la-generation-z-pour-relancer-le-concept-mealy.55G4HCYBSFCS7BYMOJ4PY7NIHA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T08:49+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
    "id": "cf8beec2374a",
    "titre": "Magret de canard : la France vaut-elle 2 € le kilo ? Chacun répondra comme il veut (mais au moins c’est clair !)",
    "lien": "https://www.olivierdauvers.fr/2026/12/03/magret-de-canard-la-france-vaut-elle-2-e-le-kilo-chacun-repondra-comme-il-veut-mais-au-moins-cest-clair/",
@@ -76,6 +171,18 @@
    "resume": "Je sais, je vais surprendre… J’adore cette “tranche de vie commerciale” observée il y a quelques jours dans un Carrefour Market. Les Gersois (mes compatriotes !) m’en voudront : comment s’extasier devant du magret… bulgare ? Quel reniement, penseront-ils ! Que nenni ! Depuis que je me bats pour l’affichage clair de l’origine, je prends …",
    "enrichi": "2026-12-03",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-10-scaled.jpg"
+  },
+  {
+   "id": "cbd62b05ec22",
+   "titre": "Lidl condamné à payer 23 millions d’euros à Carrefour pour publicités trompeuses",
+   "lien": "https://www.strategies.fr/actualites/marques/LQ7027055C/lidl-condamne-payer-23-millions-deuros-carrefour-pour-publicites-trompeuses.html",
+   "source": "autres",
+   "media": "Stratégies",
+   "site": "strategies.fr",
+   "date": "2026-12-03T07:20+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
   },
   {
    "id": "b8f4e16aee4d",
@@ -707,6 +814,19 @@
    "enrichi": "2026-11-30"
   },
   {
+   "id": "f857b8905f6d",
+   "titre": "Tech For Retail – Alexandre Bompard : « Les distributeurs doivent gagner la bataille des cas d’usage d...",
+   "lien": "https://www.ecommercemag.fr/retail-1220/tech-for-retail-alexandre-bompard-les-distributeurs-doivent-gagner-la-bataille-des-cas-dusage-de-lia-61416",
+   "source": "autres",
+   "media": "EcommerceMag.fr",
+   "site": "ecommercemag.fr",
+   "date": "2026-11-30T13:21+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "À l'occasion de Tech For Retail, les 30 novembre et 1er décembre à Paris, Alexandre Bompard, PDG de Carrefour, a livré sa vision des mutations qui traversent la distribution. Alors que l'intelligence artificielle et le commerce agentique redessinent les parcours d'achat, le dirigeant plaide pour une intégration toujours plus étroite du digital et des magasins physiques. Un enjeu stratégique pour…",
+   "enrichi": "2026-12-04",
+   "image": "https://www.ecommercemag.fr/wp-content/uploads/2026/11/IMG-2727-scaled.jpg"
+  },
+  {
    "id": "8de89ec93797",
    "titre": "Négociations commerciales : Jean-François Loiseau, président de l’Ania, dénonce le « pouvoir absolu » des distributeurs [Interview exclusive]",
    "lien": "https://www.lsa-conso.fr/agro-industriel/negociations-commerciales-jean-francois-loiseau-president-de-lania-denonce-le-pouvoir-absolu-des-distributeurs-interview-exclusive.LC2B3TCQLNES7H3GFQ24X72FDM.html",
@@ -794,6 +914,32 @@
    "enrichi": "2026-11-30"
   },
   {
+   "id": "ebfb918d20c2",
+   "titre": "Budget : \"Il faut une trajectoire de finances publiques correctes\", dit Alexandre Bompard",
+   "lien": "https://www.tf1info.fr/player/367db66d-3f9c-4e65-9394-078e143ac185/",
+   "source": "autres",
+   "media": "TF1 Info",
+   "site": "tf1info.fr",
+   "date": "2026-11-30T09:42+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04",
+   "image": "https://photos.tf1info.fr/images/1280/720/budget-il-faut-une-trajectoire-de-finances-publiques-correctes-dit-alexandre-bompard-d37f54-0@1x.jpg"
+  },
+  {
+   "id": "08ee62a4e69f",
+   "titre": "Inflation alimentation : Alexandre Bompard, PDG de Carrefour, sur TF1",
+   "lien": "https://www.tf1info.fr/player/3e477d07-e19d-4f7f-881a-6e15b214e37c/",
+   "source": "autres",
+   "media": "TF1 Info",
+   "site": "tf1info.fr",
+   "date": "2026-11-30T08:32+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04",
+   "image": "https://photos.tf1info.fr/images/1280/720/inflation-alimentation-alexandre-bompard-pdg-de-carrefour-sur-tf1-8668dc-0@1x.jpg"
+  },
+  {
    "id": "3c2d794cbdd8",
    "titre": "\"Si l'on ne fait pas notre travail de négociateur, cela pourrait faire 7% de hausse\": le patron de Carrefour s'attend à une augmentation de 3 à 4% des prix dans les supermarchés début 2027",
    "lien": "https://www.bfmtv.com/economie/consommation/si-l-on-ne-fait-pas-notre-travail-de-negociateur-cela-pourrait-faire-7-de-hausse-le-patron-de-carrefour-s-attend-a-une-augmentation-de-3-a-4-des-prix-dans-les-supermarches-debut-2027_AN-202611300296.html",
@@ -843,6 +989,19 @@
    "vu_le": "2026-11-29T22:11+00:00",
    "resume": "",
    "enrichi": "2026-11-29"
+  },
+  {
+   "id": "41d4bb202e37",
+   "titre": "Le renouveau du Carrefour Market Blois Quinière",
+   "lien": "https://www.lanouvellerepublique.fr/blois/le-renouveau-du-carrefour-market-blois-quiniere-1795967439",
+   "source": "autres",
+   "media": "lanouvellerepublique.fr",
+   "site": "lanouvellerepublique.fr",
+   "date": "2026-11-29T15:50+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "Repris en cogérance par Mickaël et Marie-Laure Lomet, le Carrefour Market Quinière Blois a fait l’objet d’importantes rénovations.",
+   "enrichi": "2026-12-04",
+   "image": "https://images.lanouvellerepublique.fr/image/upload/v1794909474/6b0c49cd28e93f9e158b47bb.jpg"
   },
   {
    "id": "e758f86a4c78",
@@ -5388,6 +5547,18 @@
    "enrichi": "2026-11-30"
   },
   {
+   "id": "548424d99aa6",
+   "titre": "« Beaucoup de frustration » : l’action de Carrefour baisse de 12 % après les pillages en France, son PDG appelle au calme samedi",
+   "lien": "https://www.leparisien.fr/economie/beaucoup-de-frustration-laction-de-carrefour-baisse-de-12-apres-les-pillages-en-france-son-pdg-appelle-au-calme-samedi-21-10-2026-YCCZZ5GRC5HKJPQWS66CTP7G2E.php",
+   "source": "autres",
+   "media": "Le Parisien",
+   "site": "leparisien.fr",
+   "date": "2026-10-21T07:00+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
    "id": "2645b19a36d3",
    "titre": "Parts de marché NielsenIQ P10 / Carrefour : le bouillon des hypers, l’envolée de la proxi !",
    "lien": "https://www.olivierdauvers.fr/2026/10/20/parts-de-marche-nielseniq-p10-carrefour-le-bouillon-des-hypers-lenvolee-de-la-proxi/",
@@ -5668,6 +5839,18 @@
    "resume": "VIDÉO - La journée d'hier marquée par une forte mobilisation contre la \"vie chère\" avec plusieurs centaines de milliers de personnes dans les rues, a aussi été émaillée de nombreux incidents à Paris et ailleurs en France, avec notamment des commerces vandalisés et pillés.",
    "enrichi": "2026-11-28",
    "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/nW__pROsxTJGYsn0UBWGi3op0HU=/0x0:1280x720/1280x0/images/Manifestation-du-17-octobre-Alexandre-Bompard-PDG-de-Carrefour-annonce-une-vingtaine-de-magasins-pilles-et-saccages-2367479.jpg"
+  },
+  {
+   "id": "be0188b54a31",
+   "titre": "Violences du 17 octobre : 1 500 magasins touchés en France, « plusieurs centaines de millions d’euros » de dégâts",
+   "lien": "https://www.leparisien.fr/economie/violences-du-17-octobre-1-500-magasins-touches-en-france-plusieurs-centaines-de-millions-deuros-de-degats-18-10-2026-PAAKNFW6ZVCCJMLJ7LTOAWLKOI.php",
+   "source": "autres",
+   "media": "Le Parisien",
+   "site": "leparisien.fr",
+   "date": "2026-10-18T07:00+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
   },
   {
    "id": "ead8977a8919",
@@ -6017,6 +6200,19 @@
    "resume": "Carrefour exploitera neuf Carrefour City à Roissy et Orly pendant huit ans, dont six en location-gérance, et vise 100 ouvertures par an dans les transports.",
    "enrichi": "2026-11-27",
    "image": "https://lexpress-franchise.com/wp-content/uploads/2026/10/carrefour-city-gare-passants-flous.jpeg"
+  },
+  {
+   "id": "3b4e037db03a",
+   "titre": "Alexandre Bompard ultrafavori chez Carrefour",
+   "lien": "https://www.parismatch.com/alexandre-bompard-ultrafavori-chez-carrefour-1inoAnHLwALly5eY7sLD2I",
+   "source": "autres",
+   "media": "Paris Match",
+   "site": "parismatch.com",
+   "date": "2026-10-09T07:00+00:00",
+   "vu_le": "2026-12-04T06:58+00:00",
+   "resume": "Des analystes s’interrogent sur une fusion entre Carrefour et Fnac-Darty",
+   "enrichi": "2026-12-04",
+   "image": "https://images.ctfassets.net/iatfclnjf6rx/49u4MGy1b6KgyzVltTWN4o/dbeea3927bf2d9e425f1bd1bac991100/Alexandre-Bompard-ultrafavori-chez-Carrefour.jpg?w=1600"
   },
   {
    "id": "1f1c20672c78",
