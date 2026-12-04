@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-04T06:58+00:00",
+ "maj": "2026-12-04T16:04+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,118 @@
   }
  ],
  "articles": [
+  {
+   "id": "16b724569a52",
+   "titre": "Gus & Mia, Étape Express : zoom sur les nouvelles enseignes de Carrefour Proximité",
+   "lien": "https://www.lineaires.com/la-distribution/gus-mia-etape-express-zoom-sur-les-nouvelles-enseignes-de-carrefour-proximite",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-04T15:29+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Carrefour Proximité officialise le lancement de sa nouvelle enseigne de petite restauration : Gus & Mia. Le distributeur s'apprête également à ouvrir ses premiers",
+   "enrichi": "2026-12-04",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/e7f8db36-4fb7-40c9-badd-07ae1939683f.jpg.webp?itok=ScF-6g1y"
+  },
+  {
+   "id": "dcd98170878f",
+   "titre": "Croque-monsieur à 2 euros : le géant Carrefour lance une nouvelle enseigne qui débarque aux portes de Paris",
+   "lien": "https://actu.fr/ile-de-france/levallois-perret_92044/croque-monsieur-a-2-euros-le-geant-carrefour-lance-une-nouvelle-enseigne-qui-debarque-aux-portes-de-paris_65139365.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-04T14:11+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Le géant de la grande distribution Carrefour a officialisé, vendredi 4 décembre 2026, le lancement de Gus & Mia. Une première adresse francilienne va ouvrir à Levallois-Perret.",
+   "enrichi": "2026-12-04",
+   "image": "https://static.actu.fr/uploads/2026/12/adobestock-1108254683-editorial-use-only.jpeg"
+  },
+  {
+   "id": "2d5b2b9f73cf",
+   "titre": "Carrefour lance Gus & Mia une nouvelle enseigne dédiée au snacking et à la restauration à emporter",
+   "lien": "https://www.carrefour.com/fr/news/2026/carrefour-lance-gus-mia",
+   "source": "autres",
+   "media": "Carrefour Group",
+   "site": "carrefour.com",
+   "date": "2026-12-04T14:02+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "1c8e6441bfc9",
+   "titre": "Ovive part à la conquête des adeptes du protéiné",
+   "lien": "https://www.lineaires.com/les-produits/ovive-part-a-la-conquete-des-adeptes-du-proteine",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-04T13:48+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Déjà naturellement riche en protéines, la truite fumée d'Ovive met désormais cet atout en avant sur son packaging. Une stratégie destinée à séduire de nouveaux",
+   "enrichi": "2026-12-04",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/f4573493-bfa4-4867-a777-ab56508a1b55.jpg.webp?itok=xVaGPCws"
+  },
+  {
+   "id": "7701f9a73b46",
+   "titre": "Tous les chiffres sur l’achat et la consommation de produits de la mer surgelés",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/tous-les-chiffres-sur-lachat-et-la-consommation-de-produits-de-la-mer-surgeles.QORINE22SVJW3HHURH2PDAIPB4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T11:20+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "3f04c3f029bb",
+   "titre": "Négociations commerciales : « 10 à 12 % de hausse, c’est trop », Michel-Édouard Leclerc met la pression sur les industriels",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/negociations-commerciales-10-a-12-de-hausse-cest-trop-michel-edouard-leclerc-met-la-pression-sur-les-industriels.KBLMU2422NACXIT66SFZ2K3T6A.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T09:26+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "30a45ab95478",
+   "titre": "Boulangerie : L’enseigne Sophie Lebreuilly prévoit dix ouvertures en 2027 et mise sur ses franchisés",
+   "lien": "https://www.lsa-conso.fr/franchise/boulangerie-lenseigne-sophie-lebreuilly-prevoit-dix-ouvertures-en-2027-et-mise-sur-ses-franchises.QAWJQX262VFSPCP4J75RZRQ27Q.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T09:25+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
+  {
+   "id": "09f50fef3833",
+   "titre": "Grande distribution : Lidl condamné à payer 23 millions d’euros à Carrefour",
+   "lien": "https://infoccitanie.fr/grande-distribution-lidl-condamne-a-payer-23-millions-d-euros-a-carrefour/",
+   "source": "autres",
+   "media": "InfOccitanie",
+   "site": "infoccitanie.fr",
+   "date": "2026-12-04T08:23+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Lidl a été condamné en appel à verser 23,05 millions d’euros à Carrefour. L'enseigne allemande annonce se pourvoir en cassation.",
+   "enrichi": "2026-12-04",
+   "image": "https://infoccitanie.fr/uploads/2024/12/dmr4rhzntpfe-16x9.jpg"
+  },
+  {
+   "id": "1bf9198b6e3d",
+   "titre": "Négociations commerciales : l’Ilec répond dans une lettre ferme aux distributeurs et à la FCD et réclame un effort réciproque",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/negociations-commerciales-lilec-repond-dans-une-lettre-ferme-aux-distributeurs-et-a-la-fcd-et-reclame-un-effort-reciproque.RCUZ4INZRBGFFFOAOR3PMWCQZI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T07:00+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "",
+   "enrichi": "2026-12-04"
+  },
   {
    "id": "b27020c282a5",
    "titre": "Bricolage : tout sur le succès fou du magasin éphémère Lidl Parkside des Pennes-Mirabeau, près de Marseille",
@@ -110,6 +222,32 @@
    "enrichi": "2026-12-04"
   },
   {
+   "id": "feb36b6bb34a",
+   "titre": "La filière volaille à l'offensive pour faire reculer les importations",
+   "lien": "https://www.lineaires.com/les-produits/la-filiere-volaille-a-l-offensive-pour-faire-reculer-les-importations",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-03T20:08+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "La volaille a toujours le vent dans le dos même si sa consommation reste surtout portée par le poulet et la restauration. La filière veut ouvrir 2.800 nouveaux",
+   "enrichi": "2026-12-04",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/81b32630-cca1-44fe-8f12-27407e98bf32.jpg.webp?itok=q13OyXdp"
+  },
+  {
+   "id": "cc2c7ad8cc19",
+   "titre": "[ EXCLU ] Quelles sont les enseignes les + attractives ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/03/exclu-quelles-sont-les-enseignes-les-attractives-3/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-03T16:29+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Troisième édition de l’étude annuelle Ipsos / Bonial sur les enseignes les plus attractives. Une étude dont la force réside encore et toujours dans la robustesse : 10 000 Français interrogés ! Pour déterminer l’attractivité (et donc en creux la préférence à l’enseigne), 11 items réunis autour du prix, de l’offre, du rapport qualité/prix, des promotions …",
+   "enrichi": "2026-12-04",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-Bonial-10-enseignes-attractives-scaled.jpg"
+  },
+  {
    "id": "5f8bb7cc8321",
    "titre": "Bricolage : ça bouge en Allemagne avec la fusion annoncée des enseignes OBI et Toom, qui vient donner naissance à un nouveau n°1 dans le pays",
    "lien": "https://www.lsa-conso.fr/marches/bricolage-jardinage/bricolage-ca-bouge-en-allemagne-avec-la-fusion-annoncee-des-enseignes-obi-et-toom-qui-vient-donner-naissance-a-un-nouveau-n1-dans-le-pays.I7MHQMPAFVFDZKYP5MCXTFBEDI.html",
@@ -120,6 +258,19 @@
    "vu_le": "2026-12-04T06:58+00:00",
    "resume": "",
    "enrichi": "2026-12-04"
+  },
+  {
+   "id": "4998790474bf",
+   "titre": "Des robots humanoïdes testés chez Auchan en Pologne",
+   "lien": "https://www.lineaires.com/la-distribution/des-robots-humanoides-testes-chez-auchan-en-pologne",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-03T13:58+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Des chercheurs d'une université de Cracovie ont testé dans un Auchan deux robots humanoïdes autonomes. Leur rôle : prendre des photos des rayons et des produits.",
+   "enrichi": "2026-12-04",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/f316cc02-b8b6-4c74-ba22-94043835a9c9.jpg.webp?itok=gKrDrjp0"
   },
   {
    "id": "c9767abff6da",
@@ -158,6 +309,19 @@
    "vu_le": "2026-12-04T06:58+00:00",
    "resume": "",
    "enrichi": "2026-12-04"
+  },
+  {
+   "id": "d8dcd1f62791",
+   "titre": "Carrefour a choisi son nouveau président",
+   "lien": "https://www.wansquare.com/article/24017/",
+   "source": "autres",
+   "media": "WanSquare",
+   "site": "wansquare.com",
+   "date": "2026-12-03T08:13+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "La rumeur n'en est plus une : c'est bien Alexandre Bompard qui va présider le géant de la distribution. De nombreux et lourds challenges l'attendent r...",
+   "enrichi": "2026-12-04",
+   "image": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/eb3eee65c4226a5401266695c061d.jpg&w=552&h=320"
   },
   {
    "id": "cf8beec2374a",
@@ -1293,6 +1457,19 @@
    "resume": "Pour aider les consommateurs, l'association UFC-Que Choisir a dévoilé son classement des supermarchés les moins chers de France. On fait le point dans les Pyrénées-Orientales.",
    "enrichi": "2026-11-27",
    "image": "https://static.actu.fr/uploads/2026/11/photo-2026-11-27-11-58-31.jpg"
+  },
+  {
+   "id": "6f12809a1b96",
+   "titre": "Le Grand Frais urbain de Clichy a ouvert ses portes",
+   "lien": "https://www.lineaires.com/les-magasins/le-grand-frais-urbain-de-clichy-a-ouvert-ses-portes",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-11-27T10:06+00:00",
+   "vu_le": "2026-12-04T16:04+00:00",
+   "resume": "Grand Frais a ouvert le mercredi 25 novembre son premier magasin de la couronne parisienne, à Clichy. Il met les bouchées doubles sur le snacking pour séduire une",
+   "enrichi": "2026-12-04",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-11/9a4d6298-2e3b-4a5d-ba72-accb3bdbb1d3.jpg.webp?itok=Ivh9wzG8"
   },
   {
    "id": "1499de374fb8",
@@ -6406,54 +6583,6 @@
    "resume": "Carrefour a engagé le 1er octobre des négociations pour racheter Codifrance, la centrale d'achat qui approvisionne 3 000 points de vente en France dont les magasins Coccinelle ou CocciMarket. L'opération, estimée à 155 millions d'euros, doit renforcer la position",
    "enrichi": "2026-11-25",
    "image": "https://www.boursorama.com/static/i/content/images/1/f/0/1f0ab74145e6c516c378032c256545f5-1600x1059.jpg"
-  },
-  {
-   "id": "09d6496f8f0e",
-   "titre": "Souveraineté alimentaire : Groupe Bernard Hayot (GBH), franchisé Carrefour, veut porter à 100 millions d’euros la part des produits ultra-marins dans ses achats [Reportage]",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/auchan/souverainete-alimentaire-groupe-bernard-hayot-gbh-franchise-carrefour-veut-porter-a-100-millions-deuros-la-part-des-produits-ultra-marins-dans-ses-achats-reportage.AP7U3TKZQNDIZF4JNVXCXJJQ4U.html",
-   "source": "lsa",
-   "date": "2026-10-05T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "fa61b597a228",
-   "titre": "En Finistère, les salariés de deux magasins Carrefour en redressement judiciaire seront bientôt fixés sur leur sort",
-   "lien": "https://www.ouest-france.fr/economie/entreprises/carrefour/en-finistere-les-salaries-de-deux-magasins-carrefour-en-redressement-judiciaire-seront-bientot-fixes-sur-leur-sort-725251e2-b1a8-11f1-926d-8837bd37b66e",
-   "source": "autres",
-   "media": "Ouest-France",
-   "date": "2026-10-05T07:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "",
-   "site": "ouest-france.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "c701fa8c28ac",
-   "titre": "Carrefour entre en négos exclusives avec Codifrance, au risque de futures complications",
-   "lien": "https://www.lalettre.fr/fr/entreprises_grande-distribution-et-services/2026/10/05/carrefour-entre-en-negos-exclusives-avec-codifrance-au-risque-de-futures-complications,110889861-art",
-   "source": "autres",
-   "media": "La Lettre",
-   "site": "lalettre.fr",
-   "date": "2026-10-05T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "",
-   "enrichi": "2026-11-21"
-  },
-  {
-   "id": "e58916afe969",
-   "titre": "Votre Coccinelle ou CocciMarket bientôt remplacé par un Carrefour? Ce que ce projet de rachat changerait pour vous",
-   "lien": "https://rmc.bfmtv.com/conso/alimentation/grande-distribution/votre-coccinelle-ou-cocci-market-bientot-remplace-par-un-carrefour-ce-que-ce-projet-de-rachat-changerait-pour-vous_AN-202610050601.html",
-   "source": "autres",
-   "media": "RMC",
-   "site": "rmc.bfmtv.com",
-   "date": "2026-10-05T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Carrefour est en négociations pour racheter Codifrance, entreprise de distribution comptant près de 800 magasins, dont des enseignes Coccinelle, CocciMarket ou encore VivEco. Carrefour pourrait ainsi renforcer sa position dans les zones touristiques et rurales, en y développant ses enseignes...",
-   "enrichi": "2026-11-25",
-   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/ntez3MB6GuD0HaRDZRNJHc1XvYY=/0x106:2048x1258/2048x0/images/enseigne-Cocci-marlet-2359605.jpg"
   }
  ]
 }
