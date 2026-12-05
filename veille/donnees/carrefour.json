@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-05T14:29+00:00",
+ "maj": "2026-12-05T22:22+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,8 +14,10 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "https://www.olivierdauvers.fr/feed/ : The read operation timed out"
+   ]
   },
   {
    "id": "lsa",
@@ -50,6 +52,30 @@
  ],
  "articles": [
   {
+   "id": "0e58092aa676",
+   "titre": "Après le teaser, découvrez la suite du Loup d’Intermarché, dont le premier film a dépassé le milliard de vues [vidéo]",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/apres-le-teaser-decouvrez-la-suite-du-loup-dintermarche-dont-le-premier-film-a-depasse-le-milliard-de-vues-video.KAP7EKK3VBHKZKAIVHSJ6UJISU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-05T19:08+00:00",
+   "vu_le": "2026-12-05T22:22+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
+  },
+  {
+   "id": "69faaf59db53",
+   "titre": "Cocktails : En 2027, les Français plébiscitent le savoir-faire des bartenders et les grands classiques",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/cocktails-en-2027-les-francais-plebiscitent-le-savoir-faire-des-bartenders-et-les-grands-classiques.ACMJKU5EI5GEPBD6DLOEHCXB7Y.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-05T17:00+00:00",
+   "vu_le": "2026-12-05T22:22+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
+  },
+  {
    "id": "895cbaf43af9",
    "titre": "Carrefour se lance dans la restauration et ouvre ses deux \"Gus & Mia\" à Toulouse, une première en France",
    "lien": "https://actu.fr/occitanie/toulouse_31555/carrefour-se-lance-dans-la-restauration-et-ouvre-ses-deux-gus-amp-mia-a-toulouse-une-premiere-en-france_65142966.html",
@@ -58,6 +84,19 @@
    "site": "actu.fr",
    "date": "2026-12-05T11:15+00:00",
    "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "Le groupe Carrefour vient d'ouvrir deux établissements \"Gus et Mia\" - des coffee shops à la française, à Toulouse, ce vendredi 4 décembre 2026.",
+   "enrichi": "2026-12-05",
+   "image": "https://static.actu.fr/uploads/2026/12/adobestock-1108254683-editorial-use-only.jpeg"
+  },
+  {
+   "id": "1f76bc7bc6b5",
+   "titre": "Carrefour se lance dans la restauration et ouvre deux \"Gus & Mia\" à Toulouse, une première en France",
+   "lien": "https://actu.fr/occitanie/toulouse_31555/carrefour-se-lance-dans-la-restauration-et-ouvre-ses-deux-gus-amp-mia-a-toulouse-une-premiere-en-france_65142966.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-05T11:15+00:00",
+   "vu_le": "2026-12-05T22:22+00:00",
    "resume": "Le groupe Carrefour vient d'ouvrir deux établissements \"Gus et Mia\" - des coffee shops à la française, à Toulouse, ce vendredi 4 décembre 2026.",
    "enrichi": "2026-12-05",
    "image": "https://static.actu.fr/uploads/2026/12/adobestock-1108254683-editorial-use-only.jpeg"
@@ -630,6 +669,19 @@
    "vu_le": "2026-12-03T09:10+00:00",
    "resume": "",
    "enrichi": "2026-12-03"
+  },
+  {
+   "id": "85c68eb623f5",
+   "titre": "Wero arrive chez Carrefour, premier distributeur alimentaire français à franchir le pas",
+   "lien": "https://www.frandroid.com/culture-tech/3349521_wero-arrive-chez-carrefour-premier-distributeur-alimentaire-francais-a-franchir-le-pas",
+   "source": "autres",
+   "media": "Frandroid",
+   "site": "frandroid.com",
+   "date": "2026-12-02T15:03+00:00",
+   "vu_le": "2026-12-05T22:22+00:00",
+   "resume": "Depuis le 19 novembre 2026, Carrefour accepte Wero sur son drive et son site marchand. C'est une première pour un distributeur alimentaire français, mais le paiement ne concerne pour l'instant que les produits non alimentaires en retrait 2h.",
+   "enrichi": "2026-12-05",
+   "image": "https://img.frandroid.com/images.frandroid.com/wp-content/uploads/2026/12/courses-wero-pochoir.jpg?resize=1600,900&key=7a9fcb48"
   },
   {
    "id": "758a089c66a3",
