@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-04T23:58+00:00",
+ "maj": "2026-12-05T14:29+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,119 @@
  ],
  "articles": [
   {
+   "id": "895cbaf43af9",
+   "titre": "Carrefour se lance dans la restauration et ouvre ses deux \"Gus & Mia\" à Toulouse, une première en France",
+   "lien": "https://actu.fr/occitanie/toulouse_31555/carrefour-se-lance-dans-la-restauration-et-ouvre-ses-deux-gus-amp-mia-a-toulouse-une-premiere-en-france_65142966.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-05T11:15+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "Le groupe Carrefour vient d'ouvrir deux établissements \"Gus et Mia\" - des coffee shops à la française, à Toulouse, ce vendredi 4 décembre 2026.",
+   "enrichi": "2026-12-05",
+   "image": "https://static.actu.fr/uploads/2026/12/adobestock-1108254683-editorial-use-only.jpeg"
+  },
+  {
+   "id": "35fe6c23d2c1",
+   "titre": "[Billet] Ça s’est passé cette semaine : les « négos » démarrent entre coups de com’ et coups en douce",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/billet-ca-sest-passe-cette-semaine-les-negos-demarrent-entre-coups-de-com-et-coups-en-douce.T7ZJHRJRDRAHJALLGM5GKWWLPE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-05T10:00+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
+  },
+  {
+   "id": "f69bfe65b04a",
+   "titre": "Lidl France renforce sa direction nationale opérationnelle avec un cadre historique de l’enseigne",
+   "lien": "https://www.lsa-conso.fr/nominations-organisation/lidl-france-renforce-sa-direction-nationale-operationnelle-avec-un-cadre-historique-de-lenseigne.R3BSVZGD4BBADICFHVX2V4H4CM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-05T09:50+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
+  },
+  {
+   "id": "a99e5a4af93a",
+   "titre": "Cybersécurité : la résilience des fêtes de fin d’année doit se préparer au niveau du comité exécutif [Tribune]",
+   "lien": "https://www.lsa-conso.fr/metiers/digital-tech/cybersecurite/cybersecurite-la-resilience-des-fetes-de-fin-dannee-doit-se-preparer-au-niveau-du-comite-executif-tribune.7XRF5LVUMNHDBAFTU2RF4JHPEI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-05T07:00+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
+  },
+  {
+   "id": "fdc9fd77d288",
+   "titre": "Carrefour lance ses premiers restaurants avec son enseigne « Gus & Mia »",
+   "lien": "https://www.20minutes.fr/economie/4267984-20261204-carrefour-lance-premiers-restaurants-enseigne-gus-mia",
+   "source": "autres",
+   "media": "20 Minutes",
+   "site": "20minutes.fr",
+   "date": "2026-12-04T19:05+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "Le géant des supermarchés Carrefour lance « Gus & Mia », son enseigne de restauration à emporter, avec deux restaurants ouverts ce vendredi à Toulouse. Un troisième est prévu à Levallois-Perret",
+   "enrichi": "2026-12-05",
+   "image": "https://img.20mn.fr/vjGHYdj8R12ddfDDsqGKdik/1444x920_centre-commercial-carrefour-nice-lingostiere-nice-france-25-11-2022-syspeo-sysa019-credit-syspeo-sipa-2211262019-credit-syspeo-sipa-2211262026"
+  },
+  {
+   "id": "ce11acb8c76f",
+   "titre": "Grande distribution : Carrefour lance sa propre enseigne de restauration",
+   "lien": "https://www.sudouest.fr/economie/grande-distribution-carrefour-lance-sa-propre-enseigne-de-restauration-31788989.php",
+   "source": "autres",
+   "media": "Sud Ouest",
+   "site": "sudouest.fr",
+   "date": "2026-12-04T18:37+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "Carrefour ouvre ses premiers restaurants sous l’enseigne Gus & Mia pour capter le marché en pleine croissance du snacking et de la restauration à emporter",
+   "enrichi": "2026-12-05",
+   "image": "https://media.sudouest.fr/31788989/1200x-1/20261102130510-3573512.jpg"
+  },
+  {
+   "id": "a065c2fad595",
+   "titre": "Carrefour lance Gus & Mia, ses coffee-shops au croque-monsieur à 2 €, mais cache son nom en vitrine",
+   "lien": "https://touteslesbox.fr/carrefour-gus-mia-coffee-shop-croque-monsieur-2-euros/",
+   "source": "autres",
+   "media": "Toutes les Box",
+   "site": "touteslesbox.fr",
+   "date": "2026-12-04T18:14+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "Carrefour lance Gus & Mia, sa nouvelle chaîne de coffee-shops sans son logo en façade : croque-monsieur à 2 €, formules dès 2,70 €, Toulouse et Levallois.",
+   "enrichi": "2026-12-05",
+   "image": "https://media.touteslesbox.fr/2026/12/gus-mia-carrefour-comptoir-une.jpg"
+  },
+  {
+   "id": "49afb0e1e47f",
+   "titre": "Avec sa nouvelle enseigne Gus & Mia, Carrefour lance ses premiers restaurants",
+   "lien": "https://www.lefigaro.fr/societes/avec-sa-nouvelle-enseigne-gus-mia-carrefour-lance-ses-premiers-restaurants-20261204",
+   "source": "autres",
+   "media": "Le Figaro",
+   "site": "lefigaro.fr",
+   "date": "2026-12-04T18:12+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "Carrefour a ouvert vendredi à Toulouse les deux premiers restaurants Gus & Mia, sa nouvelle enseigne de snacking et de vente à emporter. Une troisième adresse ouvrira d’ici la fin de l’année à Levallois-Perret.",
+   "enrichi": "2026-12-05",
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/04/3fa5b7fe36fb99027c1208a78c502dbbe72169eab220830cbf043faadfa9bc0b.JPG"
+  },
+  {
+   "id": "b326e622773a",
+   "titre": "Il casse tous les affichages lumineux des pompes à essence de l’hypermarché Carrefour à Saint-Malo : un homme placé en garde à vue",
+   "lien": "https://www.letelegramme.fr/ille-et-vilaine/saint-malo-35400/il-casse-tous-les-affichages-lumineux-des-pompes-a-essence-de-lhypermarche-carrefour-a-saint-malo-un-homme-place-en-garde-a-vue-7172600.php",
+   "source": "autres",
+   "media": "Le Télégramme",
+   "site": "letelegramme.fr",
+   "date": "2026-12-04T17:57+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
+  },
+  {
    "id": "d673fa4e3791",
    "titre": "Noël : qui de Carrefour, E.Leclerc, Auchan, U, Intermarché proposent les jouets les moins chers ? [Etude exclusive]",
    "lien": "https://www.lsa-conso.fr/data/etudes/noel-qui-de-carrefour-eleclerc-auchan-u-intermarche-proposent-les-jouets-les-moins-chers-etude-exclusive.JC5OUTEYWBHO5FZFD3MYAE6NGY.html",
@@ -60,6 +173,18 @@
    "vu_le": "2026-12-04T23:58+00:00",
    "resume": "",
    "enrichi": "2026-12-04"
+  },
+  {
+   "id": "bdac82839a5a",
+   "titre": "Noël : qui de Carrefour, E.Leclerc, Auchan, U, Intermarché propose les jouets les moins chers ? [Etude exclusive]",
+   "lien": "https://www.lsa-conso.fr/data/etudes/noel-qui-de-carrefour-eleclerc-auchan-u-intermarche-proposent-les-jouets-les-moins-chers-etude-exclusive.JC5OUTEYWBHO5FZFD3MYAE6NGY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-04T16:25+00:00",
+   "vu_le": "2026-12-05T14:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-05"
   },
   {
    "id": "16b724569a52",
@@ -6594,19 +6719,6 @@
    "resume": "Carrefour Mobile relance 20 Go à 6,90 € sur le réseau Orange avec 1 € de cagnotte par mois. Auchan Télécom répond le même jour : 5,99 € avec sa carte Waaoh!.",
    "enrichi": "2026-11-25",
    "image": "https://images.jechange.fr/www.jechange.fr/news/v2/forfaits-supermarche-carrefour-mobile-6-90-auchan-telecom-5-99.jpg"
-  },
-  {
-   "id": "6f38eb9c6545",
-   "titre": "Votre supérette de quartier bientôt remplacé par un magasin Carrefour ? Les CocciMarket dans le viseur de l'enseigne",
-   "lien": "https://www.boursorama.com/budget/conso/actualites/votre-superette-de-quartier-bientot-remplace-par-un-magasin-carrefour-les-coccimarket-dans-le-viseur-de-l-enseigne-cc6133b4cd22dc47a4fc1c620c3e1c4b",
-   "source": "autres",
-   "media": "Boursorama",
-   "site": "boursorama.com",
-   "date": "2026-10-06T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Carrefour a engagé le 1er octobre des négociations pour racheter Codifrance, la centrale d'achat qui approvisionne 3 000 points de vente en France dont les magasins Coccinelle ou CocciMarket. L'opération, estimée à 155 millions d'euros, doit renforcer la position",
-   "enrichi": "2026-11-25",
-   "image": "https://www.boursorama.com/static/i/content/images/1/f/0/1f0ab74145e6c516c378032c256545f5-1600x1059.jpg"
   }
  ]
 }
