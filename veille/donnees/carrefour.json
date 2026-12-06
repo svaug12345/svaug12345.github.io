@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-06T14:30+00:00",
+ "maj": "2026-12-06T22:24+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,44 @@
   }
  ],
  "articles": [
+  {
+   "id": "5fab51a8a3d9",
+   "titre": "Négociations commerciales 2027 : du prix à la disponibilité, les nouveaux leviers juridiques et stratégiques [Tribune]",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/tribune-d-experts/negociations-commerciales-2027-du-prix-a-la-disponibilite-les-nouveaux-leviers-juridiques-et-strategiques-tribune.PF5WBB3SAZBATFYYIPWSRG3E2E.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-06T17:00+00:00",
+   "vu_le": "2026-12-06T22:24+00:00",
+   "resume": "",
+   "enrichi": "2026-12-06"
+  },
+  {
+   "id": "724af186063d",
+   "titre": "Sapins de Noël : la semaine où tout (ou presque) va se jouer…",
+   "lien": "https://www.olivierdauvers.fr/2026/12/06/sapins-de-noel-la-semaine-ou-tout-ou-presque-va-se-jouer/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-06T14:06+00:00",
+   "vu_le": "2026-12-06T22:24+00:00",
+   "resume": "DIMANCHE INFOGRAPHIE, ça continue ! Le produit de saison à présent : le sapin de Noël. Nous voilà en effet au pic d’achat. Du 1er au 9 décembre, selon les données de Jardineries et Animaleries de France (l’ensemble est dispo auprès de la fédération), c’est près de la moitié de la saison qui se joue …",
+   "enrichi": "2026-12-06",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-sapins-de-Noel-scaled.jpg"
+  },
+  {
+   "id": "8b2650c1e2a2",
+   "titre": "Prix des carburants : une baisse XXL en un mois !",
+   "lien": "https://www.olivierdauvers.fr/2026/12/06/prix-des-carburants-une-baisse-xxl-en-un-mois/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-06T11:36+00:00",
+   "vu_le": "2026-12-06T22:24+00:00",
+   "resume": "DIMANCHE INFOGRAPHIE, suite. Et ce qu’aucun média ou presque ne chronique : la forte baisse des carburants depuis la libération des stocks stratégiques. La baisse était annoncée à une quinzaine de centimes sur le gazole par le gouvernement. Elle est en réalité à plus du double (la palme à Match et à Intermarché avec 41 …",
+   "enrichi": "2026-12-06",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-Carburants-scaled.jpg"
+  },
   {
    "id": "7716d8a7636a",
    "titre": "Carrefour Venette remet un chèque de près de 3000 euros à l'association Autisme un sourire pour tous",
@@ -111,6 +149,19 @@
    "resume": "Dans un communiqué paru le vendredi 4 décembre, Carrefour a annoncé l’ouverture des deux premiers restaurants «Gus & Mia» de sa nouvelle enseigne de restauration à emporter à Toulouse. Ils proposent une offre variée, avec une volonté de répondre à toutes les envies.",
    "enrichi": "2026-12-06",
    "image": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~05~f6052bc9-94c6-46c3-936f-cc78a0315fc9.jpeg/1200x630/focus-point/50%2C50/croque-monsieur-a-2-euros-derriere-ces-nouveaux-cafes-se-cache-carrefour.jpg"
+  },
+  {
+   "id": "189760b406f3",
+   "titre": "[ PUB ] Découvrez le nouveau spot du Loup d’Intermarché",
+   "lien": "https://www.olivierdauvers.fr/2026/12/05/pub-decouvrez-le-nouveau-spot-du-loup-dintermarche/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-05T19:11+00:00",
+   "vu_le": "2026-12-06T22:24+00:00",
+   "resume": "Thierry Cotillard, Mousquetaires-en-chef, l’avait annoncé pour aujourd’hui, c’est donc fait… Le retour du Loup ! Le second épisode de la saga est diffusé depuis 19h49 précisément sur France 2 et jusqu’à 21h12 sur M6 (pour les retardataires). Le millésime 2026 du Loup ressemble au précédent dans l’esprit (le bien manger, les fruits, les légumes, etc.) …",
+   "enrichi": "2026-12-06",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Loup.png"
   },
   {
    "id": "0e58092aa676",
@@ -298,6 +349,19 @@
    "resume": "Carrefour Proximité officialise le lancement de sa nouvelle enseigne de petite restauration : Gus & Mia. Le distributeur s'apprête également à ouvrir ses premiers",
    "enrichi": "2026-12-04",
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/e7f8db36-4fb7-40c9-badd-07ae1939683f.jpg.webp?itok=ScF-6g1y"
+  },
+  {
+   "id": "80facaea6023",
+   "titre": "Carrefour change tout, après 50 ans ce supermarché devient un hypermarché dès le 15 avril et ça va impacter vos courses",
+   "lien": "https://www.melty.fr/divers/carrefour-change-tout-apres-50-ans-ce-supermarche-devient-un-hypermarche-des-le-15-avril-et-ca-va-impacter-vos-courses-2309647.html",
+   "source": "autres",
+   "media": "melty.fr",
+   "site": "melty.fr",
+   "date": "2026-12-04T15:00+00:00",
+   "vu_le": "2026-12-06T22:24+00:00",
+   "resume": "Après près de 50 ans de présence au centre commercial du Val, le Carrefour d’Hérouville-Saint-Clair baisse le rideau. Le 15 avril 2026, un Hyper U ouvrira à sa place et pourrait bien bousculer vos habitudes de courses.",
+   "enrichi": "2026-12-06",
+   "image": "https://sf.melty.fr/wp-content/uploads/meltyfr/2026/04/carrefour-change-tout-apres-50-ans-ce-supermarche-devient-un-hypermarche-des-le-15-avril-et-ca-va-impacter-vos-courses-1200x660.jpg"
   },
   {
    "id": "1e7405748efd",
