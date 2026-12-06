@@ -45,6 +45,14 @@
               « Lien ouvert », « Privé ») calculée toute seule : le lien de
               l'outil dit si une page est ouverte à qui a l'adresse, et l'API
               publique de GitHub dit si le dépôt est public (voir visibilite())
+   • v1.6.0 : ÉTIQUETTES SUR LES ACTIONS : 💻 « sur le PC » (à faire depuis
+              l'ordinateur) et 🪙 « tokens » (consomme des tokens : à garder
+              pour la fin de semaine, avant le renouvellement, s'il en reste).
+              Deux boutons par action dans la fiche ; deux pastilles « 💻 Sur PC »
+              et « 🪙 Fin de semaine » dans la vue En cours qui listent ces
+              actions, tous projets confondus, cochables. Les étiquettes sont
+              rangées DANS le texte de l'action (« 💻 🪙 texte ») : rien à
+              changer au script Google ni au tableau
 -->
 <html lang="fr">
 <head>
@@ -376,6 +384,30 @@
     .ed-action.fait input[type=text] { text-decoration: line-through; color: var(--muted); }
     .ed-action .retirer { flex: none; border: 0; background: none; color: var(--muted); font-size: 1.2rem; padding: 0 6px; }
     .ed-nouvelle input[type=text] { border-style: dashed; }
+    /* Boutons d'étiquette 💻 / 🪙 d'une action : pâles quand éteints */
+    .etiq {
+      flex: none; border: 1px solid var(--line); background: none; border-radius: 8px;
+      width: 30px; height: 30px; padding: 0; font-size: .95rem; line-height: 1;
+      filter: grayscale(1); opacity: .35;
+    }
+    .etiq[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--teal); background: var(--teal-soft); }
+
+    /* Pastilles « 💻 Sur PC » / « 🪙 Fin de semaine » (vue En cours) */
+    .filtres-actions { display: flex; gap: 6px; flex-wrap: wrap; margin: -4px 0 14px; }
+    .filtres-actions[hidden] { display: none; }
+    .aide-filtre { font-size: .82rem; color: var(--muted); margin: -6px 2px 12px; }
+    /* Liste d'actions (quand une de ces pastilles est choisie) */
+    .act-ligne {
+      display: flex; align-items: flex-start; gap: 8px; padding: 9px 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      font-size: .9rem; line-height: 1.35;
+    }
+    .act-ligne .texte { flex: 1; min-width: 0; }
+    .act-projet {
+      border: 0; background: none; padding: 0; color: var(--teal); font-weight: 700;
+      font-size: .74rem; text-align: left;
+    }
+    .marques { font-size: .8rem; margin-right: 4px; }
     .btn-notes {
       width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
       border: 1px solid var(--teal); color: var(--teal); background: var(--teal-soft);
@@ -466,6 +498,8 @@
     </div>
     <div class="filtres" id="filtres" role="group" aria-label="Catégorie"></div>
     <input class="recherche" id="recherche" type="search" placeholder="Chercher un projet…" autocomplete="off">
+    <!-- Actions étiquetées (v1.6.0), seulement dans la vue En cours -->
+    <div class="filtres-actions" id="filtres-actions" role="group" aria-label="Actions étiquetées"></div>
   </div>
 
   <!-- Saisie rapide : seulement dans la vue Idées -->
@@ -592,7 +626,7 @@
    Tout l'état tient dans un objet « etat », enregistré d'un bloc
    (dans le téléphone, et dans le Google Sheet si la synchro est branchée).
    ============================================================== */
-const VERSION = "1.5.0";
+const VERSION = "1.6.0";
 
 /* ---------- 1. RÉGLAGES ----------
    Adresse /exec du script Google « Mes projets » (code dans outils/projets.gs).
@@ -624,6 +658,48 @@ const STATUTS = [
 ];
 const STATUT = Object.fromEntries(STATUTS.map(s => [s.id, s]));
 const PRIORITES = ["P1", "P2", "P3", ""];   // "" = pas de priorité
+
+/* ---------- ÉTIQUETTES DES ACTIONS (v1.6.0) ----------
+   Une action peut porter deux étiquettes :
+     💻 pc    = à faire depuis l'ordinateur (pas possible au téléphone) ;
+     🪙 jeton = consomme des tokens Claude : on la garde pour la fin de
+                semaine, juste avant le renouvellement, s'il en reste.
+   Astuce de rangement : les étiquettes sont écrites AU DÉBUT du texte de
+   l'action (« 💻 🪙 Lancer le script »). Le script Google et le tableau
+   gardent le texte tel quel : rien à changer côté serveur, et on peut aussi
+   les taper à la main dans le Sheet. À la lecture on accepte aussi
+   « [PC] » et « [tokens] » (plus faciles à taper), réécrits en emojis. */
+const ETIQUETTES = [
+  { id: "pc",    emoji: "💻", nom: "Sur PC",         titre: "À faire depuis l'ordinateur", mots: ["[pc]"] },
+  { id: "jeton", emoji: "🪙", nom: "Fin de semaine", titre: "Consomme des tokens : à garder pour la fin de semaine", mots: ["[tokens]", "[token]", "[jetons]"] },
+];
+// « 💻 [tokens] Faire X » → { pc: true, jeton: true, texte: "Faire X" }
+function lireEtiquettes(t) {
+  const r = { pc: false, jeton: false, texte: String(t || "").trim() };
+  let encore = true;
+  while (encore) {                 // on enlève les marques du début, une par une
+    encore = false;
+    for (const e of ETIQUETTES) {
+      for (const m of [e.emoji, ...e.mots]) {
+        if (r.texte.toLowerCase().startsWith(m)) {
+          r[e.id] = true;
+          r.texte = r.texte.slice(m.length).trim();
+          encore = true;
+        }
+      }
+    }
+  }
+  return r;
+}
+// L'inverse : { pc, jeton, texte } → « 💻 🪙 texte »
+function ecrireEtiquettes(a) {
+  return [...ETIQUETTES.filter(e => a[e.id]).map(e => e.emoji), a.texte.trim()].join(" ");
+}
+// Petits emojis à afficher devant le texte d'une action
+function marques(a) {
+  const m = ETIQUETTES.filter(e => a[e.id]).map(e => `<span title="${e.titre}">${e.emoji}</span>`).join("");
+  return m ? `<span class="marques">${m}</span>` : "";
+}
 
 /* Liste de départ, mise une seule fois dans un état vide (voir normaliser()).
    Format court : [nom, catégorie, statut, priorité, lien]. Volontairement
@@ -702,6 +778,7 @@ const PROJETS_DE_DEPART = [
 let etat = null;                 // les données affichées : { projets: {id: {...}}, depart: 1 }
 let vue = "actifs";              // actifs | idees | finis
 let categorie = "";              // "" = toutes
+let filtreAction = "";           // "" | "pc" | "jeton" : liste des actions 💻 / 🪙 (v1.6.0)
 let recherche = "";
 let compact = false;             // vue compacte : une ligne par projet
 let ouvert = null;               // id du projet ouvert dans la fiche (null = nouveau)
@@ -997,7 +1074,7 @@ function carteHTML(p, avecStatut) {
       ${prochaine ? `<div class="prochaine">
           <button type="button" class="case" role="checkbox" aria-checked="false" data-cocher="${html(p.id)}"
                   data-t="${html(prochaine.t)}" aria-label="Marquer comme faite">${ICO.coche}</button>
-          <span>${html(prochaine.t)}</span></div>` : ""}
+          <span>${(a => marques(a) + html(a.texte))(lireEtiquettes(prochaine.t))}</span></div>` : ""}
       ${p.note ? `<div class="note">${html(p.note)}</div>` : ""}
       ${liens ? `<div class="liens">${liens}</div>` : ""}
     </div>
@@ -1030,6 +1107,16 @@ function afficher() {
 
   $("vite").hidden = vue !== "idees";
 
+  // Pastilles « 💻 Sur PC » / « 🪙 Fin de semaine » : vue En cours seulement
+  const aFaire = actionsEtiquetees();
+  $("filtres-actions").hidden = vue !== "actifs";
+  $("filtres-actions").innerHTML = ETIQUETTES.map(e => {
+    const n = aFaire.filter(x => x.etiq[e.id]).length;
+    return `<button class="pastille" data-filtre-action="${e.id}" aria-pressed="${filtreAction === e.id}"
+              title="${e.titre}">${e.emoji} ${e.nom} ${n}</button>`;
+  }).join("");
+  if (vue === "actifs" && filtreAction) { afficherActions(aFaire); return; }
+
   // Contenu de la vue
   const liste = projetsFiltres().filter(p => (STATUT[p.statut] || {}).vue === vue);
   let h = "";
@@ -1060,6 +1147,55 @@ function afficher() {
   $("contenu").innerHTML = h;
 }
 
+/* Toutes les actions PAS FAITES des projets actifs (filtres de catégorie et
+   recherche compris), avec leurs étiquettes déjà lues. */
+function actionsEtiquetees() {
+  const liste = [];
+  for (const p of trier(projetsFiltres().filter(p => (STATUT[p.statut] || {}).vue === "actifs"))) {
+    for (const a of p.actions) {
+      if (!a.fait) liste.push({ p, brut: a.t, etiq: lireEtiquettes(a.t) });
+    }
+  }
+  return liste;
+}
+
+/* Vue « liste d'actions » : quand une pastille 💻 ou 🪙 est choisie, on ne
+   montre plus les projets mais les actions qui portent cette étiquette, avec
+   le nom de leur projet (le toucher ouvre sa fiche). Projets triés par
+   priorité, puis actions dans leur ordre. La case coche l'action. */
+function afficherActions(aFaire) {
+  const e = ETIQUETTES.find(x => x.id === filtreAction);
+  const liste = aFaire.filter(x => x.etiq[filtreAction]);
+  const aide = filtreAction === "pc"
+    ? "À faire depuis l'ordinateur."
+    : "Consomment des tokens : à lancer en fin de semaine, avant le renouvellement, s'il en reste.";
+  if (!liste.length) {
+    $("contenu").innerHTML = `<p class="aide-filtre">${aide}</p><div class="vide"><b>Aucune action ${e.emoji}</b>
+      Dans la fiche d'un projet, touche ${e.emoji} à côté d'une action pour l'étiqueter.</div>`;
+    return;
+  }
+  $("contenu").innerHTML = `<p class="aide-filtre">${aide}</p><div class="liste">` + liste.map(x => {
+    const s = STATUT[x.p.statut] || STATUT["en-cours"];
+    return `<div class="act-ligne" style="--c:${s.c}">
+      <button type="button" class="case" role="checkbox" aria-checked="false" data-cocher="${html(x.p.id)}"
+              data-t="${html(x.brut)}" aria-label="Marquer comme faite">${ICO.coche}</button>
+      <div class="texte">
+        <button type="button" class="act-projet" data-ouvrir="${html(x.p.id)}">${html(x.p.nom)}${x.p.prio ? " · " + x.p.prio : ""}</button><br>
+        ${marques(x.etiq)}${html(x.etiq.texte)}
+      </div>
+    </div>`;
+  }).join("") + `</div>`;
+}
+
+$("filtres-actions").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-filtre-action]");
+  if (!b) return;
+  // Retoucher la pastille déjà choisie = revenir aux projets
+  filtreAction = filtreAction === b.dataset.filtreAction ? "" : b.dataset.filtreAction;
+  garderVue();
+  afficher();
+});
+
 /* ---------- 5. ACTIONS ---------- */
 
 // Un seul écouteur pour toutes les cartes (délégation : les cartes sont redessinées souvent)
@@ -1072,6 +1208,9 @@ $("contenu").addEventListener("click", ev => {
     cocherAction(caseAction.dataset.cocher, caseAction.dataset.t, true);
     return;
   }
+  // Nom du projet dans la liste d'actions 💻 / 🪙 : ouvre sa fiche
+  const ouvrirP = ev.target.closest("[data-ouvrir]");
+  if (ouvrirP) { ouvrirFiche(ouvrirP.dataset.ouvrir); return; }
   // Bouton « Notes » : ouvre directement le .md
   const btnNotes = ev.target.closest("[data-notes]");
   if (btnNotes) { ouvrirNotes(btnNotes.dataset.notes); return; }
@@ -1145,9 +1284,9 @@ $("btn-compact").onclick = () => {
   afficher();
 };
 
-function garderVue() { try { localStorage.setItem(VUE_LOCALE, JSON.stringify({ vue, categorie })); } catch {} }
+function garderVue() { try { localStorage.setItem(VUE_LOCALE, JSON.stringify({ vue, categorie, filtreAction })); } catch {} }
 function lireVue() {
-  try { const v = JSON.parse(localStorage.getItem(VUE_LOCALE)); if (v) { vue = v.vue || vue; categorie = v.categorie || ""; } } catch {}
+  try { const v = JSON.parse(localStorage.getItem(VUE_LOCALE)); if (v) { vue = v.vue || vue; categorie = v.categorie || ""; filtreAction = v.filtreAction || ""; } } catch {}
 }
 
 // Saisie rapide d'une idée (vue Idées) : la catégorie choisie, sinon « Perso »
@@ -1185,6 +1324,9 @@ function ouvrirFiche(id) {
     statut: vue === "idees" ? "idee" : vue === "finis" ? "termine" : "a-commencer",
     prio: "", actions: [], note: "", lien: "", github: "", notes: "",
   };
+  // Dans la fiche, chaque action est éclatée en { texte, pc, jeton, fait } :
+  // le champ ne montre que le texte, les étiquettes sont des boutons
+  brouillon.actions = brouillon.actions.map(a => ({ ...lireEtiquettes(a.t), fait: !!a.fait }));
   $("fiche-titre").textContent = p ? "Projet" : (brouillon.statut === "idee" ? "Nouvelle idée" : "Nouveau projet");
   $("f-nom").value = brouillon.nom;
   $("f-note").value = brouillon.note || "";
@@ -1224,7 +1366,9 @@ function afficherEditeur() {
   const lignes = brouillon.actions.map((a, i) => `
     <div class="ed-action ${a.fait ? "fait" : ""}" data-i="${i}">
       <button type="button" class="case" role="checkbox" aria-checked="${a.fait}" data-basculer="${i}" aria-label="Faite ?">${ICO.coche}</button>
-      <input type="text" value="${html(a.t)}" data-texte="${i}" aria-label="Action">
+      <input type="text" value="${html(a.texte)}" data-texte="${i}" aria-label="Action">
+      ${ETIQUETTES.map(e => `<button type="button" class="etiq" data-etiq="${e.id}" data-ia="${i}"
+          aria-pressed="${!!a[e.id]}" title="${e.titre}" aria-label="${e.nom}">${e.emoji}</button>`).join("")}
       <button type="button" class="retirer" data-retirer="${i}" aria-label="Retirer">×</button>
     </div>`).join("");
   $("f-actions").innerHTML = lignes + `
@@ -1236,13 +1380,16 @@ function afficherEditeur() {
 $("f-actions").addEventListener("click", ev => {
   const b = ev.target.closest("[data-basculer]");
   if (b) { const a = brouillon.actions[b.dataset.basculer]; a.fait = !a.fait; afficherEditeur(); return; }
+  // Bouton 💻 / 🪙 : allume ou éteint l'étiquette de cette action
+  const et = ev.target.closest("[data-etiq]");
+  if (et) { const a = brouillon.actions[et.dataset.ia]; a[et.dataset.etiq] = !a[et.dataset.etiq]; afficherEditeur(); return; }
   const r = ev.target.closest("[data-retirer]");
   if (r) { brouillon.actions.splice(+r.dataset.retirer, 1); afficherEditeur(); }
 });
 // Texte modifié : on le recopie tout de suite dans le brouillon
 $("f-actions").addEventListener("input", ev => {
   const i = ev.target.dataset.texte;
-  if (i !== undefined) brouillon.actions[i].t = ev.target.value;
+  if (i !== undefined) brouillon.actions[i].texte = ev.target.value;
 });
 // Entrée dans la ligne vide = nouvelle action (et pas « Enregistrer » la fiche)
 $("f-actions").addEventListener("keydown", ev => {
@@ -1255,7 +1402,8 @@ function ajouterActionSaisie() {
   const champ = $("f-nouvelle");
   const t = champ ? champ.value.trim() : "";
   if (!t) return;
-  brouillon.actions.push({ t, fait: false });
+  // Les marques tapées au début (« 💻 », « [PC] »…) deviennent des étiquettes
+  brouillon.actions.push({ ...lireEtiquettes(t), fait: false });
   afficherEditeur();
 }
 
@@ -1291,7 +1439,9 @@ $("form-fiche").addEventListener("submit", ev => {
   ajouterActionSaisie();   // une action tapée mais pas validée par Entrée compte aussi
   const b = {
     ...brouillon, nom,
-    actions: brouillon.actions.map(a => ({ t: a.t.trim(), fait: !!a.fait })).filter(a => a.t),
+    // On recolle les étiquettes devant le texte (voir ecrireEtiquettes)
+    actions: brouillon.actions.filter(a => a.texte.trim())
+                              .map(a => ({ t: ecrireEtiquettes(a), fait: !!a.fait })),
     note: $("f-note").value.trim(), lien: $("f-lien").value.trim(), github: $("f-github").value.trim(),
     maj: aujourdhui(),
   };
