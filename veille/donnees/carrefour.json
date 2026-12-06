@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-05T22:22+00:00",
+ "maj": "2026-12-06T14:30+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,10 +14,8 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "https://www.olivierdauvers.fr/feed/ : The read operation timed out"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "lsa",
@@ -51,6 +49,69 @@
   }
  ],
  "articles": [
+  {
+   "id": "7716d8a7636a",
+   "titre": "Carrefour Venette remet un chèque de près de 3000 euros à l'association Autisme un sourire pour tous",
+   "lien": "https://www.oisehebdo.fr/2026/12/06/carrefour-venette-cheque-association-autisme-sourire/",
+   "source": "autres",
+   "media": "Oise Hebdo",
+   "site": "oisehebdo.fr",
+   "date": "2026-12-06T09:50+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "",
+   "enrichi": "2026-12-06"
+  },
+  {
+   "id": "c7d3fce4aaba",
+   "titre": "Champagne : Nicolas Feuillatte fête ses 50 ans et accélère sur la conquête des jeunes consommateurs",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/champagne-nicolas-feuillatte-fete-ses-50-ans-et-accelere-sur-la-conquete-des-jeunes-consommateurs.3PFD3NRZCZC63JWXBRU5RXVXGU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-06T09:35+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "",
+   "enrichi": "2026-12-06"
+  },
+  {
+   "id": "e773074105c7",
+   "titre": "Carrefour vend son croque-monsieur à 2 euros dans ses nouveaux cafés Gus & Mia",
+   "lien": "https://mcetv.ouest-france.fr/2026/carrefour-cafes-gus-mia-croque-monsieur-2-euros/",
+   "source": "autres",
+   "media": "MCE TV",
+   "site": "mcetv.ouest-france.fr",
+   "date": "2026-12-06T08:04+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "Carrefour lance Gus & Mia, une enseigne de restauration à emporter avec un croque-monsieur à 2 euros, selon Capital.fr. Ouvertures, prix et ambitions à venir.",
+   "enrichi": "2026-12-06",
+   "image": "https://media-mcetv.ouest-france.fr/wp-content/uploads/2026/12/carrefour-cafes-gus-mia-croque-monsieur-2-euros.jpg"
+  },
+  {
+   "id": "042a8c23ff9d",
+   "titre": "Courses de Noël : quels magasins des Yvelines ouvrent toute la journée ce dimanche 6 décembre ?",
+   "lien": "https://www.infosyvelines.fr/articles/yvelines-centres-commerciaux-magasins-ouverts-dimanche",
+   "source": "autres",
+   "media": "Infos Yvelines",
+   "site": "infosyvelines.fr",
+   "date": "2026-12-05T23:17+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "Dimanche 6 décembre, les Auchan de Plaisir, Buchelay et Vélizy restent ouverts après 12h30. L'E.Leclerc de Bois-d'Arcy et Westfield Parly 2 ouvrent aussi.",
+   "enrichi": "2026-12-06",
+   "image": "https://cdn.prod.website-files.com/670b26cbea86801fe7c11b3d/6b149b8340c7c6b848d7cfe9_6b149b7e88531aff4d00773e_yvelines-centres-commerciaux-magasins-ouverts-dimanche-r.webp"
+  },
+  {
+   "id": "4ec0c0b4ec47",
+   "titre": "Croque-monsieur à 2 euros : derrière ces nouveaux cafés se cache Carrefour",
+   "lien": "https://www.capital.fr/conso/croque-monsieur-a-2-euros-derriere-ces-nouveaux-cafes-se-cache-carrefour-1532447",
+   "source": "autres",
+   "media": "Capital.fr",
+   "site": "capital.fr",
+   "date": "2026-12-05T22:36+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "Dans un communiqué paru le vendredi 4 décembre, Carrefour a annoncé l’ouverture des deux premiers restaurants «Gus & Mia» de sa nouvelle enseigne de restauration à emporter à Toulouse. Ils proposent une offre variée, avec une volonté de répondre à toutes les envies.",
+   "enrichi": "2026-12-06",
+   "image": "https://www.capital.fr/imgre/fit/~1~cap~2026~12~05~f6052bc9-94c6-46c3-936f-cc78a0315fc9.jpeg/1200x630/focus-point/50%2C50/croque-monsieur-a-2-euros-derriere-ces-nouveaux-cafes-se-cache-carrefour.jpg"
+  },
   {
    "id": "0e58092aa676",
    "titre": "Après le teaser, découvrez la suite du Loup d’Intermarché, dont le premier film a dépassé le milliard de vues [vidéo]",
@@ -239,6 +300,19 @@
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/e7f8db36-4fb7-40c9-badd-07ae1939683f.jpg.webp?itok=ScF-6g1y"
   },
   {
+   "id": "1e7405748efd",
+   "titre": "Bio en grande distribution : les grandes étapes depuis les années 1990",
+   "lien": "https://www.linternaute.com/lifestyle/magazine/11318119-bio-en-grande-distribution-les-grandes-etapes-depuis-les-annees-1990/",
+   "source": "autres",
+   "media": "Linternaute.com",
+   "site": "linternaute.com",
+   "date": "2026-12-04T14:23+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "Des premiers produits bio des années 1990 aux marques distributeurs d'aujourd'hui : voici les dates clés qui retracent la démocratisation du bio en supermarché.",
+   "enrichi": "2026-12-06",
+   "image": "https://img-4.linternaute.com/LBvr44jybs-F8dUz5OxQtHyplHI=/1500x/smart/3d7ae7b9d09b48a68088e8482e58df38/ccmcms-linternaute/96329079.jpg"
+  },
+  {
    "id": "dcd98170878f",
    "titre": "Croque-monsieur à 2 euros : le géant Carrefour lance une nouvelle enseigne qui débarque aux portes de Paris",
    "lien": "https://actu.fr/ile-de-france/levallois-perret_92044/croque-monsieur-a-2-euros-le-geant-carrefour-lance-une-nouvelle-enseigne-qui-debarque-aux-portes-de-paris_65139365.html",
@@ -275,6 +349,19 @@
    "resume": "Déjà naturellement riche en protéines, la truite fumée d'Ovive met désormais cet atout en avant sur son packaging. Une stratégie destinée à séduire de nouveaux",
    "enrichi": "2026-12-04",
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/f4573493-bfa4-4867-a777-ab56508a1b55.jpg.webp?itok=xVaGPCws"
+  },
+  {
+   "id": "933264c7ad1a",
+   "titre": "L’heure des « ruches » est-elle venue pour les (gros) drives ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/04/lheure-des-ruches-est-elle-venue-pour-les-gros-drives/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-04T13:32+00:00",
+   "vu_le": "2026-12-06T14:30+00:00",
+   "resume": "Je vous ai montré ce matin en vidéo la spectaculaire automatisation du drive du Leclerc de Tourlaville (50). D’ici l’été, celui de Chaponnay près de Lyon va passer à l’étape encore supérieure avec l’automatisation de la préparation de commandes par elle-même. Chaponnay est le premier Leclerc à investir dans du stockage cubique robotisé. En anglais, …",
+   "enrichi": "2026-12-06",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/AutoStore-photo-17-11-26-56-scaled.jpg"
   },
   {
    "id": "7701f9a73b46",
@@ -6711,66 +6798,6 @@
    "resume": "DANS LES ARCHIVES – Le 8 octobre 1969, le nouveau magasin Carrefour ouvrait ses portes à Mérignac en Gironde. La veille, il était inauguré. Récit avec l’article paru à l’époque",
    "enrichi": "2026-11-26",
    "image": "https://media.sudouest.fr/30945110/1200x-1/carrefour-1969001-3-1600.jpg"
-  },
-  {
-   "id": "36ef22324228",
-   "titre": "Des casiers Carrefour City en gare : ça se tente, mais…",
-   "lien": "https://www.olivierdauvers.fr/2026/10/07/des-casiers-carrefour-city-en-gare-ca-se-tente-mais/",
-   "source": "dauvers",
-   "date": "2026-10-07T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Carrefour a inauguré il y a quelques jours des casiers signés Carrefour City dans la gare de Lille Flandres. Ils ont une double vocation : servir à la fois de point de retrait pour des commandes e-commerce et de “distributeur automatique” pour des petits achats d’impulsion. Je vois bien l’idée : quand les casiers ne …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/casiers-Mise-en-page-1-scaled.jpg"
-  },
-  {
-   "id": "86c3e0fb41d1",
-   "titre": "Atacadão : l’avenir du magasin discount test de Carrefour en France se jouera cet automne",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/atacadao-lavenir-du-magasin-discount-test-de-carrefour-en-france-se-jouera-cet-automne.VXBR4DZ2QVH4TJBRM3NZTRAAHE.html",
-   "source": "lsa",
-   "date": "2026-10-07T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "ab92a86be90f",
-   "titre": "GBH (Groupe Bernard Hayot), principal franchisé Carrefour d’outre-mer, veut ouvrir 150 salles de fitness Neoness et Keepcool d’ici à 2030",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/gbh-groupe-bernard-hayot-veut-ouvrir-150-salles-de-fitness-neoness-et-keepcool-dici-a-2030.33DDZBQOGJCUFGLRNTBJNICBUM.html",
-   "source": "lsa",
-   "date": "2026-10-07T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "be05e8aba1f7",
-   "titre": "Carrefour veut reconquérir le non-alimentaire, format par format",
-   "lien": "https://www.jebosseengrandedistribution.fr/2026/10/07/carrefour-veut-reconquerir-le-non-alimentaire-format-par-format/",
-   "source": "autres",
-   "media": "Je Bosse en Grande Distribution",
-   "site": "jebosseengrandedistribution.fr",
-   "date": "2026-10-07T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Le non-al pèse 16 % du CA des hypers Carrefour, mais 6 % seulement en Market. Lors de sa plénière fournisseurs, l'enseigne a détaillé son plan de reconquête format par format, et ce qu'elle attend des marques.",
-   "enrichi": "2026-11-25",
-   "image": "https://storage.ghost.io/c/ed/da/edda0153-be11-4643-9318-2cb198c66e7f/content/images/2026/10/Illustration-blog--12-.jpg"
-  },
-  {
-   "id": "21878a368be9",
-   "titre": "Forfaits de supermarché : Carrefour revient à 6,90 €, Auchan riposte à 5,99 €",
-   "lien": "https://www.jechange.fr/telecom/mobile/news/forfaits-supermarche-carrefour-mobile-6-90-auchan-telecom-5-99",
-   "source": "autres",
-   "media": "JeChange",
-   "site": "jechange.fr",
-   "date": "2026-10-07T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Carrefour Mobile relance 20 Go à 6,90 € sur le réseau Orange avec 1 € de cagnotte par mois. Auchan Télécom répond le même jour : 5,99 € avec sa carte Waaoh!.",
-   "enrichi": "2026-11-25",
-   "image": "https://images.jechange.fr/www.jechange.fr/news/v2/forfaits-supermarche-carrefour-mobile-6-90-auchan-telecom-5-99.jpg"
   }
  ]
 }
