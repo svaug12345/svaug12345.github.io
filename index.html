@@ -83,6 +83,8 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.52.0 : carte « Nanoune AI » (Nanoune-AI/, version web du prof particulier IA de Nanon,
+               servie par le dépôt svaug12345/Nanoune-AI) dans « Famille & amis »
    • v1.51.0 : carte « Qui fait quoi ? » (taches/, planning des tâches des enfants à imprimer) dans « Maison »
    • v1.50.0 : carte « Médiathèque » retirée de l'accueil (demande de Seb) : elle s'ouvre désormais
                par l'appli Android « Médiathèque » ; la page baiji.fr/mediatheque/ reste en ligne,
@@ -806,6 +808,8 @@
       ============================================================
     */
     const PICTOS = {
+      // bot : la carte « Nanoune AI » (le prof particulier IA de Nanon)
+      robot: `<path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" />`,
       // list-checks : la carte « Qui fait quoi ? » (tâches des enfants)
       taches: `<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />`,
       // gift : la carte « Cadeaux »
@@ -885,6 +889,10 @@
         desc: "Crée une police à partir d'une écriture",
         courte: "Une police avec son écriture",
         url: "paraphe/" },
+      { id: "nanoune-ai",  nom: "Nanoune AI",   icone: "robot", vocal: true,
+        desc: "Le prof particulier IA de Nanon : devoirs, cours, brevet, langues et projets, synchronisé avec son téléphone",
+        courte: "Le prof IA de Nanon",
+        url: "Nanoune-AI/" },
       { id: "code",        nom: "Code de la route", icone: "cone",
         desc: "Entraînement au code : examens blancs de 40 questions, 10 thèmes, panneaux et suivi des erreurs",
         courte: "Réviser le code",
@@ -1093,6 +1101,7 @@
       ============================================================
     */
     const MOTS_CLES = {
+      "nanoune-ai":   "nanoune ai ia intelligence artificielle claude prof professeur devoirs cours révisions revisions brevet langues anglais espagnol nanon 3e collège college chat discussion",
       "taches":       "taches tâches planning calendrier imprimer impression enfants gaby nanon tom corvées table tizouk linge poule qui fait quoi mois",
       "cadeaux":      "cadeaux cadeau idées idee noel noël anniversaire anniversaires offrir liste achats pere noel famille",
       "projets":      "suivi projets idées idee todo kanban statut priorité priorite roadmap en cours pro perso louise",
@@ -1168,7 +1177,7 @@
       rubriques: [
         { nom: "Maison", projets: ["famille", "taches", "repas", "cadeaux", "cartable", "voitures", "photos"] },
         { nom: "Outils", projets: ["qr", "pressoir", "mp3", "bande-son", "place-nette", "paraphe", "projets", "journal"] },
-        { nom: "Famille & amis", projets: ["code", "revisions", "nego-papa", "foot-chats", "petite-souris", "monique", "grand-verdict", "sos-amitie"] },
+        { nom: "Famille & amis", projets: ["nanoune-ai", "code", "revisions", "nego-papa", "foot-chats", "petite-souris", "monique", "grand-verdict", "sos-amitie"] },
         { nom: "Carrefour", projets: ["veille", "fournisseurs", "nexus", "equipe-nexus", "prospection-nexus", "salle-negociation", "table-negociation", "magasin-3d", "pochpoch"] },
         { nom: "Formation", projets: ["epuration", "entretien-tuteur", "fart"] },
         { nom: "Sites & démos", projets: ["julien", "location", "villa-marces"] },
@@ -1613,7 +1622,8 @@
     const DEPOTS_A_PART = {
       "qr": "svaug12345/qr",
       "svaug12345-revisions": "svaug12345/svaug12345-revisions",
-      "epuration": "svaug12345/epuration"
+      "epuration": "svaug12345/epuration",
+      "nanoune-ai": "svaug12345/Nanoune-AI"   // version web de Nanoune AI (GitHub Pages du dépôt Nanoune-AI)
     };
     let depotsConnus = {};
     try { depotsConnus = JSON.parse(localStorage.getItem(DEPOTS_LOCAL)) || {}; } catch (e) {}
