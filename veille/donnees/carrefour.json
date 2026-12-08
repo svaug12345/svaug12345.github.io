@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-07T17:13+00:00",
+ "maj": "2026-12-08T05:43+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,55 @@
  ],
  "articles": [
   {
+   "id": "39f3237588c2",
+   "titre": "Fêtes de fin d’année, Dry January, flexi-drinking… le vin sans alcool entre dans les habitudes des Français",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/fetes-de-fin-dannee-dry-january-flexi-drinking-le-vin-sans-alcool-entre-dans-les-habitudes-des-francais.SEOYWGXVSRAXJJUCYXIH5QYYBU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-08T04:38+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-08"
+  },
+  {
+   "id": "0d3ce00b6c99",
+   "titre": "Trophées LSA de l’innovation : découvrez les 44 lauréats de l’édition 2026",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/trophees-lsa-de-l-innovation/trophees-lsa-de-linnovation-decouvrez-les-44-laureats-de-ledition-2026.P5ZNEU7EUVGY5E6VZGPMBIL3IM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-07T21:00+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-08"
+  },
+  {
+   "id": "c16863d0b10e",
+   "titre": "Carrefour va remplacer La Poste, mais quid du distributeur de billets en haut de Laon ?",
+   "lien": "https://www.lunion.fr/id845101/article/2026-12-07/carrefour-va-remplacer-la-poste-mais-quid-du-distributeur-de-billets-en-haut-de",
+   "source": "autres",
+   "media": "L'Union",
+   "site": "lunion.fr",
+   "date": "2026-12-07T18:03+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "À quelques semaines de la fermeture du bureau de poste du plateau, la municipalité a annoncé l’arrivée de l’enseigne Carrefour dans les locaux. Face aux inquiétudes concernant la disparition du dernier distributeur automatique de La Poste, des négociations sont en cours pour trouver une solution.",
+   "enrichi": "2026-12-08",
+   "image": "https://remeng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2026/12/07/node_845101/15569913/public/2026/12/07/118281069.jpeg?itok=pWJof8WY1796667030"
+  },
+  {
+   "id": "efd19ac8f956",
+   "titre": "Après Okay et Carrefour, cette autre enseigne ouvrira le dimanche (du moins, certains magasins)",
+   "lien": "https://www.levif.be/economie/mon-argent/consommation/apres-okay-et-carrefour-cette-autre-enseigne-ouvrira-le-dimanche-du-moins-certains-magasins/",
+   "source": "autres",
+   "media": "Le Vif",
+   "site": "levif.be",
+   "date": "2026-12-07T17:56+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-08"
+  },
+  {
    "id": "de8062c98e02",
    "titre": "À Bouliac, Auchan mise aussi sur l'IA avec Vusion",
    "lien": "https://www.lineaires.com/la-distribution/a-bouliac-auchan-mise-aussi-sur-l-ia-avec-vusion",
@@ -61,6 +110,18 @@
    "resume": "Zoom sur le volet IA de l'hyper laboratoire d'Auchan à Bordeaux-Bouliac. Comme dans 50 Carrefour, les rayons y sont truffés de mini-caméras, étiquettes électroniques",
    "enrichi": "2026-12-07",
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/3173da15-c8e8-44e6-a9dd-42d88ba37e36.jpg.webp?itok=jwNRShU2"
+  },
+  {
+   "id": "0d504300beb5",
+   "titre": "Consommation : des Français plus pessimistes que jamais en 2027 ?",
+   "lien": "https://www.lsa-conso.fr/economie/consommation/consommation-des-francais-plus-pessimistes-que-jamais-en-2027.FU43EMDFKNFBFNBCKFFL2P5RUI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-07T17:00+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-08"
   },
   {
    "id": "2020d2c9d883",
@@ -125,6 +186,19 @@
    "image": "https://www.rayon-boissons.com/sites/rayon-boissons/files/styles/large/public/2026-12/70a2816d-1fba-40d2-930e-84060e73c85c.jpg.webp?itok=Y5kgmP-l"
   },
   {
+   "id": "9c939507633f",
+   "titre": "Carrefour devient le premier distributeur français disponible sur Muse",
+   "lien": "https://www.ecommercemag.fr/retail-1220/carrefour-devient-le-premier-distributeur-francais-disponible-sur-muse-61675",
+   "source": "autres",
+   "media": "EcommerceMag.fr",
+   "site": "ecommercemag.fr",
+   "date": "2026-12-07T14:56+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "Dans un communiqué publié le 7 décembre 2026, Carrefour annonce son arrivée sur Muse, l’agent d’intelligence artificielle développé par Meta. Le distributeur français entend permettre à ses clients de déléguer leurs courses en ligne à cette nouvelle technologie, de la constitution du panier jusqu’au paiement. Une avancée qui illustre le développement du commerce agentique dans la grande…",
+   "enrichi": "2026-12-08",
+   "image": "https://www.ecommercemag.fr/wp-content/uploads/2026/10/Carrefour.jpg"
+  },
+  {
    "id": "01622a393f4a",
    "titre": "Noël: Leclerc, Carrefour, Intermarché... Quelle enseigne propose les prix les plus bas sur les jouets?",
    "lien": "https://rmc.bfmtv.com/conso/conseils-d-achat/noel-leclerc-carrefour-intermarche-quelle-enseigne-propose-les-prix-les-plus-bas-sur-les-jouets_AN-202612070485.html",
@@ -148,6 +222,19 @@
    "vu_le": "2026-12-07T17:13+00:00",
    "resume": "",
    "enrichi": "2026-12-07"
+  },
+  {
+   "id": "4d6098aee763",
+   "titre": "Carrefour teste Gus & Mia, sa nouvelle offensive dans le snacking",
+   "lien": "https://www.24matins.fr/carrefour-teste-gus-mia-sa-nouvelle-offensive-dans-le-snacking-1425426",
+   "source": "autres",
+   "media": "24matins",
+   "site": "24matins.fr",
+   "date": "2026-12-07T11:00+00:00",
+   "vu_le": "2026-12-08T05:43+00:00",
+   "resume": "Avec deux adresses à Toulouse, Carrefour lance Gus & Mia, sa nouvelle enseigne de vente à emporter. Une troisième ouverture est déjà prévue près de Paris.",
+   "enrichi": "2026-12-08",
+   "image": "https://www.24matins.fr/wp-content/uploads/2026/12/carrefour-snacking-gus-mia-lancement.webp"
   },
   {
    "id": "4332b03cfc5b",
