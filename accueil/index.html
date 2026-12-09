@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.54.0
+  Version 1.55.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,8 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.55.0 : serrure gate.js (code « aaaa ») retirée : la page est protégée par
+               Cloudflare Access (code reçu par e-mail, adresses de la famille)
    • v1.54.0 : la page déménage dans accueil/ (baiji.fr/accueil/), pour pouvoir la protéger
                seule avec Cloudflare Access ; baiji.fr redirige ici ; <base href="/">
                garde tous les liens relatifs (cartes, favicon) pointés sur la racine du site
@@ -126,11 +128,9 @@
   <!-- Rend la page adaptée aux écrans de téléphone (indispensable) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Serrure de curiosité + log des visites (code et explications dans gate.js).
-       Placé tout en haut pour s'exécuter avant l'affichage de la page.
-       ⚠️ Uniquement sur cette page d'accueil : on ne met PAS gate.js dans les
-       applis (QR/, paraphe/, …) pour ne pas gêner les PWA du Play Store. -->
-  <script src="/gate.js"></script>
+  <!-- Plus de « serrure » gate.js (code « aaaa ») depuis la v1.55.0 : c'est
+       Cloudflare Access qui protège cette page (code reçu par e-mail, réservé à
+       la famille). Le fichier /gate.js reste dans le dépôt mais n'est plus inclus. -->
 
   <!-- Compteur de visites de baiji.fr (voir /journal.js) -->
   <script src="/journal.js" defer></script>
@@ -773,7 +773,7 @@
 
     <!-- ===================== PIED DE PAGE ===================== -->
     <footer>
-      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.54.0</p>
+      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.55.0</p>
       <!-- Légende des petits points de visibilité des cartes (v1.49.0) -->
       <p class="legende-vis"><span class="vis vis-code"></span>code public<span class="vis vis-lien"></span>lien ouvert<span class="vis vis-prive"></span>privé</p>
     </footer>
