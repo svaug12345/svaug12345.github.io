@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  rappel.html — v1.1.0 — écran « Les tâches du jour sont faites ? » affiché sur la TV
+  rappel.html — v1.7.0 — écran « Les tâches du jour sont faites ? » affiché sur la TV
   à l'allumage, par l'appli Android « Démarrage Auto » (dépôt svaug12345/plex-auto).
 
   Ce fichier existe en DEUX exemplaires identiques :
@@ -26,6 +26,17 @@
     • v1.6.0 : 12 séries de plus, avec des clins d'œil à des films, séries et jeux (`SERIES_CINE`),
                intercalées une sur deux avec les séries « maison » → 24 séries ; décors arcade,
                magie, montagne, londres
+    • v1.7.0 : 21 séries NOUVELLES (`SERIES_NOUVELLES`, décors matrix, noel, jungle, farwest, banquise,
+               volcan, chateau, cirque, dino, stade, chef, musee, bonbons, japon, labo, filmnoir, plage,
+               disco, sousmarin, flash, olympe) → 45 séries, mélangées une sur trois ;
+               la 2e étape devient un CASSE-TÊTE qui change chaque jour (`JEUX` : intrus parmi 50,
+               bon numéro, seul OUI, dans l'ordre, calcul, attrape-la, compter, mémoire, couleurs,
+               suite logique, chaud/froid, code de la Matrice ; `?jeu=N` pour tester), navigation aux
+               flèches maison dans la grille ; EFFETS ANIMÉS en fond (canvas #fx : pluie Matrix, neige,
+               bulles, braises, confettis, hyperespace, pluie, lucioles… `FX_PAR_THEME`), texte tapé
+               lettre par lettre (`THEMES_MACHINE`), confettis à la réussite, tremblement à l'erreur ;
+               COMPTE À REBOURS mystère vers le 13 décembre 0 h 01 (`DECOMPTE`, en haut au centre,
+               visible les 30 jours d'avant, « jour J » le 13)
 
   Les couleurs, la police et les pictogrammes reprennent ceux du dashboard famille
   (baiji.fr/famille, mode TV) pour que tout ait le même style.
@@ -411,6 +422,206 @@
     #confirm.t-meteo #confirm-non:focus,
     #confirm.t-montagne #confirm-non:focus,
     #confirm.t-poule #confirm-non:focus { background: #7f1d1d; color: #fff; border-color: #7f1d1d; }
+
+    /* ---------- v1.7.0 : 21 nouveaux décors ---------- */
+    /* matrix : écran noir, pluie de caractères verts (dessinée par le canvas #fx) */
+    #confirm.t-matrix { background: #000; }
+    #confirm.t-matrix .confirm-q {
+      font-family: 'JetBrains Mono', 'Courier New', monospace; color: #b7ffcb;
+      text-shadow: 0 0 1vw #00ff66, 0 0 2.5vw rgba(0,255,102,.5);
+    }
+    #confirm.t-matrix .confirm-btns button { background: rgba(0,20,8,.85); color: #00ff66; border-color: #00a843; font-family: 'Courier New', monospace; }
+    #confirm.t-matrix #confirm-oui:focus { border-color: #00ff66; box-shadow: 0 0 3vw rgba(0,255,102,.6); }
+    /* noel : nuit d'hiver rouge et vert, la neige tombe (canvas) */
+    #confirm.t-noel { background: radial-gradient(ellipse at 50% 0%, #7f1d1d, #14532d 55%, #021a0c 90%); }
+    #confirm.t-noel .confirm-q { color: #fff7ed; text-shadow: 0 0 1.5vw rgba(255,255,255,.35); }
+    #confirm.t-noel .confirm-emoji { animation: tangue 1s ease-in-out infinite alternate; }
+    /* jungle : feuillage sombre, lucioles */
+    #confirm.t-jungle { background: radial-gradient(ellipse at 50% 30%, #166534, #052e16 70%, #011408); }
+    #confirm.t-jungle .confirm-q { color: #d9f99d; }
+    #confirm.t-jungle .confirm-emoji { animation: tangue .8s ease-in-out infinite alternate; }
+    /* farwest : désert au soleil couchant (décor clair) */
+    #confirm.t-farwest { background: linear-gradient(180deg, #fde68a, #fb923c 60%, #c2410c); color: #431407; }
+    #confirm.t-farwest .confirm-q { font-family: Georgia, serif; }
+    /* banquise : glace et ciel pâle (décor clair), neige */
+    #confirm.t-banquise { background: linear-gradient(180deg, #e0f2fe, #bae6fd 60%, #f8fafc); color: #0c4a6e; }
+    #confirm.t-banquise .confirm-emoji { animation: tangue 1.3s ease-in-out infinite alternate; }
+    /* volcan : lave en bas, braises qui montent */
+    #confirm.t-volcan { background: radial-gradient(ellipse at 50% 120%, #f97316, #991b1b 35%, #1c0a05 75%); }
+    #confirm.t-volcan .confirm-q { color: #fed7aa; text-shadow: 0 0 1.5vw rgba(249,115,22,.6); }
+    #confirm.t-volcan .confirm-emoji { animation: battement .8s ease-in-out infinite; }
+    /* chateau : pierres grises, lettres de parchemin */
+    #confirm.t-chateau {
+      background:
+        repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 .25vh, transparent .25vh 6vh),
+        linear-gradient(180deg, #475569, #0f172a);
+    }
+    #confirm.t-chateau .confirm-q { font-family: Georgia, serif; color: #fef3c7; }
+    /* cirque : chapiteau rouge à rayures, confettis */
+    #confirm.t-cirque {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 5vw, transparent 5vw 10vw),
+        radial-gradient(ellipse at 50% 20%, #dc2626, #450a0a 80%);
+    }
+    #confirm.t-cirque .confirm-q { color: #fde68a; }
+    #confirm.t-cirque .confirm-emoji { animation: tangue .5s ease-in-out infinite alternate; }
+    /* dino : forêt préhistorique */
+    #confirm.t-dino { background: radial-gradient(ellipse at 50% 30%, #4d7c0f, #1a2e05 75%); }
+    #confirm.t-dino .confirm-q { color: #ecfccb; }
+    #confirm.t-dino .confirm-emoji { animation: battement 1s ease-in-out infinite; }
+    /* stade : pelouse rayée sous les projecteurs */
+    #confirm.t-stade {
+      background:
+        radial-gradient(ellipse at 50% -10%, rgba(255,255,255,.35), transparent 50%),
+        repeating-linear-gradient(90deg, #15803d 0 6vw, #166534 6vw 12vw);
+    }
+    #confirm.t-stade .confirm-q { color: #fff; text-shadow: 0 .3vh 1vw rgba(0,0,0,.6); }
+    /* chef : cuisine blanche (décor clair) */
+    #confirm.t-chef {
+      background:
+        repeating-conic-gradient(#e7e5e4 0 25%, #fafaf9 0 50%) 0 0 / 6vw 6vw;
+      color: #292524;
+    }
+    #confirm.t-chef .confirm-q { background: rgba(255,255,255,.85); padding: 1vh 2vw; border-radius: 1vw; }
+    /* musee : salle sombre, lumière douce */
+    #confirm.t-musee { background: radial-gradient(ellipse at 50% 25%, #57534e, #1c1917 70%); }
+    #confirm.t-musee .confirm-q { font-family: Georgia, serif; color: #fef3c7; }
+    /* bonbons : pastels (décor clair), confettis */
+    #confirm.t-bonbons { background: linear-gradient(135deg, #fbcfe8, #c4b5fd 50%, #a5f3fc); color: #6b21a8; }
+    #confirm.t-bonbons .confirm-emoji { animation: tangue .6s ease-in-out infinite alternate; }
+    /* japon : grand soleil rouge sur fond clair */
+    #confirm.t-japon { background: radial-gradient(circle at 50% 22%, #dc2626 0 9vw, #fef2f2 9.3vw); color: #450a0a; }
+    /* labo : vert chimique, bulles */
+    #confirm.t-labo { background: radial-gradient(ellipse at 50% 40%, #065f46, #022c22 75%); }
+    #confirm.t-labo .confirm-q { font-family: 'JetBrains Mono', 'Courier New', monospace; color: #6ee7b7; }
+    #confirm.t-labo .confirm-emoji { animation: battement .9s ease-in-out infinite; }
+    /* filmnoir : noir et blanc, pluie */
+    #confirm.t-filmnoir { background: linear-gradient(180deg, #262626, #0a0a0a); }
+    #confirm.t-filmnoir .confirm-q { font-family: Georgia, serif; font-style: italic; color: #e5e5e5; }
+    #confirm.t-filmnoir .confirm-emoji { filter: grayscale(1); }
+    /* plage : ciel, mer et sable (décor clair) */
+    #confirm.t-plage { background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 48%, #38bdf8 52%, #fde68a 62%, #fcd34d 100%); color: #0c4a6e; }
+    #confirm.t-plage .confirm-emoji { animation: tangue 1.2s ease-in-out infinite alternate; }
+    /* disco : boule à facettes, confettis */
+    #confirm.t-disco { background: radial-gradient(circle at 50% 15%, #f0abfc, #7e22ce 35%, #1e1b4b 80%); }
+    #confirm.t-disco .confirm-q { color: #fff; text-shadow: .2vw .2vw 0 #db2777, -.2vw -.2vw 0 #06b6d4; }
+    #confirm.t-disco .confirm-emoji { animation: tangue .4s ease-in-out infinite alternate; }
+    /* sousmarin : grandes profondeurs, bulles */
+    #confirm.t-sousmarin { background: linear-gradient(180deg, #0e7490, #083344 60%, #020617); }
+    #confirm.t-sousmarin .confirm-q { color: #a5f3fc; }
+    #confirm.t-sousmarin .confirm-emoji { animation: tangue 1.5s ease-in-out infinite alternate; }
+    /* flash : plateau du journal télévisé, bandeau rouge en bas */
+    #confirm.t-flash {
+      background:
+        linear-gradient(0deg, #dc2626 0 6vh, transparent 6vh),
+        radial-gradient(ellipse at 50% 30%, #1e40af, #0b1437 75%);
+    }
+    #confirm.t-flash .confirm-q { color: #fff; }
+    /* olympe : nuages dorés (décor clair), étincelles */
+    #confirm.t-olympe { background: radial-gradient(ellipse at 50% 20%, #fff, #fef9c3 40%, #c7d2fe); color: #1e3a8a; }
+    #confirm.t-olympe .confirm-q { font-family: Georgia, serif; }
+
+    /* Boutons des nouveaux décors CLAIRS : mêmes règles que plus haut */
+    #confirm.t-farwest .confirm-btns button, #confirm.t-banquise .confirm-btns button,
+    #confirm.t-chef .confirm-btns button, #confirm.t-bonbons .confirm-btns button,
+    #confirm.t-japon .confirm-btns button, #confirm.t-plage .confirm-btns button,
+    #confirm.t-olympe .confirm-btns button { background: rgba(255,255,255,.8); color: #2b1d0e; border-color: rgba(0,0,0,.25); }
+    #confirm.t-farwest #confirm-oui:focus, #confirm.t-banquise #confirm-oui:focus,
+    #confirm.t-chef #confirm-oui:focus, #confirm.t-bonbons #confirm-oui:focus,
+    #confirm.t-japon #confirm-oui:focus, #confirm.t-plage #confirm-oui:focus,
+    #confirm.t-olympe #confirm-oui:focus { background: #2b1d0e; color: #fff; border-color: #2b1d0e; box-shadow: 0 0 3vw rgba(0,0,0,.3); }
+    #confirm.t-farwest #confirm-non:focus, #confirm.t-banquise #confirm-non:focus,
+    #confirm.t-chef #confirm-non:focus, #confirm.t-bonbons #confirm-non:focus,
+    #confirm.t-japon #confirm-non:focus, #confirm.t-plage #confirm-non:focus,
+    #confirm.t-olympe #confirm-non:focus { background: #7f1d1d; color: #fff; border-color: #7f1d1d; }
+
+    /* ============ 9. EFFETS ANIMÉS (v1.7.0) ============
+       #fx = un <canvas> qui remplit le calque, DERRIÈRE le texte : pluie Matrix, neige,
+       bulles, braises, confettis… choisis selon le décor (voir FX_PAR_THEME dans le script).
+       pointer-events: none = il ne gêne jamais les boutons. */
+    #fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    #confirm > *:not(#fx) { position: relative; z-index: 1; }
+
+    /* Texte « glitch » façon Matrix : décalage rouge / bleu + petits sauts.
+       Un saut toutes les 1,6 s environ : bien en dessous de 3 flashs par seconde. */
+    .glitch { text-shadow: .25vw 0 #ff004c, -.25vw 0 #00e5ff; animation: glitch 1.6s linear infinite; }
+    @keyframes glitch {
+      0%, 88%, 100% { transform: none; }
+      90% { transform: translate(-.5vw, .2vh) skewX(10deg); }
+      94% { transform: translate(.5vw, -.2vh) skewX(-10deg); }
+    }
+    /* Mauvaise réponse : tout le jeu tremble une fois */
+    .secoue { animation: secoue .45s ease-in-out; }
+    @keyframes secoue {
+      0%, 100% { transform: none; }
+      20% { transform: translateX(-1.5vw) rotate(-1deg); }
+      40% { transform: translateX(1.5vw) rotate(1deg); }
+      60% { transform: translateX(-.8vw); }
+      80% { transform: translateX(.8vw); }
+    }
+
+    /* ============ 10. LE CASSE-TÊTE DU 2e ÉCRAN (v1.7.0) ============
+       Classe .mode-jeu posée sur #confirm : la question devient une consigne plus petite,
+       le bouton « Oui » disparaît (c'est le jeu qui fait passer à la suite),
+       « Euh… non 😬 » reste pour abandonner. */
+    #confirm.mode-jeu { justify-content: flex-start; padding-top: 7.5vh; gap: 1.6vh; }
+    #confirm.mode-jeu .confirm-emoji { font-size: 4.5vw; }
+    #confirm.mode-jeu .confirm-q, #confirm.mode-jeu .confirm-q.long { font-size: 2.5vw; max-width: 86vw; }
+    #confirm.mode-jeu #confirm-oui { display: none; }
+    #confirm.mode-jeu .confirm-btns { margin-top: .5vh; }
+    #confirm.mode-jeu .confirm-btns button { font-size: 1.3vw; padding: 1vh 1.6vw; }
+    #jeu {
+      display: flex; flex-direction: column; align-items: center; gap: 1.4vh;
+      padding: 1.8vh 1.8vw; max-width: 92vw;
+      background: rgba(0,0,0,.45); border: .15vw solid rgba(255,255,255,.15);
+      border-radius: 1.5vw; color: #fff;
+      backdrop-filter: blur(4px);
+    }
+    #jeu[hidden] { display: none; }
+    #jeu-zone { display: flex; flex-direction: column; align-items: center; gap: 1.4vh; }
+    /* Grille de boutons : le nombre de colonnes est donné par --cols */
+    .grille { display: grid; gap: .6vw; grid-template-columns: repeat(var(--cols, 10), auto); justify-content: center; }
+    .grille button {
+      font-size: 2vw; font-weight: 800; min-width: 6.4vw; height: 7.2vh; padding: 0 .6vw;
+      border-radius: .8vw; border: .2vw solid rgba(255,255,255,.2);
+      background: rgba(10,22,28,.9); color: #fff;
+      /* Apparition en cascade : chaque bouton arrive un peu après le précédent (--i) ;
+         « backwards » = l'animation ne bloque plus le grossissement au focus une fois finie */
+      animation: pop .35s ease-out backwards; animation-delay: calc(var(--i, 0) * 14ms);
+    }
+    .grille button:focus {
+      border-color: var(--gold); background: #2a2205;
+      box-shadow: 0 0 1.8vw var(--gold); transform: scale(1.15); z-index: 2;
+    }
+    .grille button.ok { background: #065f46; border-color: #10b981; }
+    .grille button.ko { opacity: .35; }
+    .grille.petits button { font-size: 1.5vw; min-width: 5.2vw; height: 6vh; }
+    /* Zone d'affichage (suite à compléter, objets à compter, code à retenir…) */
+    .affiche { font-size: 3.6vw; letter-spacing: .5vw; line-height: 1.3; max-width: 80vw; }
+    .affiche.serre { font-size: 2.8vw; letter-spacing: .2vw; }
+    .affiche.code {
+      font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 6vw; letter-spacing: 1.5vw;
+      color: #b7ffcb; text-shadow: 0 0 1.2vw #00ff66;
+    }
+    #jeu-msg { min-height: 3.8vh; font-size: 1.7vw; font-weight: 800; color: var(--gold); }
+    #jeu-msg.bravo { color: #34d399; font-size: 2.4vw; }
+
+    /* ============ 11. COMPTE À REBOURS MYSTÈRE (v1.7.0) ============
+       Tout en haut, au centre, par-dessus tous les écrans (z-index plus grand que les calques). */
+    #decompte {
+      /* centré sans transform (l'animation « battement » du jour J s'en sert déjà) */
+      position: fixed; top: 1.2vh; left: 0; right: 0; margin: 0 auto; width: fit-content; z-index: 30;
+      display: flex; align-items: center; gap: .8vw;
+      padding: .7vh 1.4vw; border-radius: 99vw;
+      background: rgba(5,15,18,.78); border: .15vw solid rgba(245,197,66,.55);
+      box-shadow: 0 0 1.6vw rgba(245,197,66,.25);
+      font-size: 1.35vw; font-weight: 700; color: #fde68a; white-space: nowrap;
+      pointer-events: none;
+    }
+    #decompte[hidden] { display: none; }
+    #decompte .chiffres { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 800; color: #fff; letter-spacing: .1vw; }
+    #decompte .sablier { display: inline-block; animation: tourne 4s ease-in-out infinite; }
+    #decompte.jour-j { background: linear-gradient(90deg, #db2777, #f59e0b); color: #fff; animation: battement 1.5s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -456,8 +667,15 @@
 
   <!-- Confirmations du « Oui » : le texte est rempli par confirmer() / montrerEtape() -->
   <section id="confirm" hidden>
+    <!-- v1.7.0 : effets animés dessinés derrière le texte (neige, pluie Matrix…) -->
+    <canvas id="fx"></canvas>
     <div class="confirm-emoji" id="confirm-emoji"></div>
     <div class="confirm-q" id="confirm-q"></div>
+    <!-- v1.7.0 : le casse-tête du 2e écran, rempli par lancerJeu() -->
+    <div id="jeu" hidden>
+      <div id="jeu-zone"></div>
+      <div id="jeu-msg"></div>
+    </div>
     <div class="confirm-btns">
       <button id="confirm-non" onclick="alerte()">Euh… non 😬</button>
       <button id="confirm-oui" onclick="confirmSuivant()"></button>
@@ -474,6 +692,9 @@
     </div>
     <button id="btn-ok" onclick="fermerAlerte()">OK OK, j'y vais ! 🏃</button>
   </section>
+
+  <!-- v1.7.0 : compte à rebours mystère, visible sur tous les écrans (rempli par majDecompte) -->
+  <div id="decompte" hidden></div>
 
   <script>
     /* ================= Petits utilitaires ================= */
@@ -605,6 +826,8 @@
 
     /* ================= Alerte « Non » ================= */
     function alerte() {
+      // v1.7.0 : on arrête le casse-tête, l'écriture et les effets en cours
+      clearTimeout(minuteurJeu); clearInterval(minuteurEcriture); arreterFx();
       ouvrirCalque('alerte');
       $('btn-ok').focus();
     }
@@ -744,9 +967,123 @@
       ],
     ];
 
-    // On MÉLANGE les deux listes, une série « maison », une série « ciné », et ainsi de suite :
-    // flatMap remplace chaque série maison par la paire [maison, ciné].
-    const SERIES = SERIES_MAISON.flatMap((serie, i) => SERIES_CINE[i] ? [serie, SERIES_CINE[i]] : [serie]);
+    // v1.7.0 : 21 séries NOUVELLES, chacune avec son propre décor animé.
+    // Depuis la v1.7.0, la 2e étape de TOUTES les séries est un casse-tête (voir JEUX plus bas) :
+    // on n'y garde que le décor (theme) et l'emoji, la question n'est plus affichée.
+    const SERIES_NOUVELLES = [
+      [ // La Matrice
+        { theme: 'matrix', emoji: '🕶️', q: 'Pilule bleue : tu vas au lit. Pilule verte : les tâches sont faites. Laquelle ?', oui: 'La verte !' },
+        { theme: 'matrix', emoji: '💊' },
+        { theme: 'matrix', emoji: '🟩', q: 'Le système a vérifié ta réponse. Accès au programme du soir ?', oui: 'Accès ! → Plex 🎬' },
+      ],
+      [ // Noël
+        { theme: 'noel', emoji: '🎅', q: 'Le Père Noël vérifie sa liste. Tu es bien dans la colonne « tâches faites » ?', oui: 'Colonne faites !' },
+        { theme: 'noel', emoji: '🧝' },
+        { theme: 'noel', emoji: '🎁', q: 'Les lutins ont tout vu. On ouvre le cadeau ?', oui: 'On l\'ouvre ! → Plex 🎬' },
+      ],
+      [ // La jungle
+        { theme: 'jungle', emoji: '🐒', q: 'Le singe chef demande : la table est mise, ou c\'est encore la jungle ?', oui: 'La table est mise !' },
+        { theme: 'jungle', emoji: '🐍' },
+        { theme: 'jungle', emoji: '🦁', q: 'Le lion rugit son accord. Tu attrapes la liane jusqu\'au canapé ?', oui: 'Liane ! → Plex 🎬' },
+      ],
+      [ // Le Far West
+        { theme: 'farwest', emoji: '🤠', q: 'Shérif en ville ! Les habits sont rentrés au ranch du panier ?', oui: 'Au ranch, shérif !' },
+        { theme: 'farwest', emoji: '🐎' },
+        { theme: 'farwest', emoji: '🌵', q: 'Le cow-boy range son lasso. Le duel est terminé ?', oui: 'Terminé ! → Plex 🎬' },
+      ],
+      [ // La banquise
+        { theme: 'banquise', emoji: '🐧', q: 'Le manchot inspecteur arrive en glissant. Tout est fait ?', oui: 'Tout est fait !' },
+        { theme: 'banquise', emoji: '🐻‍❄️' },
+        { theme: 'banquise', emoji: '🧊', q: 'Aucun mensonge congelé sous la glace ?', oui: 'Aucun ! → Plex 🎬' },
+      ],
+      [ // Le volcan
+        { theme: 'volcan', emoji: '🌋', q: 'Le volcan gronde… il déteste les cartables pas prêts. Il peut se calmer ?', oui: 'Il peut se calmer !' },
+        { theme: 'volcan', emoji: '🔥' },
+        { theme: 'volcan', emoji: '😮‍💨', q: 'Éruption évitée de justesse. On souffle ?', oui: 'On souffle ! → Plex 🎬' },
+      ],
+      [ // Le château
+        { theme: 'chateau', emoji: '👑', q: 'Le roi exige un rapport : la table du banquet est dressée ?', oui: 'Oui, Majesté !' },
+        { theme: 'chateau', emoji: '🐉' },
+        { theme: 'chateau', emoji: '🏰', q: 'Le pont-levis ne s\'abaisse que pour les chevaliers honnêtes…', oui: 'Je suis honnête ! → Plex 🎬' },
+      ],
+      [ // Le cirque
+        { theme: 'cirque', emoji: '🎪', q: 'Mesdames et messieurs, le grand numéro : des tâches VRAIMENT faites !', oui: 'Roulement de tambour !' },
+        { theme: 'cirque', emoji: '🤹' },
+        { theme: 'cirque', emoji: '🤡', q: 'Le clown a un doute. Mais le clown a toujours un doute. On y va ?', oui: 'On y va ! → Plex 🎬' },
+      ],
+      [ // Les dinosaures
+        { theme: 'dino', emoji: '🦖', q: 'Le T-Rex a de tout petits bras. Toi, tu en as des grands : table mise ?', oui: 'Table mise !' },
+        { theme: 'dino', emoji: '🦕' },
+        { theme: 'dino', emoji: '🥚', q: 'L\'œuf ne va éclore que si tout est fait… Il éclot ?', oui: 'Il éclot ! → Plex 🎬' },
+      ],
+      [ // Le stade
+        { theme: 'stade', emoji: '⚽', q: 'Coup d\'envoi ! Les habits sont dans le panier… ou hors-jeu ?', oui: 'Dans le panier !' },
+        { theme: 'stade', emoji: '🟨' },
+        { theme: 'stade', emoji: '🏆', q: 'L\'arbitre siffle la fin du match. Victoire ?', oui: 'Victoire ! → Plex 🎬' },
+      ],
+      [ // Le chef cuisinier
+        { theme: 'chef', emoji: '👨‍🍳', q: 'Le chef inspecte : la table est dressée dans les règles de l\'art ?', oui: 'Dans les règles !' },
+        { theme: 'chef', emoji: '🧂' },
+        { theme: 'chef', emoji: '⭐', q: 'Trois étoiles pour ce service ?', oui: 'Trois étoiles ! → Plex 🎬' },
+      ],
+      [ // Le musée
+        { theme: 'musee', emoji: '🖼️', q: 'Le gardien du musée observe ton cartable. Chef-d\'œuvre de rangement ?', oui: 'Chef-d\'œuvre !' },
+        { theme: 'musee', emoji: '🗿' },
+        { theme: 'musee', emoji: '🏛️', q: 'Visite terminée. On éteint les salles ?', oui: 'On éteint ! → Plex 🎬' },
+      ],
+      [ // Le royaume des bonbons
+        { theme: 'bonbons', emoji: '🍭', q: 'Au royaume des bonbons, on ne ment jamais. Tout est fait ?', oui: 'Juré… sucré !' },
+        { theme: 'bonbons', emoji: '🍬' },
+        { theme: 'bonbons', emoji: '🧁', q: 'La fée des bonbons te tend la clé de la télé. Tu la prends ?', oui: 'Je la prends ! → Plex 🎬' },
+      ],
+      [ // Le dojo
+        { theme: 'japon', emoji: '🥋', q: 'Le maître te regarde en silence. Tes tâches sont accomplies ?', oui: 'Accomplies, maître !' },
+        { theme: 'japon', emoji: '🎋' },
+        { theme: 'japon', emoji: '🍙', q: 'La voie du rangement est longue. Es-tu arrivé au bout ?', oui: 'Au bout ! → Plex 🎬' },
+      ],
+      [ // Le laboratoire
+        { theme: 'labo', emoji: '🧪', q: 'Expérience n° 42 : un enfant qui a VRAIMENT tout fait. Résultat ?', oui: 'Résultat positif !' },
+        { theme: 'labo', emoji: '🔬' },
+        { theme: 'labo', emoji: '⚗️', q: 'Le savant fou est satisfait. On publie la découverte ?', oui: 'On publie ! → Plex 🎬' },
+      ],
+      [ // Le film noir
+        { theme: 'filmnoir', emoji: '🕵️', q: 'Il pleuvait sur la ville. Quelque part, un cartable attendait d\'être prêt…', oui: 'Il est prêt.' },
+        { theme: 'filmnoir', emoji: '🎩' },
+        { theme: 'filmnoir', emoji: '🌧️', q: 'Affaire résolue. Le détective peut rentrer chez lui ?', oui: 'Affaire résolue → Plex 🎬' },
+      ],
+      [ // La plage
+        { theme: 'plage', emoji: '🏖️', q: 'Avant le sable chaud, une petite vérif : tout est fait ?', oui: 'Tout est fait !' },
+        { theme: 'plage', emoji: '🦀' },
+        { theme: 'plage', emoji: '🏄', q: 'La vague parfaite arrive. Tu la prends ?', oui: 'Je surfe ! → Plex 🎬' },
+      ],
+      [ // La disco
+        { theme: 'disco', emoji: '🕺', q: 'La boule à facettes ne s\'allume que si la table est mise !', oui: 'Elle est mise !' },
+        { theme: 'disco', emoji: '🪩' },
+        { theme: 'disco', emoji: '💃', q: 'Dernière danse avant la télé ?', oui: 'En piste ! → Plex 🎬' },
+      ],
+      [ // Le sous-marin
+        { theme: 'sousmarin', emoji: '🐙', q: 'La pieuvre a huit bras et elle a tout vérifié. Tu es d\'accord avec elle ?', oui: 'D\'accord !' },
+        { theme: 'sousmarin', emoji: '🐡' },
+        { theme: 'sousmarin', emoji: '🫧', q: 'On remonte à la surface ?', oui: 'Surface ! → Plex 🎬' },
+      ],
+      [ // Le flash info
+        { theme: 'flash', emoji: '📺', q: 'Flash spécial : un enfant aurait fini toutes ses tâches. Info ou intox ?', oui: 'Info !' },
+        { theme: 'flash', emoji: '🎤' },
+        { theme: 'flash', emoji: '📰', q: 'Fin du journal. Place au programme du soir ?', oui: 'Place au programme → Plex 🎬' },
+      ],
+      [ // L'Olympe
+        { theme: 'olympe', emoji: '⚡', q: 'Zeus en personne demande : as-tu accompli tes travaux ?', oui: 'Accomplis !' },
+        { theme: 'olympe', emoji: '🏺' },
+        { theme: 'olympe', emoji: '🏛️', q: 'Les dieux de l\'Olympe t\'accordent… la télé ?', oui: 'Merci Zeus ! → Plex 🎬' },
+      ],
+    ];
+
+    // On MÉLANGE les trois listes : une « maison », une « ciné », une « nouvelle », et ainsi de suite
+    // (quand une liste est épuisée, on continue avec les autres) → 45 séries.
+    const SERIES = [];
+    for (let i = 0; i < Math.max(SERIES_MAISON.length, SERIES_CINE.length, SERIES_NOUVELLES.length); i++) {
+      for (const liste of [SERIES_MAISON, SERIES_CINE, SERIES_NOUVELLES]) if (liste[i]) SERIES.push(liste[i]);
+    }
 
     /**
      * Choisit la série du jour : la même toute la journée, une autre le lendemain.
@@ -754,15 +1091,22 @@
      * le reste de la division par le nombre de séries (%) : on fait le tour des séries, une par jour.
      * Pour tester une série précise : ajouter ?serie=3 à l'adresse.
      */
+    // Numéro du jour : jours écoulés depuis le 1er janvier 1970 (date locale de la TV)
+    function numeroDuJour() {
+      const d = new Date();
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    }
     function serieDuJour() {
       const force = new URLSearchParams(location.search).get('serie');
       if (force && SERIES[force - 1]) return SERIES[force - 1];
-      const d = new Date();
-      const jour = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-      return SERIES[jour % SERIES.length];
+      return SERIES[numeroDuJour() % SERIES.length];
     }
     const ETAPES = serieDuJour();
     let etape = 0;
+
+    // Espace insécable avant ? ! : ; » pour que la ponctuation ne parte jamais
+    // toute seule à la ligne (typographie française)
+    const insecable = t => t.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
 
     // Clic sur « Oui, oui, je le jure ! » : on commence par la 1re question
     function confirmer() {
@@ -771,33 +1115,634 @@
       montrerEtape();
     }
 
-    // Remplit le calque avec la question en cours
+    // Thèmes dont la question s'écrit lettre par lettre, comme sur un vieil ordinateur
+    const THEMES_MACHINE = ['matrix', 'terminal', 'labo', 'flash'];
+    let minuteurEcriture = null;
+
+    // Remplit le calque avec l'étape en cours : une question (étapes 1 et 3) ou le casse-tête (étape 2)
     function montrerEtape() {
       const e = ETAPES[etape];
       const calque = $('confirm');
-      calque.className = 't-' + e.theme;
-      // Question longue (plus de 45 caractères) : un peu plus petite pour tenir sur l'écran
-      $('confirm-q').classList.toggle('long', e.q.length > 45);
+      const jeu = etape === 1;                 // v1.7.0 : la 2e étape est TOUJOURS un casse-tête
+      calque.className = 't-' + e.theme + (jeu ? ' mode-jeu' : '');
+      $('jeu').hidden = !jeu;
       $('confirm-emoji').textContent = e.emoji;
-      // insecable() : espace insécable avant ? ! : ; » pour que la ponctuation ne parte jamais
-      // toute seule à la ligne (typographie française)
-      const insecable = t => t.replace(/ ([?!:;»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
-      $('confirm-q').textContent = insecable(e.q);
-      $('confirm-oui').textContent = insecable(e.oui);
+      clearInterval(minuteurEcriture);
+      demarrerFx(FX_PAR_THEME[e.theme]);
+
+      // Le texte : la consigne du jeu, ou la question
+      const texte = jeu ? lancerJeu() : e.q;
+      $('confirm-q').classList.toggle('long', texte.length > 45);
+      $('confirm-q').classList.toggle('glitch', e.theme === 'matrix');
+      if (!jeu) $('confirm-oui').textContent = insecable(e.oui);
+      ecrire(insecable(texte), THEMES_MACHINE.includes(e.theme));
+
       // Relance l'animation d'apparition : on retire la classe, on force le navigateur
       // à « recalculer » (lecture de offsetWidth), puis on la remet.
       for (const el of [$('confirm-emoji'), $('confirm-q')]) {
         el.classList.remove('relance'); void el.offsetWidth; el.classList.add('relance');
       }
-      $('confirm-oui').focus();
+      // Focus : premier bouton du jeu, sinon « Oui »
+      const premier = jeu && $('jeu-zone').querySelector('button');
+      if (premier) premier.focus();
+      else if (!jeu) $('confirm-oui').focus();
+      else document.activeElement?.blur();   // jeu de mémoire : rien à sélectionner pendant qu'on retient
     }
 
-    // « Oui » à une question : la suivante, ou Plex après la dernière
+    // Écrit le texte d'un coup, ou lettre par lettre (machine = true), une lettre toutes les 28 ms
+    function ecrire(texte, machine) {
+      const el = $('confirm-q');
+      if (!machine) { el.textContent = texte; return; }
+      let n = 0;
+      el.textContent = '';
+      minuteurEcriture = setInterval(() => {
+        n++;
+        el.textContent = texte.slice(0, n) + (n < texte.length ? '▌' : '');
+        if (n >= texte.length) clearInterval(minuteurEcriture);
+      }, 28);
+    }
+
+    // « Oui » à une question (ou casse-tête réussi) : l'étape suivante, ou Plex après la dernière
     function confirmSuivant() {
       etape++;
       if (etape < ETAPES.length) montrerEtape();
-      else Android.openPlex();
+      else { arreterFx(); Android.openPlex(); }
     }
+
+    /* ================= Les casse-têtes du 2e écran (v1.7.0) =================
+       Un casse-tête différent chaque jour, qui tourne indépendamment des séries de questions.
+       Chaque jeu est une fonction qui REMPLIT la zone (boutons…) et RENVOIE sa consigne.
+       Il appelle gagne() quand c'est réussi, rate() à chaque erreur (on peut réessayer).
+       Tout se joue à la télécommande : flèches pour se déplacer, OK pour appuyer.
+       Pour tester un jeu précis : ?jeu=3 dans l'adresse (avec ?serie=… si on veut). */
+
+    // Petits outils de hasard
+    const hasard = n => Math.floor(Math.random() * n);                 // entier de 0 à n-1
+    const pioche = t => t[hasard(t.length)];                            // un élément au hasard
+    function melange(t) {                                               // mélange de Fisher-Yates
+      const a = [...t];
+      for (let i = a.length - 1; i > 0; i--) { const j = hasard(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+
+    let minuteurJeu = null;    // minuteur en cours (jeu de mémoire), arrêté si on quitte
+    let jeuFini = false;       // évite de gagner deux fois
+
+    // Fabrique une grille de boutons. textes = libellés ; clic(i, bouton) est appelé à l'appui.
+    function grille(textes, cols, clic, petits) {
+      const g = document.createElement('div');
+      g.className = 'grille' + (petits ? ' petits' : '');
+      g.style.setProperty('--cols', cols);
+      textes.forEach((t, i) => {
+        const b = document.createElement('button');
+        b.textContent = t;
+        b.style.setProperty('--i', i);         // retard de l'apparition en cascade
+        b.onclick = () => { if (!jeuFini) clic(i, b); };
+        g.appendChild(b);
+      });
+      return g;
+    }
+    // Petite ligne de texte (suite à compléter, objets à compter…)
+    function affiche(texte, classe) {
+      const d = document.createElement('div');
+      d.className = 'affiche' + (classe ? ' ' + classe : '');
+      d.textContent = texte;
+      return d;
+    }
+    // Messages quand on se trompe (un au hasard)
+    const TAQUINERIES = [
+      'Raté ! 😜', 'Perdu, cherche encore 🔍', 'Non non non… 🙃', 'Presque ! (ou pas) 😏',
+      'La poule a vu ça 🐔', 'Essaie encore, champion·ne 💪', 'Mauvais bouton ! 🙈',
+    ];
+    function message(texte, bravo) {
+      const m = $('jeu-msg');
+      m.textContent = texte;
+      m.classList.toggle('bravo', !!bravo);
+    }
+    // Erreur : la zone de jeu tremble, la consigne « glitche », un message taquin
+    function rate(bouton, texte) {
+      if (bouton) bouton.classList.add('ko');
+      message(texte || pioche(TAQUINERIES));
+      for (const el of [$('jeu'), $('confirm-q')]) {
+        el.classList.remove('secoue'); void el.offsetWidth; el.classList.add('secoue');
+      }
+    }
+    // Réussite : explosion de confettis, puis l'étape suivante
+    function gagne(bouton) {
+      jeuFini = true;
+      if (bouton) bouton.classList.add('ok');
+      message('Bravo ! 🎉', true);
+      explosion(bouton);
+      minuteurJeu = setTimeout(confirmSuivant, 1300);
+    }
+
+    // ---------- Les jeux ----------
+
+    // 1. L'intrus : 50 fois le même emoji… sauf un, presque pareil
+    const PAIRES_INTRUS = [
+      ['🐔', '🐓'], ['😀', '😃'], ['🕐', '🕜'], ['🌕', '🌝'], ['🐱', '🐈'], ['🍏', '🍎'],
+      ['⭐', '🌟'], ['🐟', '🐠'], ['🌲', '🌳'], ['🙂', '🙃'], ['🐶', '🐕'], ['😺', '😸'],
+    ];
+    function jeuIntrus(zone) {
+      const [pareil, intrus] = pioche(PAIRES_INTRUS);
+      const bon = hasard(50);
+      zone.append(grille(Array.from({ length: 50 }, (_, i) => i === bon ? intrus : pareil), 10,
+        (i, b) => i === bon ? gagne(b) : rate(b)));
+      return `Un intrus se cache parmi les ${pareil}… Trouve-le !`;
+    }
+
+    // 2. Le bon numéro : les nombres de 1 à 50 mélangés, il faut trouver celui demandé
+    function jeuNumero(zone) {
+      const cible = 1 + hasard(50);
+      const nombres = melange(Array.from({ length: 50 }, (_, i) => i + 1));
+      zone.append(grille(nombres.map(String), 10, (i, b) => nombres[i] === cible ? gagne(b) : rate(b)));
+      return `Vite ! Appuie sur le ${cible}.`;
+    }
+
+    // 3. Le seul OUI : 50 boutons qui ressemblent à « OUI »… un seul est le vrai
+    function jeuSeulOui(zone) {
+      const leurres = ['NON', 'OIU', 'UOI', 'IOU', 'QUI', 'OUT', 'NOUI', 'OUIE', 'O-UI', 'OU1'];
+      const bon = hasard(50);
+      const textes = Array.from({ length: 50 }, (_, i) => i === bon ? 'OUI' : pioche(leurres));
+      zone.append(grille(textes, 10, (i, b) => i === bon ? gagne(b) : rate(b), true));
+      return 'Un seul de ces boutons dit vraiment OUI. Lequel ?';
+    }
+
+    // 4. Dans l'ordre : appuyer de 1 à 10 sans se tromper (une erreur = on recommence)
+    function jeuOrdre(zone) {
+      const nombres = melange(Array.from({ length: 10 }, (_, i) => i + 1));
+      let attendu = 1;
+      const g = grille(nombres.map(String), 5, (i, b) => {
+        if (b.classList.contains('ok')) return;
+        if (nombres[i] === attendu) {
+          b.classList.add('ok');
+          attendu++;
+          message(attendu > 10 ? '' : `Bien ! Maintenant le ${attendu}`);
+          if (attendu > 10) gagne(b);
+        } else {
+          for (const x of g.children) x.classList.remove('ok');
+          attendu = 1;
+          rate(null, 'Raté ! On recommence à 1 😈');
+        }
+      });
+      zone.append(g);
+      return 'Appuie sur les nombres dans l\'ordre, de 1 à 10. Une erreur et on recommence !';
+    }
+
+    // 5. Calcul mental : une addition, 4 réponses possibles
+    function jeuCalcul(zone) {
+      const a = 3 + hasard(9), b = 2 + hasard(9), juste = a + b;
+      const choix = new Set([juste]);
+      while (choix.size < 4) choix.add(juste + pioche([-3, -2, -1, 1, 2, 3, 10]));
+      const liste = melange([...choix]);
+      zone.append(grille(liste.map(String), 4, (i, b) => liste[i] === juste ? gagne(b) : rate(b)));
+      return `Combien font ${a} + ${b} ?`;
+    }
+
+    // 6. Attrape-la ! Une petite bête se cache dans la grille et change de place à chaque fois
+    function jeuFuyant(zone) {
+      const bete = pioche(['🐭', '🦗', '🐸', '🐇', '🐹']);
+      let reste = 4, place = hasard(50);
+      const g = grille(Array.from({ length: 50 }, (_, i) => i === place ? bete : '·'), 10, (i, b) => {
+        if (i !== place) return rate(null, 'Raté, elle n\'est pas là ! 👀');
+        reste--;
+        b.textContent = '·';
+        if (reste === 0) return gagne(b);
+        do { place = hasard(50); } while (place === i);
+        g.children[place].textContent = bete;
+        message(`Attrapée ! Encore ${reste} fois…`);
+      });
+      zone.append(g);
+      return `Attrape ${bete} 4 fois ! Elle change de place à chaque fois.`;
+    }
+
+    // 7. Compter : combien de fois tel objet dans le tas ?
+    function jeuCompte(zone) {
+      const [cible, ...autres] = melange(['🍕', '🍩', '🍦', '🍔', '🍟', '🧁', '🍪']);
+      const n = 5 + hasard(7);
+      const tas = melange([...Array(n).fill(cible), ...Array.from({ length: 8 + hasard(5) }, () => pioche(autres.slice(0, 3)))]);
+      zone.append(affiche(tas.join(''), 'serre'));
+      const choix = melange([n - 1, n, n + 1, n + 2]);
+      zone.append(grille(choix.map(String), 4, (i, b) => choix[i] === n ? gagne(b) : rate(b)));
+      return `Combien de ${cible} dans le tas ?`;
+    }
+
+    // 8. Mémoire : retenir 3 emojis, puis les retrouver dans l'ordre
+    function jeuMemoire(zone) {
+      const pool = melange(['🐶', '🐱', '🦊', '🐸', '🐵', '🐼', '🦄', '🐙']);
+      const suite = pool.slice(0, 3);
+      const montrer = () => {
+        zone.innerHTML = '';
+        zone.append(affiche(suite.join('  ')));
+        message('Retiens bien… 👀');
+        minuteurJeu = setTimeout(cacher, 3500);
+      };
+      const cacher = () => {
+        zone.innerHTML = '';
+        let pos = 0, attente = false;   // attente = on va remontrer la suite, plus de clic
+        const g = grille(pool, 8, (i, b) => {
+          if (attente) return;
+          if (pool[i] === suite[pos]) {
+            b.classList.add('ok');
+            pos++;
+            if (pos === suite.length) gagne(b);
+          } else {
+            attente = true;
+            rate(b, 'Raté ! Regarde encore 🙈');
+            minuteurJeu = setTimeout(montrer, 1200);
+          }
+        });
+        zone.append(g);
+        message('Dans le même ordre !');
+        g.querySelector('button').focus();
+      };
+      montrer();
+      return 'Mémoire ! Retiens les 3 animaux… puis retrouve-les dans l\'ordre.';
+    }
+
+    // 9. Les couleurs : appuyer sur le mot ÉCRIT dans une couleur (pas le mot qui la dit !)
+    const COULEURS = [
+      { nom: 'ROUGE', css: '#ef4444' }, { nom: 'BLEU', css: '#60a5fa' }, { nom: 'VERT', css: '#22c55e' },
+      { nom: 'JAUNE', css: '#facc15' }, { nom: 'ROSE', css: '#f472b6' }, { nom: 'ORANGE', css: '#fb923c' },
+      { nom: 'VIOLET', css: '#a78bfa' }, { nom: 'BLANC', css: '#ffffff' },
+    ];
+    function jeuCouleur(zone) {
+      const cible = pioche(COULEURS);
+      const autres = COULEURS.filter(c => c !== cible);
+      const bon = hasard(12);
+      const cases = Array.from({ length: 12 }, (_, i) => {
+        if (i === bon) return { mot: pioche(autres).nom, encre: cible.css };
+        // pièges : le mot de la couleur cherchée, écrit dans une autre couleur
+        const mot = i % 3 === 0 ? cible.nom : pioche(COULEURS).nom;
+        return { mot, encre: pioche(autres).css };
+      });
+      const g = grille(cases.map(c => c.mot), 6, (i, b) => i === bon ? gagne(b) : rate(b));
+      [...g.children].forEach((b, i) => { b.style.color = cases[i].encre; });
+      zone.append(g);
+      return `Appuie sur le mot écrit EN ${cible.nom}. Attention : la couleur de l'encre, pas le mot !`;
+    }
+
+    // 10. La suite logique : quel emoji vient après ?
+    function jeuSuite(zone) {
+      const [a, b, c, d] = melange(['🔴', '🔵', '🟢', '🟡', '🟣', '⭐', '🌙', '❤️']);
+      const motif = pioche([[a, b], [a, b, c], [a, a, b], [a, b, b], [a, b, c, b]]);
+      const longueur = 7 + hasard(3);
+      const suite = Array.from({ length: longueur }, (_, i) => motif[i % motif.length]);
+      const juste = motif[longueur % motif.length];
+      zone.append(affiche(suite.join(' ') + ' ❓'));
+      const choix = melange([...new Set([a, b, c, d])]);
+      zone.append(grille(choix, 4, (i, bt) => choix[i] === juste ? gagne(bt) : rate(bt)));
+      return 'Quel est le suivant dans la suite ?';
+    }
+
+    // 11. Chaud ou froid : un cadeau caché sous l'un des 50 boutons ; chaque essai dit si on chauffe
+    function jeuChaudFroid(zone) {
+      const cache = hasard(50);
+      const g = grille(Array(50).fill('❓'), 10, (i, b) => {
+        if (i === cache) { b.textContent = '🎁'; return gagne(b); }
+        // distance en cases (lignes et colonnes de la grille 10 × 5)
+        const d = Math.max(Math.abs(i % 10 - cache % 10), Math.abs(Math.floor(i / 10) - Math.floor(cache / 10)));
+        const [emoji, mot] = d === 1 ? ['🔥', 'Brûlant !'] : d === 2 ? ['♨️', 'Chaud !'] : d === 3 ? ['🌡️', 'Tiède…'] : ['❄️', 'Glacé !'];
+        b.textContent = emoji;
+        message(mot);
+      });
+      zone.append(g);
+      return 'Un cadeau est caché sous un de ces boutons. Chaud ou froid ?';
+    }
+
+    // 12. Le code de la Matrice : un code apparaît dans la pluie verte, puis il faut le reconnaître
+    function jeuCodeMatrix(zone) {
+      // On « entre dans la Matrice » : décor et pluie verte, quel que soit le thème du jour
+      $('confirm').className = 't-matrix mode-jeu';
+      demarrerFx('matrix');
+      const chiffres = () => Array.from({ length: 4 }, () => hasard(10)).join('');
+      const code = chiffres();
+      const montrer = () => {
+        zone.innerHTML = '';
+        zone.append(affiche(code, 'code glitch'));
+        message('Mémorise le code… 🟩');
+        minuteurJeu = setTimeout(choisir, 3000);
+      };
+      const choisir = () => {
+        zone.innerHTML = '';
+        // 3 faux codes très proches : deux chiffres échangés, ou un chiffre changé
+        const faux = new Set();
+        while (faux.size < 3) {
+          const t = code.split('');
+          const i = hasard(3);
+          if (hasard(2)) [t[i], t[i + 1]] = [t[i + 1], t[i]]; else t[hasard(4)] = String(hasard(10));
+          const f = t.join('');
+          if (f !== code) faux.add(f);
+        }
+        const choix = melange([code, ...faux]);
+        let attente = false;
+        const g = grille(choix, 4, (i, b) => {
+          if (attente) return;
+          if (choix[i] === code) return gagne(b);
+          attente = true;
+          rate(b, 'Code refusé ! On le revoit 🟥');
+          minuteurJeu = setTimeout(montrer, 1200);
+        });
+        [...g.children].forEach(b => { b.style.fontFamily = "'JetBrains Mono', monospace"; b.style.color = '#b7ffcb'; });
+        zone.append(g);
+        message('Quel était le code ?');
+        g.querySelector('button').focus();
+      };
+      montrer();
+      return 'Le code secret va apparaître dans la Matrice. Retiens-le !';
+    }
+
+    const JEUX = [jeuIntrus, jeuNumero, jeuSeulOui, jeuOrdre, jeuCalcul, jeuFuyant,
+                  jeuCompte, jeuMemoire, jeuCouleur, jeuSuite, jeuChaudFroid, jeuCodeMatrix];
+
+    // Le jeu du jour. On ajoute un décalage à chaque tour complet des séries
+    // pour que la même série ne tombe pas toujours avec le même jeu.
+    function jeuDuJour() {
+      const force = new URLSearchParams(location.search).get('jeu');
+      if (force && JEUX[force - 1]) return JEUX[force - 1];
+      const j = numeroDuJour();
+      return JEUX[(j + Math.floor(j / SERIES.length)) % JEUX.length];
+    }
+
+    // Prépare le casse-tête et renvoie sa consigne
+    function lancerJeu() {
+      clearTimeout(minuteurJeu);
+      jeuFini = false;
+      $('jeu-zone').innerHTML = '';
+      message('');
+      return jeuDuJour()($('jeu-zone'));
+    }
+
+    // Déplacement aux flèches dans le casse-tête : on cherche le bouton le plus proche
+    // dans la direction demandée (plus fiable qu'avec la navigation automatique de la TV
+    // quand il y a 50 boutons). Hors casse-tête, on laisse la TV faire comme avant.
+    const DIRECTIONS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    document.addEventListener('keydown', ev => {
+      const d = DIRECTIONS[ev.key];
+      if (!d || !$('confirm').classList.contains('mode-jeu') || $('confirm').hidden) return;
+      ev.preventDefault();
+      const boutons = [...$('confirm').querySelectorAll('button')].filter(b => b.offsetParent);
+      const actuel = document.activeElement;
+      if (!boutons.includes(actuel)) {
+        // pas encore de bouton sélectionné : on va dans la grille (si elle est affichée)
+        const premier = $('jeu-zone').querySelector('button');
+        if (premier) premier.focus();
+        return;
+      }
+      const centre = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+      const c = centre(actuel);
+      let meilleur = null, score = Infinity;
+      for (const b of boutons) {
+        if (b === actuel) continue;
+        const p = centre(b);
+        const dx = p.x - c.x, dy = p.y - c.y;
+        const avance = dx * d[0] + dy * d[1];            // distance dans la bonne direction
+        if (avance <= 5) continue;                       // derrière ou à côté : ignoré
+        const ecart = Math.abs(dx * d[1]) + Math.abs(dy * d[0]);   // décalage sur le côté
+        const s = avance + ecart * 3;                    // on préfère rester bien aligné
+        if (s < score) { score = s; meilleur = b; }
+      }
+      if (meilleur) meilleur.focus();
+    });
+
+    /* ================= Effets animés en fond (v1.7.0) =================
+       Un seul <canvas> (#fx) et une seule boucle d'animation (requestAnimationFrame).
+       Chaque effet a une fonction « creer » (les particules de départ) et « dessiner »
+       (une image). Pas de clignotement rapide : tout bouge en douceur. */
+    const FX_PAR_THEME = {
+      matrix: 'matrix', terminal: 'matrix', espace: 'etoiles', arcade: 'etoiles',
+      noel: 'neige', banquise: 'neige', montagne: 'neige',
+      ocean: 'bulles', sousmarin: 'bulles', labo: 'bulles',
+      volcan: 'braises', disco: 'confettis', bonbons: 'confettis', cirque: 'confettis', stade: 'confettis',
+      magie: 'etincelles', olympe: 'etincelles', musee: 'etincelles', chateau: 'etincelles',
+      londres: 'pluie', filmnoir: 'pluie', jungle: 'lucioles', dino: 'lucioles', violet: 'lucioles',
+      plage: 'bulles', poule: 'plumes', farwest: 'poussiere', flash: 'etoiles', japon: 'petales',
+    };
+    const fx = { type: null, parts: [], eclats: [], raf: 0, w: 0, h: 0, ctx: null, t: 0 };
+    const MATRIX_CARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEF$+-*=<>';
+    const COULEURS_FETE = ['#f43f5e', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7', '#ec4899', '#facc15'];
+    const alea = (a, b) => a + Math.random() * (b - a);
+
+    const EFFETS = {
+      // Pluie de caractères verts : une « goutte » par colonne
+      matrix: {
+        creer: () => Array.from({ length: Math.ceil(fx.w / 22) }, () => ({ y: alea(-fx.h, 0), v: alea(.6, 1.3) })),
+        dessiner: c => {
+          c.fillStyle = 'rgba(0,0,0,.09)';               // traînée : on assombrit l'image d'avant
+          c.fillRect(0, 0, fx.w, fx.h);
+          c.font = '20px monospace';
+          fx.parts.forEach((p, i) => {
+            const car = MATRIX_CARS[hasard(MATRIX_CARS.length)];
+            c.fillStyle = '#d6ffe0'; c.fillText(car, i * 22, p.y);              // tête claire
+            c.fillStyle = '#00ff66'; c.fillText(MATRIX_CARS[hasard(MATRIX_CARS.length)], i * 22, p.y - 22);
+            p.y += 22 * p.v * .5;
+            if (p.y > fx.h + 40 && Math.random() > .97) p.y = alea(-200, 0);
+          });
+        },
+        traine: true,
+      },
+      neige: {
+        creer: () => Array.from({ length: 110 }, () => ({ x: alea(0, fx.w), y: alea(0, fx.h), r: alea(1.5, 4.5), v: alea(.5, 1.6), ph: alea(0, 6) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.y += p.v; p.x += Math.sin(fx.t / 50 + p.ph) * .6;
+          if (p.y > fx.h + 5) { p.y = -5; p.x = alea(0, fx.w); }
+          c.fillStyle = 'rgba(255,255,255,.85)';
+          c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();
+        }),
+      },
+      bulles: {
+        creer: () => Array.from({ length: 45 }, () => ({ x: alea(0, fx.w), y: alea(0, fx.h), r: alea(3, 14), v: alea(.4, 1.4), ph: alea(0, 6) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.y -= p.v; p.x += Math.sin(fx.t / 40 + p.ph) * .5;
+          if (p.y < -20) { p.y = fx.h + 20; p.x = alea(0, fx.w); }
+          c.strokeStyle = 'rgba(200,245,255,.55)'; c.lineWidth = 1.5;
+          c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.stroke();
+          c.fillStyle = 'rgba(255,255,255,.5)';
+          c.beginPath(); c.arc(p.x - p.r / 3, p.y - p.r / 3, p.r / 4, 0, 7); c.fill();
+        }),
+      },
+      braises: {
+        creer: () => Array.from({ length: 90 }, () => ({ x: alea(0, fx.w), y: alea(fx.h * .3, fx.h), r: alea(1, 3.5), v: alea(.6, 2), vie: alea(0, 1) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.y -= p.v; p.x += alea(-.6, .6); p.vie -= .004;
+          if (p.vie <= 0 || p.y < 0) { p.y = fx.h + 5; p.x = alea(0, fx.w); p.vie = 1; }
+          c.fillStyle = `rgba(255,${Math.round(120 + 100 * p.vie)},40,${p.vie})`;
+          c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();
+        }),
+      },
+      confettis: {
+        creer: () => Array.from({ length: 80 }, () => ({ x: alea(0, fx.w), y: alea(-fx.h, fx.h), w: alea(6, 12), h: alea(3, 6), v: alea(1, 2.5), a: alea(0, 6), va: alea(-.08, .08), col: pioche(COULEURS_FETE) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.y += p.v; p.a += p.va; p.x += Math.sin(p.a) * .8;
+          if (p.y > fx.h + 10) { p.y = -10; p.x = alea(0, fx.w); }
+          c.save(); c.translate(p.x, p.y); c.rotate(p.a);
+          c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.a)) + 1);
+          c.restore();
+        }),
+      },
+      // Étoiles qui scintillent doucement (une pulsation lente, pas un clignotement)
+      etincelles: {
+        creer: () => Array.from({ length: 60 }, () => ({ x: alea(0, fx.w), y: alea(0, fx.h), r: alea(1.5, 4), ph: alea(0, 6), v: alea(.01, .03) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.ph += p.v;
+          const a = (Math.sin(p.ph) + 1) / 2;
+          c.fillStyle = `rgba(255,224,130,${a * .9})`;
+          c.beginPath();
+          for (let k = 0; k < 4; k++) {                  // petite étoile à 4 branches
+            const ang = k * Math.PI / 2;
+            c.lineTo(p.x + Math.cos(ang) * p.r * 3 * a, p.y + Math.sin(ang) * p.r * 3 * a);
+            c.lineTo(p.x + Math.cos(ang + .785) * p.r * .6, p.y + Math.sin(ang + .785) * p.r * .6);
+          }
+          c.fill();
+        }),
+      },
+      // Saut dans l'hyperespace : les étoiles fuient du centre en s'étirant
+      etoiles: {
+        creer: () => Array.from({ length: 140 }, () => ({ a: alea(0, 6.3), d: alea(0, 1), v: alea(.004, .012) })),
+        dessiner: c => fx.parts.forEach(p => {
+          const R = Math.hypot(fx.w, fx.h) / 2;
+          const d0 = p.d * p.d * R, d1 = Math.min(1, p.d + p.v * 4) ** 2 * R;
+          p.d += p.v;
+          if (p.d > 1) { p.d = alea(0, .1); p.a = alea(0, 6.3); }
+          c.strokeStyle = `rgba(220,230,255,${Math.min(1, p.d * 1.5)})`; c.lineWidth = 1 + p.d * 2;
+          c.beginPath();
+          c.moveTo(fx.w / 2 + Math.cos(p.a) * d0, fx.h / 2 + Math.sin(p.a) * d0);
+          c.lineTo(fx.w / 2 + Math.cos(p.a) * d1, fx.h / 2 + Math.sin(p.a) * d1);
+          c.stroke();
+        }),
+      },
+      pluie: {
+        creer: () => Array.from({ length: 140 }, () => ({ x: alea(0, fx.w), y: alea(0, fx.h), l: alea(10, 22), v: alea(8, 14) })),
+        dessiner: c => {
+          c.strokeStyle = 'rgba(200,215,230,.35)'; c.lineWidth = 1.2;
+          fx.parts.forEach(p => {
+            p.y += p.v; p.x -= p.v * .2;
+            if (p.y > fx.h) { p.y = -20; p.x = alea(0, fx.w * 1.2); }
+            c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + p.l * .2, p.y - p.l); c.stroke();
+          });
+        },
+      },
+      lucioles: {
+        creer: () => Array.from({ length: 40 }, () => ({ x: alea(0, fx.w), y: alea(0, fx.h), a: alea(0, 6.3), ph: alea(0, 6) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.a += alea(-.15, .15); p.x += Math.cos(p.a) * .8; p.y += Math.sin(p.a) * .8; p.ph += .03;
+          if (p.x < 0 || p.x > fx.w || p.y < 0 || p.y > fx.h) { p.x = alea(0, fx.w); p.y = alea(0, fx.h); }
+          const a = .35 + .65 * (Math.sin(p.ph) + 1) / 2;
+          const g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, 14);
+          g.addColorStop(0, `rgba(230,255,120,${a})`); g.addColorStop(1, 'rgba(230,255,120,0)');
+          c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, 14, 0, 7); c.fill();
+        }),
+      },
+      plumes: {
+        creer: () => Array.from({ length: 22 }, () => ({ x: alea(0, fx.w), y: alea(-fx.h, fx.h), v: alea(.4, 1), a: alea(0, 6), ph: alea(0, 6) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.y += p.v; p.ph += .02; p.a = Math.sin(p.ph) * .8; p.x += Math.sin(p.ph) * 1.2;
+          if (p.y > fx.h + 30) { p.y = -30; p.x = alea(0, fx.w); }
+          c.save(); c.translate(p.x, p.y); c.rotate(p.a);
+          c.fillStyle = 'rgba(255,255,255,.8)';
+          c.beginPath(); c.ellipse(0, 0, 5, 16, 0, 0, 7); c.fill();
+          c.restore();
+        }),
+      },
+      poussiere: {
+        creer: () => Array.from({ length: 70 }, () => ({ x: alea(0, fx.w), y: alea(fx.h * .4, fx.h), r: alea(1, 3), v: alea(1, 3) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.x += p.v; p.y += Math.sin((p.x + fx.t) / 60) * .4;
+          if (p.x > fx.w + 5) { p.x = -5; p.y = alea(fx.h * .4, fx.h); }
+          c.fillStyle = 'rgba(120,60,20,.35)';
+          c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();
+        }),
+      },
+      petales: {
+        creer: () => Array.from({ length: 45 }, () => ({ x: alea(0, fx.w), y: alea(-fx.h, fx.h), v: alea(.6, 1.4), a: alea(0, 6), va: alea(-.03, .03) })),
+        dessiner: c => fx.parts.forEach(p => {
+          p.y += p.v; p.x += Math.sin(p.a) * .9; p.a += p.va;
+          if (p.y > fx.h + 10) { p.y = -10; p.x = alea(0, fx.w); }
+          c.save(); c.translate(p.x, p.y); c.rotate(p.a);
+          c.fillStyle = 'rgba(244,114,182,.75)';
+          c.beginPath(); c.ellipse(0, 0, 7, 4, 0, 0, 7); c.fill();
+          c.restore();
+        }),
+      },
+    };
+
+    // Lance (ou change) l'effet de fond. Sans effet pour ce décor : seulement les éclats éventuels.
+    function demarrerFx(type) {
+      const canvas = $('fx');
+      fx.ctx = canvas.getContext('2d');
+      // Taille réelle du canvas = taille affichée (1 pixel de canvas = 1 pixel CSS, assez net pour la TV)
+      fx.w = canvas.width = canvas.clientWidth || innerWidth;
+      fx.h = canvas.height = canvas.clientHeight || innerHeight;
+      if (type !== fx.type) {
+        fx.type = type || null;
+        fx.parts = type ? EFFETS[type].creer() : [];
+        fx.ctx.clearRect(0, 0, fx.w, fx.h);
+      }
+      if (!fx.raf) fx.raf = requestAnimationFrame(boucleFx);
+    }
+    function arreterFx() {
+      cancelAnimationFrame(fx.raf);
+      fx.raf = 0; fx.type = null; fx.parts = []; fx.eclats = [];
+      if (fx.ctx) fx.ctx.clearRect(0, 0, fx.w, fx.h);
+    }
+    // Une image de l'animation (environ 60 fois par seconde)
+    function boucleFx() {
+      fx.t++;
+      const c = fx.ctx, effet = fx.type && EFFETS[fx.type];
+      if (!effet || !effet.traine) c.clearRect(0, 0, fx.w, fx.h);
+      // La pluie Matrix n'avance qu'une image sur deux : plus lisible, et moins de travail pour la TV
+      if (effet && (!effet.traine || fx.t % 2 === 0)) effet.dessiner(c);
+      dessinerEclats(c);
+      fx.raf = requestAnimationFrame(boucleFx);
+    }
+    // Explosion de confettis au point d'un bouton (ou au centre de l'écran)
+    function explosion(bouton) {
+      let x = fx.w / 2, y = fx.h / 2;
+      if (bouton) { const r = bouton.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+      for (let i = 0; i < 90; i++) {
+        const a = alea(0, 6.3), v = alea(4, 13);
+        fx.eclats.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, vie: 1, col: pioche(COULEURS_FETE), r: alea(3, 7) });
+      }
+    }
+    function dessinerEclats(c) {
+      fx.eclats = fx.eclats.filter(p => p.vie > 0);
+      for (const p of fx.eclats) {
+        p.x += p.vx; p.y += p.vy; p.vy += .35; p.vx *= .98; p.vie -= .014;
+        c.globalAlpha = Math.max(0, p.vie);
+        c.fillStyle = p.col; c.fillRect(p.x, p.y, p.r, p.r);
+      }
+      c.globalAlpha = 1;
+    }
+
+    /* ================= Compte à rebours mystère (v1.7.0) =================
+       Vers le 13 décembre à 0 h 01 (heure de la TV). Volontairement sans dire pourquoi.
+       Affiché seulement dans les 30 jours qui précèdent ; le 13 décembre : « C'est le jour J ! » ;
+       ensuite il disparaît jusqu'à l'année suivante. */
+    const DECOMPTE = { mois: 12, jour: 13, heure: 0, minute: 1, joursAvant: 30 };
+    function majDecompte() {
+      const el = $('decompte');
+      const maintenant = new Date();
+      let cible = new Date(maintenant.getFullYear(), DECOMPTE.mois - 1, DECOMPTE.jour, DECOMPTE.heure, DECOMPTE.minute);
+      const finJourJ = new Date(maintenant.getFullYear(), DECOMPTE.mois - 1, DECOMPTE.jour + 1);
+      // Le jour J (à partir de 0 h 01)
+      if (maintenant >= cible && maintenant < finJourJ) {
+        el.hidden = false;
+        el.className = 'jour-j';
+        el.textContent = '🎉 C\'est le jour J ! 🎉';
+        return;
+      }
+      if (maintenant >= finJourJ) cible = new Date(maintenant.getFullYear() + 1, DECOMPTE.mois - 1, DECOMPTE.jour, DECOMPTE.heure, DECOMPTE.minute);
+      const reste = cible - maintenant;                          // en millisecondes
+      if (reste > DECOMPTE.joursAvant * 86400000) { el.hidden = true; return; }
+      const s = Math.floor(reste / 1000);
+      const j = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sec = s % 60;
+      const p = n => String(n).padStart(2, '0');
+      el.hidden = false;
+      el.className = '';
+      el.innerHTML = `<span class="sablier">⏳</span> Top secret dans <span class="chiffres">${j > 0 ? j + ' j ' : ''}${p(h)}:${p(m)}:${p(sec)}</span> 🤫`;
+    }
+    majDecompte();
+    setInterval(majDecompte, 1000);
 
     // Focus de départ, avant même l'arrivée des tâches
     $('btn-plex').focus();
