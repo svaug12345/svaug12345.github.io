@@ -32,7 +32,8 @@ self.addEventListener("fetch", (e) => {
   // que le cache ne sait pas stocker.
   if (e.request.headers.has("range") || /\.(mp4|webm|mov|m4a|mp3|wav|ogg)$/i.test(url.pathname)) return;
   // Accueil : seulement les fichiers à la racine (pas les sous-dossiers des autres applis)
-  if (url.pathname.slice(1).includes("/")) return;
+  // (exception : /accueil/, où vit la liste des projets depuis le 09/12/2026)
+  if (url.pathname.slice(1).includes("/") && !url.pathname.startsWith("/accueil/")) return;
 
   e.respondWith(
     fetch(e.request)

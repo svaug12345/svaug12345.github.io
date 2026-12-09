@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr/journal/ — Journal du site (charte SV)
-  Version 1.1.0 – 08/11/2026
+  Version 1.1.1 – 09/12/2026
   ------------------------------------------------------------
   Deux tableaux de bord sur une page :
    • SERVICES : est-ce que baiji.fr et les sous-domaines du NAS
@@ -29,6 +29,7 @@
    • v1.0.1 : nom lisible pour la page de passage /photos/
    • v1.1.0 : affichage TABLETTE (page élargie, graphique et services
               côte à côte en paysage, listes en 2 ou 3 colonnes)
+   • v1.1.1 : nom lisible pour /accueil/ (la liste des projets y a déménagé)
   ============================================================
 -->
 <html lang="fr">
@@ -418,21 +419,21 @@
       </section>
     </div>
 
-    <footer>Journal · <span class="mono">v1.1.0</span> · <a href="#" id="oublier-cle" style="color:inherit">changer de clé</a></footer>
+    <footer>Journal · <span class="mono">v1.1.1</span> · <a href="#" id="oublier-cle" style="color:inherit">changer de clé</a></footer>
   </div>
 
   <script>
     /* ============================================================
        RÉGLAGES
        ============================================================ */
-    const VERSION = '1.1.0';
+    const VERSION = '1.1.1';
     // Adresse du script Google : lue dans /journal.js (un seul endroit à régler)
     const URL_JOURNAL = window.BAIJI_JOURNAL_URL || '';
     const DEMO = new URLSearchParams(location.search).has('demo');
 
     // Noms lisibles des pages (sinon on affiche le chemin tel quel)
     const NOMS_PAGES = {
-      '/': 'Accueil', '/famille/': 'Famille', '/cartable/': 'Cartable', '/voitures/': 'Voitures',
+      '/': 'Accueil (redirection)', '/accueil/': 'Accueil', '/famille/': 'Famille', '/cartable/': 'Cartable', '/voitures/': 'Voitures',
       '/mediatheque/': 'Médiathèque', '/disque/': 'Place nette', '/pressoir/': 'Pressoir',
       '/atelier-polices/': 'Atelier de polices', '/julien/': 'Julien · Mécanicien vélo',
       '/fart/': 'FART', '/nas-aide/': 'Accès au NAS', '/pochpoch/': 'PochPoch',

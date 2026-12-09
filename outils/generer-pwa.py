@@ -326,7 +326,8 @@ self.addEventListener("fetch", (e) => {
 # racine, pas aux sous-dossiers (QR/, svaug12345-revisions/… qui viennent
 # d'autres dépôts et ont, ou auront, leur propre fonctionnement).
 FILTRE_RACINE = """// Accueil : seulement les fichiers à la racine (pas les sous-dossiers des autres applis)
-  if (url.pathname.slice(1).includes("/")) return;"""
+  // (exception : /accueil/, où vit la liste des projets depuis le 09/12/2026)
+  if (url.pathname.slice(1).includes("/") && !url.pathname.startsWith("/accueil/")) return;"""
 
 
 def main():
