@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.51.0
+  Version 1.53.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,12 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.53.0 : barre de recherche TOUJOURS VISIBLE sous l'en-tête (la loupe disparaît ;
+               « / » y met le curseur, Échap ou × l'efface), mots-clés cachés complétés ;
+               RUBRIQUES RÉORGANISÉES : Au quotidien, Enfants & école, Outils,
+               Carrefour · Achats, Carrefour · Nexus & fournisseurs, Formation,
+               Famille & amis, Sites & démos, Jeux ; rangement perso mémorisé sous
+               une nouvelle clé (les anciens rangements des appareils sont ignorés)
    • v1.52.0 : carte « Nanoune AI » (Nanoune-AI/, version web du prof particulier IA de Nanon,
                servie par le dépôt svaug12345/Nanoune-AI) dans « Famille & amis »
    • v1.51.0 : carte « Qui fait quoi ? » (taches/, planning des tâches des enfants à imprimer) dans « Maison »
@@ -423,7 +429,7 @@
        env(safe-area-inset-…) : décale le bouton sous l'encoche / la barre
        d'état du téléphone quand la page est installée en appli. */
     /* Même allure pour le bouton « Ranger » (crayon), placé juste à gauche */
-    .actualiser, .organiser, .chercher {
+    .actualiser, .organiser {
       position: fixed;
       top:   calc(12px + env(safe-area-inset-top, 0px));
       right: calc(12px + env(safe-area-inset-right, 0px));
@@ -438,19 +444,15 @@
       cursor: pointer;
       transition: opacity .2s, background .2s, border-color .2s;
     }
-    .actualiser:hover,  .organiser:hover, .chercher:hover,
-    .actualiser:focus-visible, .organiser:focus-visible, .chercher:focus-visible {
+    .actualiser:hover,  .organiser:hover,
+    .actualiser:focus-visible, .organiser:focus-visible {
       opacity: 1;
       background: var(--surface-raised);
       border-color: var(--line);
       outline: none;
     }
-    .actualiser svg, .organiser svg, .chercher svg { width: 18px; height: 18px; }
+    .actualiser svg, .organiser svg { width: 18px; height: 18px; }
     .organiser { right: calc(52px + env(safe-area-inset-right, 0px)); }
-    /* La loupe, encore à gauche du crayon (3 boutons espacés de 40 px) */
-    .chercher  { right: calc(92px + env(safe-area-inset-right, 0px)); }
-    /* Recherche ouverte : la loupe reste allumée, comme le crayon en mode Rangement */
-    .en-recherche .chercher { opacity: 1; color: var(--teal); border-color: var(--teal); background: var(--surface-raised); }
     /* En mode Rangement, le crayon reste allumé (en teal) */
     .en-edition .organiser { opacity: 1; color: var(--teal); border-color: var(--teal); background: var(--surface-raised); }
     /* Pendant le rechargement : la flèche tourne */
@@ -467,11 +469,16 @@
     .barre-recherche {
       position: sticky; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 5;
       display: flex; align-items: center; gap: 8px;
-      background: var(--surface-raised); border: 1px solid var(--teal);
-      border-radius: 999px; padding: 6px 6px 6px 16px; margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgb(0 0 0 / .08);
+      background: var(--surface-raised); border: 1px solid var(--line);
+      border-radius: 999px; padding: 6px 6px 6px 16px; margin-bottom: 8px;
+      box-shadow: 0 2px 10px rgb(0 0 0 / .05);
+      transition: border-color .15s, box-shadow .15s;
     }
-    .barre-recherche[hidden] { display: none; }
+    /* Quand on écrit dedans : bord teal et ombre plus marquée */
+    .barre-recherche:focus-within { border-color: var(--teal); box-shadow: 0 6px 20px rgb(0 0 0 / .10); }
+    /* En mode Rangement, la recherche n'a pas de sens : on la cache */
+    .en-edition .barre-recherche { display: none; }
+    .barre-recherche .fermer[hidden] { display: none; }
     .barre-recherche > svg {                      /* petite loupe dans le champ */
       flex: none; width: 18px; height: 18px; color: var(--teal);
       fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
@@ -700,16 +707,6 @@
       </svg>
     </button>
 
-    <!-- Bouton « Rechercher » (loupe, Lucide « search », ISC) : ouvre la barre
-         de recherche. Raccourci clavier sur ordinateur : touche « / ». -->
-    <button class="chercher" type="button" id="chercher"
-            aria-label="Rechercher un projet" title="Rechercher (touche /)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-      </svg>
-    </button>
-
     <!-- ===================== EN-TÊTE ===================== -->
     <header>
       <!--
@@ -742,14 +739,15 @@
       </div>
     </div>
 
-    <!-- Barre de recherche (cachée tant qu'on n'a pas touché la loupe).
-         type="search" : sur téléphone, le clavier affiche « Rechercher ». -->
-    <div class="barre-recherche" id="barre-recherche" role="search" hidden>
+    <!-- Barre de recherche, TOUJOURS VISIBLE (collée en haut en défilant).
+         type="search" : sur téléphone, le clavier affiche « Rechercher ».
+         Elle cherche aussi dans les mots-clés cachés (MOTS_CLES). -->
+    <div class="barre-recherche" id="barre-recherche" role="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="search" id="champ-recherche" placeholder="Un projet, un mot…"
+      <input type="search" id="champ-recherche" placeholder="Chercher : permis, vélo, courses…"
              autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="Rechercher un projet">
       <span class="compte" id="compte-recherche" aria-live="polite"></span>
-      <button type="button" class="fermer" id="fermer-recherche" aria-label="Fermer la recherche">
+      <button type="button" class="fermer" id="fermer-recherche" aria-label="Effacer la recherche" title="Effacer" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
@@ -768,7 +766,7 @@
 
     <!-- ===================== PIED DE PAGE ===================== -->
     <footer>
-      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.49.0</p>
+      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.53.0</p>
       <!-- Légende des petits points de visibilité des cartes (v1.49.0) -->
       <p class="legende-vis"><span class="vis vis-code"></span>code public<span class="vis vis-lien"></span>lien ouvert<span class="vis vis-prive"></span>privé</p>
     </footer>
@@ -1103,14 +1101,14 @@
     const MOTS_CLES = {
       "nanoune-ai":   "nanoune ai ia intelligence artificielle claude prof professeur devoirs cours révisions revisions brevet langues anglais espagnol nanon 3e collège college chat discussion",
       "taches":       "taches tâches planning calendrier imprimer impression enfants gaby nanon tom corvées table tizouk linge poule qui fait quoi mois",
-      "cadeaux":      "cadeaux cadeau idées idee noel noël anniversaire anniversaires offrir liste achats pere noel famille",
-      "projets":      "suivi projets idées idee todo kanban statut priorité priorite roadmap en cours pro perso louise",
+      "cadeaux":      "cadeaux cadeau idées idee noel noël anniversaire anniversaires offrir liste achats pere noel famille quotidien",
+      "projets":      "suivi projets idées idee todo kanban statut priorité priorite roadmap en cours pro perso louise quotidien organisation",
       // Maison
-      "famille":      "dashboard tableau de bord maison tv télé météo tâches corvées enfants voitures agenda anniversaires devoirs",
-      "repas":        "menu menus cuisine plats recettes dîner diner courses supermarché liste idées manger semaine",
-      "cartable":     "pronote élève élèves école collège devoirs emploi du temps edt notes messages profs gaby nanon",
-      "voitures":     "auto e-5008 peugeot corsa opel électrique batterie charge borne recharge autonomie chauffage préclimatisation gps position",
-      "photos":       "immich photothèque albums souvenirs images visages nas galerie",
+      "famille":      "dashboard tableau de bord maison tv télé météo tâches corvées enfants voitures agenda anniversaires devoirs quotidien maison",
+      "repas":        "menu menus cuisine plats recettes dîner diner courses supermarché liste idées manger semaine quotidien",
+      "cartable":     "pronote élève élèves école collège devoirs emploi du temps edt notes messages profs gaby nanon quotidien enfants",
+      "voitures":     "auto e-5008 peugeot corsa opel électrique batterie charge borne recharge autonomie chauffage préclimatisation gps position quotidien",
+      "photos":       "immich photothèque albums souvenirs images visages nas galerie quotidien famille",
       // Outils
       "qr":           "qr code scanner lecteur flash caméra appareil photo",
       "pressoir":     "compresser compression vidéo son audio découper couper réduire taille whatsapp mp4",
@@ -1118,23 +1116,23 @@
       "bande-son":    "film films série séries audio son extraire extraction piste bande originale nas plex mp3 m4a opus podcast écouter file d'attente dossier saison",
       "place-nette":  "disque dur stockage espace place ménage nettoyer gros fichiers doublons téléphone pc",
       "paraphe":      "police écriture manuscrite font typographie lettres gabou",
-      "journal":      "statistiques stats visites logs audience suivi services surveillance pannes nas",
+      "journal":      "statistiques stats visites logs audience suivi services surveillance pannes nas site baiji",
       // Famille & amis
-      "code":         "code de la route permis conduite accompagnée aac panneaux examen nanon voiture",
-      "revisions":    "leçons élève école révisions quiz apprendre cp devoirs enfants",
+      "code":         "code de la route permis conduite accompagnée aac panneaux examen nanon voiture école ado",
+      "revisions":    "leçons élève école révisions quiz apprendre cp devoirs enfants école",
       "nego-papa":    "négociation négocier enfants papa coach argent sorties vocal tom gaby nanon",
       "foot-chats":   "foot football psg quiz chats titouan ava max vocal enfants",
       "petite-souris":"dent dents tom vocal petite souris enfants",
-      "monique":      "voisine monique oiseaux nature jardin papoter vocal seb",
+      "monique":      "voisine monique oiseaux nature jardin papoter vocal seb amis",
       "grand-verdict":"fils préféré parents papa maman jeu télé blague vocal julien adrien",
       "sos-amitie":   "charles ami copain écoute blague vocal seb",
       // Carrefour
-      "veille":       "presse actualités articles news revue de presse carrefour fournisseurs lsa linéaires",
+      "veille":       "presse actualités articles news revue de presse carrefour fournisseurs lsa linéaires veille concurrence",
       "fournisseurs": "ariba sap business network fournisseurs onboarding inscription aide vocal carrefour",
       "nexus":        "nexus franchisés franchise b2b plateforme ariba aide vocal carrefour",
       "equipe-nexus": "nexus équipe philippe thomas zeineb franchisés questions vocal carrefour",
       "prospection-nexus": "nexus prospection appels fournisseurs commercial convaincre vocal carrefour",
-      "magasin-3d": "magasin 3d hypermarché carrefour achats non marchands ntp danm club acheteur visite guidée maquette formation rayons réserve",
+      "magasin-3d": "magasin 3d hypermarché carrefour achats non marchands ntp danm club acheteur visite guidée maquette formation rayons réserve gemba",
       "salle-negociation": "négociation acheteurs fournisseur entraînement club acheteur formation vocal carrefour",
       "table-negociation": "négociation appel d'offres nettoyage acheteuse fournisseurs échelle des prix démonstration écouter voix enregistrées situations scénarios club acheteur carrefour",
       "pochpoch":     "cost killer économies dépenses achats budget vocal carrefour",
@@ -1143,8 +1141,8 @@
       "entretien-tuteur": "tuteur stagiaire élève professeur prof maths enseignant éducation nationale entretien vocal",
       "fart":         "fart tuteurs stagiaires élèves classe observation vidéos scénettes éducation nationale",
       // Sites & démos
-      "julien":       "vélo velo mécanicien réparation entretien crevaison freins tac gif-sur-yvette juju",
-      "villa-marces": "appartement vente vendre saint-mandé saint mandé duplex terrasse immobilier visite virtuelle 360 panorama photos annonce",
+      "julien":       "vélo velo mécanicien réparation entretien crevaison freins tac gif-sur-yvette juju site frère",
+      "villa-marces": "appartement vente vendre saint-mandé saint mandé duplex terrasse immobilier visite virtuelle 360 panorama photos annonce site maison",
       "location":     "location voiture utilitaire minibus réservation lucie démo vocal",
       // Jeux
       "undercover":   "undercover espion espions imposteur mots jeu soirée play store android",
@@ -1175,13 +1173,15 @@
     // >>> ORGANISATION (bloc remplaçable en entier)
     const ORGANISATION = {
       rubriques: [
-        { nom: "Maison", projets: ["famille", "taches", "repas", "cadeaux", "cartable", "voitures", "photos"] },
-        { nom: "Outils", projets: ["qr", "pressoir", "mp3", "bande-son", "place-nette", "paraphe", "projets", "journal"] },
-        { nom: "Famille & amis", projets: ["nanoune-ai", "code", "revisions", "nego-papa", "foot-chats", "petite-souris", "monique", "grand-verdict", "sos-amitie"] },
-        { nom: "Carrefour", projets: ["veille", "fournisseurs", "nexus", "equipe-nexus", "prospection-nexus", "salle-negociation", "table-negociation", "magasin-3d", "pochpoch"] },
+        { nom: "Au quotidien", projets: ["famille", "taches", "repas", "cartable", "voitures", "photos", "cadeaux", "projets"] },
+        { nom: "Enfants & école", projets: ["nanoune-ai", "code", "revisions", "nego-papa", "petite-souris", "foot-chats"] },
+        { nom: "Outils", projets: ["qr", "pressoir", "mp3", "bande-son", "place-nette", "paraphe", "journal"] },
+        { nom: "Carrefour · Achats", projets: ["veille", "magasin-3d", "table-negociation", "salle-negociation", "pochpoch"] },
+        { nom: "Carrefour · Nexus & fournisseurs", projets: ["nexus", "equipe-nexus", "prospection-nexus", "fournisseurs"] },
         { nom: "Formation", projets: ["epuration", "entretien-tuteur", "fart"] },
-        { nom: "Sites & démos", projets: ["julien", "location", "villa-marces"] },
-        { nom: "Jeux", projets: ["undercover", "quiz-vacances", "en-route", "unknown-waters", "trois-lucioles"] }
+        { nom: "Famille & amis", projets: ["monique", "grand-verdict", "sos-amitie"] },
+        { nom: "Sites & démos", projets: ["julien", "villa-marces", "location"] },
+        { nom: "Jeux", projets: ["trois-lucioles", "undercover", "quiz-vacances", "en-route", "unknown-waters"] }
       ],
       archives: []
     };
@@ -1238,7 +1238,9 @@
     // Rangement, la version modifiée est gardée sur CET appareil,
     // jusqu'à ce qu'elle soit recopiée dans le code du site.
     // ============================================================
-    const CLE_ORGA = "baiji-accueil-organisation";
+    // « -2 » depuis la v1.53.0 (rubriques réorganisées) : un rangement perso
+    // fait sur l'ancienne organisation n'écrase pas la nouvelle.
+    const CLE_ORGA = "baiji-accueil-organisation-2";
     const copie = o => JSON.parse(JSON.stringify(o));   // copie indépendante d'un objet
 
     let orga = (() => {
@@ -1457,40 +1459,47 @@
       contenu.appendChild(grille);
     }
 
-    function ouvrirRecherche() {
-      if (edition) { edition = false; }        // pas de recherche en mode Rangement
-      barreRecherche.hidden = false;
-      document.body.classList.add("en-recherche");
-      afficher();
-      champRecherche.focus();
-      champRecherche.select();
+    // La croix n'apparaît que s'il y a du texte à effacer
+    function majCroix() {
+      document.getElementById("fermer-recherche").hidden = !champRecherche.value;
     }
-    function fermerRecherche() {
+    function viderRecherche() {
       recherche = "";
       champRecherche.value = "";
-      barreRecherche.hidden = true;
-      document.body.classList.remove("en-recherche");
+      majCroix();
       afficher();
     }
 
     // « input » : déclenché à CHAQUE lettre tapée ou effacée → temps réel
-    champRecherche.addEventListener("input", () => { recherche = champRecherche.value; afficher(); });
+    champRecherche.addEventListener("input", () => {
+      recherche = champRecherche.value;
+      majCroix();
+      afficher();
+    });
     champRecherche.addEventListener("keydown", e => {
-      if (e.key === "Escape") { fermerRecherche(); document.getElementById("chercher").focus(); }
+      // Échap : efface ; si c'était déjà vide, on quitte le champ
+      if (e.key === "Escape") {
+        if (champRecherche.value) viderRecherche(); else champRecherche.blur();
+      }
       // Entrée : ouvre le premier résultat
       if (e.key === "Enter") {
         const premier = contenu.querySelector("a.carte");
         if (premier) premier.click();
       }
     });
-    document.getElementById("chercher").addEventListener("click", () => {
-      barreRecherche.hidden ? ouvrirRecherche() : fermerRecherche();
+    document.getElementById("fermer-recherche").addEventListener("click", () => {
+      viderRecherche();
+      champRecherche.focus();            // on garde le curseur pour retaper
     });
-    document.getElementById("fermer-recherche").addEventListener("click", fermerRecherche);
-    // Raccourci « / » sur ordinateur (sauf si on est déjà en train d'écrire)
+    // Raccourci « / » sur ordinateur : met le curseur dans la barre
+    // (sauf si on est déjà en train d'écrire quelque part)
     document.addEventListener("keydown", e => {
       const ecrit = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
-      if (e.key === "/" && !ecrit && !e.ctrlKey && !e.metaKey) { e.preventDefault(); ouvrirRecherche(); }
+      if (e.key === "/" && !ecrit && !e.ctrlKey && !e.metaKey && !edition) {
+        e.preventDefault();
+        champRecherche.focus();
+        champRecherche.select();
+      }
     });
 
     function afficher() {
@@ -1806,9 +1815,8 @@
     // ============================================================
     document.getElementById("organiser").addEventListener("click", () => {
       edition = !edition;
-      if (edition && !barreRecherche.hidden) {      // la recherche se referme
-        recherche = ""; champRecherche.value = "";
-        barreRecherche.hidden = true; document.body.classList.remove("en-recherche");
+      if (edition && recherche) {      // en mode Rangement, la recherche est effacée
+        recherche = ""; champRecherche.value = ""; majCroix();
       }
       afficher();
       window.scrollTo({ top: 0 });
