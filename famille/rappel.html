@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  rappel.html — v1.7.0 — écran « Les tâches du jour sont faites ? » affiché sur la TV
+  rappel.html — v1.8.0 — écran « Les tâches du jour sont faites ? » affiché sur la TV
   à l'allumage, par l'appli Android « Démarrage Auto » (dépôt svaug12345/plex-auto).
 
   Ce fichier existe en DEUX exemplaires identiques :
@@ -37,6 +37,9 @@
                lettre par lettre (`THEMES_MACHINE`), confettis à la réussite, tremblement à l'erreur ;
                COMPTE À REBOURS mystère vers le 13 décembre 0 h 01 (`DECOMPTE`, en haut au centre,
                visible les 30 jours d'avant, « jour J » le 13)
+    • v1.8.0 : SONS fabriqués par le navigateur (Web Audio, fonction `son()`, `SONS` = false pour couper) :
+               whoosh à chaque écran, clics de machine à écrire, bip aux flèches, buzzer à l'erreur,
+               fanfare à la réussite, petit « ding » à chaque bon pas, sirène sur l'alerte
 
   Les couleurs, la police et les pictogrammes reprennent ceux du dashboard famille
   (baiji.fr/famille, mode TV) pour que tout ait le même style.
@@ -828,6 +831,7 @@
     function alerte() {
       // v1.7.0 : on arrête le casse-tête, l'écriture et les effets en cours
       clearTimeout(minuteurJeu); clearInterval(minuteurEcriture); arreterFx();
+      son('alerte');
       ouvrirCalque('alerte');
       $('btn-ok').focus();
     }
@@ -1108,6 +1112,40 @@
     // toute seule à la ligne (typographie française)
     const insecable = t => t.replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ');
 
+    /* ================= Sons (v1.8.0) =================
+       Petits sons fabriqués par le navigateur lui-même (Web Audio) : aucun fichier à télécharger.
+       note(fréquence, début, durée, forme, volume, glissé) joue une note ; on les combine.
+       Le navigateur n'autorise le son qu'après une touche de la télécommande : c'est le cas ici,
+       puisque les sons arrivent toujours après un appui. SONS = false pour tout couper. */
+    const SONS = true;
+    let audio = null;
+    function son(type) {
+      if (!SONS) return;
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === 'suspended') audio.resume();
+        const t0 = audio.currentTime;
+        const note = (freq, debut, duree, forme = 'square', vol = .08, glisse) => {
+          const o = audio.createOscillator(), g = audio.createGain();
+          o.type = forme;
+          o.frequency.setValueAtTime(freq, t0 + debut);
+          if (glisse) o.frequency.exponentialRampToValueAtTime(glisse, t0 + debut + duree);
+          // volume qui s'éteint en douceur (sinon on entend un « clic »)
+          g.gain.setValueAtTime(vol, t0 + debut);
+          g.gain.exponentialRampToValueAtTime(.0001, t0 + debut + duree);
+          o.connect(g).connect(audio.destination);
+          o.start(t0 + debut); o.stop(t0 + debut + duree + .02);
+        };
+        if (type === 'bip')    note(880, 0, .05, 'sine', .03);                         // déplacement aux flèches
+        if (type === 'clic')   note(1500, 0, .02, 'square', .012);                     // machine à écrire
+        if (type === 'ok')     note(660, 0, .09, 'sine', .06);                         // bon pas (ordre, bête attrapée…)
+        if (type === 'whoosh') note(180, 0, .35, 'triangle', .05, 1400);               // nouvel écran
+        if (type === 'rate')   { note(160, 0, .18, 'sawtooth', .08); note(110, .18, .4, 'sawtooth', .08); }  // buzzer
+        if (type === 'bravo')  [523, 659, 784, 1047].forEach((f, i) => note(f, i * .11, i === 3 ? .55 : .14, 'square', .06)); // fanfare
+        if (type === 'alerte') for (let i = 0; i < 3; i++) note(720, i * .3, .2, 'square', .05, 360);   // sirène
+      } catch (e) { /* pas de son possible : tant pis, l'écran marche quand même */ }
+    }
+
     // Clic sur « Oui, oui, je le jure ! » : on commence par la 1re question
     function confirmer() {
       etape = 0;
@@ -1129,6 +1167,7 @@
       $('confirm-emoji').textContent = e.emoji;
       clearInterval(minuteurEcriture);
       demarrerFx(FX_PAR_THEME[e.theme]);
+      son('whoosh');
 
       // Le texte : la consigne du jeu, ou la question
       const texte = jeu ? lancerJeu() : e.q;
@@ -1158,6 +1197,7 @@
       minuteurEcriture = setInterval(() => {
         n++;
         el.textContent = texte.slice(0, n) + (n < texte.length ? '▌' : '');
+        if (n % 3 === 0) son('clic');
         if (n >= texte.length) clearInterval(minuteurEcriture);
       }, 28);
     }
@@ -1223,6 +1263,7 @@
     function rate(bouton, texte) {
       if (bouton) bouton.classList.add('ko');
       message(texte || pioche(TAQUINERIES));
+      son('rate');
       for (const el of [$('jeu'), $('confirm-q')]) {
         el.classList.remove('secoue'); void el.offsetWidth; el.classList.add('secoue');
       }
@@ -1232,6 +1273,7 @@
       jeuFini = true;
       if (bouton) bouton.classList.add('ok');
       message('Bravo ! 🎉', true);
+      son('bravo');
       explosion(bouton);
       minuteurJeu = setTimeout(confirmSuivant, 1300);
     }
@@ -1278,6 +1320,7 @@
           b.classList.add('ok');
           attendu++;
           message(attendu > 10 ? '' : `Bien ! Maintenant le ${attendu}`);
+          son('ok');
           if (attendu > 10) gagne(b);
         } else {
           for (const x of g.children) x.classList.remove('ok');
@@ -1311,6 +1354,7 @@
         do { place = hasard(50); } while (place === i);
         g.children[place].textContent = bete;
         message(`Attrapée ! Encore ${reste} fois…`);
+        son('ok');
       });
       zone.append(g);
       return `Attrape ${bete} 4 fois ! Elle change de place à chaque fois.`;
@@ -1345,6 +1389,7 @@
           if (pool[i] === suite[pos]) {
             b.classList.add('ok');
             pos++;
+            if (pos < suite.length) son('ok');
             if (pos === suite.length) gagne(b);
           } else {
             attente = true;
@@ -1405,6 +1450,7 @@
         const [emoji, mot] = d === 1 ? ['🔥', 'Brûlant !'] : d === 2 ? ['♨️', 'Chaud !'] : d === 3 ? ['🌡️', 'Tiède…'] : ['❄️', 'Glacé !'];
         b.textContent = emoji;
         message(mot);
+        son(d <= 2 ? 'ok' : 'bip');
       });
       zone.append(g);
       return 'Un cadeau est caché sous un de ces boutons. Chaud ou froid ?';
@@ -1502,7 +1548,7 @@
         const s = avance + ecart * 3;                    // on préfère rester bien aligné
         if (s < score) { score = s; meilleur = b; }
       }
-      if (meilleur) meilleur.focus();
+      if (meilleur) { meilleur.focus(); son('bip'); }
     });
 
     /* ================= Effets animés en fond (v1.7.0) =================
