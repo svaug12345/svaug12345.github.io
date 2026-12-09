@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-08T19:37+00:00",
+ "maj": "2026-12-09T05:55+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,19 @@
   }
  ],
  "articles": [
+  {
+   "id": "7cb950f1268a",
+   "titre": "Yuka : Carrefour annonce passer en force !",
+   "lien": "https://www.olivierdauvers.fr/2026/12/09/yuka-carrefour-annonce-passer-en-force/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-09T05:32+00:00",
+   "vu_le": "2026-12-09T05:55+00:00",
+   "resume": "La transparence avance. Alexandre Bompard, patron de Carrefour, a écrit hier à l’ensemble de ses fournisseurs pour les informer de l’intention de l’enseigne d’afficher le score Yuka de leurs produits sur le site e-commerce de l’enseigne (avant peut-être demain sur les étiquettes électroniques en magasin / c’est techniquement possible). Et, ce, quel que soit leur …",
+   "enrichi": "2026-12-09",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Carrefour-Tuka-scaled.png"
+  },
   {
    "id": "6d96711325ff",
    "titre": "Jouets de Noël 2026 : E.Leclerc, Carrefour ou Intermarché, voici l'enseigne où les cadeaux pour enfants coûtent le moins cher",
