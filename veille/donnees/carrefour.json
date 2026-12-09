@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-09T05:55+00:00",
+ "maj": "2026-12-09T22:33+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,241 @@
   }
  ],
  "articles": [
+  {
+   "id": "bdb4ce860811",
+   "titre": "Commerce. \"Il faut redécouvrir ce supermarché\" : rencontre avec le nouveau directeur de Carrefour à Cherbourg",
+   "lien": "https://www.lamanchelibre.fr/actualite-1251292-commerce-il-faut-redecouvrir-ce-supermarche-rencontre-avec-le-nouveau-directeur-de-carrefour-a-cherbourg",
+   "source": "autres",
+   "media": "lamanchelibre.fr",
+   "site": "lamanchelibre.fr",
+   "date": "2026-12-09T18:00+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "A l'abri des regards, le Carrefour du centre-ville de Cherbourg, aux Eléis, est actuellement en travaux et prépare son renouveau. Nous avons rencontré son nouveau directeur, Jonathan Basille.",
+   "enrichi": "2026-12-09",
+   "image": "https://medias.lamanchelibre.fr/photos/1200/1251292-originaire-du-havre-jonathan-basille-34-ans-entend-redonner-un-nouveau-souffle-au-carrefour-de?v=1796810654"
+  },
+  {
+   "id": "83bb03781314",
+   "titre": "Ciao Carrefour ! Après s'être débarrassé de ses 1.200 magasins italiens pour un euro symbolique, le géant français voit son enseigne disparaître du pays",
+   "lien": "https://www.bfmtv.com/economie/international/ciao-carrefour-apres-s-etre-debarrasse-de-ses-1-200-magasins-italiens-pour-un-euro-symbolique-le-geant-francais-voit-son-enseigne-disparaitre-du-pays_AV-202612090695.html",
+   "source": "autres",
+   "media": "BFM",
+   "site": "bfmtv.com",
+   "date": "2026-12-09T17:08+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Un an après le retrait du géant français de la distribution du marché italien, les premières enseignes Carrefour sont en train d'être démontées à Milan. Elles vont laisser place à GS, une marque historique que Carrefour avait lui-même fait disparaître en 2010.",
+   "enrichi": "2026-12-09",
+   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/6P-ffwnGzAam9EIzRQzudo8znhc=/0x133:2048x1285/2048x0/images/Carrefour-Italie-2398676.jpg"
+  },
+  {
+   "id": "e34b2febfabc",
+   "titre": "Volaille : Volena (LDC) déploie son animation « Les Secrets de l’Atelier » dans plus de 200 magasins",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/frais-froid/volaille-volena-ldc-deploie-son-animation-les-secrets-de-latelier-dans-plus-de-200-magasins.KT5Y6HD35NH6XHTQBY4MXU24DA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T16:40+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "777f6a007735",
+   "titre": "Nouveauté : Lionel Messi a désormais une poupée Barbie à son effigie",
+   "lien": "https://www.lsa-conso.fr/industries-non-alimentaires/loisirs-culture/mattel/nouveaute-lionel-messi-a-desormais-une-poupee-barbie-a-son-effigie.OD7UHIYPUJC65KX3XUIISQJ7HU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T16:11+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "836033b421a2",
+   "titre": "Titres-restaurant : double plafond, courses alimentaires, commissions… Ce qui attend la grande distribution",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/titres-restaurant-double-plafond-courses-alimentaires-commissions-ce-qui-attend-la-grande-distribution.6RMKZBAJ7JA6DNXVWMMU7VZJZA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T16:09+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "dff712ccdf29",
+   "titre": "Courses bio en ligne : comment choisir entre Drive et livraison ?",
+   "lien": "https://www.topsante.com/nutrition_et_recettes/bien_choisir_ses_aliments/courses-bio-en-ligne-comment-choisir-entre-drive-et-livraison-1003436",
+   "source": "autres",
+   "media": "Top Santé",
+   "site": "topsante.com",
+   "date": "2026-12-09T16:00+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Choix des produits bio, retrait en Drive, livraison à domicile et lecture des étiquettes : les critères utiles pour préparer ses courses en ligne.",
+   "enrichi": "2026-12-09",
+   "image": "https://sf2.topsante.com/wp-content/uploads/topsante/2026/12/GettyImages-2216998005.jpg"
+  },
+  {
+   "id": "5c6b392fbb8f",
+   "titre": "Transition laitière : Sodiaal veut faire financer l’effort par toute la filière",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/transition-laitiere-sodiaal-veut-faire-financer-leffort-par-toute-la-filiere.LUJITNUATREODH2AXYSLA4GSDE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T15:05+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "f1f43b4dc892",
+   "titre": "Après Coopérative U et Carrefour, E.Leclerc renouvelle son accord en faveur des PME jusqu’en 2030",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/apres-cooperative-u-et-carrefour-eleclerc-renouvelle-son-accord-en-faveur-des-pme-jusquen-2030.NBGPKDYHC5FYDHTPCPUHPUPEYI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T14:53+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "12860185e7f8",
+   "titre": "Nutri-Score, Yuka : les oukases de Carrefour et Leclerc",
+   "lien": "https://www.lineaires.com/la-distribution/nutri-score-yuka-les-oukases-de-carrefour-et-leclerc",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-09T14:50+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Après le Nutri-Score, Carrefour exige de ses fournisseurs de marques nationales qu'ils affichent la note Yuka de leurs produits sur son site ecommerce. Depuis le 13",
+   "enrichi": "2026-12-09",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/57897b0b-c5af-4f94-9ee8-63caee649910.jpg.webp?itok=f9RIOhFh"
+  },
+  {
+   "id": "fc61fa84771a",
+   "titre": "Grande distribution : Carrefour veut généraliser l’affichage du score Yuka aux marques nationales",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-carrefour-veut-generaliser-laffichage-du-score-yuka-aux-marques-nationales.4AIJUHGG7JCRXDAOU2AAOFPIIM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T14:20+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "7119d2741506",
+   "titre": "Négociations commerciales : l’Ania dénonce des demandes de baisse de 3 à 4 % dès les premiers rendez-vous avec les distributeurs",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/agroalimentaire/negociations-commerciales-lania-denonce-des-demandes-de-baisse-de-3-a-4-des-les-premiers-rendez-vous-avec-les-distributeurs.FOHXMQ47GVHNPPL4D7US5TYSC4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T14:20+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "19f65956c02f",
+   "titre": "Carrefour devient la première chaîne mondiale de supermarchés à implanter des magasins en Éthiopie",
+   "lien": "https://ch.zonebourse.com/actualite-bourse/carrefour-devient-la-premiere-chaine-mondiale-de-supermarches-a-implanter-des-magasins-en-ethiopie-ce7850dbd88df525",
+   "source": "autres",
+   "media": "Zonebourse Suisse",
+   "site": "ch.zonebourse.com",
+   "date": "2026-12-09T14:04+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "4147c73d35d7",
+   "titre": "Thierry Cotillard, président des Mousquetaires (Intermarché, Netto...) : « Les multinationales demandent de 7 à 10% de hausse des tarifs. Paient-elles plus les agriculteurs ? Aucune garantie »",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/les-mousquetaires/thierry-cotillard-president-de-la-slm-societe-les-mousquetaires-les-multinationales-demandent-de-7-a-10-de-hausse-des-tarifs-paient-elles-plus-les-agriculteurs-aucune-garantie.TM4HGWYO55GPRARK5NE4WDYI7I.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T13:12+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "fe9850e695c5",
+   "titre": "Carrefour se lance dans la restauration : cette nouvelle enseigne va permettre de déjeuner directement dans ses supermarchés",
+   "lien": "https://www.marmiton.org/actus-supermarches/carrefour-se-lance-dans-la-restauration-cette-nouvelle-enseigne-va-permettre-de-dejeuner-directement-dans-ses-supermarches-s4141979.html",
+   "source": "autres",
+   "media": "Marmiton",
+   "site": "marmiton.org",
+   "date": "2026-12-09T12:30+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Carrefour ne compte plus seulement sur vos courses pour vous attirer dans ses magasins. Le distributeur vient de dévoiler un nouveau concept de restauration qui pourrait bien trouver sa place dans le quotidien des Français, notamment à l’heure de la pause déjeuner.",
+   "enrichi": "2026-12-09",
+   "image": "https://assets.afcdn.com/story/20261209/2335998_w1500h844c1cx600cy400cxt0cyt0cxb1200cyb800.webp"
+  },
+  {
+   "id": "a7aa0f854ccd",
+   "titre": "Distribution : le français Carrefour fait ses débuts sur le marché éthiopien",
+   "lien": "https://www.agenceecofin.com/actualites-agro/0912-144238-distribution-le-francais-carrefour-fait-ses-debuts-sur-le-marche-ethiopien",
+   "source": "autres",
+   "media": "AGENCE ECOFIN",
+   "site": "agenceecofin.com",
+   "date": "2026-12-09T11:16+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Deuxième pays le plus peuplé d’Afrique après le Nigeria, l’Éthiopie représente un important marché de consommation. Portée par une urbanisation",
+   "enrichi": "2026-12-09",
+   "image": "https://www.agenceecofin.com/media/k2/items/cache/de75605617a0013223694c92d8abee9e_M.jpg"
+  },
+  {
+   "id": "42765184498d",
+   "titre": "Carrefour ouvre Gus & Mia, sa première enseigne de restauration à emporter",
+   "lien": "https://pointsdevente.fr/pdv-business/carrefour-ouvre-gus-mia-sa-premiere-enseigne-de-restauration-a-emporter/",
+   "source": "autres",
+   "media": "Points de Vente",
+   "site": "pointsdevente.fr",
+   "date": "2026-12-09T08:22+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Le groupe Carrefour teste à Toulouse Gus & Mia : un concept de coffee shop « à la française ». Un troisième point de vente doit ouvrir à Levallois-Perret avant la fin de l’année, et le groupe vise une vingtaine d’adresses en 2027. Carrefour a présenté le 4 décembre dernier Gus & Mia, une nouvelle […]",
+   "enrichi": "2026-12-09",
+   "image": "https://pointsdevente.fr/wp-content/uploads/Carrefour-ouvre-Gus-Mia-sa-premiere-enseigne-de-restauration-a-emporter-pointsdevente.jpg"
+  },
+  {
+   "id": "7c1580179268",
+   "titre": "Alimentation : le plan de la griffe La Mère Poulard pour accélérer la croissance de la biscuiterie",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/epicerie/alimentation-le-plan-de-la-griffe-la-mere-poulard-pour-accelerer-la-croissance-de-la-biscuiterie.UTWAXPAVG5GW3HNCY56QLM5TKI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T07:28+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "99d4596adc2c",
+   "titre": "Offre diversifiée, théâtralisation, licences... Micromania se réinvente à Valvert Croix-Blanche",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/offre-diversifiee-theatralisation-licences-micromania-se-reinvente-a-valvert-croix-blanche.DGEQZVYITJCX3A5YMGZQ7Y7YAU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T06:56+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
+  {
+   "id": "8243cabc8c3f",
+   "titre": "Dans les coulisses de biscuiterie de La Mère Poulard à Maen Roch, les secrets de fabrication des sablés et des palets pur beurre",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/epicerie/dans-les-coulisses-de-biscuiterie-de-la-mere-poulard-a-maen-roch-les-secrets-de-fabrication-des-sables-et-des-palets-pur-beurre.DJS5FQL4NRDNPGTHPTAOPE3SFQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-09T06:54+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
+  },
   {
    "id": "7cb950f1268a",
    "titre": "Yuka : Carrefour annonce passer en force !",
@@ -136,6 +371,19 @@
    "resume": "RISQUE - Parce que ses pieds sont susceptibles de se casser, un fauteuil en plastique commercialisé dans les magasins de l'enseigne Carrefour fait l'objet d'un rappel national lancé ce lundi, indique ...",
    "enrichi": "2026-12-08",
    "image": "https://s.yimg.com/lo/mysterio/api/c6badcf0493c0031a9fd2198cc4dae77728aff9213c9e7696e03ad67a17b7654/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Ffr%2F20minutes.fr%2Fd9c757675f2048281bdb0302e89b5937.jpg_up.jpg"
+  },
+  {
+   "id": "ec79bb792314",
+   "titre": "Ce fauteuil de jardin vendu chez Carrefour peut causer des blessures",
+   "lien": "https://www.20minutes.fr/societe/4268649-20261208-attention-fauteuil-vendu-tous-magasins-carrefour-france-peut-causer-blessures",
+   "source": "autres",
+   "media": "20 Minutes",
+   "site": "20minutes.fr",
+   "date": "2026-12-08T13:10+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Parce que ses pieds sont susceptibles de se casser, un fauteuil en plastique commercialisé dans les magasins de l'enseigne Carrefour fait l'objet d'un rappel national lancé ce lundi, indique Rappel Conso",
+   "enrichi": "2026-12-09",
+   "image": "https://img.20mn.fr/GEjjJl28Qw-_VNfUDE-a9Ck/1444x920_le-4-juillet-2013-carrefour-fait-appel-a-un-coach-anti-gaspillage-pour-reduire-le-tonnage-des-marchandises-detruites-ici-au-carrefour-de-cheneviere-sur-marne-boubaker-ben-omar-coach-anti-gaspillage-apprend-aux-responsables-des-differents-secteurs-a-optimiser-leur-rayonnage-pour-eviter-trop-de-pertes-carrefour-est-le-leader-pour-les-dons-de-marchandises-aux-associations-du-departement-aujourd-hui-c-est-une-epicerie-sociale-de-pontault-combault-qui-benificie-des-invendus-photo-v-wartner-20-minutes"
   },
   {
    "id": "43b92153f71c",
@@ -384,6 +632,19 @@
    "vu_le": "2026-12-08T19:37+00:00",
    "resume": "",
    "enrichi": "2026-12-08"
+  },
+  {
+   "id": "b4d3c581a13d",
+   "titre": "Carrefour Belgique poursuit sa transition énergétique dans ses magasins intégrés",
+   "lien": "https://newsroom.carrefour.be/carrefour-belgique-poursuit-sa-transition-energetique-dans-ses-magasins-integres",
+   "source": "autres",
+   "media": "newsroom.carrefour.be",
+   "site": "newsroom.carrefour.be",
+   "date": "2026-12-07T15:50+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Zaventem, le 9 décembre 2026 – D’ici 2030, Carrefour Belgique vise 100 % d’électricité renouvelable dans ses propres magasins et une réduction de...",
+   "enrichi": "2026-12-09",
+   "image": "https://cdn.uc.assets.prezly.com/e5c37477-c122-4a77-8072-d90db21372f9/-/preview/600x600/"
   },
   {
    "id": "2f940514c1d9",
@@ -1015,6 +1276,19 @@
    "enrichi": "2026-12-04"
   },
   {
+   "id": "06ac64278171",
+   "titre": "[ Les COULISSES de la CONSO ] Découvrez le Leclerc Drive automatisé de Cherbourg Tourlaville",
+   "lien": "https://www.olivierdauvers.fr/2026/12/04/les-coulisses-de-la-conso-decouvrez-le-leclerc-drive-automatise-de-cherbourg-tourlaville/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-04T06:45+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "Les COULISSES de la CONSO aujourd’hui à Leclerc Tourlaville dans la périphérie de Cherbourg dont le drive est passé en mode “automatisation” il y a un an. Je vous en explique le fonctionnement. Suivez-moi… Ici >>",
+   "enrichi": "2026-12-09",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/OD-CHERBOURG-scaled.jpg"
+  },
+  {
    "id": "b27020c282a5",
    "titre": "Bricolage : tout sur le succès fou du magasin éphémère Lidl Parkside des Pennes-Mirabeau, près de Marseille",
    "lien": "https://www.lsa-conso.fr/marches/bricolage-jardinage/bricolage-tout-sur-le-succes-fou-du-magasin-ephemere-lidl-parkside-des-pennes-mirabeau-pres-de-marseille.ZXXGS4TERBBYRANRSO4D2MKZUA.html",
@@ -1086,6 +1360,18 @@
    "resume": "La volaille a toujours le vent dans le dos même si sa consommation reste surtout portée par le poulet et la restauration. La filière veut ouvrir 2.800 nouveaux",
    "enrichi": "2026-12-04",
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/81b32630-cca1-44fe-8f12-27407e98bf32.jpg.webp?itok=q13OyXdp"
+  },
+  {
+   "id": "16da3467766f",
+   "titre": "Intermarché : à défaut de peluche, le loup mal-aimé se décline en cartes à collectionner, fabriquées par la PME française Bioviva",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/les-mousquetaires/intermarche/intermarche-a-defaut-de-peluche-le-loup-mal-aime-se-decline-en-cartes-a-collectionner-fabriquees-par-la-pme-francaise-bioviva.HYXSVSYOWBAWNDMMG2HYFIDMXE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-03T18:30+00:00",
+   "vu_le": "2026-12-09T22:33+00:00",
+   "resume": "",
+   "enrichi": "2026-12-09"
   },
   {
    "id": "cc2c7ad8cc19",
@@ -7171,30 +7457,6 @@
    "resume": "Une cliente dénonce la présence de pièges à colle dans un supermarché isérois. Selon « Actu Grenoble», Carrefour assure pourtant avoir interdit ces produits depuis 2025",
    "enrichi": "2026-11-24",
    "image": "https://img.20mn.fr/JOFQy07DRKW16x45HLuK5Ck/1444x920_le-logo-de-carrefour-l-une-des-principales-chaines-de-distribution-en-france-represente-l-identite-visuelle-de-l-enseigne-presente-dans-de-nombreux-pays-benayacheadil-sipa-33829-credit-adil-benayache-sipa-2512091429"
-  },
-  {
-   "id": "2150f685cf3b",
-   "titre": "Carrefour/Colruyt, Lidl ouvre désormais à 8 heures, entrepôts XXL Amazon et Zalando... Les cinq infos à retenir dans la grande conso’ cette semaine",
-   "lien": "https://www.lsa-conso.fr/secteurs/commerce/carrefourcolruyt-lidl-ouvre-desormais-a-8-heures-entrepots-xxl-amazon-et-zalando-les-cinq-infos-a-retenir-dans-la-grande-conso-cette-semaine.NMLOCF5KIZHAHCFXQEUOWMWRTY.html",
-   "source": "lsa",
-   "date": "2026-10-10T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "5fc1db96ba12",
-   "titre": "12 octobre en Espagne : Mercadona, Lidl, Carrefour… quels magasins seront ouverts lundi ?",
-   "lien": "https://lepetitjournal.com/madrid/actualites/12-octobre-espagne-supermarches-ouverts-mercadona-lidl-carrefour-455894",
-   "source": "autres",
-   "media": "Lepetitjournal.com",
-   "site": "lepetitjournal.com",
-   "date": "2026-10-10T07:00+00:00",
-   "vu_le": "2026-11-27T23:32+00:00",
-   "resume": "Le 12 octobre 2026 est férié en Espagne. Mercadona, Lidl, Carrefour, Aldi, Consum : découvrez quels supermarchés ouvrent et les transports perturbés.",
-   "enrichi": "2026-11-27",
-   "image": "https://backoffice.lepetitjournal.com/sites/default/files/2026-10/12octobre-espagne-ouvertures%281%29.png"
   }
  ]
 }
