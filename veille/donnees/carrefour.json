@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-10T20:59+00:00",
+ "maj": "2026-12-11T10:56+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -34,8 +34,10 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:lineaires.com : HTTP Error 429: Too Many Requests"
+   ]
   },
   {
    "id": "autres",
@@ -49,6 +51,106 @@
   }
  ],
  "articles": [
+  {
+   "id": "bcdb41a80d2a",
+   "titre": "\"Carrefour se gave sur le dos des animaux\" : une manifestation organisée devant ce magasin près de Lyon",
+   "lien": "https://actu.fr/auvergne-rhone-alpes/venissieux_69259/carrefour-se-gave-sur-le-dos-des-animaux-une-manifestation-organisee-devant-ce-magasin-pres-de-lyon_65167588.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-11T10:36+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "Une action de L214 est prévue samedi devant le Carrefour de Vénissieux, près de Lyon. L'association enjoint l'enseigne à stopper la vente de produits issus de l'élevage intensif.",
+   "enrichi": "2026-12-11",
+   "image": "https://static.actu.fr/uploads/2022/08/carrefour-venissieux.jpg"
+  },
+  {
+   "id": "530288c136ad",
+   "titre": "PARIS : Grande distribution – Easy Cuisine s’implante chez Auchan et Carrefour",
+   "lien": "https://presseagence.fr/paris-grande-distribution-easy-cuisine-simplante-chez-auchan-et-carrefour/",
+   "source": "autres",
+   "media": "Presse Agence",
+   "site": "presseagence.fr",
+   "date": "2026-12-11T10:16+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "",
+   "enrichi": "2026-12-11"
+  },
+  {
+   "id": "db4304496e0a",
+   "titre": "Après Grand Frais, l’enseigne E.Leclerc se positionne sur 24 magasins Gifi [découvrez la liste des points de vente]",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/apres-grand-frais-lenseigne-eleclerc-se-positionne-sur-24-magasins-gifi-decouvrez-la-liste-des-points-de-vente.MI5GELCJU5FPZEKIJUJTRPULDY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-11T10:10+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "",
+   "enrichi": "2026-12-11"
+  },
+  {
+   "id": "dda5af268146",
+   "titre": "Easy Cuisine s'implante chez Auchan et Carrefour en France",
+   "lien": "https://presseagence.fr/paris-grande-distribution-easy-cuisine-accelere-son-deploiement-avec-auchan-et-carrefour/",
+   "source": "autres",
+   "media": "Presse Agence",
+   "site": "presseagence.fr",
+   "date": "2026-12-11T10:00+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "L'enseigne Easy Cuisine bouscule le marché en ouvrant des points de vente dans vos hypermarchés Auchan et Carrefour. Découvrez les prochaines ouvertures.",
+   "enrichi": "2026-12-11",
+   "image": "https://presseagence.fr/wp-content/uploads/PARIS_GRANDE_DISTRIBUTION_EASY_CUISINE_img_01_paysage-2.webp"
+  },
+  {
+   "id": "d9c61992b24a",
+   "titre": "Négociations commerciales : Thierry Cotillard, président des Mousquetaires (Intermarché, Netto), détaille les hausses tarifaires demandées",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/negociations-commerciales-thierry-cotillard-president-des-mousquetaires-intermarche-netto-detaille-les-hausses-tarifaires-demandees.LBU2MACNXBC3HMS55TKLIRQIME.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-11T09:33+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "",
+   "enrichi": "2026-12-11"
+  },
+  {
+   "id": "a8d8e2813b2d",
+   "titre": "Lampertheim. Rue Principale, le supermarché Carrefour express ouvrira le 16 décembre",
+   "lien": "https://www.dna.fr/economie/2026/12/11/rue-principale-le-carrefour-express-ouvrira-le-16-decembre",
+   "source": "autres",
+   "media": "Les Dernières Nouvelles d'Alsace",
+   "site": "dna.fr",
+   "date": "2026-12-11T08:17+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "Il est attendu depuis longtemps : un supermarché Carrefour express va ouvrir ce mercredi 16 décembre à 8 h, rue Principale à Lampertheim. Il a été ...",
+   "enrichi": "2026-12-11",
+   "image": "https://cdn-s-www.dna.fr/images/E1F92EEC-359A-425A-934B-DD16749C381D/FB1200/photo-1796924620.jpg"
+  },
+  {
+   "id": "a6efeb40a4d8",
+   "titre": "Près de Lyon : l'association L214 va se mobiliser devant un supermarché pour dénoncer le gavage des canards",
+   "lien": "https://www.lyonmag.com/article/155399/pres-de-lyon-l-association-l214-va-se-mobiliser-devant-un-supermarche-pour-denoncer-le-gavage-des-canards",
+   "source": "autres",
+   "media": "Lyon Mag",
+   "site": "lyonmag.com",
+   "date": "2026-12-11T08:13+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "L",
+   "enrichi": "2026-12-11",
+   "image": "https://www.lyonmag.com/media/images/6b1bb0adc7b25-tlchargement.png"
+  },
+  {
+   "id": "2f898c349d28",
+   "titre": "Baromètre visibilité IA : Lidl et E.Leclerc se distinguent sur les questions de prix, tandis que Biocoop passe devant Intermarché sur la fraîcheur des produits [Exclusif]",
+   "lien": "https://www.lsa-conso.fr/metiers/digital-tech/barometre-visibilite-ia-lidl-et-eleclerc-se-distinguent-sur-les-questions-de-prix-tandis-que-biocoop-passe-devant-intermarche-sur-la-fraicheur-des-produits-exclusif.CSKYORHCS5HNRIVD4HN6N4I3JM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-11T04:35+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "",
+   "enrichi": "2026-12-11"
+  },
   {
    "id": "e44f2b7deb4f",
    "titre": "«Quand je verse 100, il reçoit 50» : le patron de Carrefour plaide pour la baisse des cotisations salariales",
@@ -575,6 +677,19 @@
    "enrichi": "2026-12-08"
   },
   {
+   "id": "2461b37e950f",
+   "titre": "Le bio en supermarché en 2026 : les chiffres-clés",
+   "lien": "https://www.linternaute.com/lifestyle/magazine/11318863-le-bio-en-supermarche-en-2026-les-chiffres-cles/",
+   "source": "autres",
+   "media": "Linternaute.com",
+   "site": "linternaute.com",
+   "date": "2026-12-08T16:20+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "Données sur les ventes, références présentes dans les meilleures enseignes bio et profils d'acheteurs : voici les chiffres clés pour savoir où acheter ses produits bio en 2026.",
+   "enrichi": "2026-12-11",
+   "image": "https://img-4.linternaute.com/fEJ9plRIT_ISrrJcQIdgaw90zP8=/1500x/smart/38f678da5927405eaa4682e5c1f57b2a/ccmcms-linternaute/96421147.jpg"
+  },
+  {
    "id": "b080db134204",
    "titre": "Boissons : Embrace mise sur l’eau plate en canette 50 cl et le fond de rayon pour 2027",
    "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-embrace-mise-sur-leau-plate-en-canette-50-cl-et-le-fond-de-rayon-pour-2027.NPXEYUMLBBHJVAULCHZUTLRERQ.html",
@@ -712,6 +827,19 @@
    "resume": "Geoffroy Gersdorff, CEO de Carrefour Belgique, juge équilibrées les conditions du dimanche dans ses magasins intégrés et revient sur la franchise et les hypers.",
    "enrichi": "2026-12-08",
    "image": "https://lexpress-franchise.com/wp-content/uploads/2026/12/carrefour-market-scheibenhard.jpg"
+  },
+  {
+   "id": "8eb304ee8a33",
+   "titre": "Sur quoi se construit la réputation bio d'une enseigne ?",
+   "lien": "https://www.linternaute.com/lifestyle/magazine/11318781-sur-quoi-se-construit-la-reputation-bio-d-une-enseigne/",
+   "source": "autres",
+   "media": "Linternaute.com",
+   "site": "linternaute.com",
+   "date": "2026-12-08T09:00+00:00",
+   "vu_le": "2026-12-11T10:56+00:00",
+   "resume": "Quels sont les critères que retiennent consommateurs et experts pour juger la réputation bio d'un magasin ?",
+   "enrichi": "2026-12-11",
+   "image": "https://img-4.linternaute.com/YguWFVW4mRqtMF-HSG5nhLPZzok=/1500x/smart/9420b0df08974d76945dcdf543372a76/ccmcms-linternaute/96412622.jpg"
   },
   {
    "id": "44c9e8b1fa37",
@@ -7612,91 +7740,6 @@
    "resume": "Plusieurs supermarchés sont depuis dimanche victimes de cyberattaques visant leurs installations frigorifiques. Après le fabricant danois Danfoss, c'est au tour de l'italien Dixell d'êtr...",
    "enrichi": "2026-11-24",
    "image": "https://www.humanite.fr/wp-content/uploads/2026/10/iStock-1416618595.jpg"
-  },
-  {
-   "id": "38f31bf8bf8e",
-   "titre": "[ CONCEPT ] Rideau pour Carrefour Occasion !",
-   "lien": "https://www.olivierdauvers.fr/2026/10/12/concept-rideau-pour-carrefour-occasion/",
-   "source": "dauvers",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "En 2020, Carrefour et Cash Converters étaient forts diserts pour le lancement de leur association. C’était aux Ulis en région parisienne (revoir ici). Le spécialiste de l’occasion épaulait Carrefour dans sa conquête du marché (prometteur pensaient-ils) de la seconde main. Six ans plus tard, l’occasion n’a pas tenu toutes ses promesses et chacun reprend ses …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/OEIL-CARREFOUR-OCCASION-scaled.jpg"
-  },
-  {
-   "id": "a7e2480c2a51",
-   "titre": "E.Leclerc, Intermarché, Coopérative U, Carrefour… La grande distribution victime d’une cyberattaque inédite sur ses réfrigérateurs",
-   "lien": "https://www.lsa-conso.fr/metiers/digital-tech/cybersecurite/eleclerc-intermarche-cooperative-u-carrefour-la-grande-distribution-victime-dune-cyberattaque-inedite-sur-ses-refrigerateurs.NNBAWH6RLZFQHHCAS4B3HIN7JY.html",
-   "source": "lsa",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "6a5f31629a4e",
-   "titre": "Grande distribution : Carrefour vend les murs de 35 magasins pour 290 millions d’euros, ce que révèlent les comptes de sa filiale immobilière",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/grande-distribution-carrefour-vend-les-murs-de-35-magasins-pour-290-millions-deuros-ce-que-revelent-les-comptes-de-sa-filiale-immobiliere.Y4JKJG3GHVDMREIKXXVXGIE4GI.html",
-   "source": "lsa",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "2b2ea26f8208",
-   "titre": "LabelVie franchit le cap des 500 magasins Carrefour au Maroc",
-   "lien": "https://www.lineaires.com/la-distribution/labelvie-franchit-le-cap-des-500-magasins-carrefour-au-maroc",
-   "source": "lineaires",
-   "media": "Lineaires",
-   "site": "lineaires.com",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-11T15:25+00:00",
-   "resume": "Au Maroc, les enseignes Carrefour sont en plein boom, tant en termes de créations de mètres carrés que de chiffre d'affaires ou de fréquentation. Le partenaire local,",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-10/8cedb5cf-65de-481c-97f9-cd77e39f5a53.jpg.webp?itok=qnRWQ56a"
-  },
-  {
-   "id": "c2f3728f9963",
-   "titre": "Une caissière du groupe Carrefour licenciée pour avoir utilisé 8 € en coupons de réduction",
-   "lien": "https://www.ouest-france.fr/leditiondusoir/2026-10-12/une-caissiere-du-groupe-carrefour-licenciee-pour-avoir-utilise-8-euro-en-coupons-de-reduction-618181ad-d9da-4455-bf74-60afbab65aa2",
-   "source": "autres",
-   "media": "Ouest-France",
-   "site": "ouest-france.fr",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "",
-   "enrichi": "2026-11-21"
-  },
-  {
-   "id": "a4ad585c7b7b",
-   "titre": "« Tous les distributeurs s’y intéressent », surtout Carrefour : les supérettes de proximité, la nouvelle bataille de la grande distribution",
-   "lien": "https://www.challenges.fr/entreprise/commerce-et-distribution/tous-les-distributeurs-sy-interessent-surtout-carrefour-dans-les-coulisses-de-la-nouvelle-bataille-des-distributeurs_646313",
-   "source": "autres",
-   "media": "Challenges",
-   "site": "challenges.fr",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "Carrefour multiplie les initiatives pour renforcer son réseau de proximité, jusqu’à convoiter les 3 000 supérettes de Codifrance. Face à lui, Intermarché, Coopérative U et Casino affûtent eux aussi leurs stratégies.",
-   "enrichi": "2026-11-21",
-   "image": "https://www.challenges.fr/_ipx/f_jpg&enlarge_true&s_1200x630/cha/static/2026-10/62845.HR_2.jpeg%3FVersionId=tVstYZ2qmbYUWnbalzWBVLa8kFjTRb2y"
-  },
-  {
-   "id": "60343b6ef9f0",
-   "titre": "Cyberattaque sur les frigos : plusieurs magasins Intermarché et Carrefour Market de Seine-Maritime et de l'Eure touchés",
-   "lien": "https://www.ici.fr/normandie/seine-maritime-76/grand-couronne/cyberattaque-sur-les-frigos-l-intermarche-de-grand-couronne-jette-tous-ses-produits-frais-et-surgeles-1495694",
-   "source": "autres",
-   "media": "ici.fr",
-   "site": "ici.fr",
-   "date": "2026-10-12T07:00+00:00",
-   "vu_le": "2026-11-27T23:32+00:00",
-   "resume": "Une cyberattaque d",
-   "enrichi": "2026-11-27",
-   "image": "https://www.ici.fr/pikapi/images/8c08953c-48ba-455f-b18c-e06b7575f903/1200x630?webp=false"
   }
  ]
 }
