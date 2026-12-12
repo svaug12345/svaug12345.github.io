@@ -1,0 +1,6 @@
+# Fichiers créés par le système ou par les outils, à ne pas publier sur le site
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
