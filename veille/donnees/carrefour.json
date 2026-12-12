@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-11T10:56+00:00",
+ "maj": "2026-12-12T04:19+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -34,10 +34,8 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "Carrefour site:lineaires.com : HTTP Error 429: Too Many Requests"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "autres",
@@ -52,6 +50,158 @@
  ],
  "articles": [
   {
+   "id": "c78b37b5de52",
+   "titre": "Foie gras : L214 vise une filière du Lot et Carrefour",
+   "lien": "https://www.radiototem.net/foie-gras-l214-vise-une-filiere-du-lot-et-carrefour",
+   "source": "autres",
+   "media": "Radio Totem",
+   "site": "radiototem.net",
+   "date": "2026-12-11T19:10+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "L'association de défense des animaux L214 publie ce jeudi 10 décembre 2026 des images tournées dans une salle de gavage de canards à Rueyres (Lot). L'organisation dénonce des pratiques qu'elle juge contraires au bien-être animal et annonce le dépôt d'une plainte contre l'exploitation, la coopérative La Quercynoise et l'enseigne Carrefour, principal distributeur du foie gras concerné.",
+   "enrichi": "2026-12-12",
+   "image": "https://medias.lesindesradios.fr/t:app(web)/t:r(unknown)/filters:format(jpeg)/medias/ghkOL68kap/image/L214_RUEYRE_21796849496475.jpg"
+  },
+  {
+   "id": "81c03f2eb304",
+   "titre": "Carrefour s'implante en Éthiopie",
+   "lien": "https://www.lineaires.com/la-distribution/carrefour-s-implante-en-ethiopie",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-11T17:18+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Après le Ghana le 12 novembre dernier, Carrefour ouvre en Éthiopie. Les trois premiers magasins Carrefour (Nani Building, Amudi Plaza, Sara) ont été inaugurés le 9",
+   "enrichi": "2026-12-12",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/8f1e3adc-8e57-49ea-906b-4658d09dca0b.jpg.webp?itok=G00b7HOr"
+  },
+  {
+   "id": "a475c5d2537b",
+   "titre": "Pourquoi l’association L214 va-t-elle se mobiliser devant cet hypermarché en Sarthe, à l’approche des fêtes de Noël ?",
+   "lien": "https://actu.fr/pays-de-la-loire/le-mans_72181/pourquoi-lassociation-l214-va-t-elle-se-mobiliser-devant-cet-hypermarche-en-sarthe-a-lapproche-des-fetes-de-noel_65171806.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-11T17:12+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "L’association L214 qui dénonce les conditions d’élevage des animaux destinés à l’alimentation va se mobiliser devant un hypermarché de la Sarthe, ce samedi 12 décembre 2026.",
+   "enrichi": "2026-12-12",
+   "image": "https://static.actu.fr/uploads/2026/12/501e8bb35bea6741e8bb35bea681e8v.jpg"
+  },
+  {
+   "id": "9190b1525a5b",
+   "titre": "Après Colruyt et Aldi, Carrefour remettra le tabac en vente dans ses supermarchés belges dès janvier 2027",
+   "lien": "https://lexpress-franchise.com/fr-be/actualites/carrefour-tabac-supermarches-2027/",
+   "source": "autres",
+   "media": "L’Express Franchise",
+   "site": "lexpress-franchise.com",
+   "date": "2026-12-11T17:02+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Après Colruyt et Aldi, Carrefour revendra du tabac dès 2027 dans ses magasins belges de plus de 400 m². Lidl et Albert Heijn refusent, Delhaize le déconseille.",
+   "enrichi": "2026-12-12",
+   "image": "https://lexpress-franchise.com/wp-content/uploads/2026/12/lilartsy-whrscqdo0o4-unsplash-1-1.jpg"
+  },
+  {
+   "id": "2ddae0ce699d",
+   "titre": "[ EXCLU ] Leclerc veut racheter 24 magasins Gifi",
+   "lien": "https://www.olivierdauvers.fr/2026/12/11/leclerc-veut-racheter-24-magasins-gifi/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-11T16:15+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Leclerc fait son marché chez Gifi : 20 adhérents ont saisi l’Autorité de la concurrence pour déposer des projets de rachat visant 24 magasins. La future activité commerciale des sites, s’ils sont repris, n’est pas précisée dans les dossiers. Ces emplacements serviront notamment à ouvrir des Express, le format sur lequel Leclerc a décidé d’accélérer …",
+   "enrichi": "2026-12-12",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/carto-leclerc-gifi.jpg"
+  },
+  {
+   "id": "0745e8114231",
+   "titre": "Bilan rentrée des classes : les ventes de papeterie ont résisté à la baisse des effectifs scolaires et de la consommation",
+   "lien": "https://www.lsa-conso.fr/data/etudes/bilan-rentree-des-classes-les-ventes-de-papeterie-ont-resiste-a-la-baisse-des-effectifs-scolaires-et-de-la-consommation.QP6ZEHDG45AURGSSCUWBH3VRX4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-11T15:30+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "",
+   "enrichi": "2026-12-12"
+  },
+  {
+   "id": "f3f94bbf8051",
+   "titre": "Après Colruyt et Aldi, les magasins Carrefour recommenceront à vendre du tabac dès 2027",
+   "lien": "https://www.lalibre.be/economie/entreprises-startup/2026/12/11/apres-colruyt-et-aldi-les-magasins-carrefour-recommenceront-a-vendre-du-tabac-des-2027-TYGDUD45JVA2RK75DXHD7P2RVI/",
+   "source": "autres",
+   "media": "La Libre.be",
+   "site": "lalibre.be",
+   "date": "2026-12-11T14:55+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Carrefour recommencera aussi à vendre des cigarettes dans ses supermarchés à partir de 2027, a confirmé vendredi la chaîne de distribution, au lendemain...",
+   "enrichi": "2026-12-12",
+   "image": "https://www.lalibre.be/resizer/v2/KS3SJNG25NAN3D7KH7HHEAGPJE.JPG?auth=9613a3270097e3188c30be54ff286e23a32fa6f2996be2372282e38a919dc036&width=1200&height=630&quality=85&focal=3830%2C2553"
+  },
+  {
+   "id": "135b57cd64e4",
+   "titre": "Les supermarchés Carrefour recommenceront eux aussi à vendre du tabac dès 2027",
+   "lien": "https://www.7sur7.be/belgique/les-supermarches-carrefour-recommenceront-eux-aussi-a-vendre-du-tabac-des-2027~a9f8aee5/",
+   "source": "autres",
+   "media": "7sur7.be",
+   "site": "7sur7.be",
+   "date": "2026-12-11T14:55+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "",
+   "enrichi": "2026-12-12"
+  },
+  {
+   "id": "9b4f0f4cdb68",
+   "titre": "Vie chère outre-mer : une loi qui complique les négociations commerciales",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/vie-chere-outre-mer-une-loi-qui-complique-les-negociations-commerciales.OZ74GX6WARHPFB3MOHHTD6ZTOA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-11T14:29+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "",
+   "enrichi": "2026-12-12"
+  },
+  {
+   "id": "572182740e8b",
+   "titre": "High-tech : LDLC accroît sa profitabilité malgré une baisse de son chiffre d’affaires pour son premier semestre 2026-2027",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/maison/high-tech-ldlc-accroit-sa-profitabilite-malgre-une-baisse-de-son-chiffre-daffaires-pour-son-premier-semestre-2026-2027.UKXPCINJ2ZEDJD2BJ5UG7WU43Q.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-11T13:57+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "",
+   "enrichi": "2026-12-12"
+  },
+  {
+   "id": "575ba89d0ad2",
+   "titre": "La MINUTE RETAIL : ce p’tit vent de transparence qui souffle sur la conso…",
+   "lien": "https://www.olivierdauvers.fr/2026/12/11/la-minute-retail-ce-ptit-vent-de-transparence-qui-souffle-sur-la-conso/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-11T13:53+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "À la une cette semaine : le courrier d’Alexandre Bompard à ses fournisseurs les informant de la décision de Carrefour d’afficher leur note Yuka sur le site e-commerce de l’enseigne. Et, ce, quel que soit leur avis sur le sujet. Qu’ils soient d’accord… ou non ! Un vent de transparence souffle sur la conso. Et c’est salutaire …",
+   "enrichi": "2026-12-12",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/X-MR-50-bis-scaled.jpg"
+  },
+  {
+   "id": "cf1a7db0f8e7",
+   "titre": "Aix-en-Provence : L214 devant Carrefour contre le gavage des canards",
+   "lien": "https://maritima.fr/actualites/national/france/17397/aix-en-provence-l214-devant-carrefour-contre-le-gavage-des-canards",
+   "source": "autres",
+   "media": "Maritima",
+   "site": "maritima.fr",
+   "date": "2026-12-11T11:20+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Des militants de L214 manifesteront demain, samedi 12 décembre, devant 39 magasins Carrefour en France. Invitée sur Maritima, Astrid, référente sur Aix-Marseille, revient sur cette mobilisation et sur la dernière enquête de l'association de défense des animaux. Le rapport dénonce les pratiques d'un élevage de canards destiné à la fabrication de foie gras, vendu par l'enseigne.",
+   "enrichi": "2026-12-12",
+   "image": "https://ws.maritima.fr/api/images%2F1796982096113maxresdefault.jpg"
+  },
+  {
    "id": "bcdb41a80d2a",
    "titre": "\"Carrefour se gave sur le dos des animaux\" : une manifestation organisée devant ce magasin près de Lyon",
    "lien": "https://actu.fr/auvergne-rhone-alpes/venissieux_69259/carrefour-se-gave-sur-le-dos-des-animaux-une-manifestation-organisee-devant-ce-magasin-pres-de-lyon_65167588.html",
@@ -63,6 +213,19 @@
    "resume": "Une action de L214 est prévue samedi devant le Carrefour de Vénissieux, près de Lyon. L'association enjoint l'enseigne à stopper la vente de produits issus de l'élevage intensif.",
    "enrichi": "2026-12-11",
    "image": "https://static.actu.fr/uploads/2022/08/carrefour-venissieux.jpg"
+  },
+  {
+   "id": "ce07c4ea001b",
+   "titre": "Il n’y aura bientôt plus un seul Carrefour en Italie",
+   "lien": "https://lexpress-franchise.com/actualites/carrefour-quitte-italie-gs-newprinces/",
+   "source": "autres",
+   "media": "L’Express Franchise",
+   "site": "lexpress-franchise.com",
+   "date": "2026-12-11T10:34+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Racheté par NewPrinces, l'ex-réseau Carrefour en Italie reprend le nom GS, effacé en 2010. Milan change dès décembre, et les 1 000 magasins, dont 750 franchisés, suivront d'ici 2028.",
+   "enrichi": "2026-12-12",
+   "image": "https://lexpress-franchise.com/wp-content/uploads/2026/12/supermarche-gs-facade.jpg"
   },
   {
    "id": "530288c136ad",
@@ -224,6 +387,18 @@
    "vu_le": "2026-12-10T20:59+00:00",
    "resume": "",
    "enrichi": "2026-12-10"
+  },
+  {
+   "id": "e50c19b92951",
+   "titre": "«Les voisins ont senti le bâtiment trembler» : après une course-poursuite avec la police, une voiture s’encastre dans un supermarché à Brest",
+   "lien": "https://www.ouest-france.fr/societe/faits-divers/les-voisins-ont-senti-le-batiment-trembler-apres-une-course-poursuite-avec-la-police-une-voiture-sencastre-dans-un-supermarche-a-brest-cd2be878-f481-11f1-9da8-b471bf7a4477",
+   "source": "autres",
+   "media": "Ouest-France",
+   "site": "ouest-france.fr",
+   "date": "2026-12-10T12:05+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "",
+   "enrichi": "2026-12-12"
   },
   {
    "id": "0d60602ae586",
@@ -7589,6 +7764,19 @@
    "enrichi": "2026-12-04"
   },
   {
+   "id": "8a649c9ddaf5",
+   "titre": "Alexandre Bompard, PDG de Carrefour sur ses 50 magasins \"pillés et saccagés\" : \"Il faut imaginer ce que c'est quand vous êtes dans un magasin assiégé pendant de longues minutes avec vos équipes\"",
+   "lien": "https://www.mariefrance.fr/actualite/alexandre-bompard-pdg-de-carrefour-sur-ses-50-magasins-pilles-et-saccages-il-faut-imaginer-ce-que-cest-quand-vous-etes-dans-un-magasin-assiege-pendant-de-longues-minutes-avec-vos-equipes-1308423.html",
+   "source": "autres",
+   "media": "Marie France, magazine féminin",
+   "site": "mariefrance.fr",
+   "date": "2026-10-18T07:00+00:00",
+   "vu_le": "2026-12-12T04:19+00:00",
+   "resume": "Au lendemain de la manifestation du 17 octobre, Alexandre Bompard arpente une supérette dévastée à Paris et livre un premier bilan des magasins Carrefour pillés. Le PDG évoque des équipes assiégées et un traumatisme dont l",
+   "enrichi": "2026-12-12",
+   "image": "https://sf.mariefrance.fr/wp-content/uploads/2026/10/alexandre-bompard-carrefour-pillages-1200x660.png"
+  },
+  {
    "id": "ead8977a8919",
    "titre": "Grande distribution : E. Leclerc, Carrefour, Intermarché... Le positionnement prix des enseignes sur le drive en 2025 à la loupe",
    "lien": "https://www.lsa-conso.fr/secteurs/services-livraison/drive/grande-distribution-e-leclerc-carrefour-intermarche-le-positionnement-prix-des-enseignes-sur-le-drive-en-2025-a-la-loupe.MEW3HEPHEZGOVMFGFKY4THQYM4.html",
@@ -7727,19 +7915,6 @@
    "resume": "300 magasins Intermarché/Netto, plusieurs du groupement E. Leclerc, 80 supermarchés Carrefour, 80 magasins U et une trentaine de Monoprix ont été touchés par une cyberattaque d’ampleur. Les hackers ont ciblé les systèmes de régulation frigorifique à distance du fabricant danois Danfoss. La vulnérabilité du logiciel avait pourtant déjà été repérée il y a quelques années par des experts en…",
    "enrichi": "2026-11-24",
    "image": "https://www.publicsenat.fr/app/uploads/2026/10/SIPA_01294526_000044-1200x630.jpg"
-  },
-  {
-   "id": "c45cb1dfa20c",
-   "titre": "Des centaines de réfrigérateurs et congélateurs ciblés, un second fabricant concerné... Ce que l'on sait des cyberattaques qui ont visé Carrefour, Intermarché, Leclerc ou Monoprix",
-   "lien": "https://www.humanite.fr/social-et-economie/cyberattaque/cyberattaque-carrefour-intermarche-monoprix-des-centaines-de-refrigerateurs-et-congelateurs-de-la-grande-distribution-cibles",
-   "source": "autres",
-   "media": "L'Humanité",
-   "site": "humanite.fr",
-   "date": "2026-10-12T13:19+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Plusieurs supermarchés sont depuis dimanche victimes de cyberattaques visant leurs installations frigorifiques. Après le fabricant danois Danfoss, c'est au tour de l'italien Dixell d'êtr...",
-   "enrichi": "2026-11-24",
-   "image": "https://www.humanite.fr/wp-content/uploads/2026/10/iStock-1416618595.jpg"
   }
  ]
 }
