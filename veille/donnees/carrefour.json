@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-12T04:19+00:00",
+ "maj": "2026-12-12T20:52+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,135 @@
   }
  ],
  "articles": [
+  {
+   "id": "e8f1d13fbef7",
+   "titre": "Alexandre Bompard, patron de Carrefour, confirme que les Français délaissent le foie gras pour cette spécialité fromagère",
+   "lien": "https://www.marmiton.org/plats-noel/alexandre-bompard-patron-de-carrefour-confirme-que-les-francais-delaissent-le-foie-gras-pour-la-raclette-a-noel-s4140557.html",
+   "source": "autres",
+   "media": "Marmiton",
+   "site": "marmiton.org",
+   "date": "2026-12-12T20:00+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Et si le menu de Noël ne ressemblait plus vraiment à celui des années précédentes ? Alexandre Bompard, patron de Carrefour, observe une évolution dans les achats des Français pour les fêtes. Certains produits incontournables des fêtes perdent du terrain et les recettes fromagères s'invitent à table.",
+   "enrichi": "2026-12-12",
+   "image": "https://assets.afcdn.com/story/20261104/2334339_w1500h844c1cx600cy400cxt0cyt0cxb1200cyb800.webp"
+  },
+  {
+   "id": "0c9ad9810498",
+   "titre": "Haut-Rhin. À Illzach, l’association L214 interpelle l’enseigne Carrefour sur le gavage intensif des canards",
+   "lien": "https://www.lalsace.fr/economie/2026/12/12/a-illzach-l-association-l214-interpelle-l-enseigne-carrefour-sur-le-gavage-intensif-des-canards",
+   "source": "autres",
+   "media": "L'Alsace",
+   "site": "lalsace.fr",
+   "date": "2026-12-12T15:17+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Une dizaine de militants de l’association de défense des animaux L214 se sont mobilisés ce samedi 12 décembre devant le magasin Carrefour ...",
+   "enrichi": "2026-12-12",
+   "image": "https://cdn-s-www.lalsace.fr/images/9386486D-847D-4007-ADB5-DC1C5B10277E/FB1200/photo-1797100489.jpg"
+  },
+  {
+   "id": "31862a470a5a",
+   "titre": "Easy Cuisine s'installe chez Auchan et Carrefour",
+   "lien": "https://presseagence.fr/paris-grande-distribution-easy-cuisine-simplante-chez-auchan-et-carrefour/",
+   "source": "autres",
+   "media": "Presse Agence",
+   "site": "presseagence.fr",
+   "date": "2026-12-12T13:00+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Découvrez la nouvelle stratégie d'Easy Cuisine qui installe ses showrooms au cœur des hypermarchés Auchan et Carrefour partout en France.",
+   "enrichi": "2026-12-12",
+   "image": "https://presseagence.fr/wp-content/uploads/PARIS_GRANDE_DISTRIBUTION_EASY_CUISINE_img_01_paysage-2.webp"
+  },
+  {
+   "id": "f98f29ae5a7e",
+   "titre": "“Des conditions déplorables pour les canards” : L214 dénonce les modes de production du foie gras pour la grande distribution",
+   "lien": "https://www.larep.fr/saran-45770/actualites/des-conditions-deplorables-pour-les-canards-l214-denonce-les-modes-de-production-du-foie-gras-pour-la-grande-distribution_15107731/",
+   "source": "autres",
+   "media": "La République du Centre",
+   "site": "larep.fr",
+   "date": "2026-12-12T12:17+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "L’association L214 était présente devant l’hypermarché Carrefour à Saran, le 12 décembre. Ses membres ont souhaité alerter sur les conditions de production du foie gras vendu par l’enseigne.",
+   "enrichi": "2026-12-12",
+   "image": "https://img.centrefrance.com/ctXTTegZRikVJvFXfLdNTH8Q9vT9XCnee4Zupuv1zqo/rs:fill:1200:800:1:0/g:sm/bG9jYWw6Ly8vMDAvMDAvMDcvODgvMzAvMjAwMDAwNzg4MzA0Nw.jpg"
+  },
+  {
+   "id": "9ad329f04389",
+   "titre": "Noël 2026 : Labeyrie, Delpeyrat... Les marques de foie gras retrouvent du panache en rayon",
+   "lien": "https://www.lsa-conso.fr/marches/frais-non-laitier/noel-2026-labeyrie-delpeyrat-les-marques-de-foie-gras-retrouvent-du-panache-en-rayon.63S6ICIQYVBGZKZ4OCTVDPQYYU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-12T08:45+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "",
+   "enrichi": "2026-12-12"
+  },
+  {
+   "id": "af99b8ae313b",
+   "titre": "Chartres : action de L214 devant Carrefour contre le foie gras",
+   "lien": "https://www.intensite.net/chartres-action-de-l214-devant-carrefour-contre-le-foie-gras",
+   "source": "autres",
+   "media": "Radio Intensité",
+   "site": "intensite.net",
+   "date": "2026-12-12T08:28+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Ce samedi 12 décembre, de 10 heures 30 à midi, des militants de l'association L214 se rassemblent devant l'hypermarché Carrefour de La Madeleine à Chartres. Ils dénoncent le gavage des canards pour la gamme Reflets de France et réclament une baisse de moitié des abattages d'ici 2030.",
+   "enrichi": "2026-12-12",
+   "image": "https://medias.lesindesradios.fr/t:app(web)/t:r(unknown)/filters:format(jpeg)/medias/CuRqpISqIC/image/Capture_d__cran_2026_12_12_0816011797059878937-format16by9.png"
+  },
+  {
+   "id": "cb5c5eb2e7a8",
+   "titre": "E.Leclerc propose le repas de Noël le moins cher à 103 euros, devant Carrefour et U",
+   "lien": "https://mcetv.ouest-france.fr/2026/supermarche-moins-cher-repas-noel-leclerc-carrefour-intermarche-u/",
+   "source": "autres",
+   "media": "MCE TV",
+   "site": "mcetv.ouest-france.fr",
+   "date": "2026-12-12T08:03+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Leclerc, Carrefour, Intermarché, U : comparatif du menu de Noël le moins cher avec les marques distributeur, selon une enquête de RMC.",
+   "enrichi": "2026-12-12",
+   "image": "https://media-mcetv.ouest-france.fr/wp-content/uploads/2026/12/supermarche-moins-cher-repas-noel-leclerc-carrefour-intermarche-u.jpg"
+  },
+  {
+   "id": "386df0fa3482",
+   "titre": "Belgique : les supermarchés Carrefour recommenceront à vendre du tabac dès 2027",
+   "lien": "https://www.cnews.fr/monde/2026-12-12/belgique-les-supermarches-carrefour-recommenceront-vendre-du-tabac-des-2027",
+   "source": "autres",
+   "media": "CNews",
+   "site": "cnews.fr",
+   "date": "2026-12-12T06:26+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Après l’annulation par la Cour constitutionnelle de l’interdiction de vente de produits du tabac, Carrefour annonce qu’elle reprendra cette activité.",
+   "enrichi": "2026-12-12",
+   "image": "https://static.cnews.fr/sites/default/files/styles/image_1160_652/public/2026-02-18t000000z_917061055_mt1belga164105791_rtrmadp_3_economy-carrefour-supermarket-illustrations-taille1200_6b1d0a3f87c5d.jpg?itok=74v1EBdw"
+  },
+  {
+   "id": "f46ccbf94f6d",
+   "titre": "« Carrefour se gave sur le dos des animaux » : une mobilisation contre la vente d'un foie gras à Nice",
+   "lien": "https://actu.fr/provence-alpes-cote-d-azur/nice_06088/carrefour-se-gave-sur-le-dos-des-animaux-une-mobilisation-contre-la-vente-d-un-foie-gras-a-nice_65166920.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-12T05:36+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Des militants de L214 se mobilisent devant le magasin Carrefour Market Californie de Nice le samedi 12 décembre 2026 pour dénoncer la vente d'un foie gras.",
+   "enrichi": "2026-12-12",
+   "image": "https://static.actu.fr/uploads/2022/12/rappel-bloc-foie-gras.jpeg"
+  },
+  {
+   "id": "99267c4e95a3",
+   "titre": "Repas de Noël: quel est le supermarché le moins cher entre Leclerc, Intermarché, Carrefour et U pour votre menu de fêtes?",
+   "lien": "https://rmc.bfmtv.com/conso/alimentation/repas-de-noel-quel-est-le-supermarche-le-moins-cher-entre-leclerc-intermarche-carrefour-et-u-sur-les-produits-de-fete_AN-202612120049.html",
+   "source": "autres",
+   "media": "RMC",
+   "site": "rmc.bfmtv.com",
+   "date": "2026-12-12T05:03+00:00",
+   "vu_le": "2026-12-12T20:52+00:00",
+   "resume": "Après une année compliquée pour le pouvoir d'achat, beaucoup de Français se montrent préoccupés par les dépenses à venir pour Noël, notamment les cadeaux, mais aussi le repas. Pour vous aider à faire des économies, nous avons comparé un menu de fêtes de marques nationales et de marques...",
+   "enrichi": "2026-12-12",
+   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Vu4sWNbeTg90IO5gOMKt_k2m6dU=/0x89:1920x1169/1920x0/images/Repas-Noel-1756492.jpg"
+  },
   {
    "id": "c78b37b5de52",
    "titre": "Foie gras : L214 vise une filière du Lot et Carrefour",
@@ -7902,19 +8031,6 @@
    "resume": "Pour sauver ses hypermarchés face à la crise qu'il traverse, Carrefour en a confié près de la moitié à des sous-traitants, les locataires-gérants chargés de redresser les comptes, mais à quel prix ? Dégradations des conditions de travail ? Economies au détriment de l'hygiène ? Un journaliste de \"Complément d'enquête\" s'est fait embaucher dans un hypermarché de l'enseigne dirigé par l'un de ces…",
    "enrichi": "2026-11-24",
    "image": "https://www.franceinfo.fr/pictures/GAavbERggS1tBpGipKDE9KPORY8/0x0:1920x1080/1500x843/2026/10/14/6acfd5b39ba7d528731763.jpg"
-  },
-  {
-   "id": "c7df7d116944",
-   "titre": "Cyberattaque contre des frigos connectés de supermarchés : « Des systèmes de réfrigération exposés sur Internet », alertent des experts en cybersécurité",
-   "lien": "https://www.publicsenat.fr/actualites/politique/cyberattaque-contre-des-frigos-connectes-de-supermarches-des-systemes-de-refrigeration-exposes-sur-internet-alertent-des-experts-en-cybersecurite",
-   "source": "autres",
-   "media": "Public Sénat",
-   "site": "publicsenat.fr",
-   "date": "2026-10-13T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "300 magasins Intermarché/Netto, plusieurs du groupement E. Leclerc, 80 supermarchés Carrefour, 80 magasins U et une trentaine de Monoprix ont été touchés par une cyberattaque d’ampleur. Les hackers ont ciblé les systèmes de régulation frigorifique à distance du fabricant danois Danfoss. La vulnérabilité du logiciel avait pourtant déjà été repérée il y a quelques années par des experts en…",
-   "enrichi": "2026-11-24",
-   "image": "https://www.publicsenat.fr/app/uploads/2026/10/SIPA_01294526_000044-1200x630.jpg"
   }
  ]
 }
