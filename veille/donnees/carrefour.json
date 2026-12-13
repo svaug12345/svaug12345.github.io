@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-12T20:52+00:00",
+ "maj": "2026-12-13T09:10+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,19 @@
   }
  ],
  "articles": [
+  {
+   "id": "8024cdcb1c4a",
+   "titre": "Vidéo Action contre le gavage devant un hypermarché de Caen : êtes-vous prêts à passer au « faux foie gras » pour les fêtes ?",
+   "lien": "https://actu.fr/normandie/mondeville_14437/action-contre-le-gavage-devant-un-hypermarche-de-caen-etes-vous-prets-a-passer-au-faux-foie-gras-pour-les-fetes_65173910.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-13T08:51+00:00",
+   "vu_le": "2026-12-13T09:10+00:00",
+   "resume": "L214 menait une action contre le gavage ce samedi 12 décembre 2026, près de Caen (Calvados). L'occasion de vous demander si vous pourriez tester le « faux gras » pour les fêtes.",
+   "enrichi": "2026-12-13",
+   "image": "https://static.actu.fr/uploads/2026/12/699b9ff05e1b67d9b9ff05e1b51ab9v.jpeg"
+  },
   {
    "id": "e8f1d13fbef7",
    "titre": "Alexandre Bompard, patron de Carrefour, confirme que les Français délaissent le foie gras pour cette spécialité fromagère",
@@ -316,6 +329,18 @@
    "resume": "À la une cette semaine : le courrier d’Alexandre Bompard à ses fournisseurs les informant de la décision de Carrefour d’afficher leur note Yuka sur le site e-commerce de l’enseigne. Et, ce, quel que soit leur avis sur le sujet. Qu’ils soient d’accord… ou non ! Un vent de transparence souffle sur la conso. Et c’est salutaire …",
    "enrichi": "2026-12-12",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/X-MR-50-bis-scaled.jpg"
+  },
+  {
+   "id": "03931c49fd79",
+   "titre": "C’est confirmé : après Colruyt, Aldi… Les cigarettes vont très bientôt faire leur retour dans les rayons des Carrefour",
+   "lien": "https://www.rtl.be/actu/conso/cest-confirme-apres-colruyt-aldi-les-cigarettes-vont-tres-bientot-faire-leur/2026-12-11/article/809597",
+   "source": "autres",
+   "media": "RTL Info",
+   "site": "rtl.be",
+   "date": "2026-12-11T13:27+00:00",
+   "vu_le": "2026-12-13T09:10+00:00",
+   "resume": "",
+   "enrichi": "2026-12-13"
   },
   {
    "id": "cf1a7db0f8e7",
@@ -8018,19 +8043,6 @@
    "resume": "Des ventes fictives auraient permis à certains gérants de magasins Carrefour de récupérer illégalement des remises financées par les fournisseurs. Un reportage de Complément d’enquête révèle l’ampleur supposée du phénomène.",
    "enrichi": "2026-11-24",
    "image": "https://proxymedia.woopic.com/api/v1/images/2275%2Factu%2Farticles6medias%2F150%2Fbab%2F725fa11ce42d087ffd4c916c54%2Fcarrefourmarket-1.jpg?format=1200x630&facedetect=1&quality=85"
-  },
-  {
-   "id": "5d8b8106d6a4",
-   "titre": "VIDEO. Des rats qui se baladent dans les rayons d'un hypermarché Carrefour : images exclusives dans \"Complément d'enquête\"",
-   "lien": "https://www.franceinfo.fr/replay-magazine/france-2/complement-d-enquete/video-des-rats-qui-se-baladent-dans-les-rayons-d-un-hypermarche-carrefour-images-exclusives-dans-complement-d-enquete_8237374.html",
-   "source": "autres",
-   "media": "franceinfo",
-   "site": "franceinfo.fr",
-   "date": "2026-10-14T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Pour sauver ses hypermarchés face à la crise qu'il traverse, Carrefour en a confié près de la moitié à des sous-traitants, les locataires-gérants chargés de redresser les comptes, mais à quel prix ? Dégradations des conditions de travail ? Economies au détriment de l'hygiène ? Un journaliste de \"Complément d'enquête\" s'est fait embaucher dans un hypermarché de l'enseigne dirigé par l'un de ces…",
-   "enrichi": "2026-11-24",
-   "image": "https://www.franceinfo.fr/pictures/GAavbERggS1tBpGipKDE9KPORY8/0x0:1920x1080/1500x843/2026/10/14/6acfd5b39ba7d528731763.jpg"
   }
  ]
 }
