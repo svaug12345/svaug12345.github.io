@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-13T09:10+00:00",
+ "maj": "2026-12-14T01:06+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,82 @@
  ],
  "articles": [
   {
+   "id": "8f04dc60af8d",
+   "titre": "Carrefour Israël a mis en vente 34 de ses 144 magasins, dont la grande majorité ne sont pas rentables.",
+   "lien": "https://israelvalley.com/2026/12/13/carrefour-israel-a-mis-en-vente-34-de-ses-144-magasins-dont-la-grande-majorite-ne-sont-pas-rentables/",
+   "source": "autres",
+   "media": "IsraelValley",
+   "site": "israelvalley.com",
+   "date": "2026-12-13T18:23+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "Carrefour Israël revoit ses ambitions à la baisse L’enseigne française de grande distribution traverse une période délicate sur le marché israélien. Après le report de son introduction en Bourse, Carrefour Israël cherche à céder 34 de ses 144 magasins et envisage un rapprochement avec un concurrent local. — Delphine Miller L’arrivée de Carrefour en Israël en …",
+   "enrichi": "2026-12-14",
+   "image": "https://israelvalley.com/wp-content/uploads/2021/07/188003253_4315672271790541_5383806916396943306_n.jpg"
+  },
+  {
+   "id": "9d4c7d5914e1",
+   "titre": "« Des conditions d’élevage intensif extrêmement cruelles pour les animaux » : L’association L214 a manifesté devant un Carrefour, à Vannes",
+   "lien": "https://www.ouest-france.fr/bretagne/vannes-56000/des-conditions-delevage-intensif-extremement-cruelles-pour-les-animaux-lassociation-l214-a-manifeste-devant-un-carrefour-a-vannes-f4a289c4-f702-11f1-a42a-9e0dd52ecb90",
+   "source": "autres",
+   "media": "Ouest-France",
+   "site": "ouest-france.fr",
+   "date": "2026-12-13T18:17+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "",
+   "enrichi": "2026-12-14"
+  },
+  {
+   "id": "630c024968b6",
+   "titre": "[ EXCLU ] Carrefour se lance dans la cuisine à domicile !",
+   "lien": "https://www.olivierdauvers.fr/2026/12/13/exclu-carrefour-se-lance-dans-la-cuisine-a-domicile/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-13T16:07+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "L’idée est limpide. Au moins sur le papier… De nombreux business serviciels existent à domicile : ménage, repassage, entretien du jardin, petit bricolage, etc. Mais finalement peu (voire pas si l’on excepte des prestations VIP) en lien avec la cuisine. Pourquoi confier le repassage de ses chemises ou le récurage de la salle de bains …",
+   "enrichi": "2026-12-14",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/1-scaled.png"
+  },
+  {
+   "id": "b0473e3e5040",
+   "titre": "L214 se mobilise contre l’approvisionnement en foie gras au Carrefour de Chalezeule",
+   "lien": "https://www.macommune.info/l214-se-mobilise-contre-lapprovisionnement-en-foie-gras-au-carrefour-de-chalezeule/",
+   "source": "autres",
+   "media": "maCommune.info",
+   "site": "macommune.info",
+   "date": "2026-12-13T15:46+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "L",
+   "enrichi": "2026-12-14",
+   "image": "https://www.macommune.info/wp-content/uploads/2026/12/l2142-1200x630.jpg"
+  },
+  {
+   "id": "7e71cef6608a",
+   "titre": "Le chiffre du jour : Intermarché, proche désormais de 81% des foyers Français, talonne E.Leclerc en matière d’accessibilité",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/le-chiffre-du-jour-intermarche-proche-desormais-de-81-des-foyers-francais-talonne-eleclerc-en-matiere-daccessibilite.UT5RKTNUW5FBVO5JI4OOKAVUIE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-13T12:47+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "",
+   "enrichi": "2026-12-14"
+  },
+  {
+   "id": "e5398f367156",
+   "titre": "Métropole de Lyon. L214 : les bénévoles de l’association mobilisés devant l’hypermarché Carrefour Vénissieux",
+   "lien": "https://www.leprogres.fr/economie/2026/12/13/l214-les-benevoles-de-l-association-mobilises-devant-l-hypermarche-carrefour",
+   "source": "autres",
+   "media": "Le Progrès",
+   "site": "leprogres.fr",
+   "date": "2026-12-13T10:20+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "Les bénévoles du réseau lyonnais de l’association L214 se sont mobilisés devant le magasin Carrefour à Vénissieux, sur la thématique des fêtes de ...",
+   "enrichi": "2026-12-14",
+   "image": "https://cdn-s-www.leprogres.fr/images/E96BFBCF-2460-4382-BC05-618C2552452A/FB1200/photo-1797157060.jpg"
+  },
+  {
    "id": "8024cdcb1c4a",
    "titre": "Vidéo Action contre le gavage devant un hypermarché de Caen : êtes-vous prêts à passer au « faux foie gras » pour les fêtes ?",
    "lien": "https://actu.fr/normandie/mondeville_14437/action-contre-le-gavage-devant-un-hypermarche-de-caen-etes-vous-prets-a-passer-au-faux-foie-gras-pour-les-fetes_65173910.html",
@@ -61,6 +137,19 @@
    "resume": "L214 menait une action contre le gavage ce samedi 12 décembre 2026, près de Caen (Calvados). L'occasion de vous demander si vous pourriez tester le « faux gras » pour les fêtes.",
    "enrichi": "2026-12-13",
    "image": "https://static.actu.fr/uploads/2026/12/699b9ff05e1b67d9b9ff05e1b51ab9v.jpeg"
+  },
+  {
+   "id": "5ee9c9825285",
+   "titre": "Pourquoi les ventes de sapins de Noël reculent ? Parce que les prix augmentent (trop) !",
+   "lien": "https://www.olivierdauvers.fr/2026/12/13/pourquoi-les-ventes-de-sapins-de-noel-reculent-parce-que-les-prix-augmentent-trop/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-13T06:42+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "Année après année, les ventes de sapins de Noël reculent. L’explication est à chercher dans les prix. Il en coûte de plus en plus cher de s’offrir un sapin. Tant en valeur faciale (de 23 à 34 € en moyenne de 2008 à 2025 pour les sapins naturels selon Worldpanel) qu’en temps de travail, censé …",
+   "enrichi": "2026-12-14",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-SapinsPrix-scaled.jpg"
   },
   {
    "id": "e8f1d13fbef7",
@@ -417,6 +506,19 @@
    "resume": "L'enseigne Easy Cuisine bouscule le marché en ouvrant des points de vente dans vos hypermarchés Auchan et Carrefour. Découvrez les prochaines ouvertures.",
    "enrichi": "2026-12-11",
    "image": "https://presseagence.fr/wp-content/uploads/PARIS_GRANDE_DISTRIBUTION_EASY_CUISINE_img_01_paysage-2.webp"
+  },
+  {
+   "id": "5abda42216dd",
+   "titre": "[ EXCLU ] Leclerc veut racheter 25 magasins Gifi",
+   "lien": "https://www.olivierdauvers.fr/2026/12/11/leclerc-veut-racheter-24-magasins-gifi/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-11T09:39+00:00",
+   "vu_le": "2026-12-14T01:06+00:00",
+   "resume": "Leclerc fait son marché chez Gifi : 20 adhérents ont saisi l’Autorité de la concurrence pour déposer des projets de rachat visant 24 magasins. La future activité commerciale des sites, s’ils sont repris, n’est pas précisée dans les dossiers. Ces emplacements serviront notamment à ouvrir des Express, le format sur lequel Leclerc a décidé d’accélérer …",
+   "enrichi": "2026-12-14",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/carto-leclerc-gifi.jpg"
   },
   {
    "id": "d9c61992b24a",
