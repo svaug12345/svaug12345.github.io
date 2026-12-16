@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-16T16:05+00:00",
+ "maj": "2026-12-16T23:27+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,43 @@
   }
  ],
  "articles": [
+  {
+   "id": "7a59ee91d294",
+   "titre": "Grande distribution : les Mousquetaires et Coopérative U progressent, E.Leclerc frôle de peu les 25 % de part de marché sur novembre [parts de marché Worldpanel]",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-les-mousquetaires-et-cooperative-u-progressent-eleclerc-frole-de-peu-les-25-de-part-de-marche-sur-novembre-parts-de-marche-worldpanel.HJPKCTVBXNHJDJO4PQAJQOOBNQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-16T17:43+00:00",
+   "vu_le": "2026-12-16T23:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "e8b18bd8edbf",
+   "titre": "Boissons sans alcool : la marque Yoleau mise sur le Dry January avec un mojito goût rhum et un nouveau format en bouteille de 75 cl",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-sans-alcool-la-marque-yoleau-mise-sur-le-dry-january-avec-un-mojito-gout-rhum-et-un-nouveau-format-en-bouteille-de-75-cl.VK7LIFOTVJE4LD6LJY4B6HKF3U.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-16T17:33+00:00",
+   "vu_le": "2026-12-16T23:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "cb2a58294fca",
+   "titre": "Employée de Carrefour, elle part du supermarché avec 51 euros de sushis impayés : malgré ses 25 ans d'ancienneté, elle est licenciée sans indemnités",
+   "lien": "https://www.ladepeche.fr/2026/12/16/employee-de-carrefour-elle-part-du-supermarche-avec-51-euros-de-sushis-impayes-malgre-ses-25-ans-danciennete-elle-est-licenciee-sans-indemnites-13705996.php",
+   "source": "autres",
+   "media": "ladepeche.fr",
+   "site": "ladepeche.fr",
+   "date": "2026-12-16T17:26+00:00",
+   "vu_le": "2026-12-16T23:27+00:00",
+   "resume": "En Espagne, la justice a validé le licenciement disciplinaire d'une salariée de Carrefour comptant pourtant 25 ans d'ancienneté. L'employée avait quitté son magasin avec six barquettes de sushis d'une valeur de 51,66...",
+   "enrichi": "2026-12-16",
+   "image": "https://images.ladepeche.fr/api/v1/images/view/6b229adc2faaa566dd0ddfa6/hd/image.jpg?v=1"
+  },
   {
    "id": "d1be70b8a73c",
    "titre": "Grâce à Primark, la foncière des Mulliez vise 5 millions de visiteurs dans son centre commercial de Mont-Saint-Martin dans le Grand Est",
@@ -6075,6 +6112,18 @@
    "resume": "DÉCRYPTAGE - Confronté à l’essoufflement de ce format historique, le distributeur a détaillé, mardi, les prochaines étapes de sa transformation, avec l’ambition de reconquérir les clients et d’améliorer sa rentabilité.",
    "enrichi": "2026-11-28",
    "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/11/17/8317a78855d8c7e329f5dfbc09c7b3f3a57c7a993413a06cc82d333cbcb1218f.jpg"
+  },
+  {
+   "id": "0eae201ede20",
+   "titre": "Carrefour : 200 M€ par an pour relancer ses hypermarchés d'ici 2030",
+   "lien": "https://www.ideal-investisseur.fr/actions-b/carrefour-200-m-par-an-pour-relancer-ses-hypermarches-dici-2030/29472.html",
+   "source": "autres",
+   "media": "Idéal Investisseur",
+   "site": "ideal-investisseur.fr",
+   "date": "2026-11-17T08:00+00:00",
+   "vu_le": "2026-12-16T23:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
   },
   {
    "id": "9a2a2c69ad2b",
