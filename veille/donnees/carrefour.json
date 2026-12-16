@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-16T01:21+00:00",
+ "maj": "2026-12-16T16:05+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,92 @@
   }
  ],
  "articles": [
+  {
+   "id": "d1be70b8a73c",
+   "titre": "Grâce à Primark, la foncière des Mulliez vise 5 millions de visiteurs dans son centre commercial de Mont-Saint-Martin dans le Grand Est",
+   "lien": "https://www.lsa-conso.fr/immobilier-commercial/grace-a-primark-la-fonciere-des-mulliez-vise-5-millions-de-visiteurs-dans-son-centre-commercial-de-mont-saint-martin-dans-le-grand-est.YQRDIXTWNJGSTOT4B55TJP3KSI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-16T13:32+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "795a8ad95502",
+   "titre": "Cyberattaque : mot de passe, adresse e-mail… Cdiscount a été victime d’un vol de données clients sur son site Internet",
+   "lien": "https://www.lsa-conso.fr/metiers/digital-tech/cybersecurite/cyberattaque-mot-de-passe-adresse-e-mail-cdiscount-a-ete-victime-dun-vol-de-donnees-clients-sur-son-site-internet.UX55BO6265AFJICTH26LNWN27I.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-16T11:01+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "68739bc9db85",
+   "titre": "Un premier Carrefour au Nigéria",
+   "lien": "https://www.lineaires.com/la-distribution/un-premier-carrefour-au-nigeria",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-16T10:58+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "Après le Ghana le 12 novembre et l'Éthiopie le 9 décembre, un premier Carrefour a été inauguré au Nigéria le 15 décembre à Abuja, la capitale. Une quinzaine de",
+   "enrichi": "2026-12-16",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/620cd702-1709-46b0-9921-eab0bde9d311.jpg.webp?itok=8XaMKBxF"
+  },
+  {
+   "id": "60471be34386",
+   "titre": "Grande distribution : chez Colruyt, la proximité et la santé tirent la croissance, les supermarchés marquent le pas",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-chez-colruyt-la-proximite-et-la-sante-tirent-la-croissance-les-supermarches-marquent-le-pas.TO3CHJFWOZDDFEN7MEFL3JHUQU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-16T09:56+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "e282f385a722",
+   "titre": "Calendrier commercial 2027 : tous les événements et temps forts de l’année à découvrir et... à télécharger",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/calendrier-commercial-2027-tous-les-evenements-et-temps-forts-de-lannee-a-decouvrir-et-a-telecharger.CQW53ZMJWFALDCEUVJEYNFLIAA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-16T09:24+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "93be3401565a",
+   "titre": "Monoprix se refait une beauté totale à Toulouse : la Cantine arrive, l’alimentaire et les cosmétiques refaits...",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/casino/monoprix/monoprix-se-refait-une-beaute-totale-a-toulouse-la-cantine-arrive-lalimentaire-et-les-cosmetiques-refaits.C65SEUZN7NC5VEAQ5AN4PGCBXE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-15T20:00+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "",
+   "enrichi": "2026-12-16"
+  },
+  {
+   "id": "308b7a8f8253",
+   "titre": "Quatre ans après un premier refus, Carrefour retente sa chance à Moorea",
+   "lien": "https://www.tntvnews.pf/polynesie/societe/quatre-ans-apres-un-premier-refus-carrefour-retente-sa-chance-a-moorea/",
+   "source": "autres",
+   "media": "TNTV News",
+   "site": "tntvnews.pf",
+   "date": "2026-12-15T19:55+00:00",
+   "vu_le": "2026-12-16T16:05+00:00",
+   "resume": "Le futur magasin disposerait d’une surface de vente de 2 500 m², tandis que celle du Champion de l’île sœur serait réduite de 530 m².",
+   "enrichi": "2026-12-16",
+   "image": "https://www.tntvnews.pf/tntv/wp-content/uploads/carrefour.jpg"
+  },
   {
    "id": "13784b75adaa",
    "titre": "Leclerc propose le repas de Noël le moins cher à 103 euros devant Carrefour",
@@ -8685,44 +8771,6 @@
    "resume": "Au lendemain de la manifestation du 17 octobre, Alexandre Bompard arpente une supérette dévastée à Paris et livre un premier bilan des magasins Carrefour pillés. Le PDG évoque des équipes assiégées et un traumatisme dont l",
    "enrichi": "2026-12-12",
    "image": "https://sf.mariefrance.fr/wp-content/uploads/2026/10/alexandre-bompard-carrefour-pillages-1200x660.png"
-  },
-  {
-   "id": "ead8977a8919",
-   "titre": "Grande distribution : E. Leclerc, Carrefour, Intermarché... Le positionnement prix des enseignes sur le drive en 2025 à la loupe",
-   "lien": "https://www.lsa-conso.fr/secteurs/services-livraison/drive/grande-distribution-e-leclerc-carrefour-intermarche-le-positionnement-prix-des-enseignes-sur-le-drive-en-2025-a-la-loupe.MEW3HEPHEZGOVMFGFKY4THQYM4.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-10-17T07:00+00:00",
-   "vu_le": "2026-11-12T13:51+00:00",
-   "resume": "",
-   "enrichi": "2026-11-12"
-  },
-  {
-   "id": "bf2593d75b3e",
-   "titre": "Des pillages de commerces en France ce 17 octobre condamnés par Alexandre Bompard",
-   "lien": "https://www.larevuedudigital.com/des-pillages-en-france-ce-17-octobre-condamnes-par-alexandre-bompard/",
-   "source": "autres",
-   "media": "La Revue du Digital",
-   "site": "larevuedudigital.com",
-   "date": "2026-10-17T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "La rédaction vous propose par secteur d'activité : Luxe Les recettes de LVMH pour déployer l’IA en préserv… Le futur du groupe de luxe Kering passe par la tec… Luxe : Kering s’appuiera sur l’analyse de Bain et … Banque La banque en ligne Revolut obtient sa licence banc… Crédit Agricole prêt à redévelopper ses […]",
-   "enrichi": "2026-11-21",
-   "image": "https://www.larevuedudigital.com/wp-content/uploads/2026/10/Police-1-BF2-.jpg"
-  },
-  {
-   "id": "143a278c5b82",
-   "titre": "Mobilisation du 17 octobre : la grande distribution s'indigne des pillages contre les magasins",
-   "lien": "https://www.europe1.fr/societe/mobilisation-du-17-octobre-la-grande-distribution-sindigne-des-pillages-contre-les-magasins-1158114",
-   "source": "autres",
-   "media": "Europe 1",
-   "site": "europe1.fr",
-   "date": "2026-10-17T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "Des scènes de violences ont éclaté après les mobilisations contre la vie chère dans plusieurs grandes villes de France. Des scènes de pillage ont été observées",
-   "enrichi": "2026-11-21",
-   "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/10/17/22/080_hl_ngrisay_3342910_1_6ad3d7d699740.jpg?itok=qb9xO6zN"
   }
  ]
 }
