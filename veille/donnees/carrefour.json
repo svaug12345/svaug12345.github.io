@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-17T18:29+00:00",
+ "maj": "2026-12-17T22:53+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,19 @@
  ],
  "articles": [
   {
+   "id": "092c05af2e0b",
+   "titre": "Une décision sera \"prise prochainement\": Carrefour sur le point d'abandonner son unique magasin Atacadão en France",
+   "lien": "https://www.bfmtv.com/economie/entreprises/une-decision-sera-prise-prochainement-carrefour-sur-le-point-d-abandonner-son-unique-magasin-atacadao-en-france_AD-202612170866.html",
+   "source": "autres",
+   "media": "BFM",
+   "site": "bfmtv.com",
+   "date": "2026-12-17T19:02+00:00",
+   "vu_le": "2026-12-17T22:53+00:00",
+   "resume": "Ce magasin-pilote ouvert en juin 2024 propose une offre de gros à destination des particuliers et des professionnels et s'affiche comme l'un des magasins \"les moins chers de la zone\".",
+   "enrichi": "2026-12-17",
+   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/7zPAVeJqP_Gbqko1XWVIc6Nc_TQ=/0x106:2048x1258/2048x0/images/Atacadao-2403742.jpg"
+  },
+  {
    "id": "e56e19d07ad3",
    "titre": "Boissons énergisantes : avec le lancement de Ferox, plongée dans les coulisses de Castel en Afrique",
    "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-energisantes-avec-le-lancement-de-ferox-plongee-dans-les-coulisses-de-castel-en-afrique.CPVKRKQ7OVHYTMMBFTTNHIBB7I.html",
@@ -62,6 +75,18 @@
    "enrichi": "2026-12-17"
   },
   {
+   "id": "0b178f37cced",
+   "titre": "Carrefour réalise sa première transaction intragroupe en stablecoin grâce à l'USDC",
+   "lien": "https://investir.lesechos.fr/actu-des-valeurs/la-vie-des-actions/carrefour-realise-sa-premiere-transaction-intragroupe-en-stablecoin-grace-a-lusdc-2268565",
+   "source": "autres",
+   "media": "Investir Les Echos",
+   "site": "investir.lesechos.fr",
+   "date": "2026-12-17T18:03+00:00",
+   "vu_le": "2026-12-17T22:53+00:00",
+   "resume": "",
+   "enrichi": "2026-12-17"
+  },
+  {
    "id": "4ce107c20414",
    "titre": "Ikea, Leclerc, Carrefour, Lidl, Intermarché… Les grands noms du commerce se bousculent pour récupérer des magasins Gifi mais pas pour sauver le groupe",
    "lien": "https://www.lesechos.fr/industrie-services/conso-distribution/ikea-leclerc-carrefour-lidl-intermarche-les-grands-noms-du-commerce-se-bousculent-pour-recuperer-des-magasins-gifi-mais-pas-pour-sauver-le-groupe-2268450",
@@ -70,6 +95,18 @@
    "site": "lesechos.fr",
    "date": "2026-12-17T11:56+00:00",
    "vu_le": "2026-12-17T18:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-17"
+  },
+  {
+   "id": "4bc661371a1f",
+   "titre": "Ikea, E.Leclerc, Carrefour, Lidl, Intermarché… Les grands noms du commerce se bousculent pour récupérer des magasins Gifi mais pas pour sauver le groupe",
+   "lien": "https://www.lesechos.fr/industrie-services/conso-distribution/ikea-leclerc-carrefour-lidl-intermarche-les-grands-noms-du-commerce-se-bousculent-pour-recuperer-des-magasins-gifi-mais-pas-pour-sauver-le-groupe-2268450",
+   "source": "autres",
+   "media": "Les Echos",
+   "site": "lesechos.fr",
+   "date": "2026-12-17T11:56+00:00",
+   "vu_le": "2026-12-17T22:53+00:00",
    "resume": "",
    "enrichi": "2026-12-17"
   },
@@ -148,6 +185,19 @@
    "vu_le": "2026-12-17T11:45+00:00",
    "resume": "",
    "enrichi": "2026-12-17"
+  },
+  {
+   "id": "7a2089b2f203",
+   "titre": "Carrefour : Alexandre Bompard arrête les frais en Chine",
+   "lien": "https://www.wansquare.com/article/27162/Carrefour-Alexandre-Bompard-arrete-les-frais-en-Chine",
+   "source": "autres",
+   "media": "WanSquare",
+   "site": "wansquare.com",
+   "date": "2026-12-16T21:25+00:00",
+   "vu_le": "2026-12-17T22:53+00:00",
+   "resume": "Le distributeur a vendu 80 % de ses activités en Chine au chinois Suning pour 1,4 milliard d’euros. Alors que les géants traditionnels ont le plus...",
+   "enrichi": "2026-12-17",
+   "image": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/eb3eee65c4226a5401266695c061d.jpg&w=552&h=320"
   },
   {
    "id": "7a59ee91d294",
