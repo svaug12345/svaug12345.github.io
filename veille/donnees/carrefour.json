@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-16T23:27+00:00",
+ "maj": "2026-12-17T11:45+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,56 @@
   }
  ],
  "articles": [
+  {
+   "id": "513bbe16766b",
+   "titre": "[ L’ŒIL GRANDE CONSO ] Le commerce, c’est l’adaptation locale, la preuve !",
+   "lien": "https://www.olivierdauvers.fr/2026/12/17/loeil-grande-conso-le-commerce-cest-ladaptation-locale-la-preuve/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-17T10:50+00:00",
+   "vu_le": "2026-12-17T11:45+00:00",
+   "resume": "On l’oublie parfois, mais le commerce c’est avant tout l’adaptation à une zone de chalandise. Local first ! Adaptation d’offre ou de prix, évidemment. Mais aussi, dans certaines situations, adaptation de langue ! Exemple ici au Carrefour de Mulhouse-Dornach (68), à quelques kilomètres de l’Allemagne. Les promos chocolat de Noël y sont bilingues 😉",
+   "enrichi": "2026-12-17",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-21-scaled.jpg"
+  },
+  {
+   "id": "74a343ae2e90",
+   "titre": "Depuis 8h ce matin, Carrefour vend par palette la PS5 de retour en stock, mais elle sera dispo jusqu’à quand ?",
+   "lien": "https://www.leparisien.fr/guide-shopping/high-tech/jeux-video/depuis-8h-ce-matin-carrefour-vend-par-palette-la-ps5-de-retour-en-stock-mais-elle-sera-dispo-jusqua-quand-17-12-2026-POWN6IJDZ5GYLAEEIP5JVBLEKU.php",
+   "source": "autres",
+   "media": "Le Parisien",
+   "site": "leparisien.fr",
+   "date": "2026-12-17T07:00+00:00",
+   "vu_le": "2026-12-17T11:45+00:00",
+   "resume": "",
+   "enrichi": "2026-12-17"
+  },
+  {
+   "id": "c321bba73c8b",
+   "titre": "Remplacement des codes-barres sur les emballages : on en est où ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/17/remplacement-des-codes-barres-sur-les-emballages-on-en-est-ou/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-17T05:58+00:00",
+   "vu_le": "2026-12-17T11:45+00:00",
+   "resume": "Après plus de 50 ans d’existence, la fin du code-barres est actée. Son remplaçant : un QR code qui donnera accès à bien plus d’informations qu’un simple identifiant produit. Certes, la disparition du premier n’est pas pour tout de suite : on se dirige plutôt vers une longue période de cohabitation des deux systèmes sur …",
+   "enrichi": "2026-12-17",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/gs1.jpg"
+  },
+  {
+   "id": "e94f7d4c77eb",
+   "titre": "Tous les chiffres sur les fruits et légumes",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/frais-froid/tous-les-chiffres-sur-les-fruits-et-legumes.LG77WOOIO5LMHKRST3NFSLBRAA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-17T04:15+00:00",
+   "vu_le": "2026-12-17T11:45+00:00",
+   "resume": "",
+   "enrichi": "2026-12-17"
+  },
   {
    "id": "7a59ee91d294",
    "titre": "Grande distribution : les Mousquetaires et Coopérative U progressent, E.Leclerc frôle de peu les 25 % de part de marché sur novembre [parts de marché Worldpanel]",
@@ -8502,6 +8552,19 @@
    "enrichi": "2026-12-04"
   },
   {
+   "id": "b67ede97e654",
+   "titre": "Carrefour : Les violences des 17 et 18 octobre coûtent cher et surviennent au pire moment pour Carrefour, qui s'effondre de 15% en Bourse",
+   "lien": "https://www.tradingsat.com/carrefour-FR0000120172/actualites/carrefour-les-violences-des-17-et-18-octobre-coutent-cher-et-surviennent-au-pire-moment-pour-carrefour-qui-s-effondre-de-15-en-bourse-1172139.html",
+   "source": "autres",
+   "media": "BFM Bourse",
+   "site": "tradingsat.com",
+   "date": "2026-10-21T07:00+00:00",
+   "vu_le": "2026-12-17T11:45+00:00",
+   "resume": "(BFM Bourse) - L",
+   "enrichi": "2026-12-17",
+   "image": "https://www.tradingsat.com/media/pictures/realsize/news/carrefour-s-allie-avec-meta-pour-accelerer-dans-le-numerique-669195.jpg"
+  },
+  {
    "id": "2645b19a36d3",
    "titre": "Parts de marché NielsenIQ P10 / Carrefour : le bouillon des hypers, l’envolée de la proxi !",
    "lien": "https://www.olivierdauvers.fr/2026/10/20/parts-de-marche-nielseniq-p10-carrefour-le-bouillon-des-hypers-lenvolee-de-la-proxi/",
@@ -8693,133 +8756,6 @@
    "resume": "",
    "enrichi": "2026-12-14",
    "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/08/27/06/ferrari_0_6a8fbe9850a53.jpg?itok=MpvOz0nv"
-  },
-  {
-   "id": "f01358788ff6",
-   "titre": "Alexandre Bompard, PDG de Carrefour, dresse le bilan des dégradations commises le 17 octobre",
-   "lien": "https://www.bfmtv.com/economie/video-alexandre-bompard-pdg-de-carrefour-dresse-le-bilan-des-degradations-commises-le-17-octobre_VN-202610180240.html",
-   "source": "autres",
-   "media": "BFM",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "VIDÉO - La journée d'hier marquée par une forte mobilisation contre la \"vie chère\" avec plusieurs centaines de milliers de personnes dans les rues, a aussi été émaillée de nombreux incidents à Paris et ailleurs en France, avec notamment des commerces vandalisés et pillés.",
-   "site": "bfmtv.com",
-   "enrichi": "2026-11-11",
-   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/Bg21kh4ipNbHZFzxgyOhnWic5nM=/0x0:1280x720/1280x0/images/Alexandre-Bompard-PDG-de-Carrefour-dresse-le-bilan-des-degradations-commises-le-17-octobre-2367539.jpg"
-  },
-  {
-   "id": "6468aa89c01d",
-   "titre": "Alexandre Bompard, patron de Carrefour, chiffre les pillages de samedi «en centaines de millions d’euros",
-   "lien": "https://www.capital.fr/economie-politique/alexandre-bompard-patron-de-carrefour-chiffre-les-pillages-de-samedi-en-centaines-de-millions-deuros-1531085",
-   "source": "autres",
-   "media": "Capital.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "En marge de la journée de mobilisation contre la vie chère, le samedi 17 octobre, des casseurs ont pris d’assaut près de 1 500 commerces, dont des supermarchés. Parmi eux, 50 magasins Carrefour ont été touchés. Alexandre Bompard chiffre ces pillages «en centaines de millions d’euros».",
-   "site": "capital.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.capital.fr/imgre/fit/~1~cap~2026~10~18~7f15f7f2-e6e7-4ef6-8286-503035380535.png/1200x630/focus-point/656%2C263/alexandre-bompard-patron-de-carrefour-chiffre-les-pillages-de-samedi-en-centaines-de-millions-d-euros.jpg"
-  },
-  {
-   "id": "72d83c156181",
-   "titre": "Manifestations du 17 octobre : 1 500 commerçants touchés », des « centaines de millions d’euros de dégâts »",
-   "lien": "https://www.ouest-france.fr/economie/commerce/manifestations-du-17-octobre-1-500-commercants-touches-des-centaines-de-millions-deuros-de-degats-2133ec34-cadb-11f1-ad87-e24a1a2986e9",
-   "source": "autres",
-   "media": "Ouest-France",
-   "site": "ouest-france.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-12T21:52+00:00",
-   "resume": "",
-   "enrichi": "2026-11-12"
-  },
-  {
-   "id": "73f77357f2b7",
-   "titre": "\"Un sentiment de tristesse, de colère, de désarroi\" : après les violences, le PDG de Carrefour décrit \"une journée très grave pour le commerce français\"",
-   "lien": "https://www.tf1info.fr/societe/un-sentiment-de-tristesse-de-colere-de-desarroi-apres-les-violences-le-pdg-de-carrefour-decrit-une-journee-tres-grave-pour-le-commerce-francais-2470590.html",
-   "source": "autres",
-   "media": "TF1 Info",
-   "site": "tf1info.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "[VIDÉO] À l'occasion de la mobilisation du 17 octobre, de nombreuses dégradations causées par des casseurs ont été constatées. Certains en ont profité pour pénétrer dans des commerces et les piller. Le PDG de Carrefour, Alexandre Bompard, a expliqué sur LCI qu'une cinquantaine de magasins de l'enseigne ont été touchés. - \"Un sentiment de tristesse, de colère, de désarroi\" : après les violences…",
-   "enrichi": "2026-11-21",
-   "image": "https://photos.tf1info.fr/images/1280/720/magasins-carrefour-pilles-le-pdg-du-groupe-sur-place-1-65dc08-0@1x.jpeg?overlayImage=bG9nby10ZjFpbmZvLWRlZmF1bHQucG5n&overlayWidth=18&overlayGravity=northwest&s=78c802"
-  },
-  {
-   "id": "9a9c4f199083",
-   "titre": "\"Cela se chiffrera en centaines de millions d'euros\": restaurateurs et grande distribution s'indignent de devoir \"payer la facture des violences\" du 17 octobre",
-   "lien": "https://www.bfmtv.com/economie/entreprises/ce-que-l-on-a-vecu-est-inacceptable-restaurateurs-et-grande-distribution-s-indignent-de-devoir-payer-la-facture-des-violences-du-17-octobre_AD-202610180131.html",
-   "source": "autres",
-   "media": "BFM",
-   "site": "bfmtv.com",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "Alexandre Bompard, le PDG du groupe Carrefour et le président de la Fédération du commerce et de la distribution (FCD), estime que les dégâts pourraient se chiffrer en \"centaines de millions d'euros\" et demande une accélération des procédures d'indemnisation. Les CCI redoutent le \"coup de trop\".",
-   "enrichi": "2026-11-21",
-   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/WflF6i7GcF8kDtJW9VkrWWGwFlQ=/0x0:2032x1143/2032x0/images/Pillage-supermarche-17-octobre-2367410.jpg"
-  },
-  {
-   "id": "c96d6643fbff",
-   "titre": "Commerces saccagés : la facture sera «très élevée», prévient Alexandre Bompard",
-   "lien": "https://www.lavoixdunord.fr/1747420/article/2026-10-18/commerces-saccages-la-facture-sera-tres-elevee-previent-alexandre-bompard",
-   "source": "autres",
-   "media": "La Voix du Nord",
-   "site": "lavoixdunord.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "",
-   "enrichi": "2026-11-21"
-  },
-  {
-   "id": "6291e44671c7",
-   "titre": "Commerces saccagés : les dégâts estimés à «plusieurs centaines de millions» d'euros par une fédération",
-   "lien": "https://www.europe1.fr/economie/commerces-saccages-les-degats-estimes-a-plusieurs-centaines-de-millions-deuros-par-une-federation-1160253",
-   "source": "autres",
-   "media": "Europe 1",
-   "site": "europe1.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "Après les violences et les pillages, le temps est à la constatation des dégâts pour les commerçants partout en France. 1.500 établissements ont été directement",
-   "enrichi": "2026-11-21",
-   "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/10/18/15/000_d3ma8ek_1_6ad4c9cb20631.jpg?itok=BQLbwmk1"
-  },
-  {
-   "id": "362f2ae5762b",
-   "titre": "Manifestation du 17 octobre: Alexandre Bompard, PDG de Carrefour annonce une \"vingtaine de magasins pillés et saccagés\"",
-   "lien": "https://www.bfmtv.com/economie/video-manifestation-du-17-octobre-alexandre-bompard-pdg-de-carrefour-annonce-une-vingtaine-de-magasins-pilles-et-saccages_VN-202610180184.html",
-   "source": "autres",
-   "media": "BFM",
-   "site": "bfmtv.com",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-11-28T14:19+00:00",
-   "resume": "VIDÉO - La journée d'hier marquée par une forte mobilisation contre la \"vie chère\" avec plusieurs centaines de milliers de personnes dans les rues, a aussi été émaillée de nombreux incidents à Paris et ailleurs en France, avec notamment des commerces vandalisés et pillés.",
-   "enrichi": "2026-11-28",
-   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/nW__pROsxTJGYsn0UBWGi3op0HU=/0x0:1280x720/1280x0/images/Manifestation-du-17-octobre-Alexandre-Bompard-PDG-de-Carrefour-annonce-une-vingtaine-de-magasins-pilles-et-saccages-2367479.jpg"
-  },
-  {
-   "id": "be0188b54a31",
-   "titre": "Violences du 17 octobre : 1 500 magasins touchés en France, « plusieurs centaines de millions d’euros » de dégâts",
-   "lien": "https://www.leparisien.fr/economie/violences-du-17-octobre-1-500-magasins-touches-en-france-plusieurs-centaines-de-millions-deuros-de-degats-18-10-2026-PAAKNFW6ZVCCJMLJ7LTOAWLKOI.php",
-   "source": "autres",
-   "media": "Le Parisien",
-   "site": "leparisien.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-12-04T06:58+00:00",
-   "resume": "",
-   "enrichi": "2026-12-04"
-  },
-  {
-   "id": "8a649c9ddaf5",
-   "titre": "Alexandre Bompard, PDG de Carrefour sur ses 50 magasins \"pillés et saccagés\" : \"Il faut imaginer ce que c'est quand vous êtes dans un magasin assiégé pendant de longues minutes avec vos équipes\"",
-   "lien": "https://www.mariefrance.fr/actualite/alexandre-bompard-pdg-de-carrefour-sur-ses-50-magasins-pilles-et-saccages-il-faut-imaginer-ce-que-cest-quand-vous-etes-dans-un-magasin-assiege-pendant-de-longues-minutes-avec-vos-equipes-1308423.html",
-   "source": "autres",
-   "media": "Marie France, magazine féminin",
-   "site": "mariefrance.fr",
-   "date": "2026-10-18T07:00+00:00",
-   "vu_le": "2026-12-12T04:19+00:00",
-   "resume": "Au lendemain de la manifestation du 17 octobre, Alexandre Bompard arpente une supérette dévastée à Paris et livre un premier bilan des magasins Carrefour pillés. Le PDG évoque des équipes assiégées et un traumatisme dont l",
-   "enrichi": "2026-12-12",
-   "image": "https://sf.mariefrance.fr/wp-content/uploads/2026/10/alexandre-bompard-carrefour-pillages-1200x660.png"
   }
  ]
 }
