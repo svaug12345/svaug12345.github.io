@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-17T11:45+00:00",
+ "maj": "2026-12-17T18:29+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,43 @@
  ],
  "articles": [
   {
+   "id": "e56e19d07ad3",
+   "titre": "Boissons énergisantes : avec le lancement de Ferox, plongée dans les coulisses de Castel en Afrique",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-energisantes-avec-le-lancement-de-ferox-plongee-dans-les-coulisses-de-castel-en-afrique.CPVKRKQ7OVHYTMMBFTTNHIBB7I.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-17T18:04+00:00",
+   "vu_le": "2026-12-17T18:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-17"
+  },
+  {
+   "id": "4ce107c20414",
+   "titre": "Ikea, Leclerc, Carrefour, Lidl, Intermarché… Les grands noms du commerce se bousculent pour récupérer des magasins Gifi mais pas pour sauver le groupe",
+   "lien": "https://www.lesechos.fr/industrie-services/conso-distribution/ikea-leclerc-carrefour-lidl-intermarche-les-grands-noms-du-commerce-se-bousculent-pour-recuperer-des-magasins-gifi-mais-pas-pour-sauver-le-groupe-2268450",
+   "source": "autres",
+   "media": "Les Echos",
+   "site": "lesechos.fr",
+   "date": "2026-12-17T11:56+00:00",
+   "vu_le": "2026-12-17T18:29+00:00",
+   "resume": "",
+   "enrichi": "2026-12-17"
+  },
+  {
+   "id": "692c84c3f0ef",
+   "titre": "[ PRIX ] Décembre à nouveau en déflation !",
+   "lien": "https://www.olivierdauvers.fr/2026/12/17/prix-decembre-a-nouveau-en-deflation/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-17T11:03+00:00",
+   "vu_le": "2026-12-17T18:29+00:00",
+   "resume": "Ça surprendra évidemment encore, mais le thermomètre mensuel de Circana affiche – 0,2 % sur les prix PGC / Frais LS. C’est le troisième mois consécutif de recul des prix. Modeste certes, mais bien réel. Pour autant, le sentiment d’inflation domine dans l’opinion. Notamment en raison de l’inflation (tout aussi objective) sur les produits frais …",
+   "enrichi": "2026-12-17",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-Prix-Circana-scaled.jpg"
+  },
+  {
    "id": "513bbe16766b",
    "titre": "[ L’ŒIL GRANDE CONSO ] Le commerce, c’est l’adaptation locale, la preuve !",
    "lien": "https://www.olivierdauvers.fr/2026/12/17/loeil-grande-conso-le-commerce-cest-ladaptation-locale-la-preuve/",
@@ -61,6 +98,19 @@
    "resume": "On l’oublie parfois, mais le commerce c’est avant tout l’adaptation à une zone de chalandise. Local first ! Adaptation d’offre ou de prix, évidemment. Mais aussi, dans certaines situations, adaptation de langue ! Exemple ici au Carrefour de Mulhouse-Dornach (68), à quelques kilomètres de l’Allemagne. Les promos chocolat de Noël y sont bilingues 😉",
    "enrichi": "2026-12-17",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-21-scaled.jpg"
+  },
+  {
+   "id": "c00b76f70b1a",
+   "titre": "Loi sur les titres-restaurant : ce qui change dès 2028",
+   "lien": "https://business-times.fr/loi-titres-restaurant-papin-courses-dimanche-2028/",
+   "source": "autres",
+   "media": "business-times.fr",
+   "site": "business-times.fr",
+   "date": "2026-12-17T09:32+00:00",
+   "vu_le": "2026-12-17T18:29+00:00",
+   "resume": "Loi sur les titres-restaurant : courses alimentaires pérennisées, double plafond et dimanche dès 2028, selon Serge Papin.",
+   "enrichi": "2026-12-17",
+   "image": "https://business-times.fr/wp-content/uploads/2026/12/rayon-sucre-farine-supermarche.jpg"
   },
   {
    "id": "74a343ae2e90",
@@ -196,6 +246,19 @@
    "vu_le": "2026-12-16T16:05+00:00",
    "resume": "",
    "enrichi": "2026-12-16"
+  },
+  {
+   "id": "72063ef33f42",
+   "titre": "Bûche Picard x Lego : et si on connaissait déjà la star de Noël 2027…",
+   "lien": "https://www.olivierdauvers.fr/2026/12/16/buche-picard-x-lego-et-si-on-connaissait-deja-la-star-de-noel-2027/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-16T06:27+00:00",
+   "vu_le": "2026-12-17T18:29+00:00",
+   "resume": "Bon sang, mais c’est bien sûr ! Mais qu’est-ce qu’ils attendent pour se rencontrer ??? Picard d’un côté, Lego de l’autre. Les deux ont la pratique de la licence : Picard achèvera la saison 2026 sur 2,5 à 3 millions de pièces Harry Potter (bûches notamment) ; et Lego tire pour partie son succès des …",
+   "enrichi": "2026-12-17",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-18-1024x724.png"
   },
   {
    "id": "93be3401565a",
