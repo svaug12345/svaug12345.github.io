@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-18T18:11+00:00",
+ "maj": "2026-12-18T22:53+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -269,6 +269,19 @@
    "vu_le": "2026-12-17T22:53+00:00",
    "resume": "",
    "enrichi": "2026-12-17"
+  },
+  {
+   "id": "9caebe74392b",
+   "titre": "Atacadão, la success-story brésilienne de Carrefour, fait un flop en France",
+   "lien": "https://www.lefigaro.fr/societes/atacadao-la-success-story-bresilienne-de-carrefour-fait-un-flop-en-france-20261217",
+   "source": "autres",
+   "media": "Le Figaro",
+   "site": "lefigaro.fr",
+   "date": "2026-12-17T14:47+00:00",
+   "vu_le": "2026-12-18T22:53+00:00",
+   "resume": "Inauguré il y a seulement deux ans et demi à Aulnay-sous-Bois, le magasin du discounter est sur le point de passer sous le contrôle exclusif du distributeur français, qui réfléchit à son avenir.",
+   "enrichi": "2026-12-18",
+   "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/17/0d6b2486ba4fabb11511f30a0fcd1ee347d5aa24d94a774f5da1b89fb395395d.jpg"
   },
   {
    "id": "4ce107c20414",
