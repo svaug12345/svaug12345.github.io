@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-18T11:27+00:00",
+ "maj": "2026-12-18T18:11+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,68 @@
  ],
  "articles": [
   {
+   "id": "d4dda810af0e",
+   "titre": "FM Logistic prolonge de quatre ans ses contrats avec Carrefour",
+   "lien": "https://www.lofficieldestransporteurs.fr/fm-logistic-prolonge-de-quatre-ans-ses-contrats-avec-carrefour-976147.php",
+   "source": "autres",
+   "media": "L'Officiel des transporteurs",
+   "site": "lofficieldestransporteurs.fr",
+   "date": "2026-12-18T16:54+00:00",
+   "vu_le": "2026-12-18T18:11+00:00",
+   "resume": "Le logisticien poursuivra ses prestations pour Carrefour sur les plateformes d’Épaux-Bézu (Aisne) et de Laudun-l’Ardoise (Gard). Le site axonais approvisionne quelque 2 300 magasins de l’enseigne dans le quart nord-est de la France.",
+   "enrichi": "2026-12-18",
+   "image": "https://prod-ibp.ash.sdv.fr/api/v1/files/6b253a027bea3758a207cbbc/methodes/cover_mag/image.jpg"
+  },
+  {
+   "id": "bf2ad697eeb2",
+   "titre": "Chez Carrefour, 100 € de jouets donnent un bon de 40 € ou trois de 10 € selon le magasin",
+   "lien": "https://touteslesbox.fr/carrefour-jouets-bons-achat-hyper-market-decembre/",
+   "source": "autres",
+   "media": "Toutes les Box",
+   "site": "touteslesbox.fr",
+   "date": "2026-12-18T16:24+00:00",
+   "vu_le": "2026-12-18T18:11+00:00",
+   "resume": "Du 18 au 20 décembre, 100 € de jouets donnent 40 € en bon chez Carrefour ou 30 € chez Market. Les dates, les magasins et les exclusions à connaître.",
+   "enrichi": "2026-12-18",
+   "image": "https://media.touteslesbox.fr/2026/12/carrefour-market-noel-une.jpg"
+  },
+  {
+   "id": "d98b72832fd0",
+   "titre": "Des marchés de l’Ardèche à la tête d’un groupe de plus d’un milliard d’euros : Bernard Blachère, l’orfèvre du frais qui a su se rendre incontournable pour les distributeurs (Portrait)",
+   "lien": "https://www.lsa-conso.fr/nominations-organisation/nominations/des-marches-de-lardeche-a-la-tete-dun-groupe-de-plus-dun-milliard-deuros-bernard-blachere-lorfevre-du-frais-qui-a-su-se-rendre-incontournable-pour-les-distributeurs-portrait.S67C7PRSQFKGNEMNHQXBW6YODU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T14:51+00:00",
+   "vu_le": "2026-12-18T18:11+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "c5ee6e0e6a69",
+   "titre": "Celio et McDonald’s, Ba&sh et Les Deux Magots, Belledonne et Juan Arbelaez : les collaborations entre la mode et la restauration se multiplient",
+   "lien": "https://www.lsa-conso.fr/neo-restauration/les-tendances/la-saison-des-collab-foodmode.XAUKJZXVYZFTDPWKIPVVE64NVM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T13:30+00:00",
+   "vu_le": "2026-12-18T18:11+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "8ca952f33fc0",
+   "titre": "Produits frais : pourquoi Amazon, grâce à son programme d’abonnement Prime, pourrait bousculer la distribution alimentaire",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/produits-frais-pourquoi-amazon-grace-a-son-programme-dabonnement-prime-pourrait-bousculer-la-distribution-alimentaire.PR7GAYD2OBDOPMFGK7HWBY3W34.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T13:09+00:00",
+   "vu_le": "2026-12-18T18:11+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
    "id": "04738e62f05e",
    "titre": "Boissons non alcoolisées : Tamcha sort le premier matcha latte en format prêt à boire",
    "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-non-alcoolisees-tamcha-sort-le-premier-matcha-latte-en-format-pret-a-boire.MMDUZBXFNJNM5MT3SMLRGI3NWM.html",
@@ -60,6 +122,19 @@
    "vu_le": "2026-12-18T11:27+00:00",
    "resume": "",
    "enrichi": "2026-12-18"
+  },
+  {
+   "id": "a489fa5c555a",
+   "titre": "Comment Leclerc cible 44 magasins Gifi pour se diversifier",
+   "lien": "https://www.olivierdauvers.fr/2026/12/18/comment-leclerc-cible-33-magasins-gifi-pour-se-diversifier/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-18T10:21+00:00",
+   "vu_le": "2026-12-18T18:11+00:00",
+   "resume": "La liste des notifications auprès de l’Autorité de la concurrence continue de s’allonger : il y a maintenant 44 magasins Gifi dans le viseur de Leclerc ! Et contrairement aux premières demandes déposées, chaque adhérent candidat à la reprise d’un site précise ce qu’il compte en faire. La trajectoire est claire : poursuivre la stratégie …",
+   "enrichi": "2026-12-18",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/leclerc-diversification.jpg"
   },
   {
    "id": "c72c99508a2a",
