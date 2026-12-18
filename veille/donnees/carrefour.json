@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-17T22:53+00:00",
+ "maj": "2026-12-18T11:27+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,115 @@
   }
  ],
  "articles": [
+  {
+   "id": "04738e62f05e",
+   "titre": "Boissons non alcoolisées : Tamcha sort le premier matcha latte en format prêt à boire",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/boissons-non-alcoolisees-tamcha-sort-le-premier-matcha-latte-en-format-pret-a-boire.MMDUZBXFNJNM5MT3SMLRGI3NWM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T10:56+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "c72c99508a2a",
+   "titre": "Produits responsables : Maia se distingue par sa lessive notée A+ au Derma score et son écorecharge en papier",
+   "lien": "https://www.lsa-conso.fr/industries-non-alimentaires/dph/produits-responsables-maia-se-distingue-par-sa-lessive-notee-a-au-derma-score-et-son-ecorecharge-en-papier.FI4Q6OUM75KHXJWV22ZGVLANJU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T09:14+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "3b2813722238",
+   "titre": "Harry Potter, galette cookie, pizzas spicy… Comment Picard se réinvente pour franchir le cap des 2 milliards d’euros de chiffre d’affaires",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/harry-potter-galette-cookie-pizzas-spicy-comment-picard-se-reinvente-pour-franchir-le-cap-des-2-milliards-deuros-de-chiffre-daffaires.GETGXMPGMVDK5J4ZJOL7I7RE6Y.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T08:17+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "4bc8676a7c60",
+   "titre": "Gifi : trois offres de reprise ont été déposées, tandis que de nombreuses enseignes sont sur les rangs pour récupérer des magasins",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/bazar/gifi/gifi-trois-offres-de-reprise-ont-ete-deposees-tandis-que-de-nombreuses-enseignes-sont-sur-les-rangs-pour-recuperer-des-magasins.BB4A4FNUDZE4VOGFD4JUVQKEAY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T08:14+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "07b5dbb21e8b",
+   "titre": "Gifi : les adhérents E.Leclerc se positionnent sur au moins 33 magasins, voici leurs projets de reconversion",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/gifi-les-adherents-eleclerc-se-positionnent-sur-au-moins-33-magasins-voici-leurs-projets-de-reconversion.QFBGEZXRSFD2TES3BFOYXSVD4A.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T08:12+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "afde4fea36b5",
+   "titre": "Produits frais : Amazon lance une nouvelle offensive sur l’alimentaire en se lançant « en solo »",
+   "lien": "https://www.lsa-conso.fr/e-commerce/amazon/produits-frais-amazon-lance-une-nouvelle-offensive-sur-lalimentaire-en-se-lancant-en-solo.XBT7JGISUVC5PP647YQLWB732U.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T07:51+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "288d3525742e",
+   "titre": "Grande distribution : Carrefour s’installe à Lambanyi et accélère son expansion à Conakry",
+   "lien": "https://www.africaguinee.com/grande-distribution-carrefour-sinstalle-a-lambanyi-et-accelere-son-expansion-a-conakry/",
+   "source": "autres",
+   "media": "Africaguinee.com",
+   "site": "africaguinee.com",
+   "date": "2026-12-18T06:13+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
+  {
+   "id": "5100267810e6",
+   "titre": "\"Les consommateurs commencent à faire des choix dans leurs dépenses alimentaires. C'est préoccupant\"",
+   "lien": "https://www.lalibre.be/economie/entreprises-startup/2026/12/18/le-patron-de-carrefour-belgique-les-consommateurs-commencent-a-toucher-a-leurs-depenses-alimentaires-cest-preoccupant-RB4DLCFC4FGKXOB4HVP6HU4MXQ/",
+   "source": "autres",
+   "media": "La Libre.be",
+   "site": "lalibre.be",
+   "date": "2026-12-18T05:57+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "Le patron de Carrefour Belgique alerte quant au niveau du pouvoir d'achat des consommateurs. L'enseigne se dit néanmoins confiante sur la dynamique...",
+   "enrichi": "2026-12-18",
+   "image": "https://www.lalibre.be/resizer/v2/NJG4BTZUMBHGLFAS3QWHH5OR54.jpg?auth=672287d753003328cd934935c2fad70f63961704e02a26b394548fdebb42b381&width=1200&height=630&quality=85&focal=3864%2C2576"
+  },
+  {
+   "id": "eee5f703991c",
+   "titre": "Grande distribution : Carrefour, Casino... comment les enseignes alimentaires font de la proximité un relais de croissance",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-carrefour-casino-comment-les-enseignes-alimentaires-font-de-la-proximite-un-relais-de-croissance.FTPNZ7TNTRLIDKANTT6ZUGPINM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-18T04:49+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "",
+   "enrichi": "2026-12-18"
+  },
   {
    "id": "092c05af2e0b",
    "titre": "Une décision sera \"prise prochainement\": Carrefour sur le point d'abandonner son unique magasin Atacadão en France",
@@ -135,6 +244,19 @@
    "resume": "On l’oublie parfois, mais le commerce c’est avant tout l’adaptation à une zone de chalandise. Local first ! Adaptation d’offre ou de prix, évidemment. Mais aussi, dans certaines situations, adaptation de langue ! Exemple ici au Carrefour de Mulhouse-Dornach (68), à quelques kilomètres de l’Allemagne. Les promos chocolat de Noël y sont bilingues 😉",
    "enrichi": "2026-12-17",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-21-scaled.jpg"
+  },
+  {
+   "id": "c9669755e97b",
+   "titre": "Gifi : Leclerc affine ses projets de reprise",
+   "lien": "https://www.olivierdauvers.fr/2026/12/17/gifi-leclerc-affine-ses-projets-de-reprise/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-17T09:48+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "Le 11 décembre, j’avais révélé en primeur la liste des 24, puis 25 magasins Gifi que Leclerc comptait reprendre à la faveur du redressement judiciaire de l’enseigne. Ces projets, qui ne précisaient pas ce que les adhérents voulaient faire des sites, avaient été notifiés à l’Autorité de la concurrence puis aussitôt retirés. Hier, une nouvelle …",
+   "enrichi": "2026-12-18",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Gifi.jpg"
   },
   {
    "id": "c00b76f70b1a",
@@ -618,6 +740,19 @@
    "vu_le": "2026-12-16T01:21+00:00",
    "resume": "",
    "enrichi": "2026-12-16",
+   "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/08/27/06/ferrari_0_6a8fbe9850a53.jpg?itok=MpvOz0nv"
+  },
+  {
+   "id": "3f3963d704f9",
+   "titre": "Péages : «Les tarifs seront limités à une hausse de l'inflation de 2,5%», assure Mathieu Lefèvre",
+   "lien": "https://www.europe1.fr/emissions/la-grande-interview-europe-1-cnews/peages-les-tarifs-seront-limites-a-une-hausse-de-linflation-de-25-assure-mathieu-lefevre-1258247",
+   "source": "autres",
+   "media": "Europe 1",
+   "site": "europe1.fr",
+   "date": "2026-12-15T07:55+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
+   "resume": "Mathieu Lefèvre, porte-parole du gouvernement par intérim et ministre délégué chargé de la Transition écologique, répond aux questions de Laurence Ferrari.",
+   "enrichi": "2026-12-18",
    "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/08/27/06/ferrari_0_6a8fbe9850a53.jpg?itok=MpvOz0nv"
   },
   {
@@ -8749,126 +8884,16 @@
    "enrichi": "2026-11-21"
   },
   {
-   "id": "c442751d3f0b",
-   "titre": "[ EXCLU ] La visite de chantier du projet \"Carrefour Frais\"",
-   "lien": "https://www.olivierdauvers.fr/2026/10/19/exclu-la-visite-de-chantier-du-projet-carrefour-frais/",
-   "source": "dauvers",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Montigny-lès-Cormeilles (95) est le premier des dix hypermarchés Carrefour qu’Alexandre Bompard veut transformer en spécialiste “frais et discount”. C’était l’une des annonces de son plan pour 2030. Il s’appuie pour cela sur le savoir-faire de la famille Quattrucci, qui exploite déjà ses propres magasins Marché Frais by Carrefour et qui a prévu de reprendre en …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/montigny1.jpg"
-  },
-  {
-   "id": "6f5645f2fc01",
-   "titre": "Carrefour : focus sur ces 45 magasins réalisant plus de 700 millions d’euros de ventes dont les murs sont passés sous pavillon britannique",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour-ces-45-magasins-aux-717-millions-deuros-de-ventes-dont-les-murs-ne-lui-appartiennent-plus.U7QE3WSJIJEX3CDZU4LJ463SVA.html",
-   "source": "lsa",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
+   "id": "c7c3b4ad79e5",
+   "titre": "La « dégradation de la situation sociale et sécuritaire » en France oblige Carrefour à réduire ses ambitions pour 2026, le titre dévisse en Bourse",
+   "lien": "https://www.lesechos.fr/industrie-services/conso-distribution/la-degradation-de-la-situation-sociale-et-securitaire-en-france-oblige-carrefour-a-reduire-ses-ambitions-pour-2026-2258049",
+   "source": "autres",
+   "media": "Les Echos",
+   "site": "lesechos.fr",
+   "date": "2026-10-20T07:00+00:00",
+   "vu_le": "2026-12-18T11:27+00:00",
    "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "149da074a755",
-   "titre": "Grande distribution : Carrefour fait-il une bonne affaire en rachetant Codifrance, spécialiste de la proximité ?",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-carrefour-fait-il-une-bonne-affaire-en-rachetant-codifrance-specialiste-de-la-proximite.4XALGR3U5BA6XJIOMETL34YTKQ.html",
-   "source": "lsa",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "a671bcc0d094",
-   "titre": "Grande distribution : Carrefour officialise le rachat ferme pour 152 M€ du spécialiste de la proximité Codifrance",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-carrefour-officialise-le-rachat-ferme-pour-152-m-du-specialiste-de-la-proximite-codifrance.NVSSUVG4SVAOPHRLNBYZQ6MUXU.html",
-   "source": "lsa",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "3dff1e91859a",
-   "titre": "Carrefour rachète Codifrance pour 152 M€",
-   "lien": "https://www.lineaires.com/la-distribution/carrefour-rachete-codifrance-pour-152-meu",
-   "source": "lineaires",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Carrefour a présenté une offre ferme de rachat au Belge Colruyt pour sa filiale de gros Codifrance qui approvisionne 3.100 magasins de petite proximité alimentaire en",
-   "site": "lineaires.com",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-10/43506696-70fe-4304-927d-356a45c3c3a8.jpg.webp?itok=NDR_Lr2m"
-  },
-  {
-   "id": "e1d486059441",
-   "titre": "« Certains vont mettre des semaines, voire des mois pour tout remettre en état » : après les pillages, la grande distribution s’inquiète du coût des dégâts",
-   "lien": "https://www.challenges.fr/entreprise/commerce-et-distribution/certains-vont-mettre-des-semaines-voire-des-mois-pour-tout-remettre-en-etat-apres-les-pillages-la-grande-distribution-sinquiete-du-cout-des-degats_646456",
-   "source": "autres",
-   "media": "Challenges",
-   "site": "challenges.fr",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "Pillages de supérettes, vitrines cassées… Une centaine de magasins de la grande distribution ont été la cible de casseurs. Si le montant des dégâts reste à évaluer pour chaque enseigne, la facture va « être élevée », prévient Alexandre Bompard, PDG du groupe Carrefour.",
-   "enrichi": "2026-11-21",
-   "image": "https://www.challenges.fr/_ipx/f_jpg&enlarge_true&s_1200x630/cha/static/2026-10/63306.HR_0.jpg%3FVersionId=r43Idl5J7h42Vgfjuu3fxRgVorAmrilW"
-  },
-  {
-   "id": "e449b74739bf",
-   "titre": "Manifestations du 17 octobre : pourquoi autant de magasins de proximité Carrefour ont-ils été pillés et saccagés par les casseurs",
-   "lien": "https://www.ladepeche.fr/2026/10/19/manifestations-du-17-octobre-pourquoi-autant-de-magasins-de-proximite-carrefour-ont-ils-ete-pilles-et-saccages-par-les-casseurs-13608600.php",
-   "source": "autres",
-   "media": "ladepeche.fr",
-   "site": "ladepeche.fr",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Parmi les nombreuses cibles des vandales, samedi 17 octobre, des magasins de proximité Carrefour à Paris et dans les grandes métropoles régionales, pillés et parfois saccagés.",
-   "enrichi": "2026-11-24",
-   "image": "https://images.ladepeche.fr/api/v1/images/view/6ad55c85c31168d7de0fcaf0/hd/image.jpg?v=1"
-  },
-  {
-   "id": "98ac3c299fea",
-   "titre": "Quetigny. Intrusion et vols à l’hypermarché Carrefour : le procureur évoque « une délinquance d’opportunité »",
-   "lien": "https://www.bienpublic.com/economie/2026/10/19/intrusion-et-vols-a-l-hypermarche-carrefour-le-procureur-evoque-une-delinquance-d-opportunite",
-   "source": "autres",
-   "media": "Le Bien Public",
-   "site": "bienpublic.com",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-26T01:01+00:00",
-   "resume": "L’hypermarché Carrefour de Quetigny a aussi été visé par des dégradations et des vols samedi 17 octobre dans la soirée.",
-   "enrichi": "2026-11-26",
-   "image": "https://cdn-s-www.bienpublic.com/images/7AA454D5-2883-468D-8E4B-02EA4B652F9B/FB1200/photo-1792437863.jpg"
-  },
-  {
-   "id": "719056ac2a9f",
-   "titre": "Codifrance : la liste des magasins Panier Sympa, VivÉco et Épi Service repris par Carrefour",
-   "lien": "https://www.jebosseengrandedistribution.fr/2026/10/19/codifrance-la-liste-des-magasins-panier-sympa-viveco-et-epi-service/",
-   "source": "autres",
-   "media": "Je Bosse en Grande Distribution",
-   "site": "jebosseengrandedistribution.fr",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-11-27T23:32+00:00",
-   "resume": "Carrefour a annoncé le 19 octobre 2026 le rachat de Codifrance, grossiste de proximité filiale du belge Colruyt, pour une valeur d'entreprise de 152 millions d'euros. Codifrance approvisionne plus de 3 000 supérettes en France, dont environ 800 sous ses propres enseignes. Nous avons recensé 377 magasins Panier",
-   "enrichi": "2026-11-27",
-   "image": "https://storage.ghost.io/c/ed/da/edda0153-be11-4643-9318-2cb198c66e7f/content/images/2026/10/Illustration-blog--3--2.jpg"
-  },
-  {
-   "id": "49f250b65adc",
-   "titre": "Émeutes : Jordan Bardella dénonce «une jonction mortelle entre les casseurs d'ultra gauche et les...",
-   "lien": "https://www.europe1.fr/emissions/la-grande-interview-europe-1-cnews/emeutes-jordan-bardella-denonce-une-jonction-mortelle-entre-les-casseurs-dultra-gauche-et-les-1162515",
-   "source": "autres",
-   "media": "Europe 1",
-   "site": "europe1.fr",
-   "date": "2026-10-19T07:00+00:00",
-   "vu_le": "2026-12-14T22:55+00:00",
-   "resume": "",
-   "enrichi": "2026-12-14",
-   "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/08/27/06/ferrari_0_6a8fbe9850a53.jpg?itok=MpvOz0nv"
+   "enrichi": "2026-12-18"
   }
  ]
 }
