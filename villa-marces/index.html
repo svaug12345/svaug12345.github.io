@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — site de présentation de l'appartement à vendre
-  Version 1.14.0 – 25/11/2026
+  Version 1.15.0 – 19/12/2026
   En ligne : https://baiji.fr/villa-marces/
   ------------------------------------------------------------
   Historique :
@@ -57,6 +57,10 @@
    • 1.14.0 : la vidéo est hébergée SUR LE SITE (video/visite.mp4, 720p allégée, avec la
              mention « Vidéo non contractuelle » incrustée dans l'image) et lue par le lecteur
              du navigateur (<video>) ; plus de lecteur Google Drive (VIDEO_DRIVE supprimé).
+   • 1.15.0 : DIAGNOSTICS DE VENTE de décembre 2026 — surface loi Carrez 150,50 m² (certificat
+             du 17/12/2026, mêmes valeurs par pièce qu'en 2020), DPE classe D (185 kWh/m²/an),
+             émissions classe B (7 kg CO₂/m²/an), dépenses d'énergie estimées, amiante absent,
+             électricité (3 anomalies), état des risques : page Financier, fiche, page Plans.
 
   COMMENT C'EST FAIT (pour s'y retrouver) :
    • Une page principale autonome : HTML + CSS + JavaScript, sans outil de construction
@@ -610,7 +614,7 @@
             <div><dt>Type</dt><dd>Appartement en duplex, 6 pièces</dd></div>
             <div><dt>Adresse</dt><dd>7 villa Marcès, 94160 Saint-Mandé</dd></div>
             <div><dt>Étages</dt><dd>3ᵉ et 4ᵉ (derniers), ascenseur</dd></div>
-            <div><dt>Surface habitable</dt><dd>150,50 m² (mesurée en 2020)</dd></div>
+            <div><dt>Surface loi Carrez</dt><dd>150,50 m² (certificat de décembre 2026)</dd></div>
             <div><dt>Chambres</dt><dd>5</dd></div>
             <div><dt>Salles de bains</dt><dd>2 (celle du 4ᵉ avec WC)</dd></div>
             <div><dt>WC</dt><dd>2 (un séparé au 3ᵉ, un dans la salle de bains du 4ᵉ)</dd></div>
@@ -620,6 +624,8 @@
             <div><dt>Immeuble</dt><dd>Pierre de taille, 1989, 7 logements</dd></div>
             <div><dt>Taxe foncière</dt><dd>4 500 € par an</dd></div>
             <div><dt>Chauffage</dt><dd>Électrique</dd></div>
+            <div><dt>DPE</dt><dd>Classe D (185 kWh/m²/an) · émissions classe B (7 kg CO₂/m²/an)</dd></div>
+            <div><dt>Dépenses d'énergie</dt><dd>2 550 € à 3 480 € par an (estimation du DPE, prix 2021 à 2023)</dd></div>
             <div><dt>Prix</dt><dd id="prix">Sur demande</dd></div>
           </dl>
           <p class="vers-plans" style="grid-column: 1 / -1; order: 1; margin-top: 0"><a class="bouton contour" href="finances.html">Tous les chiffres du bien</a></p>
@@ -680,7 +686,7 @@
 
   <footer>
     <div class="contenu">
-      <p>Surface habitable mesurée par un diagnostiqueur en novembre 2020 ; plans et photos non contractuels. Photos de novembre 2020 et de mai 2024, panoramas de mai 2024.</p>
+      <p>Surface mesurée par un diagnostiqueur en décembre 2026 (loi Carrez) ; plans et photos non contractuels. Photos de novembre 2020 et de mai 2024, panoramas de mai 2024.</p>
       <p>Visite à 360° : bibliothèque libre Pannellum. Mesure d'audience anonyme, sans cookie publicitaire. <span id="version"></span></p>
     </div>
   </footer>
@@ -703,7 +709,7 @@
   <script src="lib/pannellum.js"></script>
   <script>
     "use strict";
-    const VERSION = "1.14.0";
+    const VERSION = "1.15.0";
 
     // ============================================================
     // CE QU'ON PEUT MODIFIER SANS TOUCHER AU RESTE

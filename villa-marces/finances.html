@@ -2,16 +2,18 @@
 <!--
   ============================================================
   « 7 villa Marcès » — page « Financier »
-  Version 1.14.0 – 25/11/2026   (même numéro que le site : voir index.html)
+  Version 1.15.0 – 19/12/2026   (même numéro que le site : voir index.html)
   En ligne : https://baiji.fr/villa-marces/finances.html
   ------------------------------------------------------------
   COMMENT C'EST FAIT : page autonome, sœur de plans.html (mêmes couleurs, même barre).
   Tout est écrit en dur dans le HTML : une carte (<section class="carte-info">) par thème,
   une ligne <li> par chiffre (libellé à gauche, valeur à droite, précision dessous).
   class="attente" = élément pas encore connu ; class="total" = ligne de total.
-  SOURCES : surfaces = attestation de surface habitable du 18/11/2020 (document privé) ;
+  SOURCES : surfaces = certificat de superficie loi Carrez du 17/12/2026 (document privé,
+  mêmes valeurs que l'attestation de surface habitable du 18/11/2020) ;
   taxe foncière = montant donné par Seb ; cave = cotes du plan de la copropriété ;
-  carte « Diagnostics » = rapport Sodiag du 18/11/2020 (document privé), marqué « À renouveler ».
+  carte « Diagnostics » = dossier de diagnostic technique du 17/12/2026 et DPE du 18/12/2026
+  (documents privés : ils portent le nom et l'adresse du propriétaire, ne pas les publier).
   RÈGLE : uniquement des valeurs mesurées ou certaines, jamais de « environ ».
   À COMPLÉTER : surface loi Carrez, nouveaux diagnostics, charges de copropriété, prix.
   ============================================================
@@ -25,9 +27,9 @@
   <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
   <link rel="icon" href="icones/icone-192.png" type="image/png">
   <meta name="theme-color" content="#24483f">
-  <meta name="description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² habitables, terrasses, double box, cave, taxe foncière.">
+  <meta name="description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² loi Carrez, DPE classe D, terrasses, double box, cave, taxe foncière.">
   <meta property="og:title" content="Financier · 7 villa Marcès, Saint-Mandé">
-  <meta property="og:description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² habitables, terrasses, double box, cave, taxe foncière.">
+  <meta property="og:description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² loi Carrez, DPE classe D, terrasses, double box, cave, taxe foncière.">
   <meta property="og:image" content="https://baiji.fr/villa-marces/vues/terrasse-facade.jpg">
   <meta property="og:type" content="website">
   <!-- Comme le reste de baiji.fr : pas dans les moteurs de recherche -->
@@ -154,21 +156,20 @@
       <div class="tete">
         <p class="surtitre">Financier</p>
         <h1>Le bien en chiffres</h1>
-        <p class="chapeau">Surfaces mesurées, espaces en plus de la surface habitable, stationnement, charges et fiscalité : les chiffres utiles pour comparer.</p>
+        <p class="chapeau">Surfaces mesurées, diagnostics, stationnement, charges et fiscalité : les chiffres utiles pour comparer.</p>
       </div>
       <div class="cartes">
         <section class="carte-info">
-          <h2>Surface habitable</h2>
-          <p>Mesurée pièce par pièce par un diagnostiqueur le 18 novembre 2020.</p>
+          <h2>Surface loi Carrez</h2>
+          <p>Mesurée pièce par pièce par un diagnostiqueur le 17 décembre 2026 (certificat de superficie loi Carrez).</p>
           <ul>
             <li><b>3ᵉ étage</b><span class="v">90,67 m²</span><small>Entrée, séjour – salle à manger, véranda, cuisine, buanderie, cellier, WC, chambre et salle de bains</small></li>
             <li><b>4ᵉ étage</b><span class="v">59,83 m²</span><small>Palier, quatre chambres, salle de bains avec WC</small></li>
-            <li class="total"><b>Surface habitable</b><span class="v">150,50 m²</span></li>
-            <li class="attente"><b>Surface loi Carrez</b><span class="v">Certificat à renouveler</span><small>La surface loi Carrez figurera dans la promesse de vente.</small></li>
+            <li class="total"><b>Surface loi Carrez</b><span class="v">150,50 m²</span><small>C'est aussi la surface habitable retenue par le diagnostic de performance énergétique.</small></li>
           </ul>
         </section>
         <section class="carte-info">
-          <h2>Espaces en plus de la surface habitable</h2>
+          <h2>Espaces en plus de la surface loi Carrez</h2>
           <p>Relevés lors du même mesurage : ils ne sont pas comptés dans les 150,50 m².</p>
           <ul>
             <li><b>Terrasse du 3ᵉ, de plain-pied</b><span class="v">21,00 m²</span><small>Dans le prolongement du séjour et de la véranda</small></li>
@@ -176,7 +177,7 @@
             <li><b>Balcon du 3ᵉ</b><span class="v">3,74 m²</span><small>Le long de la salle de bains</small></li>
             <li><b>Escalier intérieur</b><span class="v">5,92 m²</span></li>
             <li><b>Rangements de moins de 1,80 m de hauteur</b><span class="v">6,52 m²</span><small>Sous l'escalier (1,82 m²) et sous la pente du toit (3,75 m² et 0,95 m²)</small></li>
-            <li class="total"><b>Total hors surface habitable</b><span class="v">52,83 m²</span><small>Dont 40,39 m² de terrasses et balcon</small></li>
+            <li class="total"><b>Total hors surface loi Carrez</b><span class="v">52,83 m²</span><small>Dont 40,39 m² de terrasses et balcon</small></li>
           </ul>
         </section>
         <section class="carte-info">
@@ -196,16 +197,20 @@
             <li><b>Prix</b><span class="v"><span id="prix">Sur demande</span></span></li>
           </ul>
         </section>
-        <!-- Diagnostics : résultats du rapport du 18/11/2020 (document privé, ne pas le publier).
-             Ils ne valent plus pour une vente : chaque ligne porte la mention « À renouveler »
-             (class="attente"). Remplacer par les nouveaux résultats quand ils seront faits. -->
+        <!-- Diagnostics : résultats du dossier de diagnostic technique du 17/12/2026 et du DPE
+             du 18/12/2026 (documents privés, ne pas les publier : nom et adresse du propriétaire).
+             Durées de validité : DPE 10 ans, électricité 3 ans, état des risques 6 mois
+             (à refaire après le 17/06/2027), amiante sans limite quand rien n'est repéré. -->
         <section class="carte-info">
           <h2>Diagnostics</h2>
-          <p>Résultats des diagnostics de novembre 2020. Ils seront tous renouvelés pour la vente.</p>
+          <p>Diagnostics réalisés pour la vente le 17 décembre 2026.</p>
           <ul>
-            <li class="attente"><b>Performance énergétique (DPE)</b><span class="v">À renouveler</span><small>2020 : classe D (175 kWh/m²/an), émissions classe B (9 kg CO₂/m²/an). Ancienne méthode de calcul, plus valable aujourd'hui.</small></li>
-            <li class="attente"><b>Installation électrique</b><span class="v">À renouveler</span><small>2020 : aucune anomalie, protection différentielle 30 mA sur toute l'installation</small></li>
-            <li class="attente"><b>Amiante (parties privatives)</b><span class="v">À renouveler</span><small>2020 : aucun matériau contenant de l'amiante repéré</small></li>
+            <li><b>Performance énergétique (DPE)</b><span class="v">Classe D</span><small>185 kWh/m²/an d'énergie primaire. DPE du 18 décembre 2026, valable jusqu'au 17 décembre 2036.</small></li>
+            <li><b>Émissions de gaz à effet de serre</b><span class="v">Classe B</span><small>7 kg CO₂/m²/an</small></li>
+            <li><b>Dépenses annuelles d'énergie estimées</b><span class="v">2 550 € à 3 480 €</span><small>Pour un usage standard (chauffage, eau chaude, éclairage). Prix moyens des énergies indexés sur les années 2021, 2022 et 2023, abonnements compris.</small></li>
+            <li><b>Amiante (parties privatives)</b><span class="v">Absence</span><small>Aucun matériau ni produit contenant de l'amiante repéré (listes A et B)</small></li>
+            <li><b>Installation électrique</b><span class="v">3 anomalies</span><small>Isolant d'un conducteur dégradé, partie sous tension accessible, conducteur hors conduit : le diagnostiqueur signale deux appliques à refixer dans une chambre. Protection différentielle 30 mA sur toute l'installation, prises à obturateur.</small></li>
+            <li><b>État des risques</b><span class="v">Hors plan de prévention</span><small>Immeuble hors périmètre d'un plan de prévention des risques naturels, miniers ou technologiques, et hors plan d'exposition au bruit des aéroports. Sismicité très faible (zone 1). Sols argileux : exposition moyenne au retrait-gonflement.</small></li>
           </ul>
         </section>
         <section class="carte-info">
@@ -228,9 +233,9 @@
       <div class="lecture">
         <h2>Pour lire ces chiffres</h2>
         <ul>
-          <li>La surface habitable ne compte ni les terrasses, ni le balcon, ni l'escalier, ni les parties de moins de 1,80 m de hauteur. La véranda (11,92 m²) en fait partie.</li>
+          <li>La surface loi Carrez ne compte ni les terrasses, ni le balcon, ni l'escalier, ni les parties de moins de 1,80 m de hauteur. La véranda (11,92 m²) en fait partie.</li>
           <li>Le détail pièce par pièce figure sur la <a href="plans.html">page Plans</a>.</li>
-          <li>Les éléments en cours (surface loi Carrez, nouveaux diagnostics, charges de copropriété) seront ajoutés ici dès qu'ils seront disponibles.</li>
+          <li>Les diagnostics ont été refaits pour la vente en décembre 2026 ; le dossier complet sera remis aux acquéreurs. Le montant des charges de copropriété sera ajouté ici dès qu'il sera disponible.</li>
         </ul>
       </div>
 
@@ -244,14 +249,14 @@
 
   <footer>
     <div class="contenu">
-      <p>Surfaces issues du mesurage de la surface habitable de novembre 2020. Informations non contractuelles, à confirmer par le dossier de vente.</p>
+      <p>Surfaces issues du certificat de superficie loi Carrez de décembre 2026. Informations non contractuelles, à confirmer par le dossier de vente.</p>
       <p>Mesure d'audience anonyme, sans cookie publicitaire. <span id="version"></span></p>
     </div>
   </footer>
 
   <script>
     "use strict";
-    const VERSION = "1.14.0";   // même numéro que index.html
+    const VERSION = "1.15.0";   // même numéro que index.html
     document.getElementById("version").textContent = "Version " + VERSION;
     // Même appli installable que la page principale (service worker partagé)
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
