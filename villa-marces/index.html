@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — site de présentation de l'appartement à vendre
-  Version 1.16.0 – 19/12/2026
+  Version 1.17.0 – 19/12/2026
   En ligne : https://baiji.fr/villa-marces/
   ------------------------------------------------------------
   Historique :
@@ -64,6 +64,9 @@
    • 1.16.0 : place de parking supplémentaire EN OPTION (page Financier, fiche) ; mention
              électrique raccourcie ; NOUVELLE VIDÉO : rotation des vues ralentie (2 min 48 au
              lieu de 2 min 21) et nouvelle musique, plus neutre et rythmée.
+   • 1.17.0 : DEUXIÈME VUE sous le film — deux boutons « Visite filmée » / « Avec la maquette 3D » :
+             le second lit video/visite-maquette.mp4 (maquette 3D du duplex, la caméra plonge
+             dans chaque pièce puis fond vers la photo à 360°, même musique, 1 min 51).
 
   COMMENT C'EST FAIT (pour s'y retrouver) :
    • Une page principale autonome : HTML + CSS + JavaScript, sans outil de construction
@@ -243,6 +246,10 @@
     .film { position: relative; margin-top: 26px; border-radius: var(--rayon); overflow: hidden; background: #111; aspect-ratio: 16 / 9; }
     .film video { display: block; width: 100%; height: 100%; background: #111; }
     .film-lien { margin: 12px 0 0; font-size: .92rem; color: var(--encre-2); }
+    /* Choix de la vue, sous le film : deux boutons, celui de la vue en cours est plein */
+    .film-vues { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+    .film-vues .bouton { min-height: 44px; padding: 9px 18px; font-size: .95rem; }
+    .film-vues .bouton[aria-pressed="true"] { background: var(--bois); color: #fff; }
 
     /* ---------- Mention « non contractuelle » ----------
        Petite pastille discrète dans un coin de chaque photo, de la visite 360° et du film.
@@ -520,6 +527,9 @@
           <video id="film" controls preload="none" playsinline poster="video/visite-affiche.jpg"
                  aria-label="Vidéo de visite du 7 villa Marcès"></video>
         </div>
+        <!-- Deux vues du même parcours (liste VUES_VIDEO du script) : le film tourné dans les
+             photos à 360°, et la version qui passe par une maquette 3D de l'appartement. -->
+        <div class="film-vues" id="film-vues" role="group" aria-label="Choix de la vue" hidden></div>
         <p class="film-lien">Vidéo non contractuelle. <a id="film-lien" href="#" target="_blank" rel="noopener">Ouvrir la vidéo seule</a></p>
       </div>
     </section>
@@ -712,7 +722,7 @@
   <script src="lib/pannellum.js"></script>
   <script>
     "use strict";
-    const VERSION = "1.16.0";
+    const VERSION = "1.17.0";
 
     // ============================================================
     // CE QU'ON PEUT MODIFIER SANS TOUCHER AU RESTE
@@ -738,6 +748,15 @@
     // Film de la visite : fichier dans le dossier du site (MP4 H.264, à garder sous 50 Mo).
     // "" = la rubrique Vidéo (et ses liens) est masquée.
     const VIDEO = "video/visite.mp4?v=2";
+
+    // Vues proposées sous le film : [libellé du bouton, fichier, affiche, description lue par
+    // les lecteurs d'écran]. La première est celle affichée à l'ouverture (= VIDEO).
+    // Une seule ligne = pas de boutons.
+    const VUES_VIDEO = [
+      ["Visite filmée", VIDEO, "video/visite-affiche.jpg", "Vidéo de visite du 7 villa Marcès"],
+      ["Avec la maquette 3D", "video/visite-maquette.mp4?v=1", "video/visite-maquette-affiche.jpg",
+       "Vidéo de visite du 7 villa Marcès avec une maquette 3D de l'appartement"]
+    ];
 
     // Photos de la galerie, dans l'ordre d'affichage : [fichier dans vues/, légende, largeur, hauteur]
     // (largeur et hauteur en pixels ; sans elles : 1600 × 1000, la taille des vues tirées des panoramas).
@@ -812,6 +831,30 @@
     if (VIDEO) {
       $("film").src = VIDEO;
       $("film-lien").href = VIDEO;
+      // Boutons de choix de la vue : on change le fichier, l'affiche et le lien, sans lancer la lecture
+      if (VUES_VIDEO.length > 1) {
+        const vues = $("film-vues");
+        VUES_VIDEO.forEach(([libelle, fichier, affiche, description], numero) => {
+          const bouton = document.createElement("button");
+          bouton.type = "button";
+          bouton.className = "bouton contour";
+          bouton.textContent = libelle;
+          bouton.setAttribute("aria-pressed", numero === 0 ? "true" : "false");
+          bouton.addEventListener("click", () => {
+            if (bouton.getAttribute("aria-pressed") === "true") return;
+            vues.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === bouton ? "true" : "false"));
+            const film = $("film");
+            film.pause();
+            film.poster = affiche;
+            film.src = fichier;
+            film.setAttribute("aria-label", description);
+            film.load();
+            $("film-lien").href = fichier;
+          });
+          vues.appendChild(bouton);
+        });
+        vues.hidden = false;
+      }
     } else {
       $("video").hidden = true;
       document.querySelectorAll('a[href="#video"]').forEach((lien) => { lien.hidden = true; });
