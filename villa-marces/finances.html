@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — page « Financier »
-  Version 1.15.0 – 19/12/2026   (même numéro que le site : voir index.html)
+  Version 1.16.0 – 19/12/2026   (même numéro que le site : voir index.html)
   En ligne : https://baiji.fr/villa-marces/finances.html
   ------------------------------------------------------------
   COMMENT C'EST FAIT : page autonome, sœur de plans.html (mêmes couleurs, même barre).
@@ -185,6 +185,7 @@
           <p>Vendus avec l'appartement.</p>
           <ul>
             <li><b>Double box fermé</b><span class="v">2 places</span><small>Au 1ᵉʳ sous-sol, accès par l'ascenseur</small></li>
+            <li><b>Place de parking supplémentaire</b><span class="v">En option</span><small>En sous-sol : elle peut être acquise en plus, elle n'est pas comprise avec l'appartement</small></li>
             <li><b>Cave</b><span class="v">18,20 m²</span><small>Au 2ᵉ sous-sol (3,50 m × 5,20 m sur le plan de la copropriété)</small></li>
           </ul>
         </section>
@@ -209,7 +210,7 @@
             <li><b>Émissions de gaz à effet de serre</b><span class="v">Classe B</span><small>7 kg CO₂/m²/an</small></li>
             <li><b>Dépenses annuelles d'énergie estimées</b><span class="v">2 550 € à 3 480 €</span><small>Pour un usage standard (chauffage, eau chaude, éclairage). Prix moyens des énergies indexés sur les années 2021, 2022 et 2023, abonnements compris.</small></li>
             <li><b>Amiante (parties privatives)</b><span class="v">Absence</span><small>Aucun matériau ni produit contenant de l'amiante repéré (listes A et B)</small></li>
-            <li><b>Installation électrique</b><span class="v">3 anomalies</span><small>Isolant d'un conducteur dégradé, partie sous tension accessible, conducteur hors conduit : le diagnostiqueur signale deux appliques à refixer dans une chambre. Protection différentielle 30 mA sur toute l'installation, prises à obturateur.</small></li>
+            <li><b>Installation électrique</b><span class="v">3 anomalies</span><small>Dont deux appliques à refixer dans une chambre. Protection différentielle 30 mA sur toute l'installation.</small></li>
             <li><b>État des risques</b><span class="v">Hors plan de prévention</span><small>Immeuble hors périmètre d'un plan de prévention des risques naturels, miniers ou technologiques, et hors plan d'exposition au bruit des aéroports. Sismicité très faible (zone 1). Sols argileux : exposition moyenne au retrait-gonflement.</small></li>
           </ul>
         </section>
@@ -256,7 +257,7 @@
 
   <script>
     "use strict";
-    const VERSION = "1.15.0";   // même numéro que index.html
+    const VERSION = "1.16.0";   // même numéro que index.html
     document.getElementById("version").textContent = "Version " + VERSION;
     // Même appli installable que la page principale (service worker partagé)
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

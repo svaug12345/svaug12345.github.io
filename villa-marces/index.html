@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — site de présentation de l'appartement à vendre
-  Version 1.15.0 – 19/12/2026
+  Version 1.16.0 – 19/12/2026
   En ligne : https://baiji.fr/villa-marces/
   ------------------------------------------------------------
   Historique :
@@ -61,6 +61,9 @@
              du 17/12/2026, mêmes valeurs par pièce qu'en 2020), DPE classe D (185 kWh/m²/an),
              émissions classe B (7 kg CO₂/m²/an), dépenses d'énergie estimées, amiante absent,
              électricité (3 anomalies), état des risques : page Financier, fiche, page Plans.
+   • 1.16.0 : place de parking supplémentaire EN OPTION (page Financier, fiche) ; mention
+             électrique raccourcie ; NOUVELLE VIDÉO : rotation des vues ralentie (2 min 48 au
+             lieu de 2 min 21) et nouvelle musique, plus neutre et rythmée.
 
   COMMENT C'EST FAIT (pour s'y retrouver) :
    • Une page principale autonome : HTML + CSS + JavaScript, sans outil de construction
@@ -509,7 +512,7 @@
         <p class="surtitre">Vidéo</p>
         <h2>La visite en film</h2>
         <p class="chapeau">Parcourez l'appartement en vidéo, de l'entrée aux terrasses.</p>
-        <!-- Le film est dans le dossier video/ du site (version allégée 720p, environ 25 Mo,
+        <!-- Le film est dans le dossier video/ du site (version allégée 720p, environ 18 Mo,
              fabriquée par le projet « visite-video-villa-marces »). La mention « Vidéo non
              contractuelle » est incrustée dans l'image. preload="none" : rien n'est téléchargé
              tant que le visiteur n'appuie pas sur lecture ; l'affiche (poster) s'affiche avant. -->
@@ -619,7 +622,7 @@
             <div><dt>Salles de bains</dt><dd>2 (celle du 4ᵉ avec WC)</dd></div>
             <div><dt>WC</dt><dd>2 (un séparé au 3ᵉ, un dans la salle de bains du 4ᵉ)</dd></div>
             <div><dt>Extérieurs</dt><dd>Terrasse de plain-pied de 21 m² au 3ᵉ, terrasse de 15,65 m² au 4ᵉ, balcon de 3,74 m², véranda</dd></div>
-            <div><dt>Stationnement</dt><dd>Double box fermé</dd></div>
+            <div><dt>Stationnement</dt><dd>Double box fermé ; une place de parking supplémentaire en option</dd></div>
             <div><dt>Cave</dt><dd>Oui</dd></div>
             <div><dt>Immeuble</dt><dd>Pierre de taille, 1989, 7 logements</dd></div>
             <div><dt>Taxe foncière</dt><dd>4 500 € par an</dd></div>
@@ -709,7 +712,7 @@
   <script src="lib/pannellum.js"></script>
   <script>
     "use strict";
-    const VERSION = "1.15.0";
+    const VERSION = "1.16.0";
 
     // ============================================================
     // CE QU'ON PEUT MODIFIER SANS TOUCHER AU RESTE
@@ -734,7 +737,7 @@
 
     // Film de la visite : fichier dans le dossier du site (MP4 H.264, à garder sous 50 Mo).
     // "" = la rubrique Vidéo (et ses liens) est masquée.
-    const VIDEO = "video/visite.mp4";
+    const VIDEO = "video/visite.mp4?v=2";
 
     // Photos de la galerie, dans l'ordre d'affichage : [fichier dans vues/, légende, largeur, hauteur]
     // (largeur et hauteur en pixels ; sans elles : 1600 × 1000, la taille des vues tirées des panoramas).
