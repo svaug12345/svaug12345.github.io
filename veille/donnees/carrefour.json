@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-19T20:20+00:00",
+ "maj": "2026-12-19T23:55+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,18 @@
   }
  ],
  "articles": [
+  {
+   "id": "3e47e6a56d92",
+   "titre": "À Plœmeur, un incendie se déclare dans les toilettes du Carrefour Market, le supermarché évacué et fermé",
+   "lien": "https://www.ouest-france.fr/bretagne/ploemeur-56270/a-plmeur-un-incendie-se-declare-dans-les-toilettes-du-carrefour-market-le-supermarche-evacue-et-ferme-c7654b98-fbd7-11f1-ac39-07ca3283b1bc",
+   "source": "autres",
+   "media": "Ouest-France",
+   "site": "ouest-france.fr",
+   "date": "2026-12-19T21:21+00:00",
+   "vu_le": "2026-12-19T23:55+00:00",
+   "resume": "",
+   "enrichi": "2026-12-19"
+  },
   {
    "id": "b644bdac814d",
    "titre": "« Il a l’air doux mais c’est un combattant » Dominique Schelcher, le patron alsacien, conduit avec conviction Coopérative U vers une part de marché de 15 % en 2030 (Portrait)",
