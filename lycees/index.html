@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <!--
   Quel lycée après la 3e ? — comparateur des lycées autour de Gif-sur-Yvette
-  Version 1.0.1
+  Version 1.1.0
   ------------------------------------------------------------
   À quoi sert la page : choisir un lycée pour un projet d'études
   scientifiques, quand on habite Gif-sur-Yvette (rentrée 2027).
    • la « règle des trajets » en haut : les 4 lycées de la zone de Gif
-     placés selon le temps de trajet, depuis la gare ou depuis Chevry ;
+     placés selon le temps de trajet de porte à porte ;
+   • « Qui ouvre le plus de portes ? » : ce que chaque lycée de la zone
+     permet de viser après le bac (tableau PORTES) ;
    • l'essentiel en trois phrases (ordre des vœux conseillé) ;
    • le comparateur : 12 lycées, filtres par voie d'entrée, tri par
      résultats, par trajet ou selon ses propres priorités (curseurs) ;
@@ -26,6 +28,9 @@
    • v1.0.0 (19/12/2026) : première version.
    • v1.0.1 (19/12/2026) : la règle des trajets se dessine aussi quand la page
      s'ouvre dans un onglet en arrière-plan.
+   • v1.1.0 (19/12/2026) : un seul point de départ (trajets de porte à porte,
+     temps à vélo), nouvelle rubrique « Qui ouvre le plus de portes ? »,
+     textes recentrés sur cet objectif.
 -->
 <html lang="fr">
 <head>
@@ -157,6 +162,8 @@
     th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { font-size: .78rem; color: var(--muted); font-weight: 700; }
     tr:last-child td { border-bottom: 0; }
+    table.large { min-width: 720px; }   /* 5 colonnes : on fait défiler sur téléphone */
+    td.non { color: var(--muted); }
 
     /* ---------- Calendrier ---------- */
     .dates { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 8px; }
@@ -198,16 +205,10 @@
 <div class="ouverture">
   <div class="page">
     <div class="marque"><img src="/favicon.svg" alt="" width="26" height="26"> baiji.fr/lycees</div>
-    <h1>Quatre lycées publics à portée de Gif. Deux dépassent 80 % de mentions.</h1>
-    <p class="sous">Pour des études de sciences, tous proposent maths, physique-chimie, SVT et informatique. Le choix se joue entre le niveau des classes et le temps passé dans les transports.</p>
+    <h1>Quel lycée ouvre le plus de portes quand on vise les sciences ?</h1>
+    <p class="sous">Depuis Gif-sur-Yvette, quatre lycées publics sont accessibles sans dérogation. Tous mènent aux études scientifiques. Ils se distinguent par le niveau des classes, les portes en plus et le temps de trajet.</p>
 
-    <div class="depart">
-      Je pars le matin de
-      <div class="rangee" id="choix-origine">
-        <button class="bouton" data-origine="gare">La gare de Gif</button>
-        <button class="bouton" data-origine="chevry">Chevry</button>
-      </div>
-    </div>
+    <div class="depart">Le trajet du matin, de porte à porte</div>
     <!-- La règle est dessinée par dessinerRegle() -->
     <div class="regle" id="regle" role="img" aria-label="Temps de trajet vers les quatre lycées de la zone de Gif"></div>
     <p class="regle-note" id="regle-note"></p>
@@ -216,24 +217,40 @@
 
 <main class="page">
 
+  <!-- ============ LES PORTES ============ -->
+  <section>
+    <h2>Qui ouvre le plus de portes ?</h2>
+    <p class="chapeau">Une porte, c'est une voie d'études qui reste possible après le bac. Les quatre lycées de la zone, côte à côte.</p>
+    <!-- Le tableau est rempli par dessinerPortes() à partir de la liste PORTES -->
+    <div class="tableau"><table class="large">
+      <thead><tr id="portes-tete"></tr></thead>
+      <tbody id="portes"></tbody>
+    </table></div>
+    <ul class="faits">
+      <li><strong>Blaise Pascal ouvre le plus de portes sans condition.</strong> Le meilleur niveau des lycées accessibles par simple vœu, des prépas dans les murs, et de quoi bifurquer vers les arts ou les langues anciennes.</li>
+      <li><strong>Le lycée international en ajoute une : l'étranger.</strong> Sa section britannique mène au bac français international. Elle se demande sur dossier, et le lycée n'enseigne que quatre langues.</li>
+      <li><strong>La Vallée de Chevreuse garde le socle ouvert, au plus près.</strong> Mêmes spécialités scientifiques, des classes un peu moins fortes, la voie laboratoire en plus.</li>
+    </ul>
+  </section>
+
   <!-- ============ L'ESSENTIEL ============ -->
   <section>
     <h2>L'ordre des vœux qui se défend</h2>
     <p class="chapeau">Chaque vœu est examiné séparément et le mieux classé des vœux acceptés l'emporte : le lycée préféré se met en premier, le lycée de secteur reste dans la liste.</p>
     <ol class="voeux">
       <li><span class="rang">Vœu 1</span><h3>Blaise Pascal, à Orsay</h3>
-        <p>82 % de mentions, 97 % des élèves de seconde menés au bac, des prépas scientifiques dans les murs. À 18 minutes de la gare de Gif.</p></li>
+        <p>82 % de mentions, 97 % des élèves de seconde menés au bac, des prépas scientifiques dans les murs. À 31 minutes de porte à porte, 20 à vélo.</p></li>
       <li><span class="rang">Vœu 2</span><h3>Vallée de Chevreuse, à Gif</h3>
         <p>Le lycée principal de la commune : la place la plus sûre et le trajet le plus court. Des options de laboratoire dès la seconde.</p></li>
       <li><span class="rang">Sur dossier</span><h3>Le lycée international</h3>
-        <p>Pour un anglais très solide : section britannique, dossier à déposer au plus tard le 8 janvier 2027. LV2 allemand ou espagnol obligatoire.</p></li>
+        <p>La porte de l'étranger, pour un anglais très solide : section britannique, dossier à déposer au plus tard le 8 janvier 2027. LV2 allemand ou espagnol obligatoire.</p></li>
     </ol>
   </section>
 
   <!-- ============ COMPARATEUR ============ -->
   <section>
     <h2>Comparer les douze lycées</h2>
-    <p class="chapeau">Résultats du bac général 2025 et trajets en transports pour arriver à 8 h.</p>
+    <p class="chapeau">Résultats du bac général 2025 et trajets de porte à porte en transports, pour arriver à 8 h.</p>
     <div class="outils">
       <div><div class="nom">Voie d'entrée</div><div class="rangee" id="choix-filtre"></div></div>
       <div><div class="nom">Trier par</div><div class="rangee" id="choix-tri">
@@ -285,6 +302,7 @@
     <details class="bloc"><summary>D'où viennent les chiffres, et leurs limites</summary>
       <ul>
         <li>Résultats : <a href="https://www.education.gouv.fr/recherche-ival?year=2025&department=ESSONNE&type=GENERAL_TECHNO">indicateurs de valeur ajoutée des lycées</a>, ministère de l'Éducation nationale, bac 2025.</li>
+        <li>Mentions très bien : <a href="https://thotismedia.com/classement-des-lycees-de-essonne-meilleurs-lycees-du-91/">classement Thotis des lycées de l'Essonne</a>, sessions 2024 et 2025.</li>
         <li>Portes ouvertes : <a href="https://bv.ac-versailles.fr/rechetab/journees-portes-ouvertes.html">liste de l'académie</a> et sites des lycées.</li>
         <li>Trajets : Google Maps, arrivée à 8 h un mardi de janvier 2027. Des horaires théoriques, à tester un matin de classe.</li>
         <li>Une seule session de bac : dans un petit lycée, les taux bougent vite d'une année à l'autre.</li>
@@ -302,7 +320,7 @@
 /* ============================================================
    1. LES DONNÉES — tout le contenu de la page est ici
    ============================================================ */
-const VERSION = "1.0.1";
+const VERSION = "1.1.0";
 
 // Les trois voies d'entrée : libellé, couleur (variable CSS) et phrase d'explication
 const VOIES = {
@@ -317,59 +335,59 @@ const FICHE = "https://www.education.gouv.fr/ival/2025/";
 /* Un lycée = une ligne.
    mentions / attendu : taux de mentions au bac général 2025, constaté et attendu (en %)
    acces / ecart      : part des élèves de seconde qui obtiennent le bac dans le lycée, et écart à l'attendu
-   gare / chevry      : minutes de trajet en transports pour arriver à 8 h (tG / tC : par où on passe)
+   trajet / velo      : minutes de porte à porte pour arriver à 8 h, en transports et à vélo (parOu : par où on passe)
    socle              : maths, physique-chimie, SVT et informatique (NSI) en spécialités
    si                 : spécialité sciences de l'ingénieur
    court              : nom court, pour la règle des trajets                                    */
 const LYCEES = [
   { id: "pascal", nom: "Blaise Pascal", court: "Blaise Pascal", ville: "Orsay", voie: "zone",
-    mentions: 82, attendu: 85, acces: 97, ecart: 7, gare: 18, chevry: 49,
-    tG: "RER B, puis 13 min à pied", tC: "bus 4611, puis RER B",
+    mentions: 82, attendu: 85, acces: 97, ecart: 7, trajet: 31, velo: 20,
+    parOu: "RER B, 13 min de marche à chaque bout",
     socle: "Oui", si: "Non", plus: "Prépas MPSI et PCSI sur place", jpo: "samedi 6 mars, 9 h à 12 h",
     fiche: "0910626l/lycee-blaise-pascal" },
   { id: "chevreuse", nom: "Vallée de Chevreuse", court: "Chevreuse", ville: "Gif-sur-Yvette", voie: "zone",
-    mentions: 71, attendu: 76, acces: 93, ecart: 5, gare: 7, chevry: 11,
-    tG: "une station de RER B, puis 4 min à pied", tC: "bus 4612 direct",
+    mentions: 71, attendu: 76, acces: 93, ecart: 5, trajet: 20, velo: 16,
+    parOu: "13 min à pied, une station de RER B, puis 4 min à pied",
     socle: "Oui", si: "Non", plus: "Options de laboratoire dès la seconde", jpo: "samedi 27 février, le matin",
     fiche: "0911913k/lycee-vallee-de-chevreuse" },
   { id: "international", nom: "International de Palaiseau", court: "International", ville: "Palaiseau", voie: "zone",
-    mentions: 90, attendu: 88, acces: 94, ecart: 4, gare: 38, chevry: 55,
-    tG: "RER B, puis 30 min à pied ou bus 4606", tC: "bus 4611, puis bus 4606",
+    mentions: 90, attendu: 88, acces: 94, ecart: 4, trajet: 50, velo: 28,
+    parOu: "RER B, puis bus 4606",
     socle: "Oui", si: "Non", plus: "Tutorat par des étudiants de Polytechnique, de l'ENS et de CentraleSupélec", jpo: "",
     fiche: "0912433a/lycee-international-palaiseau-paris-saclay" },
   { id: "essouriau", nom: "L'Essouriau", court: "L'Essouriau", ville: "Les Ulis", voie: "zone",
-    mentions: 61, attendu: 62, acces: 93, ecart: 10, gare: 24, chevry: 24,
-    tG: "RER B, puis bus 4604", tC: "bus 4612 direct",
+    mentions: 61, attendu: 62, acces: 93, ecart: 10, trajet: 44, velo: 26,
+    parOu: "RER B, puis bus 4604",
     socle: "Oui", si: "Oui", plus: "Options d'ingénierie dès la seconde, prépa PCSI sur place", jpo: "samedi 30 janvier, 9 h à 12 h",
     fiche: "0911492c/lycee-l-essouriau-general-et-techno" },
   { id: "cours-secondaire", nom: "Cours secondaire", court: "", ville: "Orsay", voie: "prive",
-    mentions: 94, attendu: 86, acces: 90, ecart: 0, gare: 21, chevry: 52,
-    tG: "RER B, puis 16 min à pied", tC: "",
+    mentions: 94, attendu: 86, acces: 90, ecart: 0, trajet: 34, velo: 22,
+    parOu: "RER B, puis 16 min à pied",
     socle: "Oui, informatique suivie à Igny", si: "Non", plus: "Option sciences et laboratoire, trois classes par niveau", jpo: "samedi 27 février, 9 h à 12 h 30",
     fiche: "0910819w/cours-secondaire" },
   { id: "sainte-marie", nom: "Sainte-Marie", court: "", ville: "Antony", voie: "prive",
-    mentions: 98, attendu: 92, acces: 93, ecart: 2, gare: 24, chevry: 55,
-    tG: "RER B, puis 4 min à pied", tC: "",
+    mentions: 98, attendu: 92, acces: 93, ecart: 2, trajet: 39, velo: 53,
+    parOu: "RER B, puis 4 min à pied",
     socle: "À confirmer", si: "À confirmer", plus: "Prépas scientifiques sur place, cours le samedi matin", jpo: "",
     fiche: "0920904h/lycee-sainte-marie-la-croix" },
   { id: "sacre-coeur", nom: "Sacré-Cœur", court: "", ville: "La Ville-du-Bois", voie: "prive",
-    mentions: 92, attendu: 87, acces: 89, ecart: -1, gare: 55, chevry: 79,
-    tG: "", tC: "bus, RER B, puis bus", plus: "", jpo: "", fiche: "0910824b/lycee-sacre-coeur" },
+    mentions: 92, attendu: 87, acces: 89, ecart: -1, trajet: 68, velo: 58,
+    parOu: "RER B, puis bus 4617", plus: "", jpo: "", fiche: "0910824b/lycee-sacre-coeur" },
   { id: "saint-vincent", nom: "Saint-Vincent-de-Paul", court: "", ville: "Villebon-sur-Yvette", voie: "prive",
-    mentions: 58, attendu: 71, acces: 79, ecart: -8, gare: 40, chevry: 74,
-    tG: "RER B, puis bus", tC: "bus, RER B, puis bus", plus: "Internat possible", jpo: "", fiche: "0910823a/institution-saint-vincent-de-paul" },
+    mentions: 58, attendu: 71, acces: 79, ecart: -8, trajet: 53, velo: 41,
+    parOu: "RER B, puis bus 4503", plus: "Internat possible", jpo: "", fiche: "0910823a/institution-saint-vincent-de-paul" },
   { id: "jules-verne", nom: "Jules Verne", court: "", ville: "Limours", voie: "hors",
-    mentions: 77, attendu: 80, acces: 94, ecart: 6, gare: 40, chevry: 35,
-    tG: "RER B, puis bus", tC: "bus 5281", plus: "", jpo: "", fiche: "0911983l/lycee-jules-verne" },
+    mentions: 77, attendu: 80, acces: 94, ecart: 6, trajet: 60, velo: 46,
+    parOu: "RER B, puis bus 5363", plus: "", jpo: "", fiche: "0911983l/lycee-jules-verne" },
   { id: "lakanal", nom: "Lakanal", court: "", ville: "Sceaux", voie: "hors",
-    mentions: 88, attendu: 84, acces: 91, ecart: 3, gare: 36, chevry: 70,
-    tG: "", tC: "bus, puis RER B", plus: "Prépas sur place", jpo: "samedi 23 janvier, 13 h 30 à 17 h", fiche: "0920145h/lycee-lakanal" },
+    mentions: 88, attendu: 84, acces: 91, ecart: 3, trajet: 52, velo: 67,
+    parOu: "RER B", plus: "Prépas sur place", jpo: "samedi 23 janvier, 13 h 30 à 17 h", fiche: "0920145h/lycee-lakanal" },
   { id: "fustel", nom: "Fustel de Coulanges", court: "", ville: "Massy", voie: "hors",
-    mentions: 67, attendu: 62, acces: 89, ecart: 4, gare: 33, chevry: 67,
-    tG: "", tC: "bus, puis RER B", plus: "", jpo: "samedi 23 janvier, 9 h à 12 h", fiche: "0910687c/lycee-fustel-de-coulanges" },
+    mentions: 67, attendu: 62, acces: 89, ecart: 4, trajet: 46, velo: 39,
+    parOu: "RER B", plus: "", jpo: "samedi 23 janvier, 9 h à 12 h", fiche: "0910687c/lycee-fustel-de-coulanges" },
   { id: "claudel", nom: "Camille Claudel", court: "", ville: "Palaiseau", voie: "hors",
-    mentions: 53, attendu: 67, acces: 90, ecart: 2, gare: 29, chevry: 59,
-    tG: "", tC: "bus 4611, puis bus 4606", plus: "", jpo: "samedi 13 mars, 9 h à 12 h", fiche: "0911938m/lycee-camille-claudel" }
+    mentions: 53, attendu: 67, acces: 90, ecart: 2, trajet: 42, velo: 34,
+    parOu: "RER B", plus: "", jpo: "samedi 13 mars, 9 h à 12 h", fiche: "0911938m/lycee-camille-claudel" }
 ];
 
 /* Les dates. sur: false = repère repris de 2026 (ligne en pointillé).
@@ -398,6 +416,21 @@ const QUESTIONS = [
   "Y a-t-il cours le samedi matin ? À quelle heure finissent les journées ?"
 ];
 
+/* Les « portes » : ce que chaque lycée de la zone permet de viser après le bac.
+   Une ligne = une porte ; les valeurs suivent l'ordre de PORTES_LYCEES.
+   true = oui, false = non, un texte = une précision. */
+const PORTES_LYCEES = ["Blaise Pascal", "International", "Chevreuse", "L'Essouriau"];
+const PORTES = [
+  ["Prépas maths-physique, écoles d'ingénieurs", true, true, true, true],
+  ["Santé, biologie, agronomie", true, true, true, true],
+  ["Informatique", true, true, true, true],
+  ["Sciences de l'ingénieur dès le lycée", false, false, false, true],
+  ["Études à l'étranger", "Diplôme d'allemand DSD2, section européenne espagnol", "Section internationale britannique, Bachibac franco-espagnol", "Sections européennes anglais et espagnol", "Section européenne anglais"],
+  ["Arts et lettres, si le projet change", "Histoire des arts, musique, latin, grec", "Humanités, atelier théâtre", "Cinéma, latin", "Théâtre, arts plastiques, cinéma"],
+  ["Études supérieures sur place", "Prépas MPSI et PCSI", "Cycle post-bac en sciences des données", "BTS biotechnologie", "Prépa PCSI"],
+  ["Part de mentions très bien", "26,8 %", "27,5 %", "14,8 %", "4,3 %"]
+];
+
 // Les trois critères des curseurs « Mes priorités »
 const CRITERES = [
   { id: "mentions", nom: "Le niveau des classes (mentions)" },
@@ -408,7 +441,7 @@ const CRITERES = [
 /* ============================================================
    2. L'ÉTAT — ce que la personne a choisi, gardé dans l'appareil
    ============================================================ */
-let etat = { origine: "gare", filtre: "tous", tri: "mentions",
+let etat = { filtre: "tous", tri: "mentions",
              poids: { mentions: 3, acces: 2, trajet: 3 }, faits: {} };
 const CLE = "lycees.etat";
 
@@ -431,7 +464,7 @@ const duree = (m) => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m
 // « 9 h à 12 h 30 » : espaces insécables autour du « h », pour qu'une heure ne soit jamais coupée en deux
 const heures = (t) => propre(t).replace(/(\d) h( (\d\d))?/g, (m, c, s, mn) => c + "\u00a0h" + (mn ? "\u00a0" + mn : ""));
 const signe = (n) => n > 0 ? "+" + n : n < 0 ? "−" + (-n) : "0";
-const minutes = (l) => l[etat.origine];   // trajet depuis l'origine choisie
+const minutes = (l) => l.trajet;   // trajet de porte à porte, en transports
 
 /* Note de 0 à 100 d'un lycée sur un critère, parmi les douze :
    le meilleur a 100, le moins bon 0. Pour le trajet, le plus court gagne. */
@@ -455,7 +488,7 @@ const MAX_REGLE = 60;   // la règle va de 0 à 60 minutes
 
 function creerRegle() {
   // La ligne, les crans tous les quarts d'heure, puis un « arrêt » par lycée (créé une seule fois :
-  // c'est ce qui permet au point de GLISSER quand on change de point de départ)
+  // c'est ce qui permet au point de GLISSER jusqu'à sa place à l'ouverture de la page)
   let html = '<div class="ligne"></div>';
   for (let m = 0; m <= MAX_REGLE; m += 15)
     html += `<div class="cran" style="left:${m / MAX_REGLE * 100}%"><span>${m === 0 ? "départ" : m + " min"}</span></div>`;
@@ -473,12 +506,8 @@ function dessinerRegle() {
     arret.classList.toggle("bas", rang % 2 === 1);
     arret.querySelector("i").textContent = duree(minutes(l));
   });
-  const proche = tries[0];
-  $("regle-note").textContent = etat.origine === "gare"
-    ? `En transports, pour arriver à 8 h. Le plus proche : ${proche.nom}, ${proche.tG}.`
-    : `En transports, pour arriver à 8 h. Le plus proche : ${proche.nom}, ${proche.tC}.`;
-  document.querySelectorAll("#choix-origine .bouton")
-    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.origine === etat.origine));
+  $("regle-note").textContent = "En transports, pour arriver à 8 h, depuis un domicile à 13 minutes à pied de la gare de Gif. À vélo : "
+    + tries.map((l) => `${l.court} ${l.velo} min`).join(", ") + ".";
 }
 
 /* ============================================================
@@ -511,7 +540,7 @@ function dessinerCartes() {
     const voie = VOIES[l.voie];
     // Position sur la barre des mentions, graduée de 40 à 100 %
     const pos = (v) => Math.max(0, Math.min(100, (v - 40) / 60 * 100));
-    const parOu = etat.origine === "gare" ? l.tG : l.tC;
+    const parOu = l.parOu;
     return `<article class="carte" style="--c:${voie.couleur}">
       <header><h3>${propre(l.nom)} <small>${propre(l.ville)}</small>${etat.tri === "score" ? `<span class="score">${score(l)}/100</span>` : ""}</h3>
         <span class="voie">${voie.nom}</span></header>
@@ -523,6 +552,7 @@ function dessinerCartes() {
       <div class="barre" title="Mentions : ${l.mentions} %, attendu ${l.attendu} %"><i style="width:${pos(l.mentions)}%"></i><u style="left:${pos(l.attendu)}%"></u></div>
       <div class="lignes">
         ${l.plus ? `<div><span>Le plus :</span> ${propre(l.plus)}</div>` : ""}
+        ${l.velo <= 30 ? `<div><span>À vélo :</span> ${l.velo} min</div>` : ""}
         ${l.jpo ? `<div><span>Portes ouvertes :</span> ${heures(l.jpo)}</div>` : ""}
         <div><a href="${FICHE + l.fiche}" target="_blank" rel="noopener">Fiche officielle du ministère</a></div>
       </div></article>`;
@@ -537,6 +567,14 @@ function dessinerCartes() {
 /* ============================================================
    6. SCIENCES, CALENDRIER, QUESTIONS
    ============================================================ */
+function dessinerPortes() {
+  // En-tête : « Porte » puis un lycée par colonne ; ensuite une ligne par porte
+  $("portes-tete").innerHTML = "<th>Porte</th>" + PORTES_LYCEES.map((n) => `<th>${propre(n)}</th>`).join("");
+  const cellule = (v) => v === true ? "<td>Oui</td>" : v === false ? '<td class="non">Non</td>' : `<td>${propre(v)}</td>`;
+  $("portes").innerHTML = PORTES.map(([porte, ...valeurs]) =>
+    `<tr><td><strong>${propre(porte)}</strong></td>${valeurs.map(cellule).join("")}</tr>`).join("");
+}
+
 function dessinerSciences() {
   // Seulement les lycées dont l'offre a été relevée (ceux qui ont un « socle »)
   $("sciences").innerHTML = LYCEES.filter((l) => l.socle).map((l) =>
@@ -565,12 +603,11 @@ function dessinerDates() {
    7. LES GESTES — un seul écouteur de clics pour toute la page
    ============================================================ */
 document.addEventListener("click", (ev) => {
-  const b = ev.target.closest("button[data-origine], button[data-filtre], button[data-tri]");
+  const b = ev.target.closest("button[data-filtre], button[data-tri]");
   if (!b) return;
-  if (b.dataset.origine) etat.origine = b.dataset.origine;
   if (b.dataset.filtre) etat.filtre = b.dataset.filtre;
   if (b.dataset.tri) { etat.tri = b.dataset.tri; if (etat.tri === "score") $("reglages").open = true; }
-  garder(); dessinerRegle(); dessinerCartes();
+  garder(); dessinerCartes();
 });
 // Curseurs et cases à cocher
 document.addEventListener("input", (ev) => {
@@ -585,7 +622,7 @@ document.addEventListener("input", (ev) => {
 lire();
 $("version").textContent = VERSION;
 $("questions").innerHTML = QUESTIONS.map((q) => `<li>${propre(q)}</li>`).join("");
-creerRegle(); dessinerOutils(); dessinerSciences(); dessinerDates();
+creerRegle(); dessinerPortes(); dessinerOutils(); dessinerSciences(); dessinerDates();
 dessinerCartes();
 // La règle est placée après un court instant : les points partent de 0 et glissent à leur place.
 // (setTimeout et non requestAnimationFrame : ce dernier n'est jamais appelé dans un onglet caché,
