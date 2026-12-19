@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-18T22:53+00:00",
+ "maj": "2026-12-19T10:52+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,83 @@
  ],
  "articles": [
   {
+   "id": "a300f1e5c732",
+   "titre": "Recrutement dans la distribution alimentaire : à force d’automatiser, ne risque-t-on pas de passer à côté des meilleurs talents ?",
+   "lien": "https://www.lsa-conso.fr/evenements-lsa/tribune-d-experts/recrutement-dans-la-distribution-alimentaire-a-force-dautomatiser-ne-risque-t-on-pas-de-passer-a-cote-des-meilleurs-talents.3XAS52IP4BGHRD7PBGKSGNODOI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-19T09:45+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "",
+   "enrichi": "2026-12-19"
+  },
+  {
+   "id": "91ec454c1a87",
+   "titre": "Une boutique d’artisans ferme dans la galerie de Carrefour, une nouvelle enseigne va prendre le relais chez Hyper U",
+   "lien": "https://www.lardennais.fr/id847569/article/2026-12-19/une-boutique-dartisans-ferme-dans-la-galerie-de-carrefour-une-nouvelle-enseigne",
+   "source": "autres",
+   "media": "L'Ardennais",
+   "site": "lardennais.fr",
+   "date": "2026-12-19T08:02+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "La Boutique des artisans va fermer à la fin du mois. Déçus de cette décision de la franchise, les artisans se réunissent pour ouvrir en février une nouvelle boutique.",
+   "enrichi": "2026-12-19",
+   "image": "https://remeng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2026/12/19/node_847569/15577828/public/2026/12/19/120356345.jpeg?itok=g99tYc4b1797667326"
+  },
+  {
+   "id": "e59a90bbfd01",
+   "titre": "Derniers achats de Noël : voici les magasins et centres commerciaux ouverts ce dimanche 20 décembre dans le Var",
+   "lien": "https://www.varactu.fr/derniers-achats-de-noel-voici-les-magasins-et-centres-commerciaux-ouverts-ce-dimanche-20-decembre-dans-le-var/",
+   "source": "autres",
+   "media": "Var Actu",
+   "site": "varactu.fr",
+   "date": "2026-12-19T08:00+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "À cinq jours de Noël, de nombreux magasins et centres commerciaux du Var ouvrent exceptionnellement ce dimanche 20 décembre, voici leurs horaires.",
+   "enrichi": "2026-12-19",
+   "image": "https://www.varactu.fr/wp-content/uploads/2026/12/GRAND_VAR_DE_NUIT-NOEL.webp"
+  },
+  {
+   "id": "631d83cfd941",
+   "titre": "GiFi en redressement : IKEA, Intermarché, Lidl, Carrefour candidats pour racheter des magasins",
+   "lien": "https://mcetv.ouest-france.fr/2026/gifi-redressement-judiciaire-enseignes-rachat-magasins/",
+   "source": "autres",
+   "media": "MCE TV",
+   "site": "mcetv.ouest-france.fr",
+   "date": "2026-12-19T06:06+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "GiFi, en redressement judiciaire, a reçu trois offres de reprise. IKEA, Intermarché, Lidl, Carrefour... découvrez, selon RMC, qui veut racheter ses magasins.",
+   "enrichi": "2026-12-19",
+   "image": "https://media-mcetv.ouest-france.fr/wp-content/uploads/2026/12/gifi-redressement-judiciaire-enseignes-rachat-magasins.jpg"
+  },
+  {
+   "id": "ba9cca680a55",
+   "titre": "SAMEDI CONSO spécial Noël / Ça balance pas mal (mais avec des boules et des guirlandes)",
+   "lien": "https://www.olivierdauvers.fr/2026/12/19/samedi-conso-special-noel-ca-balance-pas-mal-mais-avec-des-boules-et-des-guirlandes-2/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-19T01:58+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "Profitez-en, c’est… cadeau 🎁. Et tant pis si ça pique 🌶️ 🌶️ 🌶️ Adoucissant Dubai Style. Pour un linge qui sent bon la pistache ? Du poulet pané polonais (en témoigne la discrète estampille vétérinaire). Pas très « Act for french farm » ! Pas incontournable du tout donc. Totalement contournable même. Leclerc 46 % plus cher que Carrefour à Claye-Souilly (77). C’est bon …",
+   "enrichi": "2026-12-19",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/SAMEDI-CONSO-NOEL.jpg"
+  },
+  {
+   "id": "dd79a7cfa067",
+   "titre": "Carrefour échange 100 euros de jouets contre un bon de 40 euros, parfois trois de 10 euros",
+   "lien": "https://mcetv.ouest-france.fr/2026/carrefour-jouets-bon-40-euros-trois-10-euros/",
+   "source": "autres",
+   "media": "MCE TV",
+   "site": "mcetv.ouest-france.fr",
+   "date": "2026-12-18T18:06+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "Carrefour échange 100 € de jouets contre un bon de 40 € en hyper ou trois bons de 10 € en Market, selon Toutes les Box, du 18 au 20 décembre 2026.",
+   "enrichi": "2026-12-19",
+   "image": "https://media-mcetv.ouest-france.fr/wp-content/uploads/2026/12/carrefour-jouets-bon-40-euros-trois-10-euros.jpg"
+  },
+  {
    "id": "d4dda810af0e",
    "titre": "FM Logistic prolonge de quatre ans ses contrats avec Carrefour",
    "lien": "https://www.lofficieldestransporteurs.fr/fm-logistic-prolonge-de-quatre-ans-ses-contrats-avec-carrefour-976147.php",
@@ -74,6 +151,19 @@
    "resume": "Du 18 au 20 décembre, 100 € de jouets donnent 40 € en bon chez Carrefour ou 30 € chez Market. Les dates, les magasins et les exclusions à connaître.",
    "enrichi": "2026-12-18",
    "image": "https://media.touteslesbox.fr/2026/12/carrefour-market-noel-une.jpg"
+  },
+  {
+   "id": "ee04192269c7",
+   "titre": "En images. Gus & Mia, le nouveau concept de restauration rapide de Carrefour, ouvre à Levallois",
+   "lien": "https://www.snacking.fr/actualites/8419-En-images-Gus-Mia-le-nouveau-concept-de-restauration-rapide-de-Carrefour-ouvre-a-Levallois/",
+   "source": "autres",
+   "media": "France Snacking",
+   "site": "snacking.fr",
+   "date": "2026-12-18T15:06+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "Après avoir inauguré ses deux premières adresses à Toulouse le 4 décembre, Carrefour vient d’installer Gus & Mia en région parisienne, à Levallois-Perret (92). Avec...",
+   "enrichi": "2026-12-19",
+   "image": "https://www.snacking.fr/upload/news/facebook/news_8419.jpg"
   },
   {
    "id": "d98b72832fd0",
@@ -135,6 +225,19 @@
    "resume": "La liste des notifications auprès de l’Autorité de la concurrence continue de s’allonger : il y a maintenant 44 magasins Gifi dans le viseur de Leclerc ! Et contrairement aux premières demandes déposées, chaque adhérent candidat à la reprise d’un site précise ce qu’il compte en faire. La trajectoire est claire : poursuivre la stratégie …",
    "enrichi": "2026-12-18",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/leclerc-diversification.jpg"
+  },
+  {
+   "id": "95683f3ad487",
+   "titre": "Carrefour Belgique voit revenir la liste de courses et durcit le ton face aux fournisseurs",
+   "lien": "https://lexpress-franchise.com/fr-be/actualites/carrefour-belgique-gersdorff-liste-de-courses-fournisseurs/",
+   "source": "autres",
+   "media": "L’Express Franchise",
+   "site": "lexpress-franchise.com",
+   "date": "2026-12-18T10:18+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "Plus de visites mais un panier moyen en baisse : le CEO de Carrefour Belgique, Geoffroy Gersdorff, s'inquiète et refuse une partie des hausses des industriels.",
+   "enrichi": "2026-12-19",
+   "image": "https://lexpress-franchise.com/wp-content/uploads/2026/12/facade-carrefour-market-boondael.png"
   },
   {
    "id": "c72c99508a2a",
@@ -282,6 +385,19 @@
    "resume": "Inauguré il y a seulement deux ans et demi à Aulnay-sous-Bois, le magasin du discounter est sur le point de passer sous le contrôle exclusif du distributeur français, qui réfléchit à son avenir.",
    "enrichi": "2026-12-18",
    "image": "https://i.f1g.fr/media/cms/1200x630_crop/2026/12/17/0d6b2486ba4fabb11511f30a0fcd1ee347d5aa24d94a774f5da1b89fb395395d.jpg"
+  },
+  {
+   "id": "dc5bfad5294a",
+   "titre": "Parts de marché : troisième période faste pour Les Mousquetaires",
+   "lien": "https://www.lineaires.com/la-distribution/parts-de-marche-troisieme-periode-faste-pour-les-mousquetaires",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-17T13:55+00:00",
+   "vu_le": "2026-12-19T10:52+00:00",
+   "resume": "En novembre, pour la troisième période consécutive, les Mousquetaires affichent la plus forte progression de parts de marché (+0,7 pt), selon Worldpanel by Numerator.",
+   "enrichi": "2026-12-19",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/97f89b11-adad-4a75-b986-ed79ac4a68e4.jpg.webp?itok=-75KFSBs"
   },
   {
    "id": "4ce107c20414",
@@ -8899,89 +9015,6 @@
    "resume": "(BFM Bourse) - L",
    "enrichi": "2026-12-17",
    "image": "https://www.tradingsat.com/media/pictures/realsize/news/carrefour-s-allie-avec-meta-pour-accelerer-dans-le-numerique-669195.jpg"
-  },
-  {
-   "id": "2645b19a36d3",
-   "titre": "Parts de marché NielsenIQ P10 / Carrefour : le bouillon des hypers, l’envolée de la proxi !",
-   "lien": "https://www.olivierdauvers.fr/2026/10/20/parts-de-marche-nielseniq-p10-carrefour-le-bouillon-des-hypers-lenvolee-de-la-proxi/",
-   "source": "dauvers",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Publication cet après-midi des traditionnelles parts de marché des enseignes, calculées par NielsenIQ (avant, demain, la version Worldpanel). Une nouvelle fois, il y a tant à dire qu’il est difficile de ne retenir qu’une idée… En premier lieu : Carrefour. Les hypers prennent un bouillon (– 0,5 pt, conséquence d’un anniversaire 2026 qui repasse sur l’historique …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/PDM-N10-Nielsen-Enseignes.jpg"
-  },
-  {
-   "id": "4ca369325c1a",
-   "titre": "Carrefour : résultats T3 en croissance, mais des inquiétudes pour le T4 (au point de revenir sur les objectifs financiers annuels)",
-   "lien": "https://www.olivierdauvers.fr/2026/10/20/carrefour-resultats-t3-en-croissance-mais-des-inquietudes-pour-le-t4-au-point-de-revenir-sur-les-objectifs-financiers-annuels/",
-   "source": "dauvers",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "L’heure des bilans pour le T3 de Carrefour. Une fois n’est pas coutume, pour l’essentiel dans le vert. A l’échelle des pays, seule la Pologne détonne avec un important recul en comparable (sa place dans le groupe en apparaît plus menacée trimestre après trimestre). Pour le reste, des progressions : + 1,2 % en comparable …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/Carrefour-IMG_8326-scaled.jpg"
-  },
-  {
-   "id": "3898d7a38399",
-   "titre": "Rachat de Codifrance par Carrefour : la direction du grossiste écrit à ses clients pour les rassurer",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/rachat-de-codifrance-par-carrefour-la-direction-du-grossiste-ecrit-a-ses-clients-pour-les-rassurer.N25AWN3IRNHZLFVBV5RL7PIMO4.html",
-   "source": "lsa",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "dcb48a14f471",
-   "titre": "Carrefour révise ses objectifs de marge suite aux pillages",
-   "lien": "https://www.lineaires.com/la-distribution/carrefour-revise-ses-objectifs-de-marge-suite-aux-pillages",
-   "source": "lineaires",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Les ventes de Carrefour ont progressé de +2,3% au troisième trimestre et de +1,2% en France à parc constant, dont +0,6% pour les hypers, avec un effet carburant",
-   "site": "lineaires.com",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-10/27fb7622-dd66-48e7-be21-d3cd1ea77af8.jpg.webp?itok=mXf56jUz"
-  },
-  {
-   "id": "811ae2a8babb",
-   "titre": "Face à « la situation sociale et sécuritaire en France », Carrefour revoit ses objectifs à la baisse pour l’année 2026",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/face-a-la-situation-sociale-et-securitaire-en-france-carrefour-revoit-ses-objectifs-a-la-baisse-pour-lannee-2026.PWF7BDQLYJF7XPKM2SY4VV2J5A.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-11-12T13:51+00:00",
-   "resume": "",
-   "enrichi": "2026-11-12"
-  },
-  {
-   "id": "a5d29ff7f61c",
-   "titre": "Suivez en direct les résultats Q3 2026",
-   "lien": "https://www.carrefour.com/fr/news/2026/resultats-hy-2026",
-   "source": "autres",
-   "media": "Carrefour Group",
-   "site": "carrefour.com",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "",
-   "enrichi": "2026-11-21"
-  },
-  {
-   "id": "c7c3b4ad79e5",
-   "titre": "La « dégradation de la situation sociale et sécuritaire » en France oblige Carrefour à réduire ses ambitions pour 2026, le titre dévisse en Bourse",
-   "lien": "https://www.lesechos.fr/industrie-services/conso-distribution/la-degradation-de-la-situation-sociale-et-securitaire-en-france-oblige-carrefour-a-reduire-ses-ambitions-pour-2026-2258049",
-   "source": "autres",
-   "media": "Les Echos",
-   "site": "lesechos.fr",
-   "date": "2026-10-20T07:00+00:00",
-   "vu_le": "2026-12-18T11:27+00:00",
-   "resume": "",
-   "enrichi": "2026-12-18"
   }
  ]
 }
