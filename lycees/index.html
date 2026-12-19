@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Quel lycée après la 3e ? — comparateur des lycées autour de Gif-sur-Yvette
-  Version 1.0.0
+  Version 1.0.1
   ------------------------------------------------------------
   À quoi sert la page : choisir un lycée pour un projet d'études
   scientifiques, quand on habite Gif-sur-Yvette (rentrée 2027).
@@ -24,6 +24,8 @@
 
   Historique :
    • v1.0.0 (19/12/2026) : première version.
+   • v1.0.1 (19/12/2026) : la règle des trajets se dessine aussi quand la page
+     s'ouvre dans un onglet en arrière-plan.
 -->
 <html lang="fr">
 <head>
@@ -300,7 +302,7 @@
 /* ============================================================
    1. LES DONNÉES — tout le contenu de la page est ici
    ============================================================ */
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 
 // Les trois voies d'entrée : libellé, couleur (variable CSS) et phrase d'explication
 const VOIES = {
@@ -585,8 +587,10 @@ $("version").textContent = VERSION;
 $("questions").innerHTML = QUESTIONS.map((q) => `<li>${propre(q)}</li>`).join("");
 creerRegle(); dessinerOutils(); dessinerSciences(); dessinerDates();
 dessinerCartes();
-// La règle est placée après un court instant : les points partent de 0 et glissent à leur place
-requestAnimationFrame(() => requestAnimationFrame(dessinerRegle));
+// La règle est placée après un court instant : les points partent de 0 et glissent à leur place.
+// (setTimeout et non requestAnimationFrame : ce dernier n'est jamais appelé dans un onglet caché,
+//  la règle y resterait vide)
+setTimeout(dessinerRegle, 80);
 
 // Service worker (PWA) : seulement en https (pas en test local)
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
