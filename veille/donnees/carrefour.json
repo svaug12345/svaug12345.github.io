@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-19T10:52+00:00",
+ "maj": "2026-12-19T15:57+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,18 @@
   }
  ],
  "articles": [
+  {
+   "id": "b644bdac814d",
+   "titre": "« Il a l’air doux mais c’est un combattant » Dominique Schelcher, le patron alsacien, conduit avec conviction Coopérative U vers une part de marché de 15 % en 2030 (Portrait)",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/il-a-lair-doux-mais-cest-un-combattant-dominique-schelcher-a-la-tete-de-cooperative-u-veut-consolider-sa-4e-place-dans-la-distribution-alimentaire-avec-une-part-de-marche-de-15-en-2030-portrait.XMVPCWJVXJPCFNUOUX5MYQKNI4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-19T12:52+00:00",
+   "vu_le": "2026-12-19T15:57+00:00",
+   "resume": "",
+   "enrichi": "2026-12-19"
+  },
   {
    "id": "a300f1e5c732",
    "titre": "Recrutement dans la distribution alimentaire : à force d’automatiser, ne risque-t-on pas de passer à côté des meilleurs talents ?",
@@ -99,6 +111,19 @@
    "resume": "GiFi, en redressement judiciaire, a reçu trois offres de reprise. IKEA, Intermarché, Lidl, Carrefour... découvrez, selon RMC, qui veut racheter ses magasins.",
    "enrichi": "2026-12-19",
    "image": "https://media-mcetv.ouest-france.fr/wp-content/uploads/2026/12/gifi-redressement-judiciaire-enseignes-rachat-magasins.jpg"
+  },
+  {
+   "id": "c5663cd4b252",
+   "titre": "C’est le dernier dimanche avant Noël, voici la liste des supermarchés ouverts toute la journée dans la Marne ce 20 décembre",
+   "lien": "https://www.lunion.fr/id847550/article/2026-12-19/cest-le-dernier-dimanche-avant-noel-voici-la-liste-des-supermarches-ouverts",
+   "source": "autres",
+   "media": "L'Union",
+   "site": "lunion.fr",
+   "date": "2026-12-19T05:16+00:00",
+   "vu_le": "2026-12-19T15:57+00:00",
+   "resume": "De nombreux magasins seront ouverts toute la journée ce dimanche 20 décembre 2026. Carrefour, Lidl... Retrouvez la liste.",
+   "enrichi": "2026-12-19",
+   "image": "https://remeng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2025/12/01/node_847550/15577766/public/2025/12/01/55720606.jpeg?itok=OrBzL5Fl1797657371"
   },
   {
    "id": "ba9cca680a55",
