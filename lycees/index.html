@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<!--
+  Quel lycée après la 3e ? — comparateur des lycées autour de Gif-sur-Yvette
+  Version 1.0.0
+  ------------------------------------------------------------
+  À quoi sert la page : choisir un lycée pour un projet d'études
+  scientifiques, quand on habite Gif-sur-Yvette (rentrée 2027).
+   • la « règle des trajets » en haut : les 4 lycées de la zone de Gif
+     placés selon le temps de trajet, depuis la gare ou depuis Chevry ;
+   • l'essentiel en trois phrases (ordre des vœux conseillé) ;
+   • le comparateur : 12 lycées, filtres par voie d'entrée, tri par
+     résultats, par trajet ou selon ses propres priorités (curseurs) ;
+   • le côté sciences, le calendrier avec les visites à cocher,
+     les règles d'affectation et les sources.
+
+  Tout le contenu est dans trois listes en bas de page : LYCEES,
+  ECHEANCES et QUESTIONS. Pour corriger un chiffre, c'est là.
+
+  Données : indicateurs officiels des lycées (bac 2025), académie de
+  Versailles, sites des lycées et Google Maps, relevés le 19/12/2026.
+  ⚠️ Le dépôt est PUBLIC : la page ne nomme personne et ne dit rien
+  d'une famille en particulier. Les choix cochés restent dans
+  l'appareil (localStorage « lycees.etat »).
+
+  Historique :
+   • v1.0.0 (19/12/2026) : première version.
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quel lycée après la 3e ? · Gif-sur-Yvette</title>
+  <meta name="description" content="Comparer les lycées autour de Gif-sur-Yvette pour un projet d'études scientifiques : résultats, trajets, offre de sciences et calendrier.">
+  <!-- Page perso : on demande aux moteurs de recherche de ne pas la référencer -->
+  <meta name="robots" content="noindex">
+
+  <!-- PWA : la page est installable sur téléphone (fichiers faits par outils/generer-pwa.py) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="icon" href="icones/icone-192.png">
+  <meta name="theme-color" content="#0b4f55">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Compteur de visites de baiji.fr (voir /journal.js) -->
+  <script src="/journal.js" defer></script>
+
+  <!-- Polices de la charte SV : Manrope pour le texte, JetBrains Mono pour les chiffres -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Couleurs et polices (charte SV) ---------- */
+    :root {
+      --bg: #f3f6f6;  --card: #ffffff;  --ink: #12302f;  --muted: #5b7574;  --line: #dbe6e5;
+      --teal: #0f7c7b;  --teal-deep: #0b4f55;  --teal-soft: #e2f0ef;  --on-teal: #ffffff;
+      /* Une couleur par voie d'entrée (bande à gauche des cartes, filtres) */
+      --v-zone: #0f7c7b;   /* zone de Gif : sans dossier ni dérogation */
+      --v-prive: #8a6fd1;  /* privé sous contrat : sur dossier */
+      --v-hors: #9a8f7a;   /* public hors zone : dérogation */
+      --alerte: #d1501a;   /* échéances proches */
+      --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1a1a;  --card: #142424;  --ink: #e3efee;  --muted: #93abaa;  --line: #24393a;
+        --teal: #3fb4ae;  --teal-soft: #173332;  --on-teal: #062222;
+        --v-zone: #3fb4ae;  --v-prive: #a993e6;  --v-hors: #b3a990;  --alerte: #f08a52;
+      }
+    }
+
+    /* ---------- Base ---------- */
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--alerte); outline-offset: 2px; border-radius: 6px; }
+    .page { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+    section { padding: 34px 0 6px; }
+    h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+    .chapeau { color: var(--muted); margin-top: 6px; max-width: 60ch; }
+    .chiffre { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* Boutons de la charte : capitales espacées */
+    .bouton { font: 700 .74rem var(--sans); letter-spacing: .09em; text-transform: uppercase; padding: 10px 14px;
+      border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+    .bouton[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+    .rangee { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* ---------- Ouverture : le bandeau et la règle des trajets ---------- */
+    .ouverture { background: var(--teal-deep); color: #fff; padding: 18px 0 30px; }
+    .marque { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: .9rem; opacity: .9; }
+    .marque img { border-radius: 7px; }
+    h1 { font-size: clamp(1.75rem, 6.4vw, 2.7rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.08; margin-top: 26px; max-width: 18ch; }
+    .ouverture .sous { margin-top: 14px; max-width: 46ch; color: #cfe5e3; }
+    .depart { margin-top: 26px; font-weight: 600; font-size: .95rem; }
+    .depart .rangee { margin-top: 8px; }
+    .ouverture .bouton { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; }
+    .ouverture .bouton[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--teal-deep); }
+
+    /* La règle : une ligne graduée de 0 à 60 min, un point par lycée.
+       Les étiquettes alternent au-dessus / au-dessous pour ne pas se chevaucher. */
+    .regle { position: relative; height: 176px; margin: 18px 46px 0 34px; }
+    .regle .ligne { position: absolute; left: -14px; right: -26px; top: 50%; height: 3px; border-radius: 2px; background: rgba(255,255,255,.38); }
+    .regle .cran { position: absolute; top: 50%; width: 1px; height: 9px; margin-top: -4px; background: rgba(255,255,255,.55); }
+    .regle .cran span { position: absolute; top: 74px; left: 0; transform: translateX(-50%); font: 500 .7rem var(--mono); color: #a9cdca; white-space: nowrap; }
+    .arret { position: absolute; top: 50%; transition: left .6s cubic-bezier(.2,.7,.2,1); }
+    .arret .point { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 4px solid var(--teal-deep); box-shadow: 0 0 0 2px #fff; }
+    .arret .etiq { position: absolute; left: 0; transform: translateX(-50%); text-align: center; white-space: nowrap; line-height: 1.25; }
+    .arret .etiq b { display: block; font-size: .82rem; font-weight: 700; }
+    .arret .etiq i { font: 500 1.05rem var(--mono); font-style: normal; }
+    .arret.haut .etiq { bottom: 20px; }
+    .arret.bas .etiq { top: 20px; }
+    .regle-note { font-size: .8rem; color: #a9cdca; margin-top: 4px; }
+
+    /* ---------- L'essentiel : l'ordre des vœux ---------- */
+    .voeux { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 10px; }
+    .voeux li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .voeux .rang { font: 700 .72rem var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+    .voeux h3 { font-size: 1.08rem; font-weight: 800; margin: 2px 0 4px; }
+    .voeux p { color: var(--muted); font-size: .95rem; }
+
+    /* ---------- Comparateur ---------- */
+    .outils { margin-top: 16px; display: grid; gap: 12px; }
+    .outils .nom { font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .puce { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; background: var(--c); }
+    details.reglages { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+    details summary { cursor: pointer; font-weight: 700; }
+    .curseur { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 14px; font-size: .95rem; }
+    .curseur input { grid-column: 1 / -1; width: 100%; accent-color: var(--teal); }
+    .cartes { margin-top: 16px; display: grid; gap: 12px; }
+    .carte { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 14px; padding: 14px 16px; }
+    .carte header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .carte h3 { font-size: 1.1rem; font-weight: 800; line-height: 1.25; }
+    .carte h3 small { font-weight: 600; color: var(--muted); font-size: .85rem; }
+    .carte .voie { font-size: .74rem; font-weight: 700; color: var(--c); white-space: nowrap; }
+    .mesures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .mesures div b { display: block; font: 500 1.35rem/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+    .mesures div span { font-size: .74rem; color: var(--muted); line-height: 1.3; display: block; margin-top: 3px; }
+    /* Barre des mentions : de 40 à 100 %, remplie jusqu'au taux constaté, trait = taux attendu */
+    .barre { position: relative; height: 8px; border-radius: 4px; background: var(--teal-soft); margin-top: 12px; }
+    .barre i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--c); }
+    .barre u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+    .carte .lignes { margin-top: 10px; font-size: .9rem; display: grid; gap: 3px; }
+    .carte .lignes span { color: var(--muted); }
+    .score { font: 500 .8rem var(--mono); background: var(--teal-soft); color: var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 6px; }
+    .legende { font-size: .82rem; color: var(--muted); margin-top: 12px; }
+
+    /* ---------- Sciences ---------- */
+    .faits { margin-top: 14px; padding-left: 20px; display: grid; gap: 8px; max-width: 64ch; }
+    .tableau { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: .9rem; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .78rem; color: var(--muted); font-weight: 700; }
+    tr:last-child td { border-bottom: 0; }
+
+    /* ---------- Calendrier ---------- */
+    .dates { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 8px; }
+    .dates li { display: grid; grid-template-columns: 76px 1fr auto; gap: 12px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
+    .dates .jour { font: 500 .86rem/1.2 var(--mono); }
+    .dates .jour small { display: block; font-size: .7rem; color: var(--muted); }
+    .dates .quoi { font-size: .93rem; line-height: 1.35; }
+    .dates .quoi small { display: block; color: var(--muted); }
+    .dates .reste { font: 500 .78rem var(--mono); color: var(--muted); white-space: nowrap; }
+    .dates li.proche { border-color: var(--alerte); }
+    .dates li.proche .reste { color: var(--alerte); }
+    .dates li.passe { opacity: .55; }
+    .dates li.repere { border-style: dashed; }
+    .dates label { display: flex; gap: 8px; align-items: center; font-size: .78rem; color: var(--muted); margin-top: 4px; }
+    .dates input { width: 18px; height: 18px; accent-color: var(--teal); }
+    details.bloc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-top: 10px; }
+    details.bloc ul { margin-top: 10px; padding-left: 20px; display: grid; gap: 6px; font-size: .95rem; }
+    details.bloc p { margin-top: 10px; font-size: .95rem; }
+
+    footer { margin-top: 40px; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    footer p + p { margin-top: 6px; }
+
+    /* ---------- TABLETTE (≥ 760 px) puis paysage (≥ 1100 px) : cartes en colonnes ---------- */
+    @media (min-width: 760px) {
+      .page { max-width: 1180px; padding: 0 32px; }
+      .regle { max-width: 760px; }
+      .voeux { grid-template-columns: repeat(3, 1fr); }
+      .cartes, .dates { grid-template-columns: repeat(2, 1fr); }
+      .outils { grid-template-columns: auto auto 1fr; align-items: start; gap: 12px 28px; }
+    }
+    @media (min-width: 1100px) { .cartes { grid-template-columns: repeat(3, 1fr); } }
+    /* Mouvement réduit : la règle se met à jour sans glisser */
+    @media (prefers-reduced-motion: reduce) { .arret { transition: none; } }
+  </style>
+</head>
+<body>
+
+<!-- ============ OUVERTURE ============ -->
+<div class="ouverture">
+  <div class="page">
+    <div class="marque"><img src="/favicon.svg" alt="" width="26" height="26"> baiji.fr/lycees</div>
+    <h1>Quatre lycées publics à portée de Gif. Deux dépassent 80 % de mentions.</h1>
+    <p class="sous">Pour des études de sciences, tous proposent maths, physique-chimie, SVT et informatique. Le choix se joue entre le niveau des classes et le temps passé dans les transports.</p>
+
+    <div class="depart">
+      Je pars le matin de
+      <div class="rangee" id="choix-origine">
+        <button class="bouton" data-origine="gare">La gare de Gif</button>
+        <button class="bouton" data-origine="chevry">Chevry</button>
+      </div>
+    </div>
+    <!-- La règle est dessinée par dessinerRegle() -->
+    <div class="regle" id="regle" role="img" aria-label="Temps de trajet vers les quatre lycées de la zone de Gif"></div>
+    <p class="regle-note" id="regle-note"></p>
+  </div>
+</div>
+
+<main class="page">
+
+  <!-- ============ L'ESSENTIEL ============ -->
+  <section>
+    <h2>L'ordre des vœux qui se défend</h2>
+    <p class="chapeau">Chaque vœu est examiné séparément et le mieux classé des vœux acceptés l'emporte : le lycée préféré se met en premier, le lycée de secteur reste dans la liste.</p>
+    <ol class="voeux">
+      <li><span class="rang">Vœu 1</span><h3>Blaise Pascal, à Orsay</h3>
+        <p>82 % de mentions, 97 % des élèves de seconde menés au bac, des prépas scientifiques dans les murs. À 18 minutes de la gare de Gif.</p></li>
+      <li><span class="rang">Vœu 2</span><h3>Vallée de Chevreuse, à Gif</h3>
+        <p>Le lycée principal de la commune : la place la plus sûre et le trajet le plus court. Des options de laboratoire dès la seconde.</p></li>
+      <li><span class="rang">Sur dossier</span><h3>Le lycée international</h3>
+        <p>Pour un anglais très solide : section britannique, dossier à déposer au plus tard le 8 janvier 2027. LV2 allemand ou espagnol obligatoire.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ COMPARATEUR ============ -->
+  <section>
+    <h2>Comparer les douze lycées</h2>
+    <p class="chapeau">Résultats du bac général 2025 et trajets en transports pour arriver à 8 h.</p>
+    <div class="outils">
+      <div><div class="nom">Voie d'entrée</div><div class="rangee" id="choix-filtre"></div></div>
+      <div><div class="nom">Trier par</div><div class="rangee" id="choix-tri">
+        <button class="bouton" data-tri="mentions">Mentions</button>
+        <button class="bouton" data-tri="trajet">Trajet</button>
+        <button class="bouton" data-tri="score">Mes priorités</button>
+      </div></div>
+      <details class="reglages" id="reglages">
+        <summary>Régler mes priorités</summary>
+        <div id="curseurs"></div>
+        <p class="legende">Chaque critère est ramené à une note de 0 à 100 parmi les douze lycées, puis pondéré. C'est une aide pour discuter, pas un verdict.</p>
+      </details>
+    </div>
+    <div class="cartes" id="cartes"></div>
+    <p class="legende">Sur la barre, le trait noir marque le taux de mentions attendu pour un public comparable : au-delà, le lycée fait mieux que prévu. Entre parenthèses, l'écart entre le taux d'accès de la seconde au bac et sa valeur attendue.</p>
+  </section>
+
+  <!-- ============ SCIENCES ============ -->
+  <section>
+    <h2>Côté sciences</h2>
+    <ul class="faits">
+      <li><strong>Maths et physique-chimie jusqu'au bac.</strong> C'est le duo attendu par les prépas MPSI et PCSI : il pèse plus de 95 % de leurs propositions d'admission, selon <a href="https://www.letudiant.fr/lycee/specialites-bac-general/article/orientation-quelles-specialites-ouvrent-le-plus-de-portes-sur-parcoursup.html">L'Étudiant</a>.</li>
+      <li><strong>La SVT pour le vivant.</strong> La prépa BCPST s'appuie sur maths, physique-chimie et SVT (<a href="https://www.enseignementsup-recherche.gouv.fr/sites/default/files/2023-01/pr-sentation-cpge---fili-re-scientifique-26272.pdf">présentation du ministère</a>).</li>
+      <li><strong>Les sciences de l'ingénieur, par goût.</strong> Elles ne sont pas exigées pour devenir ingénieur. Dans la zone, seul L'Essouriau les propose.</li>
+    </ul>
+    <div class="tableau"><table>
+      <thead><tr><th>Lycée</th><th>Maths, physique-chimie, SVT, informatique</th><th>Sciences de l'ingénieur</th><th>Le plus</th></tr></thead>
+      <tbody id="sciences"></tbody>
+    </table></div>
+  </section>
+
+  <!-- ============ CALENDRIER ============ -->
+  <section>
+    <h2>Calendrier et visites</h2>
+    <p class="chapeau">Les dates d'affectation de 2027 ne sont pas publiées : les lignes en pointillé reprennent celles de 2026.</p>
+    <ul class="dates" id="dates"></ul>
+    <details class="bloc"><summary>Huit questions à poser aux portes ouvertes</summary><ul id="questions"></ul></details>
+  </section>
+
+  <!-- ============ RÈGLES ============ -->
+  <section>
+    <h2>Comment se fait l'affectation</h2>
+    <details class="bloc"><summary>Quels lycées sans dérogation ?</summary>
+      <p>Toutes les rues de Gif-sur-Yvette dépendent de la même zone : Vallée de Chevreuse (lycée principal), Blaise Pascal, le lycée international de Palaiseau et L'Essouriau. La zone se vérifie sur <a href="https://bv.ac-versailles.fr/rechetab/lycees-de-secteur-proximite.html">l'outil de l'académie de Versailles</a>.</p></details>
+    <details class="bloc"><summary>Comment les vœux sont-ils départagés ?</summary>
+      <p>Jusqu'à dix vœux dans l'académie, saisis en mai sur Affelnet. Les élèves de la zone passent avant les dérogations. S'il y a plus de demandes que de places, les moyennes annuelles de 3e départagent. Les règles 2027 ne sont pas encore publiées : celles de 2026 sont dans le <a href="https://www.ac-versailles.fr/media/61008/download">guide de l'académie</a>.</p></details>
+    <details class="bloc"><summary>Et les lycées privés ?</summary>
+      <p>Ils recrutent sur dossier, en dehors d'Affelnet : bulletins, lettre de motivation, parfois un entretien. La préinscription se fait dès l'hiver, directement auprès de l'établissement.</p></details>
+    <details class="bloc"><summary>D'où viennent les chiffres, et leurs limites</summary>
+      <ul>
+        <li>Résultats : <a href="https://www.education.gouv.fr/recherche-ival?year=2025&department=ESSONNE&type=GENERAL_TECHNO">indicateurs de valeur ajoutée des lycées</a>, ministère de l'Éducation nationale, bac 2025.</li>
+        <li>Portes ouvertes : <a href="https://bv.ac-versailles.fr/rechetab/journees-portes-ouvertes.html">liste de l'académie</a> et sites des lycées.</li>
+        <li>Trajets : Google Maps, arrivée à 8 h un mardi de janvier 2027. Des horaires théoriques, à tester un matin de classe.</li>
+        <li>Une seule session de bac : dans un petit lycée, les taux bougent vite d'une année à l'autre.</li>
+        <li>La valeur ajoutée compare un lycée à ce qu'on attend de son public. Elle ne mesure pas son niveau absolu.</li>
+      </ul></details>
+  </section>
+
+  <footer>
+    <p>Données relevées le 19 décembre 2026. À vérifier auprès des lycées avant toute décision.</p>
+    <p>Réalisé sous la marque SV · baiji.fr · v<span id="version"></span></p>
+  </footer>
+</main>
+
+<script>
+/* ============================================================
+   1. LES DONNÉES — tout le contenu de la page est ici
+   ============================================================ */
+const VERSION = "1.0.0";
+
+// Les trois voies d'entrée : libellé, couleur (variable CSS) et phrase d'explication
+const VOIES = {
+  zone:  { nom: "Zone de Gif", couleur: "var(--v-zone)" },
+  prive: { nom: "Privé, sur dossier", couleur: "var(--v-prive)" },
+  hors:  { nom: "Hors zone, dérogation", couleur: "var(--v-hors)" }
+};
+
+// Adresse commune des fiches officielles (indicateurs du ministère, bac 2025)
+const FICHE = "https://www.education.gouv.fr/ival/2025/";
+
+/* Un lycée = une ligne.
+   mentions / attendu : taux de mentions au bac général 2025, constaté et attendu (en %)
+   acces / ecart      : part des élèves de seconde qui obtiennent le bac dans le lycée, et écart à l'attendu
+   gare / chevry      : minutes de trajet en transports pour arriver à 8 h (tG / tC : par où on passe)
+   socle              : maths, physique-chimie, SVT et informatique (NSI) en spécialités
+   si                 : spécialité sciences de l'ingénieur
+   court              : nom court, pour la règle des trajets                                    */
+const LYCEES = [
+  { id: "pascal", nom: "Blaise Pascal", court: "Blaise Pascal", ville: "Orsay", voie: "zone",
+    mentions: 82, attendu: 85, acces: 97, ecart: 7, gare: 18, chevry: 49,
+    tG: "RER B, puis 13 min à pied", tC: "bus 4611, puis RER B",
+    socle: "Oui", si: "Non", plus: "Prépas MPSI et PCSI sur place", jpo: "samedi 6 mars, 9 h à 12 h",
+    fiche: "0910626l/lycee-blaise-pascal" },
+  { id: "chevreuse", nom: "Vallée de Chevreuse", court: "Chevreuse", ville: "Gif-sur-Yvette", voie: "zone",
+    mentions: 71, attendu: 76, acces: 93, ecart: 5, gare: 7, chevry: 11,
+    tG: "une station de RER B, puis 4 min à pied", tC: "bus 4612 direct",
+    socle: "Oui", si: "Non", plus: "Options de laboratoire dès la seconde", jpo: "samedi 27 février, le matin",
+    fiche: "0911913k/lycee-vallee-de-chevreuse" },
+  { id: "international", nom: "International de Palaiseau", court: "International", ville: "Palaiseau", voie: "zone",
+    mentions: 90, attendu: 88, acces: 94, ecart: 4, gare: 38, chevry: 55,
+    tG: "RER B, puis 30 min à pied ou bus 4606", tC: "bus 4611, puis bus 4606",
+    socle: "Oui", si: "Non", plus: "Tutorat par des étudiants de Polytechnique, de l'ENS et de CentraleSupélec", jpo: "",
+    fiche: "0912433a/lycee-international-palaiseau-paris-saclay" },
+  { id: "essouriau", nom: "L'Essouriau", court: "L'Essouriau", ville: "Les Ulis", voie: "zone",
+    mentions: 61, attendu: 62, acces: 93, ecart: 10, gare: 24, chevry: 24,
+    tG: "RER B, puis bus 4604", tC: "bus 4612 direct",
+    socle: "Oui", si: "Oui", plus: "Options d'ingénierie dès la seconde, prépa PCSI sur place", jpo: "samedi 30 janvier, 9 h à 12 h",
+    fiche: "0911492c/lycee-l-essouriau-general-et-techno" },
+  { id: "cours-secondaire", nom: "Cours secondaire", court: "", ville: "Orsay", voie: "prive",
+    mentions: 94, attendu: 86, acces: 90, ecart: 0, gare: 21, chevry: 52,
+    tG: "RER B, puis 16 min à pied", tC: "",
+    socle: "Oui, informatique suivie à Igny", si: "Non", plus: "Option sciences et laboratoire, trois classes par niveau", jpo: "samedi 27 février, 9 h à 12 h 30",
+    fiche: "0910819w/cours-secondaire" },
+  { id: "sainte-marie", nom: "Sainte-Marie", court: "", ville: "Antony", voie: "prive",
+    mentions: 98, attendu: 92, acces: 93, ecart: 2, gare: 24, chevry: 55,
+    tG: "RER B, puis 4 min à pied", tC: "",
+    socle: "À confirmer", si: "À confirmer", plus: "Prépas scientifiques sur place, cours le samedi matin", jpo: "",
+    fiche: "0920904h/lycee-sainte-marie-la-croix" },
+  { id: "sacre-coeur", nom: "Sacré-Cœur", court: "", ville: "La Ville-du-Bois", voie: "prive",
+    mentions: 92, attendu: 87, acces: 89, ecart: -1, gare: 55, chevry: 79,
+    tG: "", tC: "bus, RER B, puis bus", plus: "", jpo: "", fiche: "0910824b/lycee-sacre-coeur" },
+  { id: "saint-vincent", nom: "Saint-Vincent-de-Paul", court: "", ville: "Villebon-sur-Yvette", voie: "prive",
+    mentions: 58, attendu: 71, acces: 79, ecart: -8, gare: 40, chevry: 74,
+    tG: "RER B, puis bus", tC: "bus, RER B, puis bus", plus: "Internat possible", jpo: "", fiche: "0910823a/institution-saint-vincent-de-paul" },
+  { id: "jules-verne", nom: "Jules Verne", court: "", ville: "Limours", voie: "hors",
+    mentions: 77, attendu: 80, acces: 94, ecart: 6, gare: 40, chevry: 35,
+    tG: "RER B, puis bus", tC: "bus 5281", plus: "", jpo: "", fiche: "0911983l/lycee-jules-verne" },
+  { id: "lakanal", nom: "Lakanal", court: "", ville: "Sceaux", voie: "hors",
+    mentions: 88, attendu: 84, acces: 91, ecart: 3, gare: 36, chevry: 70,
+    tG: "", tC: "bus, puis RER B", plus: "Prépas sur place", jpo: "samedi 23 janvier, 13 h 30 à 17 h", fiche: "0920145h/lycee-lakanal" },
+  { id: "fustel", nom: "Fustel de Coulanges", court: "", ville: "Massy", voie: "hors",
+    mentions: 67, attendu: 62, acces: 89, ecart: 4, gare: 33, chevry: 67,
+    tG: "", tC: "bus, puis RER B", plus: "", jpo: "samedi 23 janvier, 9 h à 12 h", fiche: "0910687c/lycee-fustel-de-coulanges" },
+  { id: "claudel", nom: "Camille Claudel", court: "", ville: "Palaiseau", voie: "hors",
+    mentions: 53, attendu: 67, acces: 90, ecart: 2, gare: 29, chevry: 59,
+    tG: "", tC: "bus 4611, puis bus 4606", plus: "", jpo: "samedi 13 mars, 9 h à 12 h", fiche: "0911938m/lycee-camille-claudel" }
+];
+
+/* Les dates. sur: false = repère repris de 2026 (ligne en pointillé).
+   visite: true = porte ouverte, avec une case « visite faite ». */
+const ECHEANCES = [
+  { id: "si-dossier", date: "2027-01-08", quoi: "Dossier de section britannique", ou: "Lycée international, à déposer au plus tard ce jour-là", sur: true },
+  { id: "v-prepas", date: "2027-01-16", quoi: "Portes ouvertes des prépas de Blaise Pascal", ou: "13 h 30 à 17 h, pour découvrir les lieux", sur: true, visite: true },
+  { id: "v-essouriau", date: "2027-01-30", quoi: "Portes ouvertes de L'Essouriau", ou: "9 h à 12 h", sur: true, visite: true },
+  { id: "si-test", date: "2027-02-03", quoi: "Test écrit de la section britannique", ou: "14 h à 16 h, sur convocation", sur: true },
+  { id: "v-chevreuse", date: "2027-02-27", quoi: "Portes ouvertes de la Vallée de Chevreuse", ou: "Le matin", sur: true, visite: true },
+  { id: "v-cours", date: "2027-02-27", quoi: "Portes ouvertes du Cours secondaire d'Orsay", ou: "9 h à 12 h 30, la même matinée", sur: true, visite: true },
+  { id: "v-pascal", date: "2027-03-06", quoi: "Portes ouvertes de Blaise Pascal", ou: "9 h à 12 h, pour les collégiens", sur: true, visite: true },
+  { id: "offre", date: "2027-04-03", quoi: "Offre de formation publiée sur Affelnet", ou: "Le 3 avril en 2026", sur: false },
+  { id: "voeux", date: "2027-05-04", quoi: "Saisie des vœux", ou: "Du 4 au 26 mai en 2026", sur: false },
+  { id: "resultats", date: "2027-06-30", quoi: "Résultats de l'affectation", ou: "Le 30 juin en 2026, inscription dans les jours suivants", sur: false }
+];
+
+const QUESTIONS = [
+  "Combien d'élèves de Gif entrent en seconde chaque année ?",
+  "Combien d'élèves par classe de seconde, et comment les classes sont-elles composées ?",
+  "Sections européennes et options : combien de places, quels critères ?",
+  "Quelle part des élèves de seconde obtient maths et physique-chimie en première ?",
+  "L'option maths expertes est-elle ouverte à tous ceux qui la demandent ?",
+  "Que deviennent les bacheliers scientifiques : prépas, écoles d'ingénieurs, médecine, université ?",
+  "Quels clubs et concours scientifiques, et qui les anime ?",
+  "Y a-t-il cours le samedi matin ? À quelle heure finissent les journées ?"
+];
+
+// Les trois critères des curseurs « Mes priorités »
+const CRITERES = [
+  { id: "mentions", nom: "Le niveau des classes (mentions)" },
+  { id: "acces", nom: "Mener les élèves jusqu'au bac" },
+  { id: "trajet", nom: "Un trajet court" }
+];
+
+/* ============================================================
+   2. L'ÉTAT — ce que la personne a choisi, gardé dans l'appareil
+   ============================================================ */
+let etat = { origine: "gare", filtre: "tous", tri: "mentions",
+             poids: { mentions: 3, acces: 2, trajet: 3 }, faits: {} };
+const CLE = "lycees.etat";
+
+// localStorage peut être refusé (navigation privée…) : on essaie, sans jamais planter la page
+function lire() {
+  try { Object.assign(etat, JSON.parse(localStorage.getItem(CLE) || "{}")); } catch (e) { /* tant pis */ }
+}
+function garder() {
+  try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) { /* tant pis */ }
+}
+
+/* ============================================================
+   3. PETITS OUTILS
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+// Texte sûr à insérer dans du HTML (les données sont les nôtres, mais c'est une bonne habitude)
+const propre = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 79 → « 1 h 19 », 18 → « 18 min »
+const duree = (m) => m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
+// « 9 h à 12 h 30 » : espaces insécables autour du « h », pour qu'une heure ne soit jamais coupée en deux
+const heures = (t) => propre(t).replace(/(\d) h( (\d\d))?/g, (m, c, s, mn) => c + "\u00a0h" + (mn ? "\u00a0" + mn : ""));
+const signe = (n) => n > 0 ? "+" + n : n < 0 ? "−" + (-n) : "0";
+const minutes = (l) => l[etat.origine];   // trajet depuis l'origine choisie
+
+/* Note de 0 à 100 d'un lycée sur un critère, parmi les douze :
+   le meilleur a 100, le moins bon 0. Pour le trajet, le plus court gagne. */
+function note(l, critere) {
+  const valeur = (x) => critere === "trajet" ? -minutes(x) : x[critere];
+  const toutes = LYCEES.map(valeur), mini = Math.min(...toutes), maxi = Math.max(...toutes);
+  return maxi === mini ? 50 : (valeur(l) - mini) / (maxi - mini) * 100;
+}
+// Score « Mes priorités » : moyenne des trois notes, pondérée par les curseurs
+function score(l) {
+  const total = CRITERES.reduce((s, c) => s + etat.poids[c.id], 0);
+  if (!total) return 0;
+  return Math.round(CRITERES.reduce((s, c) => s + etat.poids[c.id] * note(l, c.id), 0) / total);
+}
+
+/* ============================================================
+   4. LA RÈGLE DES TRAJETS (ouverture)
+   ============================================================ */
+const ZONE = LYCEES.filter((l) => l.voie === "zone");
+const MAX_REGLE = 60;   // la règle va de 0 à 60 minutes
+
+function creerRegle() {
+  // La ligne, les crans tous les quarts d'heure, puis un « arrêt » par lycée (créé une seule fois :
+  // c'est ce qui permet au point de GLISSER quand on change de point de départ)
+  let html = '<div class="ligne"></div>';
+  for (let m = 0; m <= MAX_REGLE; m += 15)
+    html += `<div class="cran" style="left:${m / MAX_REGLE * 100}%"><span>${m === 0 ? "départ" : m + " min"}</span></div>`;
+  html += ZONE.map((l) => `<div class="arret" id="arret-${l.id}" style="left:0%"><span class="point"></span><span class="etiq"><b>${propre(l.court)}</b><i></i></span></div>`).join("");
+  $("regle").innerHTML = html;
+}
+
+function dessinerRegle() {
+  // Du plus proche au plus loin : les étiquettes alternent haut / bas pour ne pas se toucher
+  const tries = [...ZONE].sort((a, b) => minutes(a) - minutes(b));
+  tries.forEach((l, rang) => {
+    const arret = $("arret-" + l.id);
+    arret.style.left = Math.min(minutes(l), MAX_REGLE) / MAX_REGLE * 100 + "%";
+    arret.classList.toggle("haut", rang % 2 === 0);
+    arret.classList.toggle("bas", rang % 2 === 1);
+    arret.querySelector("i").textContent = duree(minutes(l));
+  });
+  const proche = tries[0];
+  $("regle-note").textContent = etat.origine === "gare"
+    ? `En transports, pour arriver à 8 h. Le plus proche : ${proche.nom}, ${proche.tG}.`
+    : `En transports, pour arriver à 8 h. Le plus proche : ${proche.nom}, ${proche.tC}.`;
+  document.querySelectorAll("#choix-origine .bouton")
+    .forEach((b) => b.setAttribute("aria-pressed", b.dataset.origine === etat.origine));
+}
+
+/* ============================================================
+   5. LE COMPARATEUR
+   ============================================================ */
+function dessinerOutils() {
+  // Filtres : « Tous » + une pastille par voie d'entrée, avec le nombre de lycées
+  const compte = (v) => LYCEES.filter((l) => l.voie === v).length;
+  $("choix-filtre").innerHTML =
+    `<button class="bouton" data-filtre="tous">Tous</button>` +
+    Object.entries(VOIES).map(([v, o]) =>
+      `<button class="bouton" data-filtre="${v}"><span class="puce" style="--c:${o.couleur}"></span>${o.nom.split(",")[0]} ${compte(v)}</button>`).join("");
+  // Curseurs de 0 (sans importance) à 5 (essentiel)
+  $("curseurs").innerHTML = CRITERES.map((c) =>
+    `<label class="curseur"><span>${c.nom}</span><span class="chiffre" id="poids-${c.id}"></span>
+       <input type="range" min="0" max="5" step="1" data-critere="${c.id}" value="${etat.poids[c.id]}"></label>`).join("");
+}
+
+function dessinerCartes() {
+  // 1) on garde les lycées du filtre, 2) on les trie
+  const liste = LYCEES.filter((l) => etat.filtre === "tous" || l.voie === etat.filtre);
+  const tris = {
+    mentions: (a, b) => b.mentions - a.mentions,
+    trajet: (a, b) => minutes(a) - minutes(b),
+    score: (a, b) => score(b) - score(a)
+  };
+  liste.sort(tris[etat.tri]);
+
+  $("cartes").innerHTML = liste.map((l) => {
+    const voie = VOIES[l.voie];
+    // Position sur la barre des mentions, graduée de 40 à 100 %
+    const pos = (v) => Math.max(0, Math.min(100, (v - 40) / 60 * 100));
+    const parOu = etat.origine === "gare" ? l.tG : l.tC;
+    return `<article class="carte" style="--c:${voie.couleur}">
+      <header><h3>${propre(l.nom)} <small>${propre(l.ville)}</small>${etat.tri === "score" ? `<span class="score">${score(l)}/100</span>` : ""}</h3>
+        <span class="voie">${voie.nom}</span></header>
+      <div class="mesures">
+        <div><b>${l.mentions} %</b><span>de mentions, pour ${l.attendu} % attendus</span></div>
+        <div><b>${l.acces} %</b><span>de la seconde au bac (${signe(l.ecart)})</span></div>
+        <div><b>${duree(minutes(l))}</b><span>${parOu ? propre(parOu) : "en transports"}</span></div>
+      </div>
+      <div class="barre" title="Mentions : ${l.mentions} %, attendu ${l.attendu} %"><i style="width:${pos(l.mentions)}%"></i><u style="left:${pos(l.attendu)}%"></u></div>
+      <div class="lignes">
+        ${l.plus ? `<div><span>Le plus :</span> ${propre(l.plus)}</div>` : ""}
+        ${l.jpo ? `<div><span>Portes ouvertes :</span> ${heures(l.jpo)}</div>` : ""}
+        <div><a href="${FICHE + l.fiche}" target="_blank" rel="noopener">Fiche officielle du ministère</a></div>
+      </div></article>`;
+  }).join("");
+
+  // État des boutons et des curseurs
+  document.querySelectorAll("#choix-filtre .bouton").forEach((b) => b.setAttribute("aria-pressed", b.dataset.filtre === etat.filtre));
+  document.querySelectorAll("#choix-tri .bouton").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tri === etat.tri));
+  CRITERES.forEach((c) => { $("poids-" + c.id).textContent = etat.poids[c.id] + " / 5"; });
+}
+
+/* ============================================================
+   6. SCIENCES, CALENDRIER, QUESTIONS
+   ============================================================ */
+function dessinerSciences() {
+  // Seulement les lycées dont l'offre a été relevée (ceux qui ont un « socle »)
+  $("sciences").innerHTML = LYCEES.filter((l) => l.socle).map((l) =>
+    `<tr><td><strong>${propre(l.nom)}</strong>, ${propre(l.ville)}</td><td>${propre(l.socle)}</td><td>${propre(l.si)}</td><td>${propre(l.plus)}</td></tr>`).join("");
+}
+
+function dessinerDates() {
+  const MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  const JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+  const minuit = new Date(); minuit.setHours(0, 0, 0, 0);
+  $("dates").innerHTML = ECHEANCES.map((e) => {
+    // « 2027-01-08 » → une date locale (new Date("2027-01-08") serait lue en heure de Greenwich)
+    const [a, m, j] = e.date.split("-").map(Number), jour = new Date(a, m - 1, j);
+    const reste = Math.round((jour - minuit) / 864e5);
+    const quand = reste < 0 ? "passé" : reste === 0 ? "aujourd'hui" : "J-" + reste;
+    const classes = [e.sur ? "" : "repere", reste < 0 ? "passe" : "", e.sur && reste >= 0 && reste <= 30 ? "proche" : ""].join(" ");
+    const fait = e.visite
+      ? `<label><input type="checkbox" data-fait="${e.id}" ${etat.faits[e.id] ? "checked" : ""}> Visite faite</label>` : "";
+    return `<li class="${classes}"><div class="jour">${j} ${MOIS[m - 1]}<small>${e.sur ? JOURS[jour.getDay()] + " " + a : "repère 2026"}</small></div>
+      <div class="quoi"><strong>${propre(e.quoi)}</strong><small>${heures(e.ou)}</small>${fait}</div>
+      <div class="reste">${e.sur ? quand : ""}</div></li>`;
+  }).join("");
+}
+
+/* ============================================================
+   7. LES GESTES — un seul écouteur de clics pour toute la page
+   ============================================================ */
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("button[data-origine], button[data-filtre], button[data-tri]");
+  if (!b) return;
+  if (b.dataset.origine) etat.origine = b.dataset.origine;
+  if (b.dataset.filtre) etat.filtre = b.dataset.filtre;
+  if (b.dataset.tri) { etat.tri = b.dataset.tri; if (etat.tri === "score") $("reglages").open = true; }
+  garder(); dessinerRegle(); dessinerCartes();
+});
+// Curseurs et cases à cocher
+document.addEventListener("input", (ev) => {
+  const c = ev.target;
+  if (c.dataset.critere) { etat.poids[c.dataset.critere] = Number(c.value); etat.tri = "score"; garder(); dessinerCartes(); }
+  if (c.dataset.fait) { etat.faits[c.dataset.fait] = c.checked; garder(); }
+});
+
+/* ============================================================
+   8. DÉMARRAGE
+   ============================================================ */
+lire();
+$("version").textContent = VERSION;
+$("questions").innerHTML = QUESTIONS.map((q) => `<li>${propre(q)}</li>`).join("");
+creerRegle(); dessinerOutils(); dessinerSciences(); dessinerDates();
+dessinerCartes();
+// La règle est placée après un court instant : les points partent de 0 et glissent à leur place
+requestAnimationFrame(() => requestAnimationFrame(dessinerRegle));
+
+// Service worker (PWA) : seulement en https (pas en test local)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

@@ -51,6 +51,11 @@ RACINE = Path(__file__).resolve().parent.parent  # racine du dépôt
 #   theme : couleur de la barre d'état Android
 # ------------------------------------------------------------
 PAGES = [
+    # Fabriquée seule le 19/12/2026 (sans relancer tout le script, qui écraserait les icônes maison d'autres pages)
+    dict(dossier="lycees", nom="Quel lycée après la 3e ?", court="Lycées",
+         desc="Comparer les lycées autour de Gif-sur-Yvette pour des études de sciences",
+         picto="school", tuile="#0f7c7b", trait="#ffffff",
+         fond="#f3f6f6", theme="#0b4f55"),
     dict(dossier="taches", nom="Qui fait quoi ?", court="Tâches",
          desc="Le planning des tâches des enfants, à imprimer",
          picto="list-checks", tuile="#f59e0b", trait="#ffffff",
