@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-20T16:13+00:00",
+ "maj": "2026-12-20T20:36+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,19 @@
   }
  ],
  "articles": [
+  {
+   "id": "c6a297af5f63",
+   "titre": "J’ai testé “Amazon Fresh” (et c’est encore perfectible…)",
+   "lien": "https://www.olivierdauvers.fr/2026/12/20/jai-teste-amazon-fresh-et-cest-encore-perfectible/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-20T13:07+00:00",
+   "vu_le": "2026-12-20T20:36+00:00",
+   "resume": "Je sais, c’est vache de tester aussitôt un nouveau service… Mais quand on a la chance de bénéficier d’un tel plan média (3 pages “organisées” dans Le Parisien de vendredi matin et des dizaines de papiers dans la foulée, jusqu’aux JT du soir), forcément on crée de l’attente. J’étais donc impatient. Commande passée samedi soir …",
+   "enrichi": "2026-12-20",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Amazon-1-scaled.jpg"
+  },
   {
    "id": "838cc320e08c",
    "titre": "Noël 2026 : des entrées originales et sophistiquées, notre sélection de six produits festifs",
