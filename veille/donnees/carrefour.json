@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-20T10:55+00:00",
+ "maj": "2026-12-20T16:13+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,18 @@
  ],
  "articles": [
   {
+   "id": "838cc320e08c",
+   "titre": "Noël 2026 : des entrées originales et sophistiquées, notre sélection de six produits festifs",
+   "lien": "https://www.lsa-conso.fr/fetes-commerciales/noel/noel-2026-des-entrees-originales-et-sophistiquees-notre-selection-de-six-produits-festifs.PK6BGURTFFNLJFOYA5BFR5DT7E.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-20T10:00+00:00",
+   "vu_le": "2026-12-20T16:13+00:00",
+   "resume": "",
+   "enrichi": "2026-12-20"
+  },
+  {
    "id": "3e47e6a56d92",
    "titre": "À Plœmeur, un incendie se déclare dans les toilettes du Carrefour Market, le supermarché évacué et fermé",
    "lien": "https://www.ouest-france.fr/bretagne/ploemeur-56270/a-plmeur-un-incendie-se-declare-dans-les-toilettes-du-carrefour-market-le-supermarche-evacue-et-ferme-c7654b98-fbd7-11f1-ac39-07ca3283b1bc",
@@ -72,6 +84,19 @@
    "vu_le": "2026-12-19T15:57+00:00",
    "resume": "",
    "enrichi": "2026-12-19"
+  },
+  {
+   "id": "52f253eeab57",
+   "titre": "Bénin : le géant français Auchan prépare l’ouverture d’un supermarché à Cotonou",
+   "lien": "https://lanouvelletribune.info/2026/12/benin-le-geant-francais-auchan-prepare-louverture-dun-supermarche-a-cotonou/",
+   "source": "autres",
+   "media": "La Nouvelle Tribune",
+   "site": "lanouvelletribune.info",
+   "date": "2026-12-19T12:31+00:00",
+   "vu_le": "2026-12-20T16:13+00:00",
+   "resume": "Le marché béninois de la grande distribution pourrait bientôt accueillir une nouvelle enseigne internationale. Le groupe français Auchan prépare l'ouverture d'un supermarché sous franchise à Cotonou. L'information a été rapportée le 8 décembre 2026 par Africa Intelligence. Cette implantation annoncé",
+   "enrichi": "2026-12-20",
+   "image": "https://lanouvelletribune.info/wp-content/uploads/2020/05/supermarche-centre-commercial.jpeg"
   },
   {
    "id": "a300f1e5c732",
