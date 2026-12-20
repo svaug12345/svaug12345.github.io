@@ -1,6 +1,6 @@
 /*
   ============================================================
-  Google Apps Script « Journal baiji » — version 1.1.0 (05/11/2026)
+  Google Apps Script « Journal baiji » — version 1.2.0 (20/12/2026)
   ------------------------------------------------------------
   Trois rôles :
    1. VISITES : chaque page de baiji.fr (via /journal.js) envoie ici
@@ -82,6 +82,13 @@ const SERVICES = [
   { id: 'site',     nom: 'baiji.fr',            url: 'https://baiji.fr/' },
   { id: 'photos',   nom: 'Photos (Immich)',     url: 'https://photos.baiji.fr/api/server/ping' },
   { id: 'voitures', nom: 'Voitures',            url: 'https://voitures.baiji.fr/cars.json' },
+  // v1.2.0 : « voiture muette ». Le service répond 503 si le NAS n'a pas pu lire
+  // la voiture depuis 12 h (ex. jeton Stellantis refusé les 17-18/12/2026,
+  // resté 2 jours sans que personne ne le voie). Lecture seule, sans donnée sensible.
+  { id: 'e5008',    nom: 'e-5008 (données)',    url: 'https://voitures.baiji.fr/sante.json?car=e5008',
+    aide: "Le NAS n'arrive plus à lire l'e-5008. Ouvre http://192.168.1.161:5050 : si le journal parle de 401 / invalid_token, refais User config puis OTP config." },
+  { id: 'corsa',    nom: 'Corsa (données)',     url: 'https://voitures.baiji.fr/sante.json?car=corsa',
+    aide: "Le NAS n'arrive plus à lire la Corsa. Ouvre http://192.168.1.161:5051 : si le journal parle de 401 / invalid_token, refais User config (Go to login) puis OTP config." },
   { id: 'biblio',   nom: 'Médiathèque',         url: 'https://biblio.baiji.fr/prets.json' },
   // Pronote : protégé par la clé du Cartable (CLE_PRONOTE dans CLES, envoyée
   // dans l'en-tête X-Cle). Sans clé, ce service est simplement ignoré.
@@ -278,7 +285,9 @@ function verifierServices() {
       props.setProperty('depuis_' + s.id, maintenant.toISOString());
       alerter('🔴 ' + s.nom + ' ne répond plus',
         s.nom + ' (' + s.url + ') ne répond plus depuis environ ' + (echecs * 10) + ' minutes.\n' +
-        'Dernier code : ' + (code || 'aucune réponse') + '.\n\nSuivi : https://baiji.fr/journal/');
+        'Dernier code : ' + (code || 'aucune réponse') + '.\n' +
+        (s.aide ? '\n' + s.aide + '\n' : '') +                   // v1.2.0 : que faire
+        '\nSuivi : https://baiji.fr/journal/');
     } else if (ok && etatAvant === 'panne') {
       props.setProperty(cleEtat, 'ok');
       props.setProperty('depuis_' + s.id, maintenant.toISOString());
