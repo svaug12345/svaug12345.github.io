@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Voitures — suivi de la batterie et de la charge de l'e-5008 et de la Corsa
-  Version 1.9.0
+  Version 1.10.0
   Données : service « voitures » du NAS (https://voitures.baiji.fr), qui interroge
   psa_car_controller à la maison et ne publie que la batterie et la charge (jamais le GPS).
   Historique :
@@ -53,6 +53,11 @@
               importe laquelle) ; semaine par semaine avec total, total du mois,
               export Excel ; protégée par le code secret ; corrige aussi l'export
               du journal (heures décalées de 1 h et 21 s dans Excel)
+   • v1.10.0 : « Retrouver la voiture » (klaxon, appels de phares) et « Charger
+              maintenant / Arrêter la charge » quand la voiture est branchée
+              (service v3.9, avec le code secret) ; en bas de page, « Chercher une
+              mise à jour » (comme l'appli On sort ?) : compare la version installée
+              à celle du site, vérifiée aussi toute seule à l'ouverture
 -->
 <html lang="fr">
 <head>
@@ -278,7 +283,11 @@
       font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); text-decoration: none;
     }
 
-    footer { text-align: center; font-size: 12px; color: var(--muted); }
+    footer { text-align: center; font-size: 12px; color: var(--muted); display: grid; gap: 4px; justify-items: center; }
+    footer.nouvelle #maj-txt { color: var(--ink); font-weight: 700; }   /* une nouvelle version existe */
+    footer.nouvelle #maj-btn { background: var(--teal); color: #fff; padding: 8px 14px; border-radius: 12px; }
+    /* « Retrouver la voiture » : deux petits boutons côte à côte (v1.10.0) */
+    .find-btns { display: flex; gap: 8px; }
     footer a { color: var(--teal); font-weight: 700; text-decoration: none; }
 
     /* Message temporaire en bas d'écran */
@@ -396,7 +405,11 @@
       <button class="export" id="jexport">⤓ Exporter le journal (Excel)</button>
     </section>
 
-    <footer>v<span id="version"></span></footer>
+    <!-- Version et mise à jour (v1.10.0) : même principe que l'appli On sort ? -->
+    <footer>
+      <div id="maj-txt">Voitures v<span id="version"></span></div>
+      <button class="linkbtn" id="maj-btn">Chercher une mise à jour</button>
+    </footer>
   </main>
   <div id="toast"></div>
 
@@ -404,7 +417,7 @@
     /* =================================================================
        CONFIGURATION
        ================================================================= */
-    const VERSION = '1.9.0';
+    const VERSION = '1.10.0';
     const API = 'https://voitures.baiji.fr';        // service du NAS
     const POLL_NORMAL_S = 120;    // lecture de l'état : toutes les 2 min…
     const POLL_LIVE_S = 30;       // …toutes les 30 s en mode « Suivi de charge »
@@ -469,6 +482,7 @@
     let plans = {};           // chauffes programmées lues sur le NAS : { e5008: { ready, start, status } }
     let planLead = 20;        // minutes d'avance prises par le NAS (renvoyées par le service)
     let planOpen = null;      // voiture dont le choix d'heure est ouvert
+    const cmdSent = {};       // v1.10 : commande envoyée, bouton grisé : { 'e5008:horn': horodatage de fin }
     const lockSent = {};      // verrouillage demandé : { e5008: horodatage de fin d'attente }
 
     /* =================================================================
@@ -592,6 +606,8 @@
           ${limitBlock(car, id)}
           ${precondBlock(car, id)}
           ${lockBlock(car, id)}
+          ${chargeNowBlock(car, id)}
+          ${findBlock(car, id)}
           ${codeBoxHtml(id)}
           <div class="car-foot">
             <div class="age ${old ? 'old' : ''}">${car.error ? '⚠ Voiture injoignable · ' : ''}${ageTxt}${quota}</div>
@@ -713,6 +729,8 @@
       btn.disabled = pct === (car?.chargeLimit ?? 100);
     });
     $('cars').addEventListener('click', (e) => {
+      const cmd = e.target.closest('[data-cmd]');                       // v1.10 : klaxon, phares, charge
+      if (cmd && !cmd.disabled) return sendCmd(cmd.dataset.car, cmd.dataset.cmd, Number(cmd.dataset.on));
       const lk = e.target.closest('[data-lock]');
       if (lk && !lk.disabled) return sendLock(lk.dataset.lock);
       const heat = e.target.closest('[data-heat]');
@@ -898,6 +916,60 @@
           setTimeout(() => { delete lockSent[id]; load(); }, wait * 1000);   // relecture de l'état des portes
         } else if (res.status === 401) {
           store.set('chargeCode', ''); askCodeFor = id; afterCode = () => sendLock(id);
+          toast('Code faux');
+        } else {
+          toast(body.error ? `Impossible : ${body.error}` : 'Impossible pour le moment');
+        }
+      } catch { toast('NAS injoignable'); }
+      renderCars();
+    }
+
+    /* =================================================================
+       RETROUVER LA VOITURE ET CHARGE IMMÉDIATE (service v3.9)
+       -----------------------------------------------------------------
+       Klaxon (2 coups), appels de phares (10 s), « Charger maintenant » /
+       « Arrêter la charge ». Mêmes règles que le verrouillage : code secret,
+       et le NAS n'accepte qu'un ordre par minute (10 par jour) par commande.
+       Selon le modèle, Stellantis peut refuser le klaxon ou les phares :
+       l'appli affiche alors son message.
+       ================================================================= */
+    const waitingCmd = (id, kind) => cmdSent[id + ':' + kind] > Date.now();
+
+    function chargeNowBlock(car, id) {
+      if (!data?.chargeNowControl || !car.plugged) return '';     // utile seulement branchée
+      const on = !car.charging;                                   // ce que fera le bouton
+      const wait = waitingCmd(id, 'charge');
+      const txt = wait ? 'Ordre envoyé, réponse de la voiture dans une minute…'
+        : car.charging ? '<b>Charge en cours</b>' : '<b>Branchée</b><br>pas en charge';
+      return `<div class="precond"><div class="precond-txt">${txt}</div>
+        <button class="heat ${on ? 'lockbtn' : 'stop'}" data-cmd="charge" data-on="${on ? 1 : 0}" data-car="${id}" ${wait ? 'disabled' : ''}>
+          ${on ? 'Charger maintenant' : 'Arrêter la charge'}</button></div>`;
+    }
+
+    function findBlock(car, id) {
+      if (!data?.findControl) return '';
+      const b = (kind, label) => `<button class="heat lockbtn" data-cmd="${kind}" data-car="${id}" ${waitingCmd(id, kind) ? 'disabled' : ''}>${label}</button>`;
+      return `<div class="precond"><div class="precond-txt"><b>Retrouver la voiture</b></div>
+        <div class="find-btns">${b('horn', 'Klaxon')}${b('lights', 'Phares')}</div></div>`;
+    }
+
+    async function sendCmd(id, kind, on) {
+      const again = () => sendCmd(id, kind, on);
+      const code = store.get('chargeCode');
+      if (!code) { askCodeFor = id; afterCode = again; renderCars(); $('code-' + id)?.focus(); return; }
+      const url = kind === 'charge' ? `${API}/charge_now?car=${id}&on=${on}` : `${API}/find?car=${id}&what=${kind}`;
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'X-Code': code } });
+        const body = await res.json().catch(() => ({}));
+        if (res.status === 202) {
+          // Bouton grisé une minute (la limite du NAS), puis relecture si c'était la charge
+          cmdSent[id + ':' + kind] = Date.now() + 60e3;
+          setTimeout(() => { delete cmdSent[id + ':' + kind]; kind === 'charge' ? load() : renderCars(); }, 61e3);
+          toast({ horn: 'Coup de klaxon demandé', lights: 'Appels de phares demandés',
+                  charge: on === 1 ? 'Démarrage de la charge demandé' : 'Arrêt de la charge demandé' }[kind]
+                + ', la voiture répond dans une minute environ');
+        } else if (res.status === 401) {
+          store.set('chargeCode', ''); askCodeFor = id; afterCode = again;
           toast('Code faux');
         } else {
           toast(body.error ? `Impossible : ${body.error}` : 'Impossible pour le moment');
@@ -1474,6 +1546,53 @@
        DÉMARRAGE
        ================================================================= */
     $('version').textContent = VERSION;
+
+    /* =================================================================
+       MISE À JOUR DE L'APPLI (v1.10.0)
+       -----------------------------------------------------------------
+       Comme dans l'appli « On sort ? » : on lit la page du site en
+       contournant tous les caches (?v=heure + no-store), on y cherche
+       « const VERSION = '…' » et on compare avec la version qui tourne.
+       Mettre à jour = recharger la page par une adresse neuve, que ni le
+       navigateur ni le service worker n'ont déjà en mémoire.
+       Vérification silencieuse à l'ouverture, ou au bouton.
+       ================================================================= */
+    // « 1.10.0 » > « 1.9.0 » : on compare nombre par nombre (pas comme du texte)
+    function plusRecente(a, b) {
+      const x = a.split('.').map(Number), y = b.split('.').map(Number);
+      for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+      return false;
+    }
+    let versionSite = null;   // version trouvée sur le site, si plus récente
+    async function chercherMaj(bavard) {
+      const btn = $('maj-btn');
+      if (bavard) { btn.textContent = 'Recherche…'; btn.disabled = true; }
+      try {
+        const res = await fetch(`./index.html?v=${Date.now()}`, { cache: 'no-store' });
+        const m = (await res.text()).match(/const VERSION = '([\d.]+)'/);
+        if (!m) throw new Error('version introuvable');
+        if (plusRecente(m[1], VERSION)) {
+          versionSite = m[1];
+          document.querySelector('footer').classList.add('nouvelle');
+          $('maj-txt').textContent = `Nouvelle version ${m[1]} disponible (installée : ${VERSION})`;
+          btn.textContent = 'Mettre à jour';
+        } else {
+          btn.textContent = bavard ? "L'appli est à jour ✓" : 'Chercher une mise à jour';
+          if (bavard) setTimeout(() => { btn.textContent = 'Chercher une mise à jour'; }, 4000);
+        }
+      } catch {
+        if (bavard) btn.textContent = 'Vérification impossible, réessayer';
+      }
+      btn.disabled = false;
+    }
+    $('maj-btn').addEventListener('click', () => {
+      if (!versionSite) return chercherMaj(true);
+      // Adresse neuve (?maj=…) : la page est forcément relue sur le site
+      location.replace(`./?maj=${Date.now()}`);
+    });
+    // Au retour d'une mise à jour, on retire ?maj=… de l'adresse affichée
+    if (new URLSearchParams(location.search).has('maj')) history.replaceState(null, '', location.pathname);
+    chercherMaj(false);
     [...$('range').children].forEach(x => x.classList.toggle('on', Number(x.dataset.h) === rangeH));
     const cached = store.get('cache'); if (cached) { data = JSON.parse(cached); renderCars(); }
     [...$('jtab').children].forEach(x => x.classList.toggle('on', x.dataset.t === jtab));
