@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-20T20:36+00:00",
+ "maj": "2026-12-21T13:13+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -34,8 +34,10 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:lineaires.com : HTTP Error 429: Too Many Requests"
+   ]
   },
   {
    "id": "autres",
@@ -49,6 +51,107 @@
   }
  ],
  "articles": [
+  {
+   "id": "da2f77c386df",
+   "titre": "Carrefour Belgique, données Bonus Card exposées par attaque",
+   "lien": "https://www.linformatique.org/carrefour-belgique-cyberattaque-bonus-card-donnees-clients/",
+   "source": "autres",
+   "media": "Linformatique.org",
+   "site": "linformatique.org",
+   "date": "2026-12-21T13:09+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "Carrefour Belgique bloque le 20 décembre un accès non autorisé à sa Bonus Card exposant noms et adresses, sans toucher ni aux mots de passe ni au bancaire.",
+   "enrichi": "2026-12-21",
+   "image": "https://www.linformatique.org/wp-content/uploads/2026/12/carrefour-belgique-cyberattaque-bonus-card-bruxelles.webp"
+  },
+  {
+   "id": "51a059f409cb",
+   "titre": "Animalis ouvre un nouveau magasin à Thionville",
+   "lien": "https://www.lsa-conso.fr/marches/animalis-ouvre-un-nouveau-magasin-a-thionville.IKEMID4FTVCMHM2MTVBLNRX3SA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T12:01+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "",
+   "enrichi": "2026-12-21"
+  },
+  {
+   "id": "ed84e0941e60",
+   "titre": "Carrefour confirme une cyberattaque en Belgique : les données des clients du programme de fidélité exposées",
+   "lien": "https://www.cyberattaque.org/apres-e-leclerc-les-cartes-de-fidelite-de-carrefour-belgique-visees-par-une-cyberattaque/",
+   "source": "autres",
+   "media": "Cyberattaque.org",
+   "site": "cyberattaque.org",
+   "date": "2026-12-21T11:36+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "Deux jours après la cyberattaque ayant touché le programme de fidélité d’E.Leclerc en France, c’est au tour de Carrefour Belgique de confirmer un incident",
+   "enrichi": "2026-12-21",
+   "image": "https://www.cyberattaque.org/wp-content/uploads/2026/12/IMG_5012.jpeg"
+  },
+  {
+   "id": "3fb998e20e77",
+   "titre": "Carrefour Belgique piraté : fuite de données clients",
+   "lien": "https://frenchbreaches.com/alertes/carrefour-belgique-cyberattaque-fuite-donnees-carte-fidelite-mxx712i0e2rha76u9u",
+   "source": "autres",
+   "media": "FrenchBreaches",
+   "site": "frenchbreaches.com",
+   "date": "2026-12-21T11:28+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "Carrefour Belgique confirme une cyberattaque visant son programme Bonus Card. Noms, adresses, téléphones et numéros de cartes de fidélité pourraient avoir été v",
+   "enrichi": "2026-12-21",
+   "image": "https://frenchbreaches.com/social-image/assets/uploads/header_234ed4e1f8201b14887cdec24020e5f4.webp.jpg"
+  },
+  {
+   "id": "2df5308e3cd3",
+   "titre": "Noël 2026 : des plats réconfortants pour tous les palais, notre sélection de produits festifs",
+   "lien": "https://www.lsa-conso.fr/fetes-commerciales/noel/noel-2026-des-plats-reconfortants-pour-tous-les-palais-notre-selection-de-produits-festifs.IEPVEUQOSZOTDFMUBH42QUH3KQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T10:00+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "",
+   "enrichi": "2026-12-21"
+  },
+  {
+   "id": "6c975acaa8a1",
+   "titre": "Leclerc, Carrefour Belgique, Yotpo : vague d’attaques sur les données des comptes fidélité",
+   "lien": "https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite/",
+   "source": "autres",
+   "media": "next.ink",
+   "site": "next.ink",
+   "date": "2026-12-21T09:28+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "Les supermarchés Leclerc et Carrefour Belgique ont alerté samedi 19 décembre leurs clients au sujet d’attaques ayant entraîné l’exposition de données…",
+   "enrichi": "2026-12-21",
+   "image": "https://next.ink/wp-content/uploads/2026/12/Passoire-1024x495.webp"
+  },
+  {
+   "id": "7e3ba450f471",
+   "titre": "Sucre et emballages: comment les industriels des liquides s’adaptent sous la contrainte",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/boissons-et-liquides/sucre-et-emballages-comment-les-industriels-des-liquides-sadaptent-sous-la-contrainte.XAXSB5KDGZOJ7HCZXVXIVWDBJU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T06:00+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "",
+   "enrichi": "2026-12-21"
+  },
+  {
+   "id": "d19bf34538dd",
+   "titre": "À Annecy, L214 interpelle Carrefour sur le gavage des canards avant les fêtes de fin d’année",
+   "lien": "https://www.laradioplus.com/news/locales/130065/annecy-l214-interpelle-carrefour-gavage-canards-avant-fetes-fin-annee",
+   "source": "autres",
+   "media": "La Radio Plus",
+   "site": "laradioplus.com",
+   "date": "2026-12-21T05:19+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "À l’approche des fêtes de fin d’année, l’association L214 a organisé une action de sensibilisation devant le Carrefour d’Annecy. Samedi 19 décembre, douze bénévoles se sont mobilisés pour dénoncer les conditions d’élevage des canards destinés notamment à la production de foie gras. Une initiative qui fait suite à une nouvelle enquête de l’association.",
+   "enrichi": "2026-12-21",
+   "image": "https://www.laradioplus.com/media/news/a-annecy-l214-interpelle-carrefour-sur-le-gavage-des-canards-avant-les-fetes-de-fin-d-annee_6b28b7dbc5ebb.jpeg"
+  },
   {
    "id": "c6a297af5f63",
    "titre": "J’ai testé “Amazon Fresh” (et c’est encore perfectible…)",
@@ -386,6 +489,19 @@
    "vu_le": "2026-12-18T11:27+00:00",
    "resume": "",
    "enrichi": "2026-12-18"
+  },
+  {
+   "id": "d637e6769f43",
+   "titre": "Litchis : la promo maousse costaud d’Intermarché",
+   "lien": "https://www.olivierdauvers.fr/2026/12/18/litchis-la-promo-maousse-costaud-dintermarche/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-18T07:21+00:00",
+   "vu_le": "2026-12-21T13:13+00:00",
+   "resume": "Du 17 au 19 décembre, Intermarché offre 34 % de cagnottage sur le litchi de Madagascar, avec un prix de départ à 4,09 €/kg. Selon la veille spécialisée Fresh Data, c’est un prix largement imbattable. Expédiées par bateaux, les 15 000 tonnes de litchis de Madagascar destinées aux fêtes en Europe sont arrivées à quai …",
+   "enrichi": "2026-12-21",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/litchi-Mise-en-page-1-scaled.jpg"
   },
   {
    "id": "288d3525742e",
@@ -8994,17 +9110,6 @@
    "resume": "Gérard Lavinay prend la tête du pays. Il est remplacé par François Melchior de Polignac. Des nominations qui font suite à déjà plusieurs refontes...",
    "enrichi": "2026-12-07",
    "image": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/eb3eee65c4226a5401266695c061d.jpg&w=552&h=320"
-  },
-  {
-   "id": "71812157c429",
-   "titre": "Carrefour : quels sont les 32 magasins français concernés par la toute dernière cession de murs décidée par le groupe ?",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour-quels-sont-les-32-magasins-francais-concernes-par-la-toute-derniere-cession-de-murs-decidee-par-le-groupe.HKYOH52LTVDD7NZ76S7P45QWSI.html",
-   "source": "lsa",
-   "date": "2026-10-22T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
   }
  ]
 }
