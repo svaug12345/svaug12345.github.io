@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-21T13:13+00:00",
+ "maj": "2026-12-21T21:43+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -34,10 +34,8 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "Carrefour site:lineaires.com : HTTP Error 429: Too Many Requests"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "autres",
@@ -51,6 +49,42 @@
   }
  ],
  "articles": [
+  {
+   "id": "36543c366ede",
+   "titre": "Moins de six mois après son ouverture, cette enseigne de la galerie de Carrefour Iroise va fermer ses portes à Brest",
+   "lien": "https://www.letelegramme.fr/finistere/brest-29200/moins-de-six-mois-apres-son-ouverture-cette-enseigne-de-la-galerie-de-carrefour-iroise-va-fermer-ses-portes-a-brest-7184628.php",
+   "source": "autres",
+   "media": "Le Télégramme",
+   "site": "letelegramme.fr",
+   "date": "2026-12-21T17:21+00:00",
+   "vu_le": "2026-12-21T21:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-21"
+  },
+  {
+   "id": "2b4fc126d7a6",
+   "titre": "Carrefour pose son enseigne au Bawadi Mall de Djibouti",
+   "lien": "https://www.adi.dj/article/139226",
+   "source": "autres",
+   "media": "'Agence Djiboutienne d'Information",
+   "site": "adi.dj",
+   "date": "2026-12-21T15:28+00:00",
+   "vu_le": "2026-12-21T21:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-21"
+  },
+  {
+   "id": "2557d1f7ee0b",
+   "titre": "Boissons chaudes : Nescafé Espresso Concentrate propulse le café glacé dans les rayons",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/epicerie/boissons-chaudes-nescafe-espresso-concentrate-propulse-le-cafe-glace-dans-les-rayons.EZLOE6HEUZOJ3HRAVWU37RLRAI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T14:59+00:00",
+   "vu_le": "2026-12-21T21:43+00:00",
+   "resume": "",
+   "enrichi": "2026-12-21"
+  },
   {
    "id": "da2f77c386df",
    "titre": "Carrefour Belgique, données Bonus Card exposées par attaque",
