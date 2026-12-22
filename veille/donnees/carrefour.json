@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-22T12:49+00:00",
+ "maj": "2026-12-22T19:57+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,8 +14,10 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:olivierdauvers.fr : HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "id": "lsa",
@@ -24,8 +26,10 @@
    "site": "https://www.lsa-conso.fr",
    "couleur": "#be123c",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:lsa-conso.fr : HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "id": "lineaires",
@@ -34,8 +38,10 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:lineaires.com : HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "id": "autres",
@@ -44,11 +50,27 @@
    "site": "",
    "couleur": "#5d7277",
    "autres": true,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour (hypermarché OR supermarché OR magasins OR enseigne OR distributeur OR \"grande distribution\") : HTTP Error 503: Service Unavailable",
+    "\"groupe Carrefour\" OR \"Alexandre Bompard\" : HTTP Error 503: Service Unavailable"
+   ]
   }
  ],
  "articles": [
+  {
+   "id": "084b77dc7fc3",
+   "titre": "Pour les fans de marketing… : le chocolat (à l’orange) en forme d’orange",
+   "lien": "https://www.olivierdauvers.fr/2026/12/22/pour-les-fans-de-marketing-le-chocolat-en-forme-dorange/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-22T19:48+00:00",
+   "vu_le": "2026-12-22T19:57+00:00",
+   "resume": "Ici, au-delà d’informer et d’analyser, je balance (souvent le samedi 🤣) et j’encense ! Aujourd’hui, j’encense… Quelle cohérence entre le produit (un chocolat/orange) et sa présentation… Difficile de faire plus abouti. Sans doute un business case intéressant pour des profs de marketing qui passeraient ici ! Profitez, c’est 🎁. De rien. #LŒILGRANDECONSO chez Carrefour à …",
+   "enrichi": "2026-12-22",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-36-scaled.jpg"
+  },
   {
    "id": "0167f4949e25",
    "titre": "Cartes de fidélité : des millions d’euros de pouvoir d’achat menacés par les dates d’expiration",
