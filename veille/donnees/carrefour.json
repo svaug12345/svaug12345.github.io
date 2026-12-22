@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-21T21:43+00:00",
+ "maj": "2026-12-22T12:49+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,80 @@
  ],
  "articles": [
   {
+   "id": "0167f4949e25",
+   "titre": "Cartes de fidélité : des millions d’euros de pouvoir d’achat menacés par les dates d’expiration",
+   "lien": "https://www.lsa-conso.fr/metiers/marketing/cartes-de-fidelite-des-millions-deuros-de-pouvoir-dachat-menaces-par-les-dates-dexpiration.ZTYOEVXAWBCHJE46YMNRH2MTXI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-22T09:16+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "",
+   "enrichi": "2026-12-22"
+  },
+  {
+   "id": "ea1110be6513",
+   "titre": "Grande distribution : près de 5,8 milliards d’euros de chiffre d’affaires et 352 millions d’euros de pertes, ce que révèlent les comptes d’Aldi en France",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-pres-de-58-milliards-deuros-de-chiffre-daffaires-et-352-millions-deuros-de-pertes-ce-que-revelent-les-comptes-daldi-en-france.2N7XP2BN7JDFDGHM54U7433T6A.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-22T08:11+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "",
+   "enrichi": "2026-12-22"
+  },
+  {
+   "id": "a6a34432a23d",
+   "titre": "Jean Hornain, directeur général de Citeo: « Le réemploi des emballages ne pourra se développer que s’il devient compétitif et attractif »",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/jean-hornain-directeur-general-de-citeo-le-reemploi-des-emballages-ne-pourra-se-developper-que-sil-devient-competitif-et-attractif.XEJ72W3SJNOBZF2H36VQDAFBPQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-22T07:12+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "",
+   "enrichi": "2026-12-22"
+  },
+  {
+   "id": "d9f9e7acfe9a",
+   "titre": "Alexandre de Palmas, directeur exécutif de Carrefour France: « Soutenir les PME françaises, c’est préserver notre liberté »",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/alexandre-de-palmas-directeur-executif-de-carrefour-france-soutenir-les-pme-francaises-cest-preserver-notre-liberte.2C6LFDZG5ZMSXEJZECHXYQAQSY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-22T06:59+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "",
+   "enrichi": "2026-12-22"
+  },
+  {
+   "id": "3bbadd72fd35",
+   "titre": "Leclerc, Carrefour : faire vos courses ces 2 jours permet de payer beaucoup moins cher au supermarché",
+   "lien": "https://www.presse-citron.net/leclerc-carrefour-faire-vos-courses-ces-2-jours-permet-de-payer-beaucoup-moins-cher-au-supermarche/",
+   "source": "autres",
+   "media": "Presse-citron",
+   "site": "presse-citron.net",
+   "date": "2026-12-22T06:45+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "Voici les jours à privilégier pour espérer payer moins cher.",
+   "enrichi": "2026-12-22",
+   "image": "https://www.presse-citron.net/app/uploads/2026/04/Leclerc-1600x900.jpg"
+  },
+  {
+   "id": "f2e2a4eb8224",
+   "titre": "Les magasins Carrefour changeront de nom pour devenir ZECE après leur rachat par Dedeman",
+   "lien": "https://informat.ro/fr/economie/les-hypermarches-carrefour-en-roumanie-pourraient-devenir-zece-153251",
+   "source": "autres",
+   "media": "Informat.ro",
+   "site": "informat.ro",
+   "date": "2026-12-22T06:01+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "Les hypermarchés Carrefour en Roumanie changeront de nom pour devenir ZECE, selon des sources proches de Dedeman. Le rebranding devrait avoir lieu après la finalisation du rachat des activités de Carrefour par Pavăl Holding, le véhicule d’investissement contrôlé par les frères Dragoș et Adrian Pavăl.La transaction, évaluée à 823 millions d’euros, a été annoncée en février 2026 et finalisée le 30…",
+   "enrichi": "2026-12-22",
+   "image": "https://media-storage.informat.ro/6b2a123865d3e_thumbnail_large_6ad87f860d0e4_thumbnail_large_6a7dc03da83d6_thumbnail_large_69fdb4147fa08_thumbnail_large_6912ec4ef3861_pexels-shox-28271096 (1).webp"
+  },
+  {
    "id": "36543c366ede",
    "titre": "Moins de six mois après son ouverture, cette enseigne de la galerie de Carrefour Iroise va fermer ses portes à Brest",
    "lien": "https://www.letelegramme.fr/finistere/brest-29200/moins-de-six-mois-apres-son-ouverture-cette-enseigne-de-la-galerie-de-carrefour-iroise-va-fermer-ses-portes-a-brest-7184628.php",
@@ -60,6 +134,18 @@
    "vu_le": "2026-12-21T21:43+00:00",
    "resume": "",
    "enrichi": "2026-12-21"
+  },
+  {
+   "id": "e286520639b2",
+   "titre": "Grande distribution : l’enseigne E.Leclerc élargit son offensive sur Gifi et dévoile ses projets pour 48 magasins",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-lenseigne-eleclerc-elargit-son-offensive-sur-gifi-et-devoile-ses-projets-pour-48-magasins.KC6MXUKGJFE7LMSCDCALPEALRM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T16:51+00:00",
+   "vu_le": "2026-12-22T12:49+00:00",
+   "resume": "",
+   "enrichi": "2026-12-22"
   },
   {
    "id": "2b4fc126d7a6",
@@ -9079,71 +9165,6 @@
    "resume": "Cinq mois après le lancement de Carrefour 2030, le distributeur livre une première traduction financière de son nouveau plan. Port&...",
    "enrichi": "2026-11-21",
    "image": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/fee4f304c4991b3228143235da535d9d.jpg&w=552&h=320"
-  },
-  {
-   "id": "a3656be9254c",
-   "titre": "Pillages, violences : le choc économique - Alexandre Bompard",
-   "lien": "https://www.france.tv/france-5/c-a-vous/c-a-vous-saison-18/9011671-carburants-pouvoir-d-achat-budget-vers-un-retour-de-l-inflation.html",
-   "source": "autres",
-   "media": "France TV",
-   "date": "2026-10-23T07:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "Carburants, pouvoir d’achat, budget… On reçoit Alexandre Bompard, président-directeur général du groupe Carrefour pour en parler",
-   "site": "france.tv",
-   "enrichi": "2026-11-11",
-   "image": "https://medias.france.tv/AVYvVHcPI4-k-jxJHcSARkyY1do/880x0/filters:quality(85):format(jpeg)/y/c/f/phpq6jfcy.jpg"
-  },
-  {
-   "id": "0fda38e71dae",
-   "titre": "Pillages, violences : le choc économique - Alexandre Bompard - Extrait vidéo C à vous",
-   "lien": "https://www.france.tv/france-5/c-a-vous/c-a-vous-saison-18/9011671-carburants-pouvoir-d-achat-budget-vers-un-retour-de-l-inflation.html",
-   "source": "autres",
-   "media": "France TV",
-   "site": "france.tv",
-   "date": "2026-10-23T07:00+00:00",
-   "vu_le": "2026-11-14T01:29+00:00",
-   "resume": "Carburants, pouvoir d’achat, budget… On reçoit Alexandre Bompard, président-directeur général du groupe Carrefour pour en parler",
-   "enrichi": "2026-11-14",
-   "image": "https://medias.france.tv/AVYvVHcPI4-k-jxJHcSARkyY1do/880x0/filters:quality(85):format(jpeg)/y/c/f/phpq6jfcy.jpg"
-  },
-  {
-   "id": "c6e5e7ce8a20",
-   "titre": "Invités : Alexandre Bompard, Noémie Schulz, Ludovic Vigogne, Julia Martin en replay - C à vous",
-   "lien": "https://www.france.tv/france-5/c-a-vous/c-a-vous-saison-18/8934636-emission-du-vendredi-23-octobre-2026.html",
-   "source": "autres",
-   "media": "France TV",
-   "site": "france.tv",
-   "date": "2026-10-23T07:00+00:00",
-   "vu_le": "2026-11-19T22:41+00:00",
-   "resume": "Mobilisation du 24 octobre : l’inquiétude des commerçants…- Alexandre Bompard, président-directeur général du groupe CarrefourMaintien de l’ordre : Emmanuel ...",
-   "enrichi": "2026-11-19",
-   "image": "https://medias.france.tv/rryDyeD1u1cefWa6CSYtaU2sVpo/880x0/filters:quality(85):format(jpeg)/g/7/s/phpwzxs7g.jpg"
-  },
-  {
-   "id": "66d9dc46cb24",
-   "titre": "La grande distribution a peur qu'on lui impose des hausses de prix: Carrefour, Leclerc et leurs concurrents menacent de boycotter une réunion avec le gouvernement",
-   "lien": "https://www.bfmtv.com/economie/entreprises/la-grande-distribution-a-peur-qu-on-lui-impose-des-hausses-de-prix-carrefour-leclerc-et-leurs-concurrents-menacent-de-boycotter-une-reunion-avec-le-gouvernement_AD-202610230385.html",
-   "source": "autres",
-   "media": "BFM",
-   "site": "bfmtv.com",
-   "date": "2026-10-23T07:00+00:00",
-   "vu_le": "2026-11-26T01:01+00:00",
-   "resume": "La Fédération du commerce et de la distribution (FCD) a menacé vendredi de ne pas participer au comité de préparation des négociations commerciales prévu la semaine prochaine à Bercy sous l'égide des ministres du Commerce et de l'Agriculture.",
-   "enrichi": "2026-11-26",
-   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/S35holUZHiIimy0HzrJqJ0w71Wc=/0x0:2048x1152/2048x0/images/Supermarche-2231037.jpg"
-  },
-  {
-   "id": "2046c215e4eb",
-   "titre": "Comité exécutif de Carrefour : A nouveau un patron dédié pour l'Italie",
-   "lien": "https://www.wansquare.com/article/25321/Comite-executif-de-Carrefour-A-nouveau-un-patron-dedie-pour-l-Italie",
-   "source": "autres",
-   "media": "WanSquare",
-   "site": "wansquare.com",
-   "date": "2026-10-22T22:53+00:00",
-   "vu_le": "2026-12-07T17:13+00:00",
-   "resume": "Gérard Lavinay prend la tête du pays. Il est remplacé par François Melchior de Polignac. Des nominations qui font suite à déjà plusieurs refontes...",
-   "enrichi": "2026-12-07",
-   "image": "https://wansquare.com/ajaxed/apis/photolex.php?src=bibli/eb3eee65c4226a5401266695c061d.jpg&w=552&h=320"
   }
  ]
 }
