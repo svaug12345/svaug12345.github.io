@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-23T01:28+00:00",
+ "maj": "2026-12-23T12:28+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,92 @@
   }
  ],
  "articles": [
+  {
+   "id": "40f1764c282c",
+   "titre": "Meknès : le Groupe LabelVie inaugure un nouvel hypermarché Carrefour",
+   "lien": "https://fr.hespress.com/501594-meknes-le-groupe-labelvie-inaugure-un-nouvel-hypermarche-carrefour.html",
+   "source": "autres",
+   "media": "Hespress Français - Actualités du Maroc",
+   "site": "fr.hespress.com",
+   "date": "2026-12-23T11:14+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "Le Groupe LabelVie renforce sa présence dans le Royaume avec l’ouverture d’un nouvel hypermarché Carrefour à Meknès. Réalisé en six mois...",
+   "enrichi": "2026-12-23",
+   "image": "https://f2.hespress.com/wp-content/overlay/2026/12/DSC05868-scaled.jpg?v2"
+  },
+  {
+   "id": "a0d3c6e52777",
+   "titre": "LabelVie ouvre à Meknès un hypermarché Carrefour de 143 millions de dirhams",
+   "lien": "https://www.yabiladi.com/articles/details/211369/labelvie-ouvre-meknes-hypermarche-carrefour.html",
+   "source": "autres",
+   "media": "Yabiladi.com",
+   "site": "yabiladi.com",
+   "date": "2026-12-23T10:05+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "LabelVie a inauguré un hypermarché Carrefour à Meknès, pour un investissement de 143 millions de dirhams, indique l’entreprise dans un communiqué daté du...",
+   "enrichi": "2026-12-23",
+   "image": "https://static.yabiladi.com/files/articles/yabiladi.9a7e993820dfd54e3a48d49238e598d420261223110042.webp"
+  },
+  {
+   "id": "0cb6df1a19a8",
+   "titre": "Epicerie salée : Lesieur met les sauces iconiques de Quick sur toutes les tables",
+   "lien": "https://www.lsa-conso.fr/marches/epicerie-salee/epicerie-salee-lesieur-met-les-sauces-iconiques-de-quick-sur-toutes-les-tables.OXXPHUISYJLRXITEBHT6GZTJ4Q.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-23T10:01+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
+  {
+   "id": "ba5dea9cdf08",
+   "titre": "Les Mulliez poursuivent leurs arbitrages, la foncière historique d’Auchan cède un retail park de 24 millions d’euros à celle de Kiabi",
+   "lien": "https://www.lsa-conso.fr/immobilier-commercial/les-mulliez-poursuivent-leurs-arbitrages-la-fonciere-historique-dauchan-cede-un-retail-park-de-24-millions-deuros-a-celle-de-kiabi.W4DFLAIGIZGDBBZZVQC4F7EGYY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-23T08:16+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
+  {
+   "id": "ab5092588dc9",
+   "titre": "Dominique Schelcher (Coopérative U) et Alexandre Bompard (Carrefour), un duo aux commandes de la centrale d’achats européenne Concordis",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/dominique-schelcher-cooperative-u-et-alexandre-bompard-carrefour-un-duo-aux-commandes-de-la-centrale-dachats-europeenne-concordis.UU6XIM5GAZASZCIJFR35CLTDZU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-23T08:15+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
+  {
+   "id": "31e22ded781f",
+   "titre": "Grande distribution : E.Leclerc poursuit son marché chez Gifi avec dix nouveaux projets de reprise",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-eleclerc-poursuit-son-marche-chez-gifi-avec-dix-nouveaux-projets-de-reprise.USD5EHQCJVDJZMVDVSG27EMIAU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-23T08:14+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
+  {
+   "id": "0d3df2634cb0",
+   "titre": "Grande distribution: Migros rejoint l’alliance d’achats Everest (Intermarché, Auchan, Plésio, Edeka, Picnic...)",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-migros-rejoint-lalliance-dachats-everest-intermarche-auchan-plesio-edeka-picnic.VCABIDNHWFDLJHB7M3BG4RNMRI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-23T06:50+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
   {
    "id": "084b77dc7fc3",
    "titre": "Pour les fans de marketing… : le chocolat (à l’orange) en forme d’orange",
@@ -436,6 +522,18 @@
    "resume": "À l’approche des fêtes de fin d’année, l’association L214 a organisé une action de sensibilisation devant le Carrefour d’Annecy. Samedi 19 décembre, douze bénévoles se sont mobilisés pour dénoncer les conditions d’élevage des canards destinés notamment à la production de foie gras. Une initiative qui fait suite à une nouvelle enquête de l’association.",
    "enrichi": "2026-12-21",
    "image": "https://www.laradioplus.com/media/news/a-annecy-l214-interpelle-carrefour-sur-le-gavage-des-canards-avant-les-fetes-de-fin-d-annee_6b28b7dbc5ebb.jpeg"
+  },
+  {
+   "id": "3eee7b4f1f13",
+   "titre": "Le chiffre du jour : à 10,2 milliards d’euros de chiffre d’affaires annuel, le drive alimentaire doit recruter pour soutenir sa croissance soutenue",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/le-chiffre-du-jour-a-102-milliards-deuros-de-chiffre-daffaires-annuel-le-drive-alimentaire-doit-recruter-pour-soutenir-sa-croissance-soutenue.3KQB6NDN4FB23OIHMP6ECX2MAQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T04:39+00:00",
+   "vu_le": "2026-12-23T12:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
   },
   {
    "id": "c6a297af5f63",
