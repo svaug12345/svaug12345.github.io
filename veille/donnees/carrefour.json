@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-22T19:57+00:00",
+ "maj": "2026-12-23T01:28+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,10 +14,8 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "Carrefour site:olivierdauvers.fr : HTTP Error 503: Service Unavailable"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "lsa",
@@ -26,10 +24,8 @@
    "site": "https://www.lsa-conso.fr",
    "couleur": "#be123c",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "Carrefour site:lsa-conso.fr : HTTP Error 503: Service Unavailable"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "lineaires",
@@ -38,10 +34,8 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": false,
-   "erreurs": [
-    "Carrefour site:lineaires.com : HTTP Error 503: Service Unavailable"
-   ]
+   "ok": true,
+   "erreurs": []
   },
   {
    "id": "autres",
@@ -50,11 +44,8 @@
    "site": "",
    "couleur": "#5d7277",
    "autres": true,
-   "ok": false,
-   "erreurs": [
-    "Carrefour (hypermarché OR supermarché OR magasins OR enseigne OR distributeur OR \"grande distribution\") : HTTP Error 503: Service Unavailable",
-    "\"groupe Carrefour\" OR \"Alexandre Bompard\" : HTTP Error 503: Service Unavailable"
-   ]
+   "ok": true,
+   "erreurs": []
   }
  ],
  "articles": [
@@ -70,6 +61,146 @@
    "resume": "Ici, au-delà d’informer et d’analyser, je balance (souvent le samedi 🤣) et j’encense ! Aujourd’hui, j’encense… Quelle cohérence entre le produit (un chocolat/orange) et sa présentation… Difficile de faire plus abouti. Sans doute un business case intéressant pour des profs de marketing qui passeraient ici ! Profitez, c’est 🎁. De rien. #LŒILGRANDECONSO chez Carrefour à …",
    "enrichi": "2026-12-22",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-36-scaled.jpg"
+  },
+  {
+   "id": "19613e8c7d91",
+   "titre": "Carrefour s'installe à Djibouti",
+   "lien": "https://www.lineaires.com/la-distribution/carrefour-s-installe-a-djibouti",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-22T16:22+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "Carrefour poursuit son marathon d'inaugurations de nouveaux pays d'implantation en franchise en Afrique. Après le Ghana, l'Éthiopie et le Nigéria, un premier Carrefour",
+   "enrichi": "2026-12-23",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/4a518c17-d351-4c53-836f-2d0932e16f1e.jpg.webp?itok=W_sGxxTY"
+  },
+  {
+   "id": "0157fad8d268",
+   "titre": "LabelVie inaugure un hypermarché Carrefour à Meknès pour un investissement de 143 MDH",
+   "lien": "https://lematin.ma/regions/labelvie-inaugure-un-hypermarche-carrefour-a-meknes/382515",
+   "source": "autres",
+   "media": "Le Matin.ma",
+   "site": "lematin.ma",
+   "date": "2026-12-22T16:19+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "Le groupe LabelVie poursuit l’expansion de son réseau de grande distribution au Maroc avec l’inauguration d’un nouvel hypermarché Carrefour à Meknès.",
+   "enrichi": "2026-12-23",
+   "image": "https://lematin.ma/lematin/uploads/images/2026/12/22/588076.jpg"
+  },
+  {
+   "id": "0bd4e38126c4",
+   "titre": "LabelVie Groupe ouvre à Meknès son 17e hypermarché Carrefour au Maroc",
+   "lien": "https://ledesk.ma/encontinu/labelvie-groupe-ouvre-a-meknes-son-17e-hypermarche-carrefour-au-maroc/",
+   "source": "autres",
+   "media": "Le Desk",
+   "site": "ledesk.ma",
+   "date": "2026-12-22T16:01+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "LabelVie Groupe, franchisé de Carrefour au Maroc, a inauguré mardi 22 décembre un nouvel hypermarché de l'enseigne française à Meknès. La cérémonie s'est",
+   "enrichi": "2026-12-23",
+   "image": "https://ledesk.ma/wp-content/uploads/2026/12/DSC05956.jpg-scaled.jpeg"
+  },
+  {
+   "id": "9518a319c575",
+   "titre": "Le Groupe LabelVie inaugure un nouvel hypermarché Carrefour à Meknès",
+   "lien": "https://www.lavieeco.com/comese/le-groupe-labelvie-inaugure-un-nouvel-hypermarche-carrefour-a-meknes/",
+   "source": "autres",
+   "media": "La Vie éco",
+   "site": "lavieeco.com",
+   "date": "2026-12-22T15:14+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "Le Groupe LabelVie accélère le déploiement de son réseau à travers le Royaume, avec l’inauguration officielle de son nouvel hypermarché Carrefour dans la ville de Meknès.",
+   "enrichi": "2026-12-23",
+   "image": "https://www.lavieeco.com/wp-content/uploads/2026/12/DSC05451.jpg-1000x600.jpeg"
+  },
+  {
+   "id": "be44ffce4772",
+   "titre": "Epicerie salée : Sabarot tente de lever les freins à la consommation des légumes secs",
+   "lien": "https://www.lsa-conso.fr/marches/epicerie-salee/epicerie-salee-sabarot-tente-de-lever-les-freins-a-la-consommation-des-legumes-secs.TUH6TOE26NKPHMAYR7TDNYZAZY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-22T15:00+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
+  {
+   "id": "893c7c526135",
+   "titre": "Meknès : LabelVie lance un nouvel hypermarché Carrefour",
+   "lien": "https://www.leconomiste.com/flash-infos/meknes-labelvie-lance-un-nouvel-hypermarche-carrefour/",
+   "source": "autres",
+   "media": "L'Economiste",
+   "site": "leconomiste.com",
+   "date": "2026-12-22T14:56+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
+  {
+   "id": "7b1c29625b29",
+   "titre": "Carrefour Meknès ouvre ses portes et génère 390 emplois",
+   "lien": "https://www.infomaroc.net/carrefour-meknes-ouvre-ses-portes-et-genere-390-emplois/",
+   "source": "autres",
+   "media": "InfoMaroc",
+   "site": "infomaroc.net",
+   "date": "2026-12-22T14:49+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "LabelVie poursuit son expansion au Maroc avec l’ouverture de Carrefour Meknès, un investissement de 143 MDH générant 390 emplois",
+   "enrichi": "2026-12-23",
+   "image": "https://www.infomaroc.net/wp-content/uploads/2026/12/Carrefour-Meknes-1068x712-1.jpg"
+  },
+  {
+   "id": "b66c3b88faf0",
+   "titre": "Carrefour LabelVie inaugure un nouvel hypermarché à Meknès avec un investissement de 143 MDH",
+   "lien": "https://www.challenge.ma/carrefour-labelvie-inaugure-un-nouvel-hypermarche-a-meknes-avec-un-investissement-de-143-mdh-328445/",
+   "source": "autres",
+   "media": "Challenge.ma",
+   "site": "challenge.ma",
+   "date": "2026-12-22T14:45+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "Le groupe LabelVie poursuit son développement au Maroc avec l’inauguration d’un nouvel hypermarché Carrefour à Meknès. Ce nouveau",
+   "enrichi": "2026-12-23",
+   "image": "https://www.challenge.ma/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-22-at-14.37.58.jpeg"
+  },
+  {
+   "id": "43f3aac5531a",
+   "titre": "LabelVie inaugure son 17e hypermarché Carrefour au Maroc",
+   "lien": "https://www.lenouvelliste.ma/labelvie-inaugure-son-17e-hypermarche-carrefour-au-maroc/",
+   "source": "autres",
+   "media": "Le Nouvelliste Maroc",
+   "site": "lenouvelliste.ma",
+   "date": "2026-12-22T14:44+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "LabelVie inaugure un nouvel hypermarché Carrefour à Meknès pour un investissement de 143 millions de dirhams et la création de 390 emplois",
+   "enrichi": "2026-12-23",
+   "image": "https://www.lenouvelliste.ma/wp-content/uploads/2026/12/Carrefour-Meknes-1068x712-1.jpg"
+  },
+  {
+   "id": "7677fa9c6903",
+   "titre": "Carrefour : le Groupe LabelVie inaugure un nouvel hypermarché à Meknès",
+   "lien": "https://fnh.ma/articles/carrefour-le-groupe-labelvie-inaugure-un-nouvel-hypermarche-a-meknes",
+   "source": "autres",
+   "media": "Finances News Hebdo",
+   "site": "fnh.ma",
+   "date": "2026-12-22T14:15+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "Le Groupe LabelVie renforce son réseau national avec l’inauguration d’un nouvel hypermarché Carrefour à Meknès. Cette nouvelle implantation vient consolider la présence de l’enseigne dans le Royaume, portant à 17 le nombre de ses hypermarchés au Maroc.",
+   "enrichi": "2026-12-23",
+   "image": "https://fnh.ma/api/media/file/whatsapp-image-2026-12-22-at-15-38-28-1200x630.webp"
+  },
+  {
+   "id": "eba88d181e89",
+   "titre": "« Tout a commencé dans une cave puis dans la cuisine d’une coloc » comment Nicolas Schweitzer et Vincent Poulichet ont fait de La Vie une référence dans les alternatives végétales (Portrait)",
+   "lien": "https://www.lsa-conso.fr/la-conso-s-engage/tout-a-commence-dans-une-cave-puis-dans-la-cuisine-dune-coloc-comment-nicolas-schweitzer-et-vincent-poulichet-ont-fait-de-la-vie-une-reference-dans-les-alternatives-vegetales-portrait.NR2BGPISHFLGTH5JLKBU6BNPXY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-22T14:00+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
   },
   {
    "id": "0167f4949e25",
@@ -268,6 +399,18 @@
    "resume": "Les supermarchés Leclerc et Carrefour Belgique ont alerté samedi 19 décembre leurs clients au sujet d’attaques ayant entraîné l’exposition de données…",
    "enrichi": "2026-12-21",
    "image": "https://next.ink/wp-content/uploads/2026/12/Passoire-1024x495.webp"
+  },
+  {
+   "id": "033b046573fd",
+   "titre": "Grande distribution : le géant américain Costco nomme une nouvelle directrice générale à la tête de sa filiale française",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-le-geant-americain-costco-nomme-une-nouvelle-directrice-generale-a-la-tete-de-sa-filiale-francaise.JM2GLVCJ7FHC3DU5M2XR4WF57A.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-21T07:49+00:00",
+   "vu_le": "2026-12-23T01:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
   },
   {
    "id": "7e3ba450f471",
