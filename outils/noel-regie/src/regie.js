@@ -381,9 +381,9 @@ const Regie = (() => {
       const textes = creer('span', 'textes');
       textes.appendChild(creer('span', 'nom', l.nom));
       textes.appendChild(creer('span', 'meta', [compteZones(l.data), dateCalage(l.maj)].filter(Boolean).join(', ')));
+      /* (la forme de l'écran n'est vérifiée qu'à l'étape suivante, une fois en plein écran : c'est là qu'elle compte) */
       const alerte = l.attente && l.attente.aEnvoyer ? 'Partira en ligne au retour du réseau'
-        : l.jamais ? 'Pas encore enregistré' : l.attente ? 'Réglages pas encore enregistrés'
-        : autreFormat(l.data, screen.width, screen.height) ? 'Calé pour une autre forme d\'écran' : '';
+        : l.jamais ? 'Pas encore enregistré' : l.attente ? 'Réglages pas encore enregistrés' : '';
       if (alerte) { const s = creer('span', 'souci'); s.append(picto('i-attention'), alerte); textes.appendChild(s); }
       carte.appendChild(textes);
       carte.addEventListener('click', () => choisirLieu(l));
@@ -773,7 +773,7 @@ const Regie = (() => {
     return meilleur;
   }
   function candidats() {
-    const zone = ecran === 'lieux' ? '#lieux .lieu, .hors-liste button, .reglages button' : '.regie button, .regie input, .reglages button, #etape-lieu';
+    const zone = ecran === 'lieux' ? '#lieux .lieu, .hors-liste button, .hors-liste a, .reglages button' : '.regie button, .regie input, .reglages button, #etape-lieu';
     return [...document.querySelectorAll(zone)].filter(e => !e.disabled && !e.closest('[inert]') && e.getClientRects().length);
   }
 
@@ -871,10 +871,15 @@ const Regie = (() => {
   function demarrer() {
     construireProgramme();
     $('maquette').hidden = !Moteur.maquette;
+    $('a-ancienne').hidden = !!Moteur.maquette;                     /* dans la maquette, il n'y a pas d'ancienne page */
+    $('b-recharger').addEventListener('click', () => location.reload());
 
     /* le spectacle se charge à part (c'est lourd) : la régie est utilisable tout de suite */
     Moteur.pret.then(() => { moteurPret = true; construireProgramme(); majBascules(); })
-      .catch(() => { $('p-attente').textContent = 'Le spectacle n\'a pas pu se charger. Vérifie la connexion, puis recharge la page.'; $('p-attente').classList.add('souci'); });
+      .catch(() => {                                   /* le gros fichier n'est pas arrivé : on le dit, et on propose de réessayer */
+        $('p-attente-texte').textContent = 'Le spectacle n\'a pas pu se charger. Vérifie la connexion, puis recharge la page.';
+        $('p-attente').classList.add('souci'); $('b-recharger').hidden = false;
+      });
 
     /* le bandeau */
     $('b-son').addEventListener('click', basculerSon);

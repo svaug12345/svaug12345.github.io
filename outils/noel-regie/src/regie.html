@@ -69,6 +69,8 @@
     <p class="hors-liste">
       <button type="button" class="btn discret" id="b-sans-calage">Projeter sans calage, sur tout l'écran</button>
       <button type="button" class="btn discret" id="b-relire" hidden>Relire la liste</button>
+      <!-- Le filet de sécurité : l'ancienne page, telle qu'elle était, reste servie à l'adresse /moteur -->
+      <a class="btn discret pousse" id="a-ancienne" href="/moteur" title="La page d'avant, telle qu'elle était : menu des scènes et « Caler sur mon mur »">Ancienne présentation</a>
     </p>
     <p class="sous" id="maquette" hidden>Maquette : ces lieux sont des exemples, rien n'est envoyé à noel.baiji.fr, et une neige de démonstration remplace les scènes.</p>
     <p class="touches" aria-hidden="true">
@@ -116,7 +118,8 @@
     <div class="regie-corps">
       <div>
         <div class="programme" id="programme">
-          <p class="attente" id="p-attente" role="status">Le spectacle se charge (26 Mo la première fois)… Tu peux déjà vérifier les zones.</p>
+          <p class="attente" id="p-attente" role="status"><span id="p-attente-texte">Le spectacle se charge (26 Mo la première fois)… Tu peux déjà vérifier les zones.</span>
+            <button type="button" class="btn petit" id="b-recharger" hidden>Recharger la page</button></p>
           <div>
             <div class="rubrique">
               <h3>Aventures</h3>

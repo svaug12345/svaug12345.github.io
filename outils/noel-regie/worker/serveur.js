@@ -1,12 +1,14 @@
 /* noel.baiji.fr : sert la page et garde les configurations de murs (base D1 « noel-configs »)
 
    Depuis la v2 (23/12/2026), l'accueil est la « régie » : choisir le lieu, vérifier les zones, choisir la scène.
-     /            la régie. Son fichier est publié dans le dépôt GitHub svaug12345.github.io (noel/index.html) :
+     /api/regie   la régie. C'est elle que montre l'accueil « / » : une règle de réécriture de la zone baiji.fr
+                  (noel.baiji.fr/ → /api/regie) y renvoie, car seules les adresses /api/... arrivent jusqu'à ce script.
+                  Son fichier est publié dans le dépôt GitHub svaug12345.github.io (noel/index.html) :
                   on va l'y chercher, et on en garde une copie pour les jours où GitHub ne répond pas.
-     /moteur      le spectacle d'origine (histoires, saynètes, sons : le gros fichier déposé ici), inchangé.
-                  La régie le charge dans un cadre et le pilote ; ouvert seul, c'est l'ancienne présentation.
+     /moteur      le spectacle d'origine (histoires, saynètes, sons : le gros fichier déposé ici), inchangé et servi
+                  sans passer par ce script. La régie le charge dans un cadre ; ouvert seul, c'est l'ancienne présentation.
      /api/configs les lieux enregistrés (inchangé).
-   Si la régie est introuvable partout, « / » sert le spectacle d'origine : le site marche toujours. */
+   Si la régie est introuvable partout, on sert le spectacle d'origine : le site marche toujours. */
 const H = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,PUT,DELETE,OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', 'cache-control': 'no-store' };
 const rep = (o, status = 200) => Response.json(o, { status, headers: H });
 const pts = q => Array.isArray(q) && q.length === 4 && q.every(p => Array.isArray(p) && p.length === 2 && p.every(v => Number.isFinite(v) && Math.abs(v) < 100));
@@ -49,12 +51,8 @@ async function regie(req, env, ctx) {
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
-    if (!u.pathname.startsWith('/api/')) {
-      if (req.method !== 'GET' && req.method !== 'HEAD') return env.ASSETS.fetch(req);
-      if (u.pathname === '/moteur') return spectacle(req, env);
-      if (u.pathname === '/' || u.pathname === '/essai') return regie(req, env, ctx);
-      return env.ASSETS.fetch(req);
-    }
+    if (u.pathname === '/api/regie' && (req.method === 'GET' || req.method === 'HEAD')) return regie(req, env, ctx);
+    if (!u.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: H });
     try {
       const db = env.DB, m = u.pathname.match(/^\/api\/configs(?:\/([^/]+))?$/);

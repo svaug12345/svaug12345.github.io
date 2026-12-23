@@ -28,7 +28,7 @@ import pathlib
 
 RACINE = pathlib.Path(__file__).parent
 SRC = RACINE / "src"
-VERSION = "2.0.0"      # la 1.x était l'ancienne présentation (menu + panneau de calage)
+VERSION = "2.0.1"      # la 1.x était l'ancienne présentation (menu + panneau de calage)
 
 
 def lire(nom: str) -> str:

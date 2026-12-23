@@ -184,6 +184,8 @@ body[data-ecran="zones"] .etapes { padding: .2rem .5rem .2rem .25rem; }
 .lieu.attente { min-height: 13rem; border-style: dashed; pointer-events: none; opacity: .55; }
 
 .hors-liste { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.3rem; margin-left: -.6rem; }
+.hors-liste .pousse { margin-left: auto; text-decoration: none; }      /* le lien de secours : tout à droite, à l'écart des vrais choix */
+.hors-liste .pousse[hidden] { display: none; }
 .touches {                                   /* poussées tout en bas de la colonne par « margin-top: auto » */
   display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin-top: auto; padding-top: 2rem;
   font-size: .9rem; color: var(--lait-2);

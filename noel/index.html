@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Noël sur les murs — la régie (v2.0.0)
+  Noël sur les murs — la régie (v2.0.1)
   Parcours : 1. choisir le lieu  2. vérifier les zones sur le mur, puis choisir la scène.
   Cette page est la « régie » : elle ne contient ni les histoires ni les sons. Le spectacle
   d'origine reste servi tel quel à l'adresse /moteur (qui marche aussi seule, en secours) ;
@@ -212,6 +212,8 @@ body[data-ecran="zones"] .etapes { padding: .2rem .5rem .2rem .25rem; }
 .lieu.attente { min-height: 13rem; border-style: dashed; pointer-events: none; opacity: .55; }
 
 .hors-liste { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.3rem; margin-left: -.6rem; }
+.hors-liste .pousse { margin-left: auto; text-decoration: none; }      /* le lien de secours : tout à droite, à l'écart des vrais choix */
+.hors-liste .pousse[hidden] { display: none; }
 .touches {                                   /* poussées tout en bas de la colonne par « margin-top: auto » */
   display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin-top: auto; padding-top: 2rem;
   font-size: .9rem; color: var(--lait-2);
@@ -514,6 +516,8 @@ body.en-scene.commandes .pendant { display: flex; }
     <p class="hors-liste">
       <button type="button" class="btn discret" id="b-sans-calage">Projeter sans calage, sur tout l'écran</button>
       <button type="button" class="btn discret" id="b-relire" hidden>Relire la liste</button>
+      <!-- Le filet de sécurité : l'ancienne page, telle qu'elle était, reste servie à l'adresse /moteur -->
+      <a class="btn discret pousse" id="a-ancienne" href="/moteur" title="La page d'avant, telle qu'elle était : menu des scènes et « Caler sur mon mur »">Ancienne présentation</a>
     </p>
     <p class="sous" id="maquette" hidden>Maquette : ces lieux sont des exemples, rien n'est envoyé à noel.baiji.fr, et une neige de démonstration remplace les scènes.</p>
     <p class="touches" aria-hidden="true">
@@ -561,7 +565,8 @@ body.en-scene.commandes .pendant { display: flex; }
     <div class="regie-corps">
       <div>
         <div class="programme" id="programme">
-          <p class="attente" id="p-attente" role="status">Le spectacle se charge (26 Mo la première fois)… Tu peux déjà vérifier les zones.</p>
+          <p class="attente" id="p-attente" role="status"><span id="p-attente-texte">Le spectacle se charge (26 Mo la première fois)… Tu peux déjà vérifier les zones.</span>
+            <button type="button" class="btn petit" id="b-recharger" hidden>Recharger la page</button></p>
           <div>
             <div class="rubrique">
               <h3>Aventures</h3>
@@ -683,7 +688,7 @@ body.en-scene.commandes .pendant { display: flex; }
 
 <script>
 "use strict";
-const VERSION = "2.0.0";
+const VERSION = "2.0.1";
 if (!/^(noel\.baiji\.fr|localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("https://noel.baiji.fr/");
 
 /* ============================================================
@@ -2045,9 +2050,9 @@ const Regie = (() => {
       const textes = creer('span', 'textes');
       textes.appendChild(creer('span', 'nom', l.nom));
       textes.appendChild(creer('span', 'meta', [compteZones(l.data), dateCalage(l.maj)].filter(Boolean).join(', ')));
+      /* (la forme de l'écran n'est vérifiée qu'à l'étape suivante, une fois en plein écran : c'est là qu'elle compte) */
       const alerte = l.attente && l.attente.aEnvoyer ? 'Partira en ligne au retour du réseau'
-        : l.jamais ? 'Pas encore enregistré' : l.attente ? 'Réglages pas encore enregistrés'
-        : autreFormat(l.data, screen.width, screen.height) ? 'Calé pour une autre forme d\'écran' : '';
+        : l.jamais ? 'Pas encore enregistré' : l.attente ? 'Réglages pas encore enregistrés' : '';
       if (alerte) { const s = creer('span', 'souci'); s.append(picto('i-attention'), alerte); textes.appendChild(s); }
       carte.appendChild(textes);
       carte.addEventListener('click', () => choisirLieu(l));
@@ -2437,7 +2442,7 @@ const Regie = (() => {
     return meilleur;
   }
   function candidats() {
-    const zone = ecran === 'lieux' ? '#lieux .lieu, .hors-liste button, .reglages button' : '.regie button, .regie input, .reglages button, #etape-lieu';
+    const zone = ecran === 'lieux' ? '#lieux .lieu, .hors-liste button, .hors-liste a, .reglages button' : '.regie button, .regie input, .reglages button, #etape-lieu';
     return [...document.querySelectorAll(zone)].filter(e => !e.disabled && !e.closest('[inert]') && e.getClientRects().length);
   }
 
@@ -2535,10 +2540,15 @@ const Regie = (() => {
   function demarrer() {
     construireProgramme();
     $('maquette').hidden = !Moteur.maquette;
+    $('a-ancienne').hidden = !!Moteur.maquette;                     /* dans la maquette, il n'y a pas d'ancienne page */
+    $('b-recharger').addEventListener('click', () => location.reload());
 
     /* le spectacle se charge à part (c'est lourd) : la régie est utilisable tout de suite */
     Moteur.pret.then(() => { moteurPret = true; construireProgramme(); majBascules(); })
-      .catch(() => { $('p-attente').textContent = 'Le spectacle n\'a pas pu se charger. Vérifie la connexion, puis recharge la page.'; $('p-attente').classList.add('souci'); });
+      .catch(() => {                                   /* le gros fichier n'est pas arrivé : on le dit, et on propose de réessayer */
+        $('p-attente-texte').textContent = 'Le spectacle n\'a pas pu se charger. Vérifie la connexion, puis recharge la page.';
+        $('p-attente').classList.add('souci'); $('b-recharger').hidden = false;
+      });
 
     /* le bandeau */
     $('b-son').addEventListener('click', basculerSon);
