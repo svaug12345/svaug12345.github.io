@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.56.0
+  Version 1.57.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,8 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.57.0 : carte « Noël sur les murs » (noel.baiji.fr, vidéo mapping de Noël au projecteur,
+     servie par Cloudflare) dans « Famille & amis », nouveau picto « projecteur »
    • v1.56.0 : carte « Quel lycée ? » (lycees/, comparateur des lycées autour de Gif pour des études
      de sciences) dans « Enfants & école », nouveau picto « ecole »
    • v1.55.0 : serrure gate.js (code « aaaa ») retirée : la page est protégée par
@@ -775,7 +777,7 @@
 
     <!-- ===================== PIED DE PAGE ===================== -->
     <footer>
-      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.56.0</p>
+      <p>Réalisé sous la marque <span class="marque">SV</span> · baiji.fr · v1.57.0</p>
       <!-- Légende des petits points de visibilité des cartes (v1.49.0) -->
       <p class="legende-vis"><span class="vis vis-code"></span>code public<span class="vis vis-lien"></span>lien ouvert<span class="vis vis-prive"></span>privé</p>
     </footer>
@@ -819,6 +821,8 @@
       robot: `<path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" />`,
       // list-checks : la carte « Qui fait quoi ? » (tâches des enfants)
       taches: `<path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" />`,
+      // projector : la carte « Noël sur les murs » (vidéo mapping)
+      projecteur: `<path d="M5 7 3 5" /> <path d="M9 6V3" /> <path d="m13 7 2-2" /> <circle cx="9" cy="13" r="3" /> <path d="M11.83 12H20a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h2.17" /> <path d="M16 16h2" />`,
       // gift : la carte « Cadeaux »
       cadeau: `<path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" />`,
       // folder-kanban : la carte « Mes projets »
@@ -1095,7 +1099,13 @@
       { id: "photos",      nom: "Photos",       icone: "photo",
         desc: "La photothèque de la famille, avec visages et recherche (Immich)",
         courte: "La photothèque familiale",
-        url: "https://photos.baiji.fr/" }   // lien direct vers Immich sur le NAS
+        url: "https://photos.baiji.fr/" },  // lien direct vers Immich sur le NAS
+      // Noël sur les murs = service Cloudflare « noel-murs » (rien dans ce dépôt) :
+      // il sert la page et garde les calages de murs dans sa base « noel-configs ».
+      { id: "noel-murs",   nom: "Noël sur les murs", icone: "projecteur",
+        desc: "Aventures et saynètes de Noël à projeter sur un mur, calées dessus au vidéoprojecteur",
+        courte: "Noël au projecteur",
+        url: "https://noel.baiji.fr/" }
     ];
 
     /*
@@ -1141,6 +1151,7 @@
       "monique":      "voisine monique oiseaux nature jardin papoter vocal seb amis",
       "grand-verdict":"fils préféré parents papa maman jeu télé blague vocal julien adrien",
       "sos-amitie":   "charles ami copain écoute blague vocal seb",
+      "noel-murs":    "noel noël mapping vidéo projection projeter projecteur vidéoprojecteur benq mur murs façade facade animation gaby mamichon nanon six-seven sapin rennes",
       // Carrefour
       "veille":       "presse actualités articles news revue de presse carrefour fournisseurs lsa linéaires veille concurrence",
       "fournisseurs": "ariba sap business network fournisseurs onboarding inscription aide vocal carrefour",
@@ -1194,7 +1205,7 @@
         { nom: "Carrefour · Achats", projets: ["veille", "magasin-3d", "table-negociation", "salle-negociation", "pochpoch"] },
         { nom: "Carrefour · Nexus & fournisseurs", projets: ["nexus", "equipe-nexus", "prospection-nexus", "fournisseurs"] },
         { nom: "Formation", projets: ["epuration", "entretien-tuteur", "fart"] },
-        { nom: "Famille & amis", projets: ["monique", "grand-verdict", "sos-amitie"] },
+        { nom: "Famille & amis", projets: ["noel-murs", "monique", "grand-verdict", "sos-amitie"] },
         { nom: "Sites & démos", projets: ["julien", "villa-marces", "location"] },
         { nom: "Jeux", projets: ["trois-lucioles", "undercover", "quiz-vacances", "en-route", "unknown-waters"] }
       ],
@@ -1664,6 +1675,7 @@
       }
       const hote = new URL(u).hostname.replace(/^www\./, "");
       if (hote === "tac-velo.fr") return { depot: "svaug12345/tac-velo", ouvert: true };
+      if (hote === "noel.baiji.fr") return { depot: "", ouvert: true };   // Cloudflare, sans connexion
       if (hote === "play.google.com")               // fiche publique ou test fermé
         return { depot: "", ouvert: /\/store\//.test(u) };
       return { depot: "", ouvert: false };          // ex. photos.baiji.fr (compte Immich)
