@@ -13,8 +13,9 @@ La régie ne contient **ni les histoires ni les sons**. Le spectacle d'origine (
 
 | Adresse | Ce qui répond |
 |---|---|
-| `noel.baiji.fr/` | la régie : le Worker va chercher `noel/index.html` de ce dépôt (GitHub), et en garde une copie |
-| `noel.baiji.fr/moteur` | le spectacle d'origine, inchangé |
+| `noel.baiji.fr/` | la régie, grâce à une règle de réécriture de la zone baiji.fr (voir plus bas) qui renvoie l'accueil vers `/api/regie` |
+| `noel.baiji.fr/api/regie` | la régie : le Worker va chercher `noel/index.html` de ce dépôt (GitHub), et en garde une copie |
+| `noel.baiji.fr/moteur` | le spectacle d'origine, inchangé (fichier statique du Worker) |
 | `noel.baiji.fr/api/configs` | les lieux (base D1 `noel-configs`), inchangé |
 | `noel.baiji.fr/?diag` | la régie avec une ligne d'état technique en bas |
 
@@ -33,7 +34,7 @@ La régie ne contient **ni les histoires ni les sons**. Le spectacle d'origine (
 | `src/moteur-site.js` | le pont vers le spectacle d'origine et vers `/api/configs` |
 | `src/faux-moteur.js` | leur imitation, pour la maquette |
 | `src/regie.js` | le déroulé : lieu → zones → scène |
-| `worker/serveur.js` | le script du Worker `noel-murs` (à déposer par l'API Cloudflare avec `keep_assets: true`, pour garder le gros fichier du spectacle) |
+| `worker/serveur.js` | le script du Worker `noel-murs` (à déposer par l'API Cloudflare avec `keep_assets: true`, pour garder le gros fichier du spectacle ; version en service : `ed491152-8630-499d-ad4d-cd01efedd4fc`) |
 
 Les polices (Caprasimo, Atkinson Hyperlegible Next) sont libres (licence SIL Open Font) et incluses dans la page.
 
@@ -42,7 +43,15 @@ Les polices (Caprasimo, Atkinson Hyperlegible Next) sont libres (licence SIL Ope
 `essais/serveur.py` imite noel.baiji.fr sur la machine (régie, lieux en mémoire). Il lui faut `essais/moteur-local.html`, une copie du spectacle d'origine **sans ses sons**, qui n'est pas dans ce dépôt : c'est le début du fichier servi par `/moteur`, jusqu'à la fin du premier `<script>`, suivi de `<script>window.SONS={};</script></body></html>`.
 `essais/integration.py` et `essais/integration2.py` déroulent alors tout le parcours avec le vrai moteur (Playwright) ; `essais/tester.py` parcourt la maquette.
 
+## Pourquoi une règle de réécriture ?
+
+Chez Cloudflare, seules les adresses `/api/...` arrivent jusqu'au script du Worker : toutes les autres sont servies directement par ses fichiers statiques (le gros fichier du spectacle), et ce réglage ne peut pas être changé sans redéposer ce fichier (`keep_assets: true` garde le fichier **et** ses réglages). La régie est donc servie sous `/api/regie`, et une règle de la zone baiji.fr fait le lien avec l'accueil :
+
+- Cloudflare → baiji.fr → Rules → Transform Rules → Rewrite URL
+- si `http.host eq "noel.baiji.fr" and http.request.uri.path eq "/"`, alors le chemin devient `/api/regie` (l'adresse affichée dans le navigateur ne change pas)
+- jeu de règles `3445896d95224ce7a75ca40fe8ac6284`, règle `ab5266832eb346699ce598ac285d5636`, créée le 23/12/2026
+
 ## Revenir en arrière
 
-- L'ancienne présentation marche toujours sur `noel.baiji.fr/moteur`.
-- Pour que l'accueil la serve de nouveau : redéployer la version 4 du Worker (`dd54c1a3-d782-4f5d-9fb6-b1c8b887daec`).
+- L'ancienne présentation marche toujours sur `noel.baiji.fr/moteur` (lien « Ancienne présentation » sur l'écran des lieux).
+- Pour que l'accueil la serve de nouveau : désactiver (ou supprimer) la règle de réécriture ci-dessus. Rien d'autre à toucher.
