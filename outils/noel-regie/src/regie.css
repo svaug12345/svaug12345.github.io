@@ -1,0 +1,413 @@
+/* ============================================================
+   NOËL SUR LES MURS — habillage de la régie
+   ------------------------------------------------------------
+   Cette interface est elle-même PROJETÉE sur le mur. Trois règles
+   en découlent, et tout le reste en dépend :
+    1. le noir ne coûte rien : un pixel noir n'envoie aucune lumière,
+       donc fond noir pur partout, et des traits plutôt que des aplats ;
+    2. on lit de loin et de biais : gros caractères, peu d'éléments,
+       une police dessinée pour rester lisible dans de mauvaises conditions ;
+    3. on pilote dans le noir, au clavier : l'élément actif se voit
+       toujours (anneau doré).
+   Deux voix typographiques :
+    • Caprasimo (ronde, chaleureuse) = la voix du spectacle : titres,
+      noms des lieux, numéros des zones ;
+    • Atkinson Hyperlegible Next = la voix de la régie : boutons, états.
+   ============================================================ */
+
+/* ---------- Les réglages communs (on les change ici, une fois) ---------- */
+:root {
+  color-scheme: dark;
+  --noir: #000;
+  --lait: #fff3df;                          /* blanc chaud, comme une ampoule */
+  --lait-2: rgba(255, 243, 223, .7);        /* texte secondaire */
+  --lait-3: rgba(255, 243, 223, .42);       /* texte discret */
+  --trait: rgba(255, 243, 223, .2);         /* filets */
+  --trait-fort: rgba(255, 243, 223, .44);
+  --voile: rgba(0, 0, 0, .88);              /* fond des panneaux : on devine la mire derrière */
+  --or: #ffc247;                            /* ce qui est choisi, ce qui a le curseur, l'action principale */
+  --or-doux: rgba(255, 194, 71, .13);
+  --encre: #1b1300;                         /* texte posé sur l'or */
+  --sapin: #5fe3a1;                         /* « c'est bon » */
+  --braise: #ffa05c;                        /* « attention » */
+  --rouge: #ff6f7d;                         /* « ça efface » */
+  --titre: "Caprasimo", "Cooper Black", "Bookman Old Style", Georgia, serif;
+  --texte: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+
+/* La taille de base suit celle de l'écran : sur le mur, les textes gardent
+   la même taille apparente en 1280 × 800 comme en 1920 × 1080. */
+html { font-size: clamp(15px, calc(.9vw + .8vh), 26px); }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0; min-height: 100vh; overflow: hidden;
+  background: var(--noir); color: var(--lait);
+  font: 500 1rem/1.4 var(--texte);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+svg.picto { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg.picto.plein { fill: currentColor; stroke: none; }
+
+/* L'anneau doré : où est le curseur du clavier. Jamais retiré. */
+:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* Les touches du clavier citées dans les aides */
+kbd {
+  display: inline-block; min-width: 1.7em; padding: .08em .42em; text-align: center;
+  font: 700 .82em/1.35 var(--texte); color: var(--lait);
+  border: 1.5px solid var(--trait-fort); border-radius: .4em;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5em;
+  min-height: 2.7rem; padding: .5rem 1.05rem;
+  background: transparent; border: 1.5px solid var(--trait-fort); border-radius: .65rem;
+  font-weight: 650; line-height: 1.15; white-space: nowrap;
+  transition: background-color .12s, border-color .12s, color .12s;
+}
+.btn:hover { border-color: var(--lait); background: rgba(255, 243, 223, .08); }
+.btn:active { transform: translateY(1px); }
+.btn.principal { background: var(--or); border-color: var(--or); color: var(--encre); font-weight: 750; }
+.btn.principal:hover { background: #ffd070; border-color: #ffd070; }
+.btn.principal:focus-visible { outline-color: var(--lait); }
+.btn.dore { border-color: var(--or); color: var(--or); }
+.btn.dore:hover { background: var(--or-doux); border-color: var(--or); }
+.btn.danger { border-color: var(--rouge); color: var(--rouge); }
+.btn.danger:hover { background: rgba(255, 111, 125, .12); border-color: var(--rouge); }
+.btn.discret { border-color: transparent; color: var(--lait-2); font-weight: 550; padding-inline: .6rem; }
+.btn.discret:hover { color: var(--lait); background: rgba(255, 243, 223, .08); border-color: transparent; }
+.btn.petit { min-height: 2.25rem; padding: .3rem .8rem; font-size: .92rem; }
+.btn[aria-pressed="true"] { border-color: var(--sapin); color: var(--sapin); }
+.btn:disabled { opacity: .4; cursor: default; pointer-events: none; }
+
+/* ---------- Le bandeau du haut : la marque, les étapes, les réglages ---------- */
+.bandeau {
+  position: fixed; inset: 0 0 auto 0; z-index: 5;
+  display: flex; align-items: center; gap: 1.8rem;
+  padding: 1rem 1.5rem;
+  pointer-events: none;                       /* le bandeau laisse passer les clics… */
+  text-shadow: 0 0 .5em #000, 0 0 .2em #000;  /* …et reste lisible par-dessus la mire */
+}
+.bandeau > * { pointer-events: auto; }        /* …sauf sur ses propres boutons */
+.marque { display: flex; align-items: center; gap: .55rem; font: 400 1.3rem/1 var(--titre); white-space: nowrap; }
+.marque svg { width: 1.45em; height: 1.45em; flex: none; }
+
+.etapes { display: flex; align-items: center; gap: .7rem; margin-right: auto; font-size: .95rem; }
+.etape {
+  display: inline-flex; align-items: center; gap: .5rem; max-width: 19rem;
+  padding: .2rem .55rem .2rem .2rem; border: 0; border-radius: 99rem; background: none;
+  color: var(--lait-3); font-weight: 650;
+}
+.etape .num {
+  display: grid; place-items: center; flex: none; width: 1.75em; height: 1.75em;
+  border: 1.5px solid currentColor; border-radius: 50%; font-size: .9em; font-weight: 750; text-shadow: none;
+}
+.etape .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etape[aria-current="step"] { color: var(--lait); }
+.etape[aria-current="step"] .num { background: var(--or); border-color: var(--or); color: var(--encre); }
+.etape.faite { color: var(--lait-2); }
+.etape.faite .num { border-color: var(--sapin); color: var(--sapin); }
+button.etape:hover { color: var(--lait); background: rgba(255, 243, 223, .1); }
+.etapes .lien { width: 2rem; height: 1.5px; background: var(--trait-fort); }
+
+body[data-ecran="lieux"] .bandeau { background: linear-gradient(#000 78%, transparent); padding-bottom: 1.6rem; }
+body[data-ecran="zones"] .marque, body[data-ecran="zones"] .etapes {
+  padding: .3rem .9rem .3rem .7rem; background: rgba(0, 0, 0, .78); border-radius: 99rem; text-shadow: none;
+}
+body[data-ecran="zones"] .etapes { padding: .2rem .5rem .2rem .25rem; }
+
+.reglages { display: flex; gap: .45rem; }
+.bascule {
+  display: inline-flex; align-items: center; gap: .45em;
+  min-height: 2.4rem; padding: .3rem .8rem;
+  background: rgba(0, 0, 0, .55); border: 1.5px solid var(--trait); border-radius: 99rem;
+  font-size: .92rem; font-weight: 650; color: var(--lait-3); white-space: nowrap;
+}
+.bascule:hover { border-color: var(--lait); color: var(--lait); }
+.bascule[aria-pressed="true"] { color: var(--lait); border-color: var(--trait-fort); }
+.bascule[aria-pressed="true"] svg { color: var(--sapin); }
+.bascule .si-oui, .bascule[aria-pressed="true"] .si-non { display: none; }
+.bascule[aria-pressed="true"] .si-oui { display: inline; }
+
+/* ---------- Écran 1 : choisir le lieu ---------- */
+.ecran { position: fixed; inset: 0; }
+#ecran-lieux { display: flex; overflow: auto; padding: 6.2rem 1.5rem 1.1rem; }
+.colonne { display: flex; flex-direction: column; width: min(72rem, 100%); margin: 0 auto; }
+.question { font: 400 clamp(2rem, 3rem, 3.4rem)/1.05 var(--titre); letter-spacing: -.005em; }
+.question:focus { outline: none; }
+.sous { margin-top: .55rem; color: var(--lait-2); max-width: 40em; }
+.sous.souci { color: var(--braise); }
+
+.lieux { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.1rem; margin-top: 1.7rem; }
+.lieu {
+  position: relative; display: grid; gap: .75rem; align-content: start;
+  padding: .8rem .8rem .95rem; text-align: left;
+  background: transparent; border: 1.5px solid var(--trait); border-radius: 1.05rem;
+  transition: border-color .12s, background-color .12s;
+}
+.lieu:hover, .lieu:focus-visible { border-color: var(--or); background: var(--or-doux); }
+.plan {
+  position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden;
+  background: #000; border: 1px solid var(--trait); border-radius: .6rem;
+}
+.plan svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lieu .textes { display: block; padding-right: 2.1rem; }      /* la place de la corbeille */
+.lieu.nouveau .nom, .lieu.nouveau .meta { padding: 0; }
+.lieu .nom { display: block; font: 400 1.4rem/1.15 var(--titre); overflow-wrap: anywhere; }
+.lieu .meta { display: block; margin-top: .3rem; font-size: .9rem; color: var(--lait-2); }
+.lieu .souci { display: flex; align-items: center; gap: .35em; margin-top: .35rem; font-size: .88rem; font-weight: 650; color: var(--braise); }
+.lieu .touche { position: absolute; left: 1.3rem; top: 1.3rem; background: #000; }
+.lieu .dernier {
+  position: absolute; right: 1.3rem; top: 1.3rem; padding: .12rem .6rem;
+  background: #000; border: 1.5px solid var(--or); border-radius: 99rem;
+  font-size: .8rem; font-weight: 700; color: var(--or);
+}
+.lieu-menu {
+  position: absolute; right: .55rem; bottom: .6rem; display: grid; place-items: center;
+  width: 2.3rem; height: 2.3rem; padding: 0; background: none; border: 0; border-radius: 50%; color: var(--lait-3);
+}
+.lieu-menu:hover, .lieu-menu:focus-visible { color: var(--rouge); background: rgba(255, 111, 125, .12); }
+.case { position: relative; display: grid; }              /* une carte et son bouton « supprimer » */
+.case .lieu { height: 100%; }
+
+.lieu.nouveau { place-content: center; justify-items: center; gap: .5rem; min-height: 13rem; border-style: dashed; border-color: var(--trait-fort); text-align: center; }
+.lieu.nouveau .plus { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 1.5px solid var(--trait-fort); border-radius: 50%; }
+.lieu.nouveau .plus svg { width: 1.5rem; height: 1.5rem; }
+.lieu.attente { min-height: 13rem; border-style: dashed; pointer-events: none; opacity: .55; }
+
+.hors-liste { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1.3rem; margin-left: -.6rem; }
+.touches {                                   /* poussées tout en bas de la colonne par « margin-top: auto » */
+  display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin-top: auto; padding-top: 2rem;
+  font-size: .9rem; color: var(--lait-2);
+}
+.touches span { display: inline-flex; align-items: center; gap: .4em; }
+
+/* ---------- Écran 2 : la mire derrière, la régie devant ---------- */
+#mire, #atelier { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Dans l'atelier de calage, et quand on a demandé à tout cacher (H),
+   plus rien ne doit recouvrir les zones. */
+body[data-ecran="calage"] .bandeau,
+body.regie-cachee .bandeau,
+body.regie-cachee .regie { display: none; }
+
+/* Le dessin des zones (sur le mur, dans l'atelier et sur les vignettes) */
+.m-fond { fill-opacity: .09; }
+.m-principale .m-fond { fill-opacity: .16; }
+[data-mode="aplats"] .m-fond { fill-opacity: .92; }
+.m-bord { stroke-width: calc(3px * var(--k, 1)); stroke-linejoin: round; }
+.m-grille { stroke-width: calc(1px * var(--k, 1)); stroke-opacity: .5; }
+.m-mur .m-bord { stroke-dasharray: 14 9; }
+.m-num { font-family: var(--titre); fill: var(--lait); stroke: #000; paint-order: stroke; stroke-linejoin: round; }
+.m-note { font-family: var(--texte); font-weight: 700; fill: var(--lait); stroke: #000; stroke-width: 5px; paint-order: stroke; stroke-linejoin: round; }
+.m-cache .m-bord { stroke-width: calc(2px * var(--k, 1)); stroke-dasharray: 9 6; }
+.m-choisie .m-bord { stroke-width: calc(5.5px * var(--k, 1)); }
+.m-choisie .m-fond { fill-opacity: .24; }
+.plan .m-bord { stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.plan .m-fond { fill-opacity: .2; }
+.plan .m-principale .m-fond { fill-opacity: .42; }
+.plan .m-mur .m-bord { stroke-dasharray: none; }
+
+/* Les cadres se tracent quand le lieu apparaît : on voit le calage se poser */
+.m-trace .m-zone .m-bord { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tracer .65s ease-out forwards; animation-delay: calc(var(--rang, 0) * 70ms); }
+.m-trace .m-fond, .m-trace .m-grille, .m-trace text { opacity: 0; animation: paraitre .35s ease-out forwards; animation-delay: calc(var(--rang, 0) * 70ms + .42s); }
+@keyframes tracer { to { stroke-dashoffset: 0; } }
+@keyframes paraitre { to { opacity: 1; } }
+
+.regie {
+  position: fixed; left: 50%; bottom: 1.1rem; z-index: 6; transform: translateX(-50%);
+  width: min(76rem, calc(100vw - 2.2rem)); max-height: calc(100vh - 5.4rem); overflow: auto;
+  background: var(--voile); border: 1.5px solid var(--trait); border-radius: 1.3rem;
+}
+/* La tête de la régie : en haut le lieu et ce qu'on peut en faire, dessous son détail et les outils de vérification */
+.regie-tete {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .3rem 1.4rem;
+  grid-template-areas: "nom actions" "detail outils";
+  padding: .85rem 1.05rem .7rem 1.5rem;
+}
+#r-nom { grid-area: nom; font: 400 1.6rem/1.15 var(--titre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#r-meta { grid-area: detail; font-size: .92rem; color: var(--lait-2); }
+/* Ce qui reste à régler avant de projeter : la liste n'existe à l'écran que s'il y a quelque chose à dire */
+.r-controles { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; padding: .85rem 1.05rem 0 1.5rem; font-size: .92rem; }
+.r-controles:empty { display: none; }
+.controle { display: inline-flex; align-items: center; gap: .45em; min-height: 2.25rem; padding: .25rem .85rem; color: var(--braise); font-weight: 700; border: 1.5px solid transparent; border-radius: 99rem; }
+li.controle { padding-left: 0; font-weight: 650; }
+button.controle { background: none; border-color: var(--braise); }
+button.controle:hover { background: rgba(255, 160, 92, .14); }
+.r-outils { grid-area: outils; display: flex; justify-content: flex-end; gap: .1rem; margin-right: -.35rem; }
+.r-actions { grid-area: actions; display: flex; justify-content: flex-end; gap: .6rem; }
+
+/* Le programme : il se déplie depuis la régie (0fr → 1fr = de « rien » à « sa hauteur ») */
+.regie-corps { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s ease; }
+.regie.ouverte .regie-corps { grid-template-rows: 1fr; }
+.regie-corps > div { overflow: hidden; min-height: 0; }
+.programme { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .9rem 2rem; padding: 1rem 1.5rem 1rem; border-top: 1.5px solid var(--trait); }
+.attente { grid-column: 1 / -1; display: flex; align-items: center; gap: .6em; font-size: .95rem; font-weight: 650; color: var(--or); }
+.attente::before { content: ""; width: 1em; height: 1em; border: 2.5px solid var(--or); border-right-color: transparent; border-radius: 50%; animation: tourner .9s linear infinite; }
+.attente.souci { color: var(--braise); } .attente.souci::before { display: none; }
+@keyframes tourner { to { rotate: 1turn; } }
+.aventure:disabled, .saynete:disabled { opacity: .45; cursor: default; pointer-events: none; }
+.aventure img[hidden] + span { padding-top: .9rem; }
+.rubrique { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
+.rubrique h3 { font: 400 1.25rem/1.1 var(--titre); }
+.aventures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+.aventure {
+  display: grid; align-content: start; padding: 0; overflow: hidden; text-align: left;
+  background: transparent; border: 1.5px solid var(--trait); border-radius: .8rem;
+  transition: border-color .12s, background-color .12s;
+}
+.aventure img { display: block; width: 100%; aspect-ratio: 2.2 / 1; object-fit: cover; }
+.aventure span { display: block; padding: .5rem .7rem .62rem; font: 400 1.02rem/1.2 var(--titre); }
+.aventure:hover, .aventure:focus-visible { border-color: var(--or); background: var(--or-doux); }
+.indice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .9rem; margin-top: .75rem; font-size: .92rem; }
+.indice label { font-weight: 700; line-height: 1.25; }
+.indice small { display: block; font-size: .92em; font-weight: 500; color: var(--lait-2); }
+.indice input {
+  min-height: 2.5rem; padding: .35rem .8rem;
+  background: #000; border: 1.5px solid var(--trait-fort); border-radius: .6rem; color: var(--lait);
+}
+.indice input::placeholder { color: var(--lait-3); }
+.saynetes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.saynete {
+  min-height: 2.35rem; padding: .3rem .9rem; background: transparent;
+  border: 1.5px solid var(--trait-fort); border-radius: 99rem; font-size: .95rem; font-weight: 600;
+  transition: border-color .12s, background-color .12s;
+}
+.saynete:hover, .saynete:focus-visible { border-color: var(--or); background: var(--or-doux); }
+.pied-programme { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; padding-top: .75rem; border-top: 1.5px solid var(--trait); font-size: .9rem; color: var(--lait-2); }
+.pied-programme span { display: inline-flex; align-items: center; gap: .4em; }
+
+.pastille {
+  position: fixed; right: 1.2rem; bottom: 1.1rem; z-index: 6;
+  display: inline-flex; align-items: center; gap: .55em; min-height: 2.5rem; padding: .3rem .9rem;
+  background: var(--voile); border: 1.5px solid var(--trait-fort); border-radius: 99rem; font-size: .92rem; font-weight: 650;
+}
+.pastille:hover { border-color: var(--lait); }
+
+/* ---------- Écran « calage » : l'atelier et sa palette d'outils ---------- */
+#atelier { touch-action: none; outline: none; }
+#atelier .m-zone, #atelier .m-cache { cursor: move; }
+#atelier.bloc { cursor: move; }
+.poignee, .poignee-coeur { pointer-events: none; }             /* c'est l'atelier qui calcule quel rond est attrapé */
+.poignee { fill: #000; stroke: var(--c, var(--lait)); stroke-width: 3; }
+.poignee.partagee { stroke: #fff; stroke-width: 3.5; }
+.poignee.active { fill: var(--c, var(--lait)); }
+.poignee.partagee.active { fill: #fff; }
+.poignee-coeur { fill: var(--c, var(--lait)); }
+.partagee + .poignee-coeur { fill: #fff; }
+.active + .poignee-coeur { fill: #000; }
+
+.cadre-bloc { fill: none; stroke: var(--or); stroke-width: 2; stroke-dasharray: 10 7; }
+.poignee-bloc { fill: var(--or); stroke: #000; stroke-width: 3; cursor: grab; }
+/* le spectacle d'origine, dans son cadre : invisible tant qu'on ne joue pas */
+#moteur { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; border: 0; background: #000; opacity: 0; pointer-events: none; }
+body.en-scene #moteur { opacity: 1; }
+.palette { transition: opacity .15s; }
+body.geste .palette { opacity: .1; pointer-events: none; }     /* on voit tout le mur pendant qu'on tire */
+
+.palette {
+  position: fixed; left: 50%; bottom: 1.1rem; z-index: 6; translate: -50% 0;
+  width: min(66rem, calc(100vw - 2.2rem)); max-height: calc(100vh - 2.2rem); overflow: auto;
+  background: var(--voile); border: 1.5px solid var(--trait); border-radius: 1.3rem;
+}
+.palette-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .75rem .9rem .75rem .6rem; }
+.prise { display: flex; align-items: center; gap: .55rem; flex: 1 1 14rem; min-width: 0; padding: .35rem .5rem; border-radius: .6rem; cursor: grab; touch-action: none; user-select: none; }
+.prise:active { cursor: grabbing; }
+.prise svg { color: var(--lait-3); }
+.prise h2 { font: 400 1.3rem/1.1 var(--titre); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etat-calage { flex: none; font-size: .88rem; font-weight: 700; color: var(--sapin); }
+.etat-calage.modifie { color: var(--braise); }
+.palette-tete .groupe { display: flex; flex-wrap: wrap; gap: .5rem; }
+.palette-corps { display: grid; gap: .8rem; padding: .2rem 1.1rem 1.05rem; }
+.palette.reduite .palette-corps { display: none; }
+.rangee { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.rangee .trait { width: 1.5px; align-self: stretch; margin: .2rem .35rem; background: var(--trait); }
+.rangee strong { font-weight: 750; margin-right: .2rem; }
+.rangee input[type="text"] {
+  flex: 1 1 12rem; min-height: 2.4rem; padding: .3rem .8rem;
+  background: #000; border: 1.5px solid var(--trait-fort); border-radius: .6rem; color: var(--lait);
+}
+.inspecteur { min-height: 2.6rem; padding: .55rem .8rem; border: 1.5px solid var(--trait); border-radius: .8rem; }
+.inspecteur .pastille-zone { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .5rem; border-radius: 99rem; background: var(--c, var(--lait)); color: #000; font: 400 1.1rem/1 var(--titre); }
+.aides { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: .9rem; color: var(--lait-2); }
+.aides span { display: inline-flex; align-items: center; gap: .4em; }
+.palette-pied { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding-top: .8rem; border-top: 1.5px solid var(--trait); }
+.palette-pied .pousse { margin-left: auto; }
+
+/* Menu « Plus » de la palette (élément <details> : il s'ouvre tout seul au clic) */
+.plus-menu { position: relative; }
+.plus-menu summary { list-style: none; }
+.plus-menu summary::-webkit-details-marker { display: none; }
+.plus-menu .choix {
+  position: absolute; right: 0; bottom: calc(100% + .5rem); z-index: 3; display: grid; gap: .15rem; min-width: 15rem; padding: .4rem;
+  background: #000; border: 1.5px solid var(--trait-fort); border-radius: .8rem;
+}
+.plus-menu .choix button { justify-content: flex-start; width: 100%; }
+
+/* ---------- Fenêtres de question et annonces ---------- */
+dialog {
+  width: min(31rem, calc(100vw - 2.4rem)); padding: 1.5rem 1.6rem 1.35rem;
+  background: #000; color: var(--lait); border: 1.5px solid var(--trait-fort); border-radius: 1.2rem;
+}
+dialog::backdrop { background: rgba(0, 0, 0, .66); }
+dialog h2 { font: 400 1.55rem/1.15 var(--titre); }
+dialog p { margin-top: .6rem; color: var(--lait-2); }
+dialog .champ { display: grid; gap: .4rem; margin-top: 1rem; }
+dialog .champ input {
+  min-height: 2.8rem; padding: .4rem .9rem; background: #000;
+  border: 1.5px solid var(--trait-fort); border-radius: .65rem; color: var(--lait); font-size: 1.05rem;
+}
+dialog .erreur { min-height: 1.3em; margin-top: .35rem; font-size: .9rem; font-weight: 650; color: var(--braise); }
+dialog .boutons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; margin-top: 1.3rem; }
+
+.annonce {
+  position: fixed; left: 50%; top: 4.6rem; z-index: 30; translate: -50% 0;
+  display: flex; align-items: center; gap: .9rem; max-width: calc(100vw - 2.4rem);
+  padding: .6rem .7rem .6rem 1.15rem; background: #000; border: 1.5px solid var(--trait-fort); border-radius: 99rem;
+  font-weight: 650; opacity: 0; pointer-events: none; transition: opacity .18s;
+}
+.annonce.visible { opacity: 1; pointer-events: auto; }
+.annonce:not(:has(button:not([hidden]))) { padding-right: 1.15rem; }
+
+.diag { position: fixed; left: .6rem; bottom: .4rem; z-index: 40; margin: 0; padding: .2rem .6rem; background: #000; border: 1px solid var(--trait); border-radius: .4rem; font-size: .8rem; color: var(--lait-2); pointer-events: none; }
+
+/* ---------- Pendant le spectacle : plus rien que le spectacle ---------- */
+body.en-scene .bandeau, body.en-scene .ecran { visibility: hidden; }
+body.en-scene.souris-au-repos { cursor: none; }
+#spectacle { position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%; display: block; background: #000; }
+.pendant {
+  position: fixed; left: 50%; bottom: 1.1rem; z-index: 25; translate: -50% 0;
+  display: none; gap: .4rem; padding: .4rem; background: var(--voile); border: 1.5px solid var(--trait); border-radius: 99rem;
+}
+.pendant .btn { border-radius: 99rem; border-color: transparent; }
+body.en-scene.commandes .pendant { display: flex; }
+
+/* ---------- Écrans étroits (téléphone, pour préparer ou vérifier) ---------- */
+@media (max-width: 760px) {
+  .bandeau { gap: .7rem; padding: .8rem .9rem; }
+  .marque span, .bascule span, .etape:not([aria-current="step"]) .nom { display: none; }
+  .etapes { gap: .35rem; } .etapes .lien { width: .8rem; }
+  .bascule { padding: .3rem .55rem; }
+  #ecran-lieux { padding: 5rem 1rem 2rem; }
+  .touches { display: none; }
+  .regie { bottom: .6rem; width: calc(100vw - 1.2rem); max-height: calc(100vh - 4.6rem); }
+  .regie-tete { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nom" "detail" "actions" "outils"; padding: .9rem; gap: .5rem; }
+  .r-actions .btn { flex: 1 1 auto; } .r-outils { justify-content: flex-start; flex-wrap: wrap; margin: 0 0 0 -.5rem; }
+  .indice { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  .programme { grid-template-columns: 1fr; padding: 1rem .9rem; }
+  .aventures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .palette { bottom: .6rem; width: calc(100vw - 1.2rem); }
+}
+
+/* ---------- Si la personne a demandé moins d'animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
