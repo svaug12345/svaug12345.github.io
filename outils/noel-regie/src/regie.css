@@ -97,12 +97,14 @@ kbd {
   text-shadow: 0 0 .5em #000, 0 0 .2em #000;  /* …et reste lisible par-dessus la mire */
 }
 .bandeau > * { pointer-events: auto; }        /* …sauf sur ses propres boutons */
-.marque { display: flex; align-items: center; gap: .55rem; font: 400 1.3rem/1 var(--titre); white-space: nowrap; }
+.marque { display: flex; flex: none; align-items: center; gap: .55rem; font: 400 1.3rem/1 var(--titre); white-space: nowrap; }
 .marque svg { width: 1.45em; height: 1.45em; flex: none; }
 
-.etapes { display: flex; align-items: center; gap: .7rem; margin-right: auto; font-size: .95rem; }
+.etapes { display: flex; align-items: center; gap: .7rem; margin-right: auto; min-width: 0; font-size: .95rem; }
+.etapes li { display: flex; min-width: 0; }  /* « min-width: 0 » : l'étape peut rétrécir, son nom se coupe alors proprement */
+.etapes li.lien { flex: none; }
 .etape {
-  display: inline-flex; align-items: center; gap: .5rem; max-width: 19rem;
+  display: inline-flex; align-items: center; gap: .5rem; max-width: 19rem; min-width: 0;
   padding: .2rem .55rem .2rem .2rem; border: 0; border-radius: 99rem; background: none;
   color: var(--lait-3); font-weight: 650;
 }
@@ -124,7 +126,7 @@ body[data-ecran="zones"] .marque, body[data-ecran="zones"] .etapes {
 }
 body[data-ecran="zones"] .etapes { padding: .2rem .5rem .2rem .25rem; }
 
-.reglages { display: flex; gap: .45rem; }
+.reglages { display: flex; flex: none; gap: .45rem; }
 .bascule {
   display: inline-flex; align-items: center; gap: .45em;
   min-height: 2.4rem; padding: .3rem .8rem;
@@ -143,6 +145,7 @@ body[data-ecran="zones"] .etapes { padding: .2rem .5rem .2rem .25rem; }
 .colonne { display: flex; flex-direction: column; width: min(72rem, 100%); margin: 0 auto; }
 .question { font: 400 clamp(2rem, 3rem, 3.4rem)/1.05 var(--titre); letter-spacing: -.005em; }
 .question:focus { outline: none; }
+.soude { white-space: nowrap; }                /* des mots qu'on ne sépare pas à la ligne */
 .sous { margin-top: .55rem; color: var(--lait-2); max-width: 40em; }
 .sous.souci { color: var(--braise); }
 
@@ -394,6 +397,7 @@ body.en-scene.commandes .pendant { display: flex; }
 
 /* ---------- Écrans étroits (téléphone, pour préparer ou vérifier) ---------- */
 @media (max-width: 760px) {
+  .question { font-size: clamp(1.7rem, 9.4vw, 3rem); }      /* sur un téléphone, le titre tient sur une ligne */
   .bandeau { gap: .7rem; padding: .8rem .9rem; }
   .marque span, .bascule span, .etape:not([aria-current="step"]) .nom { display: none; }
   .etapes { gap: .35rem; } .etapes .lien { width: .8rem; }
@@ -402,7 +406,8 @@ body.en-scene.commandes .pendant { display: flex; }
   .touches { display: none; }
   .regie { bottom: .6rem; width: calc(100vw - 1.2rem); max-height: calc(100vh - 4.6rem); }
   .regie-tete { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nom" "detail" "actions" "outils"; padding: .9rem; gap: .5rem; }
-  .r-actions .btn { flex: 1 1 auto; } .r-outils { justify-content: flex-start; flex-wrap: wrap; margin: 0 0 0 -.5rem; }
+  .r-actions { flex-wrap: wrap; justify-content: stretch; } .r-actions .btn { flex: 1 1 auto; }
+  .r-outils { justify-content: flex-start; flex-wrap: wrap; margin: 0 0 0 -.5rem; }
   .indice { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
   .programme { grid-template-columns: 1fr; padding: 1rem .9rem; }
   .aventures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
