@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-23T12:28+00:00",
+ "maj": "2026-12-23T19:38+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,57 @@
   }
  ],
  "articles": [
+  {
+   "id": "82e1791992be",
+   "titre": "Conso : le mur se rapproche (et Noël s’annonce au rabais)…",
+   "lien": "https://www.olivierdauvers.fr/2026/12/23/conso-le-mur-se-rapproche-et-noel-sannonce-au-rabais/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-23T15:44+00:00",
+   "vu_le": "2026-12-23T19:38+00:00",
+   "resume": "C’était le dernier coup de sonde avant Noël. Et force est de reconnaître que le résultat n’incite guère à l’optimisme… Selon Circana, les ventes PGC / Frais LS se sont nettement repliées la semaine dernière : – 3,5 % en volume, – 3,9 % en valeur. Les optimistes voudront y voir un effet du décalage …",
+   "enrichi": "2026-12-23",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-Noel-2-scaled.jpg"
+  },
+  {
+   "id": "658a93dacf04",
+   "titre": "L'hypermarché Carrefour de Mons appartient désormais au même propriétaire que Les Grands Prés",
+   "lien": "https://www.retaildetail.be/fr/news/food/lhypermarche-carrefour-de-mons-appartient-desormais-au-meme-proprietaire-que-les-grands-pres/",
+   "source": "autres",
+   "media": "RetailDetail BE",
+   "site": "retaildetail.be",
+   "date": "2026-12-23T15:44+00:00",
+   "vu_le": "2026-12-23T19:38+00:00",
+   "resume": "Eurocommercial rachète l'immeuble Carrefour de Bergen pour 28,4 millions d'euros, ce qui lui donne davantage de marge de manœuvre pour réaménager le quartier des Grands Prés.",
+   "enrichi": "2026-12-23",
+   "image": "https://www.retaildetail.be/wp-content/uploads/2026/12/Les-Grands-Pres-1-1.jpg"
+  },
+  {
+   "id": "40999b2c269f",
+   "titre": "Réveillon de Noël : jusqu’à quelle heure les supermarchés dans la Marne seront-ils ouverts ce jeudi 24 décembre ? Retrouvez les horaires",
+   "lien": "https://www.lunion.fr/id848389/article/2026-12-23/reveillon-de-noel-jusqua-quelle-heure-les-supermarches-dans-la-marne-seront-ils",
+   "source": "autres",
+   "media": "L'Union",
+   "site": "lunion.fr",
+   "date": "2026-12-23T13:37+00:00",
+   "vu_le": "2026-12-23T19:38+00:00",
+   "resume": "Carrefour, Leclerc, Lidl, magasins U... En ce jour de réveillon de Noël, les supermarchés adaptent leurs horaires et fermeront pour beaucoup plus tôt que d’habitude. Liste non exhaustive.",
+   "enrichi": "2026-12-23",
+   "image": "https://remeng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2026/12/23/node_848389/15580675/public/2026/12/23/121397127.jpeg?itok=eyZSXE_L1798033031"
+  },
+  {
+   "id": "7f8573091c2f",
+   "titre": "Cuise-la-Motte. Justine Delville reprend le Carrefour Express sur la RN31",
+   "lien": "https://www.oisehebdo.fr/2026/12/23/cuise-la-motte-justine-delville-carrefour-express-rn31/",
+   "source": "autres",
+   "media": "Oise Hebdo",
+   "site": "oisehebdo.fr",
+   "date": "2026-12-23T13:08+00:00",
+   "vu_le": "2026-12-23T19:38+00:00",
+   "resume": "",
+   "enrichi": "2026-12-23"
+  },
   {
    "id": "40f1764c282c",
    "titre": "Meknès : le Groupe LabelVie inaugure un nouvel hypermarché Carrefour",
