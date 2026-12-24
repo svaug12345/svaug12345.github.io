@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-24T12:36+00:00",
+ "maj": "2026-12-24T19:35+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,18 @@
  ],
  "articles": [
   {
+   "id": "46c60b44bc52",
+   "titre": "Supermarchés, centres commerciaux, pharmacies… voici ce qui est ouvert et fermé ce 25 décembre",
+   "lien": "https://www.lesoir.be/790194/article/2026-12-24/supermarches-centres-commerciaux-pharmacies-voici-ce-qui-est-ouvert-et-ferme-ce",
+   "source": "autres",
+   "media": "Le Soir",
+   "site": "lesoir.be",
+   "date": "2026-12-24T13:42+00:00",
+   "vu_le": "2026-12-24T19:35+00:00",
+   "resume": "",
+   "enrichi": "2026-12-24"
+  },
+  {
    "id": "36a5bebd2f22",
    "titre": "Fidélité : c’est moi ou Carrefour va être moins généreux ?",
    "lien": "https://www.olivierdauvers.fr/2026/12/24/fidelite-cest-moi-ou-carrefour-va-etre-moins-genereux/",
@@ -74,6 +86,19 @@
    "resume": "Ce 24 décembre, les supermarchés du Gard avancent leurs fermetures pour le réveillon de Noël. Lidl baisse le rideau dès 17 h et Aldi à 18 h, tandis que certains Leclerc et Intermarché restent ouverts jusqu’à 19 h.",
    "enrichi": "2026-12-24",
    "image": "https://images.midilibre.fr/api/v1/images/view/6b2cf8f0ccba42e1f10f8deb/hd/image.jpg?v=1"
+  },
+  {
+   "id": "2ef69514975a",
+   "titre": "Noël 2026 : commerces, centres commerciaux… Quels magasins seront ouverts et fermés ce vendredi ?",
+   "lien": "https://www.cnews.fr/france/2026-12-24/noel-2026-commerces-centres-commerciaux-quels-magasins-seront-ouverts-et-fermes",
+   "source": "autres",
+   "media": "CNews",
+   "site": "cnews.fr",
+   "date": "2026-12-24T10:37+00:00",
+   "vu_le": "2026-12-24T19:35+00:00",
+   "resume": "Le jour de Noël, la plupart des commerces seront fermés. Voici les magasins qui feront tout de même une exception le 25 décembre.",
+   "enrichi": "2026-12-24",
+   "image": "https://static.cnews.fr/sites/default/files/styles/image_1160_652/public/afp_20261224_hl_dhamani_3428346_v1_highres_franceilluminationschristmasstoresha-taille1200_6b2cf898579be.jpg?itok=tviT2KhU"
   },
   {
    "id": "748c723227ee",
@@ -102,6 +127,18 @@
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-40-scaled.jpg"
   },
   {
+   "id": "17df907f0bb0",
+   "titre": "Courses de dernière minute pour le réveillon de Noël : attention, un changement pourrait perturber vos plans",
+   "lien": "https://www.rtl.be/actu/conso/courses-de-derniere-minute-pour-le-reveillon-de-noel-attention-un-changement/2026-12-24/article/810917",
+   "source": "autres",
+   "media": "RTL Info",
+   "site": "rtl.be",
+   "date": "2026-12-24T07:39+00:00",
+   "vu_le": "2026-12-24T19:35+00:00",
+   "resume": "",
+   "enrichi": "2026-12-24"
+  },
+  {
    "id": "72b8577e4c66",
    "titre": "Bio C’Bon : six ans après la faillite de l’enseigne bio, un trou de 129 millions d’euros et une nouvelle victoire judiciaire pour un épargnant",
    "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/bio-cbon-six-ans-apres-la-faillite-de-lenseigne-bio-un-trou-de-129-millions-deuros-et-une-nouvelle-victoire-judiciaire-pour-un-epargnant.PNZH43FNMVBELG62GYQ4N3DXHA.html",
@@ -124,6 +161,19 @@
    "vu_le": "2026-12-24T12:36+00:00",
    "resume": "",
    "enrichi": "2026-12-24"
+  },
+  {
+   "id": "42ed0b964908",
+   "titre": "Son 17ème au Maroc... Le groupe LabelVie inaugure un nouvel hypermarché Carrefour à Meknès",
+   "lien": "https://fr.le360.ma/economie/son-17eme-au-maroc-le-groupe-labelvie-inaugure-un-nouvel-hypermarche-carrefour-a-meknes_Q4PMUHJBYRA77FUTDONWVRJQPQ/",
+   "source": "autres",
+   "media": "Le360 - Le média des actualités du Maroc",
+   "site": "fr.le360.ma",
+   "date": "2026-12-24T04:37+00:00",
+   "vu_le": "2026-12-24T19:35+00:00",
+   "resume": "Le groupe LabelVie a inauguré, le 22 décembre, un nouvel hypermarché Carrefour à Meknès, en présence du gouverneur de la préfecture et de la directrice générale du groupe, Naoual Benamar. Réalisé en six mois pour un investissement de 143 millions de dirhams, ce projet renforce la présence de l’enseigne dans la région et contribue à l’activité économique locale, avec la création de 195 emplois…",
+   "enrichi": "2026-12-24",
+   "image": "https://fr.le360.ma/resizer/v2/EP7VNKE74JAKHOQEPHBQ2PKCXQ.jpeg?auth=28ac717e0518221335b17f29eb83657a705a18db3505c89e35c3758cd0a43f31&smart=true&width=1200&height=630"
   },
   {
    "id": "82e1791992be",
