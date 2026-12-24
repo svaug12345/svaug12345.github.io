@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Où partir en février ? — idées de voyage à comparer en famille
-  Version 1.0.0
+  Version 1.1.0
   ------------------------------------------------------------
   À quoi sert la page : comparer d'un coup d'œil des idées de voyage
   avec des enfants d'une dizaine d'années, en février, sans trop marcher.
@@ -10,7 +10,7 @@
    • des filtres (soleil, neige, animaux, petit budget) ;
    • un cœur pour garder ses préférées, puis « Envoyer mes préférées ».
 
-  Pour ajouter ou corriger une idée : la liste IDEES, en bas de page.
+  Pour ajouter ou corriger une idée : les listes IDEES et DETAILS, en bas de page.
 
   ⚠️ Le dépôt est PUBLIC : la page ne nomme personne, et ne dit rien
   d'une famille ni de ses dates exactes. Les cœurs restent dans
@@ -19,6 +19,8 @@
   Les budgets sont des ORDRES DE GRANDEUR relevés ou estimés fin 2026.
 
   Historique :
+   • v1.1.0 (24/12/2026) : « En savoir plus » sur chaque idée (conseils, téléphone, liens
+     vérifiés), rubrique « Avant de réserver », corrections (Pic du Midi, Beauval, ferme).
    • v1.0.0 (24/12/2026) : première version.
 -->
 <html lang="fr">
@@ -86,10 +88,10 @@
        On garde un vrai <table> (utile aux lecteurs d'écran et à l'ordinateur)
        mais on demande à chaque ligne de s'afficher comme un bloc.
        Le nom de la colonne vient de l'attribut data-nom de chaque case. */
-    table, tbody, tr, td, th[scope="row"] { display: block; }
+    table, tbody, tr, td, th[scope="row"] { display: block; }   /* un <tbody> = une idée = une carte */
     thead { display: none; }
     table { width: 100%; border-collapse: collapse; }
-    tr { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    tbody { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     th[scope="row"] { text-align: left; font-weight: 800; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.01em; padding-right: 52px; }
     td.special { padding: 6px 0 10px; }
     td[data-nom] { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -101,6 +103,23 @@
     .coeur svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
     .coeur[aria-pressed="true"] svg { fill: currentColor; }
 
+    /* ---------- « En savoir plus » : bouton puis volet ---------- */
+    .ouvrir { font: 700 .95rem var(--sans); color: var(--teal); background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    td.case-ouvrir { border-top: 1px solid var(--line); padding-top: 4px; }
+    .volet { padding: 6px 0 4px; }
+    .volet h3 { font-size: 1rem; margin: 0 0 6px; }
+    .volet ul { margin: 0 0 16px; padding-left: 20px; }
+    .volet li { margin-bottom: 7px; }
+    .volet .liens { list-style: none; padding: 0; }
+    .volet .liens a { display: block; padding: 9px 0; }
+    .volet .liens li { margin: 0; border-bottom: 1px solid var(--line); }
+
+    /* ---------- Avant de réserver ---------- */
+    .avant { margin-top: 26px; }
+    .avant h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
+    .avant ul { margin: 0; padding-left: 20px; max-width: 72ch; }
+    .avant li { margin-bottom: 9px; }
+
     /* ---------- Bas de page ---------- */
     .note { border-top: 1px solid var(--line); margin-top: 20px; padding: 20px 0 40px; color: var(--muted); font-size: .95rem; }
     .note p + p { margin-top: 8px; }
@@ -110,8 +129,8 @@
        ============================================================ */
     @media (min-width: 760px) {
       .page { max-width: 1180px; padding: 0 28px; }
-      tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-      tr { margin: 0; }
+      table { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      tbody { margin: 0; }
     }
     /* ============================================================
        PAYSAGE / ORDINATEUR (≥ 1100 px) : le vrai tableau
@@ -119,8 +138,8 @@
     @media (min-width: 1100px) {
       table { display: table; background: var(--card); border: 1px solid var(--line); border-radius: 16px; border-collapse: separate; border-spacing: 0; }
       thead { display: table-header-group; }
-      tbody { display: table-row-group; }
-      tr { display: table-row; border: 0; background: none; }
+      tbody { display: table-row-group; background: none; border: 0; }
+      tr { display: table-row; }
       thead th { text-align: left; font-size: .88rem; color: var(--muted); font-weight: 700; padding: 14px 14px; }
       th[scope="row"], td.special, td[data-nom], td.case-coeur { display: table-cell; position: static; vertical-align: top; padding: 15px 14px; border-top: 1px solid var(--line); font-size: 1rem; }
       th[scope="row"] { font-size: 1.08rem; width: 16%; }
@@ -129,6 +148,9 @@
       td[data-nom="À savoir"] { width: 22%; }
       td[data-nom]::before { content: none; }
       td.case-coeur { padding: 6px; }
+      /* 2e ligne de l'idée : le bouton et le volet, sur toute la largeur */
+      td.case-ouvrir { display: table-cell; border-top: 0; padding: 0 14px 8px; }
+      .volet { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; background: var(--bg); border-radius: 12px; padding: 18px 20px 6px; margin-bottom: 8px; }
     }
     /* Impression : pas de boutons */
     @media print { .outils, .coeur, .etat { display: none; } }
@@ -138,31 +160,39 @@
 <header>
   <div class="page">
     <h1>Où partir en février ?</h1>
-    <p>Des voyages à partager entre générations, avec à chaque fois un petit quelque chose de spécial. Touchez le cœur des idées qui vous plaisent.</p>
+    <p>Des voyages à partager entre générations, avec à chaque fois un petit quelque chose de spécial. Touchez le cœur des idées qui vous plaisent, et « En savoir plus » pour les conseils et les liens.</p>
   </div>
 </header>
 
 <main class="page">
   <div class="outils" id="filtres" role="group" aria-label="Filtrer les idées"></div>
   <p class="etat" id="etat" aria-live="polite"></p>
-  <table>
+  <table id="liste">
     <thead><tr>
       <th scope="col">Idée</th><th scope="col">Le petit truc spécial</th><th scope="col">Durée</th>
       <th scope="col">Budget à quatre</th><th scope="col">Marche</th><th scope="col">À savoir</th><th scope="col">Garder</th>
     </tr></thead>
-    <tbody id="liste"></tbody>
   </table>
   <div class="outils"><button class="bouton plein" id="envoyer" type="button" hidden>Envoyer mes préférées</button></div>
+  <section class="avant">
+    <h2>Avant de réserver</h2>
+    <ul>
+      <li>À l'étranger, un enfant qui voyage sans l'un de ses parents doit avoir une <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1359" target="_blank" rel="noopener">autorisation de sortie du territoire</a> signée par un parent.</li>
+      <li>Vérifier la date de validité de la carte d'identité ou du passeport de chacun.</li>
+      <li>Hors d'Europe, lire les <a href="https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs" target="_blank" rel="noopener">conseils aux voyageurs</a> et s'inscrire sur <a href="https://fildariane.diplomatie.gouv.fr/fildariane-internet/accueil" target="_blank" rel="noopener">Fil d'Ariane</a>.</li>
+      <li>Prendre une assurance qui couvre l'annulation et le rapatriement.</li>
+    </ul>
+  </section>
   <div class="note">
     <p>Budgets pour deux adultes et deux enfants. Ce sont des ordres de grandeur, pas des devis : les prix sont à confirmer avant de réserver.</p>
-    <p>Dates d'ouverture et tarifs regardés fin décembre 2026.</p>
+    <p>Dates, tarifs et liens regardés le 24 décembre 2026. Ils peuvent changer.</p>
     <p>baiji.fr · v<span id="version"></span></p>
   </div>
 </main>
 
 <script>
 "use strict";
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 /* ============================================================
    1. LES IDÉES — c'est ici qu'on ajoute ou corrige
@@ -181,15 +211,15 @@ const IDEES = [
   { id: "lozere", nom: "Lozère, avec les loups", special: "Une nuit dans un gîte avec vue sur les loups.",
     duree: "4 à 7 jours", budget: [1500, 2500], marche: "Modérée. Le parc annonce une visite accessible.", savoir: "Le parc ferme en janvier et rouvre d'habitude vers le 7 février.", genres: ["animaux", "neige"] },
   { id: "ferme", nom: "Séjour à la ferme, dans le Loiret", special: "Nourrir les animaux le matin, dormir en roulotte ou en cabane.",
-    duree: "4 à 7 jours", budget: [1500, 2500], marche: "Peu. À 1 h 30 de Paris.", savoir: "Family Ecolodge : ouverture en février à confirmer.", genres: ["animaux"] },
+    duree: "4 à 7 jours", budget: [1500, 2500], marche: "Peu. À 1 h 30 de Paris.", savoir: "Family Ecolodge est ouvert en février. Hébergements chauffés.", genres: ["animaux"] },
   { id: "camargue", nom: "Camargue", special: "Taureaux, chevaux et flamants roses.",
     duree: "4 à 7 jours", budget: [1500, 2500], marche: "Peu. Visite des élevages en charrette.", savoir: "Assez doux, avec parfois du mistral.", genres: ["animaux"] },
-  { id: "beauval", nom: "Beauval et les châteaux de la Loire", special: "Les pandas, et une nuit à l'hôtel du zoo.",
-    duree: "4 jours", budget: [1200, 1800], marche: "Modérée. Le zoo est grand, prévoir des pauses.", savoir: "Zoo ouvert toute l'année.", genres: ["animaux"] },
+  { id: "beauval", nom: "Beauval et les châteaux de la Loire", special: "Les nouveaux pandas, et une nuit à l'hôtel du zoo.",
+    duree: "4 jours", budget: [1200, 1800], marche: "Modérée. Le zoo est grand, prévoir des pauses.", savoir: "Zoo ouvert toute l'année. Présentation des pandas espérée début février.", genres: ["animaux"] },
   { id: "pairi", nom: "Pairi Daiza, en Belgique", special: "Se réveiller face aux loups ou aux ours.",
-    duree: "2 jours, à compléter", budget: [1200, 2000], marche: "Modérée. Le parc est grand.", savoir: "Dates 2027 pas encore publiées, réouverture probable début février.", genres: ["animaux"] },
+    duree: "2 jours, à compléter", budget: [1200, 2000], marche: "Modérée. Le parc est grand.", savoir: "Saison 2026 ouverte jusqu'au 31 janvier. Date de réouverture à vérifier.", genres: ["animaux"] },
   { id: "londres", nom: "Londres", special: "Les studios Harry Potter, et le voyage en Eurostar.",
-    duree: "4 à 5 jours", budget: [2500, 3500], marche: "Modérée. Bus et taxis pour se reposer.", savoir: "Passeport obligatoire. Studios à réserver très tôt.", genres: [] },
+    duree: "4 à 5 jours", budget: [2500, 3500], marche: "Modérée. Bus et taxis pour se reposer.", savoir: "Passeport et autorisation ETA obligatoires. Studios à réserver très tôt.", genres: [] },
   { id: "berlin", nom: "Berlin en train de nuit", special: "S'endormir à Paris et se réveiller en Allemagne.",
     duree: "4 à 5 jours", budget: [2000, 3000], marche: "Modérée.", savoir: "Trois départs par semaine. Froid sur place. Demander des couchettes basses.", genres: [] },
   { id: "andalousie", nom: "Andalousie, autour de Jerez", special: "Le spectacle des chevaux andalous.",
@@ -197,11 +227,11 @@ const IDEES = [
   { id: "malte", nom: "Malte", special: "Des grottes en barque et des remparts de chevaliers.",
     duree: "7 jours", budget: [2500, 3800], marche: "Modérée. Petites distances, rues en pente.", savoir: "Mer fraîche. Les barques sortent selon la houle.", genres: ["soleil"] },
   { id: "marrakech", nom: "Marrakech et le désert d'Agafay", special: "Une nuit sous la tente et une balade à dromadaire.",
-    duree: "5 à 7 jours", budget: [2800, 4000], marche: "Peu.", savoir: "C'est la période du ramadan. Nuits froides.", genres: ["soleil", "animaux"] },
+    duree: "5 à 7 jours", budget: [2800, 4000], marche: "Peu.", savoir: "Passeport obligatoire. C'est la période du ramadan. Nuits froides.", genres: ["soleil", "animaux"] },
   { id: "madere", nom: "Madère", special: "Les dauphins en bateau et une nature spectaculaire.",
     duree: "7 jours", budget: [3000, 4500], marche: "Modérée. Île en pente, voiture utile.", savoir: "Doux, avec quelques averses.", genres: ["soleil", "animaux"] },
-  { id: "pic", nom: "Pyrénées et nuit au Pic du Midi", special: "Regarder les étoiles à 2 877 mètres d'altitude.",
-    duree: "4 à 7 jours", budget: [3000, 4500], marche: "Peu. On monte en téléphérique.", savoir: "Altitude : demander l'avis du médecin. Chambres très demandées, âge minimum à vérifier.", genres: ["neige"] },
+  { id: "pic", nom: "Pyrénées et nuit sous le Pic du Midi", special: "Dormir à 2 620 mètres d'altitude, sous un ciel plein d'étoiles.",
+    duree: "4 à 7 jours", budget: [3000, 4500], marche: "Peu. On monte en téléphérique.", savoir: "Altitude : demander l'avis du médecin. Seulement 16 chambres.", genres: ["neige"] },
   { id: "acores", nom: "Açores", special: "Les baleines et les volcans.",
     duree: "7 jours", budget: [4000, 6000], marche: "Peu. Tout se fait en voiture.", savoir: "Temps changeant et mer souvent agitée.", genres: ["animaux"] },
   { id: "glacier", nom: "Glacier Express, en Suisse", special: "Un train panoramique à travers les montagnes enneigées.",
@@ -211,6 +241,260 @@ const IDEES = [
   { id: "laponie", nom: "Laponie", special: "Rennes, chiens de traîneau et motoneige.",
     duree: "8 jours", budget: [10300, 11100], marche: "Peu, mais grand froid.", savoir: "Séjour organisé, repas et tenue grand froid compris.", genres: ["neige", "animaux"] }
 ];
+
+/* ============================================================
+   1 bis. « EN SAVOIR PLUS » — par identifiant d'idée
+   infos : conseils pratiques, une phrase chacun
+   tel   : [qui, numéro], facultatif (devient un lien qui appelle)
+   liens : [texte, adresse] — sites officiels de préférence
+   Liens vérifiés le 24/12/2026.
+   ============================================================ */
+const DETAILS = {
+  nil: {
+    infos: [
+      "Demander un départ de Paris pendant vos dates : les bateaux ne partent pas tous en février.",
+      "Demander un devis avec vol, visites, visa et pourboires compris.",
+      "Prévenir l'agence si quelqu'un marche peu : elle dira quelles visites éviter."
+    ],
+    tel: ["Voyages E.Leclerc (0,15 €/min)", "0825 95 48 71"],
+    liens: [
+      ["Croisières sur le Nil chez E.Leclerc Voyages", "https://www.voyages.leclerc/search?m_c.desti=EG.LXR"],
+      ["Avis sur la croisière du Lookéa Nile Monarch (TUI)", "https://www.tui.fr/croisiere-club-lookea-nile-monarch_LXRSLNIL/avis/"],
+      ["Égypte : papiers et visa (France Diplomatie)", "https://www.diplomatie.gouv.fr/fr/information-par-pays/egypte/conseils-aux-voyageurs-entree-sejour"],
+      ["Égypte : sécurité (France Diplomatie)", "https://diplomatie.gouv.fr/fr/information-par-pays/egypte/conseils-aux-voyageurs-securite"]
+    ]
+  },
+  tenerife: {
+    infos: [
+      "Téléphérique du Teide : à réserver en ligne, à partir de 24 €.",
+      "Le téléphérique monte très haut : en cas de souci cardiaque ou respiratoire, demander l'avis du médecin.",
+      "Choisir une sortie en mer dont l'équipage garde ses distances avec les animaux."
+    ],
+    liens: [
+      ["Office de tourisme de Tenerife", "https://www.webtenerifefr.com/"],
+      ["Voir les baleines et les dauphins", "https://www.webtenerifefr.com/faire/nature/observation-cetaces/"],
+      ["Téléphérique du Teide, site officiel", "https://www.volcanoteide.com/fr"],
+      ["Météo de l'île", "https://www.webtenerifefr.com/propos-tenerife/climat/"]
+    ]
+  },
+  jura: {
+    infos: [
+      "Balade assise dans le traîneau dès 2 ans à la Vallée des Laïkas, conduite à partir de 12 ans.",
+      "S'il manque de neige, certains mushers proposent une sortie à pied ou en kart avec les chiens.",
+      "Réserver le musher avant le logement."
+    ],
+    liens: [
+      ["Tous les chiens de traîneau du Jura", "https://www.jura-tourism.com/vivre-le-jura/pratiquer/ski-sports-hiver/chiens-de-traineaux/"],
+      ["La Vallée des Laïkas", "https://www.jura-tourism.com/activite/la-vallee-des-laikas-chiens-de-traineau/"],
+      ["Terre et Neige, à Prénovel (balade en famille)", "https://www.jura-tourism.com/activite/terre-et-neige/"],
+      ["Séjour animaux du Grand Nord, en famille", "https://www.jura-tourism.com/sejour/a-la-decouverte-des-animaux-du-grand-nord-en-famille-dans-le-jura/"],
+      ["Station des Rousses (en anglais)", "https://lesrousses.com/en/what-to-see-and-do/activities-and-recreation/sled-dogs.html"]
+    ]
+  },
+  lozere: {
+    infos: [
+      "Tanière face aux loups à partir de 125 € par personne, repas et entrée compris (base quatre adultes).",
+      "Gîte à 700 mètres du parc à partir de 115 € la nuit.",
+      "Demander la date exacte de réouverture en février."
+    ],
+    tel: ["Parc des Loups du Gévaudan", "04 66 32 09 22"],
+    liens: [
+      ["Parc des Loups du Gévaudan", "https://www.loupsdugevaudan.com/"],
+      ["Dormir au parc", "https://www.loupsdugevaudan.com/dormir-au-parc-des-loups/"],
+      ["Récit d'une nuit avec les loups", "https://www.tourisme-occitanie.com/loisirs/visites/parcs-animaliers/une-nuit-avec-les-loups-du-gevaudan/"]
+    ]
+  },
+  ferme: {
+    infos: [
+      "Trois nuits minimum pendant les vacances scolaires.",
+      "Petit-déjeuner, draps, ménage, sauna et animations compris.",
+      "Sans voiture : train direct de Paris-Bercy à Briare, puis 15 minutes de navette.",
+      "La suite familiale, de plain-pied, et deux yourtes ont le label Tourisme & Handicap."
+    ],
+    tel: ["Family Ecolodge", "07 85 08 47 30"],
+    liens: [
+      ["Vacances de février à Family Ecolodge", "https://www.family-ecolodge.com/vacances-de-fevrier-a-la-campagne/"],
+      ["Les hébergements et les prix", "https://www.family-ecolodge.com/hebergement-insolite-chambre-gite/"],
+      ["Voir les disponibilités", "https://www.family-ecolodge.com/reserver/"]
+    ]
+  },
+  camargue: {
+    infos: [
+      "Parc ornithologique : 8,50 € par adulte, 5 € par enfant, de 10 h à 17 h en hiver.",
+      "Un parcours balisé de 2,6 km est praticable en fauteuil roulant, avec de l'aide.",
+      "Pour les élevages de taureaux et de chevaux, demander à l'office de tourisme lesquels reçoivent en février."
+    ],
+    tel: ["Parc ornithologique", "04 90 97 82 62"],
+    liens: [
+      ["Parc ornithologique de Pont de Gau", "https://provence-alpes-cotedazur.com/que-faire/culture-et-patrimoine/lieux/parc-ornithologique-de-pont-de-gau-saintes-maries-de-la-mer-fr-2887482/"],
+      ["Sentier du parc et tarifs", "https://provence-alpes-cotedazur.com/que-faire/detente-et-loisirs/toutes-les-activites-detente-et-loisirs/sentier-du-parc-ornithologique-de-pont-de-gau-saintes-maries-de-la-mer-fr-4348186/"],
+      ["Office de tourisme des Saintes-Maries (en anglais)", "https://www.saintesmaries.com/en/annuaire/parc-ornithologique-du-pont-de-gau"]
+    ]
+  },
+  beauval: {
+    infos: [
+      "Deux nouveaux pandas arrivent en janvier. Le zoo espère les montrer début février : à vérifier avant de réserver.",
+      "Une nuit dans un hôtel du zoo donne droit à deux jours de visite.",
+      "Attention : le tarif adulte commence à 11 ans."
+    ],
+    tel: ["ZooParc de Beauval", "02 54 75 50 00"],
+    liens: [
+      ["Les hôtels du zoo", "https://www.zoobeauval.com/dormir-a-beauval"],
+      ["Réserver billets et hôtel", "https://www.zoobeauval.com/billetterie/sejour"],
+      ["L'arrivée des nouveaux pandas", "https://actus.zoobeauval.com/ziyu-xingyun-nouveaux-pandas-beauval/"],
+      ["Venir au zoo", "https://www.zoobeauval.com/preparez-votre-visite/acces"]
+    ]
+  },
+  pairi: {
+    infos: [
+      "Les nuits de 2027 se réservent déjà, et les chambres avec vue sur les animaux partent vite.",
+      "Le logement face aux ours et aux loups s'appelle Full Moon Lodge.",
+      "Le petit-déjeuner est compris."
+    ],
+    liens: [
+      ["Dormir à Pairi Daiza", "https://www.pairidaiza.eu/fr/pairi-daiza-resort/"],
+      ["Full Moon Lodge, avec les ours et les loups", "https://www.pairidaiza.eu/fr/pairi-daiza-resort/full-moon-lodge/"],
+      ["Calendrier et tarifs du parc", "https://www.pairidaiza.eu/fr/horaires-douverture"]
+    ]
+  },
+  londres: {
+    infos: [
+      "Passeport et autorisation de voyage ETA pour chacun, enfants compris : 20 £ par personne.",
+      "Billets des studios seulement à l'avance, rien sur place.",
+      "Depuis Londres : train direct d'Euston à Watford Junction, puis 15 minutes de navette."
+    ],
+    liens: [
+      ["Studios Harry Potter, site officiel (en anglais)", "https://www.wbstudiotour.co.uk/"],
+      ["Comment visiter les studios (Visit London)", "https://www.visitlondon.com/fr/que-faire-a-londres/visites-touristiques/attractions-touristiques/how-to-visit-warner-bros-studio-tour-london"],
+      ["Eurostar et studios Harry Potter", "https://www.eurostar.com/fr-fr/destinations/londres/studios-harry-potter"],
+      ["Demander l'ETA, site officiel (en anglais)", "https://www.gov.uk/eta"]
+    ]
+  },
+  berlin: {
+    infos: [
+      "Départs de Paris le mardi, le jeudi et le dimanche. Environ 14 heures de trajet.",
+      "Pour être tranquilles à quatre, demander un compartiment privé : à partir d'environ 180 €.",
+      "Vérifier les horaires à vos dates : ils changent selon les travaux."
+    ],
+    liens: [
+      ["Train de nuit Paris-Berlin (en anglais)", "https://www.europeansleeper.eu/night-train-paris-berlin"],
+      ["Compartiment privé (en anglais)", "https://www.europeansleeper.eu/private-night-train-group"],
+      ["Voyager avec des enfants (en anglais)", "https://www.europeansleeper.eu/travel-with-kids-by-night-train"],
+      ["Récit du premier voyage", "https://fr.euronews.com/voyages/2026/04/01/a-bord-du-premier-train-de-nuit-paris-berlin-deuropean-sleeper"]
+    ]
+  },
+  andalousie: {
+    infos: [
+      "Le spectacle n'a pas lieu tous les jours : choisir sa date avant de réserver les vols.",
+      "La salle est accessible en fauteuil roulant.",
+      "En voiture : se garer dans le quartier ou dans un parking du centre-ville."
+    ],
+    tel: ["École équestre de Jerez", "+34 956 319 635"],
+    liens: [
+      ["École royale andalouse d'art équestre (en anglais)", "https://www.realescuela.org/en/main/"],
+      ["Billets du spectacle (en anglais)", "https://ventas.realescuela.org/en/"],
+      ["Présentation du spectacle, en français", "https://generationvoyage.fr/activites/ecole-royale-andalouse-art-equestre-jerez-frontera-a333308/"]
+    ]
+  },
+  malte: {
+    infos: [
+      "Vol direct de Paris en 2 h 40, carte d'identité suffisante.",
+      "Tour des grottes en barque : 20 à 25 minutes, seulement si la mer est calme."
+    ],
+    liens: [
+      ["Office de tourisme de Malte", "https://www.visitmalta.com/fr/"],
+      ["Malte en famille", "https://www.visitmalta.com/fr/category/family-holidays-in-malta"],
+      ["La Grotte bleue (Routard)", "https://www.routard.com/fr/guide/europe/malte/ile-de-malte/sud-de-malte/blue-grotto-grotte-bleue"]
+    ]
+  },
+  marrakech: {
+    infos: [
+      "Passeport obligatoire pour tous, la carte d'identité ne suffit plus.",
+      "Un enfant qui voyage sans ses parents doit avoir leur autorisation, avec signature légalisée.",
+      "Le désert d'Agafay est à environ une heure de Marrakech. Demander une tente privée et chauffée."
+    ],
+    liens: [
+      ["Maroc : papiers et enfants (France Diplomatie)", "https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-entree-sejour"],
+      ["Maroc : sécurité (France Diplomatie)", "https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-securite"],
+      ["Dormir dans le désert marocain (Lonely Planet)", "https://www.lonelyplanet.fr/article/dormir-dans-le-desert-marocain-toutes-les-informations-pratiques"],
+      ["Exemple de nuit à Agafay", "https://www.civitatis.com/fr/marrakech/nuit-desert-agafay"]
+    ]
+  },
+  madere: {
+    infos: [
+      "Sorties dauphins au départ du port de Funchal, la capitale.",
+      "Un catamaran est plus stable qu'un petit bateau rapide.",
+      "Choisir un hôtel à Funchal pour limiter les côtes et la voiture."
+    ],
+    liens: [
+      ["Voir les dauphins à Madère (site officiel)", "https://visitmadeira.com/fr/que-faire/amoureux-de-la-mer/activites/observation-des-cetaces/"],
+      ["Sorties depuis Funchal", "https://visitmadeira.com/fr/que-faire/amoureux-de-la-mer/activites/observation-des-cetaces/observation-des-cetaces-a-funchal/"]
+    ]
+  },
+  pic: {
+    infos: [
+      "Suite familiale à partir de 689 € pour deux adultes, plus 115 € par enfant. Dîner, petit-déjeuner et téléphérique compris.",
+      "La nuit tout en haut, à l'observatoire, ne se réserve pas avant décembre 2027.",
+      "Déconseillé aux personnes à risque cardiaque.",
+      "Accès par ascenseur et chambre adaptée."
+    ],
+    tel: ["Pic du Midi", "05 62 97 71 01"],
+    liens: [
+      ["Hôtellerie des Laquets : chambres et réservation", "https://picdumidi.com/fr/hotellerie-des-laquets"],
+      ["Accès pour les personnes à mobilité réduite", "https://picdumidi.com/fr/acces-pmr"],
+      ["Le Pic du Midi raconté", "https://www.tourisme-occitanie.com/destinations/fabuleux-voyages/pic-du-midi-voyage-du-ciel-a-la-terre-dans-les-pyrenees/"]
+    ]
+  },
+  acores: {
+    infos: [
+      "Des sorties en mer partent toute l'année de l'île de São Miguel.",
+      "Prévoir un remède contre le mal de mer et des jours de rechange."
+    ],
+    liens: [
+      ["Office de tourisme des Açores", "https://www.visitazores.com/fr"],
+      ["Observer les baleines", "https://www.visitazores.com/fr/experiences-acores/observation-des-baleines"],
+      ["Tourisme accessible", "https://www.visitazores.com/fr/tourisme-accessible"]
+    ]
+  },
+  glacier: {
+    infos: [
+      "Environ 8 heures de Zermatt à Saint-Moritz. Le train roule tous les jours en février.",
+      "Trajet entier en 2e classe : 166 francs suisses, plus 54 francs de réservation obligatoire, par personne.",
+      "De 6 à 16 ans, le billet est à moitié prix, mais pas la réservation."
+    ],
+    liens: [
+      ["Glacier Express : prix, site officiel (en anglais)", "https://glacierexpress.ch/en/price"],
+      ["Réserver (en anglais)", "https://glacierexpress.ch/en/book-now"],
+      ["Séjour train et hôtels (Suisse Tourisme)", "https://www.myswitzerland.com/fr-fr/planification/offres/glacier-express-classique/"]
+    ]
+  },
+  islande: {
+    infos: [
+      "Une même excursion en bus réunit le Cercle d'or et les aurores : environ 9 h 30, dès 6 ans.",
+      "Les aurores ne sont jamais garanties : il faut un ciel dégagé.",
+      "Mieux vaut ne pas conduire soi-même en hiver."
+    ],
+    liens: [
+      ["Office de tourisme d'Islande (en anglais)", "https://www.visiticeland.com/"],
+      ["Cercle d'or et aurores en une journée", "https://guidetoiceland.is/fr/reserver-islande-voyage/le-cercle-d-or-et-aurores-boreales-offre-combo-2"],
+      ["Météo et prévision des aurores (en anglais)", "https://en.vedur.is/"],
+      ["État des routes (en anglais)", "https://www.road.is/"]
+    ]
+  },
+  laponie: {
+    infos: [
+      "À partir de 2 945 € par adulte et 2 225 € par enfant de moins de 12 ans (avec deux adultes). Départs le dimanche.",
+      "Vol direct de Paris, 3 h 30. Pension complète et tenue grand froid prêtée.",
+      "Demander les activités à sauter pour qui marche peu : raquettes et ski de fond au programme."
+    ],
+    tel: ["Vivatours", "01 40 85 86 87"],
+    liens: [
+      ["Laponie en famille, 8 jours (Vivatours)", "https://www.vivatours.fr/nos-voyages/laponie-en-famille-paradis-polaire-avec-vos-enfants"],
+      ["La Laponie (Visit Finland)", "https://www.visitfinland.com/fr/lieux-a-explorer/laponie/"],
+      ["Finlande en famille : le guide", "https://www.visitfinland.com/fr/les-articles/vacances-en-famille-en-finlande-le-guide-des-parents/"]
+    ]
+  }
+};
 
 /* Les filtres : un libellé et un test qui dit si l'idée est gardée */
 const FILTRES = [
@@ -241,6 +525,19 @@ const euros = (n) => n.toLocaleString("fr-FR");
 const prix = (i) => `${euros(i.budget[0])} à ${euros(i.budget[1])}\u00a0€`;
 const COEUR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"/></svg>`;
 
+const ouverts = new Set();   // idées dont le volet « En savoir plus » est ouvert
+
+// Le volet d'une idée : conseils et téléphone d'un côté, liens de l'autre.
+// target=_blank : le site s'ouvre à côté, on ne perd pas la page.
+function volet(id) {
+  const d = DETAILS[id];
+  const tel = d.tel ? `<li>${d.tel[0]} : <a href="tel:${d.tel[1].replace(/\s/g, "")}">${d.tel[1]}</a></li>` : "";
+  return `<div class="volet" id="volet-${id}" ${ouverts.has(id) ? "" : "hidden"}>
+    <div><h3>Bon à savoir</h3><ul>${d.infos.map((t) => `<li>${t}</li>`).join("")}${tel}</ul></div>
+    <div><h3>Liens utiles</h3><ul class="liens">${d.liens.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("")}</ul></div>
+  </div>`;
+}
+
 function dessiner() {
   $("filtres").innerHTML = FILTRES.map((f) =>
     `<button class="bouton" type="button" data-filtre="${f.id}" aria-pressed="${f.id === filtre}">${f.nom}</button>`).join("");
@@ -249,7 +546,9 @@ function dessiner() {
   $("etat").textContent = vues.length ? `${vues.length} idée${vues.length > 1 ? "s" : ""}`
     : "Pas encore de préférée : touchez le cœur d'une idée pour la garder ici.";
 
-  $("liste").innerHTML = vues.map((i) => `<tr>
+  // On garde l'en-tête du tableau et on remplace seulement les idées
+  document.querySelectorAll("#liste tbody").forEach((t) => t.remove());
+  $("liste").insertAdjacentHTML("beforeend", vues.map((i) => `<tbody><tr>
     <th scope="row">${i.nom}${i.avis ? `<br><span class="avis">${i.avis}</span>` : ""}</th>
     <td class="special">${i.special}</td>
     <td data-nom="Durée">${i.duree}</td>
@@ -257,7 +556,10 @@ function dessiner() {
     <td data-nom="Marche"><span>${i.marche}</span></td>
     <td data-nom="À savoir"><span>${i.savoir}</span></td>
     <td class="case-coeur"><button class="coeur" type="button" data-coeur="${i.id}" aria-pressed="${coeurs.has(i.id)}" aria-label="Garder : ${i.nom}">${COEUR}</button></td>
-  </tr>`).join("");
+  </tr><tr><td class="case-ouvrir" colspan="7">
+    <button class="ouvrir" type="button" data-ouvrir="${i.id}" aria-expanded="${ouverts.has(i.id)}" aria-controls="volet-${i.id}" aria-label="En savoir plus : ${i.nom}">${ouverts.has(i.id) ? "Fermer" : "En savoir plus"}</button>
+    ${volet(i.id)}
+  </td></tr></tbody>`).join(""));
 
   $("envoyer").hidden = coeurs.size === 0;
 }
@@ -268,6 +570,16 @@ function dessiner() {
 document.addEventListener("click", (ev) => {
   const f = ev.target.closest("[data-filtre]");
   if (f) { filtre = f.dataset.filtre; dessiner(); document.querySelector(`[data-filtre="${filtre}"]`).focus(); return; }
+
+  const o = ev.target.closest("[data-ouvrir]");
+  if (o) {
+    const id = o.dataset.ouvrir, ouvre = !ouverts.has(id);
+    ouvre ? ouverts.add(id) : ouverts.delete(id);
+    o.setAttribute("aria-expanded", ouvre);
+    o.textContent = ouvre ? "Fermer" : "En savoir plus";
+    $("volet-" + id).hidden = !ouvre;
+    return;
+  }
 
   const c = ev.target.closest("[data-coeur]");
   if (c) {
