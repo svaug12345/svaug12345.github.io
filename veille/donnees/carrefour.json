@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-24T01:33+00:00",
+ "maj": "2026-12-24T12:36+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,82 @@
   }
  ],
  "articles": [
+  {
+   "id": "36a5bebd2f22",
+   "titre": "Fidélité : c’est moi ou Carrefour va être moins généreux ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/24/fidelite-cest-moi-ou-carrefour-va-etre-moins-genereux/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-24T11:39+00:00",
+   "vu_le": "2026-12-24T12:36+00:00",
+   "resume": "C’est pas le Noël dont je rêvais… Carrefour qui m’annonce que je vais perdre un avantage ! Les 15 % cagnottés sur les fruits et légumes tous les jours (pour les porteurs de la carte Pass) se muent en 15 % cagnottés une fois par semaine, lors de la “journée Pass” du magasin. Pas de …",
+   "enrichi": "2026-12-24",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-2-scaled.jpg"
+  },
+  {
+   "id": "16caff49b643",
+   "titre": "Carrefour, Lidl, Leclerc, Intermarché… Voici les horaires d’ouverture des supermarchés dans le Gard ce 24 décembre",
+   "lien": "https://www.midilibre.fr/2026/12/24/a-quelle-heure-ferment-les-magasins-pour-noel-carrefour-lidl-leclerc-intermarche-voici-les-horaires-douverture-des-supermarches-dans-le-gard-ce-24-13718721.php",
+   "source": "autres",
+   "media": "Midi Libre",
+   "site": "midilibre.fr",
+   "date": "2026-12-24T10:52+00:00",
+   "vu_le": "2026-12-24T12:36+00:00",
+   "resume": "Ce 24 décembre, les supermarchés du Gard avancent leurs fermetures pour le réveillon de Noël. Lidl baisse le rideau dès 17 h et Aldi à 18 h, tandis que certains Leclerc et Intermarché restent ouverts jusqu’à 19 h.",
+   "enrichi": "2026-12-24",
+   "image": "https://images.midilibre.fr/api/v1/images/view/6b2cf8f0ccba42e1f10f8deb/hd/image.jpg?v=1"
+  },
+  {
+   "id": "748c723227ee",
+   "titre": "Carrefour, Lidl, Leclerc, Intermarché… Voici les horaires d’ouverture des supermarchés dans l’Hérault ce 24 décembre",
+   "lien": "https://www.midilibre.fr/2026/12/24/a-quelle-heure-ferment-les-magasins-pour-noel-carrefour-lidl-leclerc-intermarche-voici-les-horaires-douverture-des-supermarches-dans-lherault-ce-24-13718613.php",
+   "source": "autres",
+   "media": "Midi Libre",
+   "site": "midilibre.fr",
+   "date": "2026-12-24T09:58+00:00",
+   "vu_le": "2026-12-24T12:36+00:00",
+   "resume": "Ce 24 décembre, les supermarchés de l’Hérault avancent leurs fermetures pour le réveillon de Noël. Lidl baisse le rideau dès 17 h et Aldi à 18 h, tandis que certains Intermarché restent ouverts jusqu’à 20 h.",
+   "enrichi": "2026-12-24",
+   "image": "https://images.midilibre.fr/api/v1/images/view/6b2ce4cd8cb76ce22802897e/hd/image.jpg?v=1"
+  },
+  {
+   "id": "81c20823c9f8",
+   "titre": "Leclerc n’est pas prêteur (de vêtements)",
+   "lien": "https://www.olivierdauvers.fr/2026/12/24/leclerc-nest-pas-preteur-de-vetements/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-24T09:54+00:00",
+   "vu_le": "2026-12-24T12:36+00:00",
+   "resume": "“Les vêtements de fête achetés avant le 25 décembre ne sont ni repris ni échangés à partir du 26 décembre“. “Les vêtements de fête achetés entre le 26 décembre et le 1er janvier ne sont ni repris ni échangés à partir du 2 janvier“. Bref, Leclerc n’est pas prêteur (de vêtements). Ni très direct. “Les vêtements de …",
+   "enrichi": "2026-12-24",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-40-scaled.jpg"
+  },
+  {
+   "id": "72b8577e4c66",
+   "titre": "Bio C’Bon : six ans après la faillite de l’enseigne bio, un trou de 129 millions d’euros et une nouvelle victoire judiciaire pour un épargnant",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/bio-cbon-six-ans-apres-la-faillite-de-lenseigne-bio-un-trou-de-129-millions-deuros-et-une-nouvelle-victoire-judiciaire-pour-un-epargnant.PNZH43FNMVBELG62GYQ4N3DXHA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-24T05:00+00:00",
+   "vu_le": "2026-12-24T12:36+00:00",
+   "resume": "",
+   "enrichi": "2026-12-24"
+  },
+  {
+   "id": "fa7bdfab9c49",
+   "titre": "[Le chiffre du jour] Grande distribution : les dépenses des Français dans les magasins de proximité ont bondi de 28 % en quatre ans à près de 9 milliards d’euros",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/le-chiffre-du-jour-grande-distribution-les-depenses-des-francais-dans-les-magasins-de-proximite-ont-bondi-de-28-en-quatre-ans-a-pres-de-9-milliards-deuros.DDJHYKC3E5E7FAWPEPBYUHTAWQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-24T04:44+00:00",
+   "vu_le": "2026-12-24T12:36+00:00",
+   "resume": "",
+   "enrichi": "2026-12-24"
+  },
   {
    "id": "82e1791992be",
    "titre": "Conso : le mur se rapproche (et Noël s’annonce au rabais)…",
@@ -9431,41 +9507,6 @@
    "resume": "",
    "site": "lsa-conso.fr",
    "enrichi": "2026-11-11"
-  },
-  {
-   "id": "6d4bcb2ba146",
-   "titre": "[ BOURSE ] La “Black week” de Carrefour…",
-   "lien": "https://www.olivierdauvers.fr/2026/10/25/bourse-la-black-week-de-carrefour/",
-   "source": "dauvers",
-   "date": "2026-10-25T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Il y aura bientôt “Black November” ou “Black Friday” dans le commerce. Carrefour n’aura pas attendu et vient de vivre une… “Black week” en Bourse, dans le prolongement de l’avertissement sur résultat annoncé mardi soir par Alexandre Bompard devant analystes et journalistes. En cause, selon le boss de Carrefour, la menace sociale en France avec …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/DGC-Carrefour-Bourse-scaled.webp"
-  },
-  {
-   "id": "6a4860151a2b",
-   "titre": "Morrisons : relancé par Rami Baitiéh, ex-patron de Carrefour France, le distributeur britannique retrouve de l’attrait et suscite les convoitises",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/distributeurs-internationaux/morrisons/morrisons-relance-par-rami-baitieh-ex-patron-de-carrefour-france-le-distributeur-britannique-retrouve-de-lattrait-et-suscite-les-convoitises.UHXBD4PHUBLJ7F3SNP2GK3IBDM.html",
-   "source": "lsa",
-   "date": "2026-10-25T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "37391effdede",
-   "titre": "JouéClub, King Jouet, Carrefour, Cdiscount et désormais Auchan : Top Chronoël, l’opération promotionnelle de la filière du jouet, revient en force",
-   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/jeux-et-jouets/joueclub-king-jouet-carrefour-cdiscount-et-desormais-auchan-top-chronoel-loperation-promotionnelle-de-la-filiere-du-jouet-revient-en-force.WJNMUTY44ZHOZMTFMOLXBRLYSQ.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-10-25T07:00+00:00",
-   "vu_le": "2026-11-23T16:09+00:00",
-   "resume": "",
-   "enrichi": "2026-11-23"
   }
  ]
 }
