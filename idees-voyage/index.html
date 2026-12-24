@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<!--
+  Où partir en février ? — idées de voyage à comparer en famille
+  Version 1.0.0
+  ------------------------------------------------------------
+  À quoi sert la page : comparer d'un coup d'œil des idées de voyage
+  avec des enfants d'une dizaine d'années, en février, sans trop marcher.
+   • un tableau, une ligne par idée (sur téléphone, chaque ligne
+     devient une carte : c'est le MÊME tableau HTML, seul le CSS change) ;
+   • des filtres (soleil, neige, animaux, petit budget) ;
+   • un cœur pour garder ses préférées, puis « Envoyer mes préférées ».
+
+  Pour ajouter ou corriger une idée : la liste IDEES, en bas de page.
+
+  ⚠️ Le dépôt est PUBLIC : la page ne nomme personne, et ne dit rien
+  d'une famille ni de ses dates exactes. Les cœurs restent dans
+  l'appareil (localStorage « voyage.coeurs »).
+
+  Les budgets sont des ORDRES DE GRANDEUR relevés ou estimés fin 2026.
+
+  Historique :
+   • v1.0.0 (24/12/2026) : première version.
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Où partir en février ? · Idées de voyage</title>
+  <meta name="description" content="Des idées de voyage à comparer en famille pour février : ce qui est spécial, la durée, le budget et la marche.">
+  <!-- Page perso : on demande aux moteurs de recherche de ne pas la référencer -->
+  <meta name="robots" content="noindex">
+
+  <!-- PWA : la page est installable sur téléphone (fichiers faits par outils/generer-pwa.py) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="icon" href="icones/icone-192.png">
+  <meta name="theme-color" content="#0b4f55">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Compteur de visites de baiji.fr (voir /journal.js) -->
+  <script src="/journal.js" defer></script>
+
+  <!-- Polices de la charte SV : Manrope pour le texte, JetBrains Mono pour les chiffres -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Couleurs et polices (charte SV) ---------- */
+    :root {
+      --bg: #f3f6f6;  --card: #ffffff;  --ink: #12302f;  --muted: #4f6968;  --line: #d5e2e1;
+      --teal: #0f7c7b;  --teal-deep: #0b4f55;  --teal-soft: #e2f0ef;  --on-teal: #ffffff;
+      --coeur: #c2412d;
+      --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1a1a;  --card: #142424;  --ink: #e3efee;  --muted: #a3b9b8;  --line: #2a4041;
+        --teal: #3fb4ae;  --teal-soft: #173332;  --on-teal: #062222;  --coeur: #f0806c;
+      }
+    }
+
+    /* ---------- Base : texte un peu grand, pour lire sans effort ---------- */
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+    h1, h2, p { margin: 0; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--coeur); outline-offset: 2px; border-radius: 6px; }
+    .page { max-width: 640px; margin: 0 auto; padding: 0 18px; }
+
+    /* ---------- Ouverture ---------- */
+    header { background: var(--teal-deep); color: #fff; padding: 30px 0 28px; }
+    h1 { font-size: clamp(1.9rem, 7vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+    header p { margin-top: 10px; max-width: 54ch; color: #d8ebea; }
+
+    /* ---------- Filtres : boutons de la charte ---------- */
+    .outils { display: flex; flex-wrap: wrap; gap: 8px; padding: 20px 0 6px; }
+    .bouton { font: 700 .82rem var(--sans); min-height: 44px; padding: 8px 15px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+    .bouton[aria-pressed="true"], .bouton.plein { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+    .etat { color: var(--muted); font-size: .95rem; padding: 8px 0 14px; }
+
+    /* ---------- Le tableau, version TÉLÉPHONE : une carte par ligne ----------
+       On garde un vrai <table> (utile aux lecteurs d'écran et à l'ordinateur)
+       mais on demande à chaque ligne de s'afficher comme un bloc.
+       Le nom de la colonne vient de l'attribut data-nom de chaque case. */
+    table, tbody, tr, td, th[scope="row"] { display: block; }
+    thead { display: none; }
+    table { width: 100%; border-collapse: collapse; }
+    tr { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    th[scope="row"] { text-align: left; font-weight: 800; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.01em; padding-right: 52px; }
+    td.special { padding: 6px 0 10px; }
+    td[data-nom] { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+    td[data-nom]::before { content: attr(data-nom); color: var(--muted); font-size: .9rem; }
+    .prix { font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+    .avis { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--teal); background: var(--teal-soft); border-radius: 999px; padding: 2px 10px; margin-top: 6px; letter-spacing: 0; }
+    td.case-coeur { position: absolute; top: 10px; right: 10px; }
+    .coeur { width: 46px; height: 46px; border: 0; border-radius: 50%; background: transparent; color: var(--coeur); cursor: pointer; display: grid; place-items: center; }
+    .coeur svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+    .coeur[aria-pressed="true"] svg { fill: currentColor; }
+
+    /* ---------- Bas de page ---------- */
+    .note { border-top: 1px solid var(--line); margin-top: 20px; padding: 20px 0 40px; color: var(--muted); font-size: .95rem; }
+    .note p + p { margin-top: 8px; }
+
+    /* ============================================================
+       TABLETTE (≥ 760 px) : cartes sur 2 colonnes
+       ============================================================ */
+    @media (min-width: 760px) {
+      .page { max-width: 1180px; padding: 0 28px; }
+      tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+      tr { margin: 0; }
+    }
+    /* ============================================================
+       PAYSAGE / ORDINATEUR (≥ 1100 px) : le vrai tableau
+       ============================================================ */
+    @media (min-width: 1100px) {
+      table { display: table; background: var(--card); border: 1px solid var(--line); border-radius: 16px; border-collapse: separate; border-spacing: 0; }
+      thead { display: table-header-group; }
+      tbody { display: table-row-group; }
+      tr { display: table-row; border: 0; background: none; }
+      thead th { text-align: left; font-size: .88rem; color: var(--muted); font-weight: 700; padding: 14px 14px; }
+      th[scope="row"], td.special, td[data-nom], td.case-coeur { display: table-cell; position: static; vertical-align: top; padding: 15px 14px; border-top: 1px solid var(--line); font-size: 1rem; }
+      th[scope="row"] { font-size: 1.08rem; width: 16%; }
+      td.special { width: 19%; }
+      td[data-nom="Marche"] { width: 17%; }
+      td[data-nom="À savoir"] { width: 22%; }
+      td[data-nom]::before { content: none; }
+      td.case-coeur { padding: 6px; }
+    }
+    /* Impression : pas de boutons */
+    @media print { .outils, .coeur, .etat { display: none; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="page">
+    <h1>Où partir en février ?</h1>
+    <p>Des voyages à partager entre générations, avec à chaque fois un petit quelque chose de spécial. Touchez le cœur des idées qui vous plaisent.</p>
+  </div>
+</header>
+
+<main class="page">
+  <div class="outils" id="filtres" role="group" aria-label="Filtrer les idées"></div>
+  <p class="etat" id="etat" aria-live="polite"></p>
+  <table>
+    <thead><tr>
+      <th scope="col">Idée</th><th scope="col">Le petit truc spécial</th><th scope="col">Durée</th>
+      <th scope="col">Budget à quatre</th><th scope="col">Marche</th><th scope="col">À savoir</th><th scope="col">Garder</th>
+    </tr></thead>
+    <tbody id="liste"></tbody>
+  </table>
+  <div class="outils"><button class="bouton plein" id="envoyer" type="button" hidden>Envoyer mes préférées</button></div>
+  <div class="note">
+    <p>Budgets pour deux adultes et deux enfants. Ce sont des ordres de grandeur, pas des devis : les prix sont à confirmer avant de réserver.</p>
+    <p>Dates d'ouverture et tarifs regardés fin décembre 2026.</p>
+    <p>baiji.fr · v<span id="version"></span></p>
+  </div>
+</main>
+
+<script>
+"use strict";
+const VERSION = "1.0.0";
+
+/* ============================================================
+   1. LES IDÉES — c'est ici qu'on ajoute ou corrige
+   id      : court et unique (sert à mémoriser les cœurs)
+   avis    : petite étiquette facultative
+   budget  : [mini, maxi] en euros pour quatre
+   genres  : pour les filtres (soleil, neige, animaux)
+   ============================================================ */
+const IDEES = [
+  { id: "nil", nom: "Croisière sur le Nil", avis: "À regarder d'abord", special: "Les momies, les tombes peintes et la vie à bord d'un bateau.",
+    duree: "8 jours", budget: [4500, 5300], marche: "Modérée. On peut rester à bord pendant une visite.", savoir: "Doux en journée, frais le soir. C'est la période du ramadan. Accès au bateau par des marches.", genres: ["soleil"] },
+  { id: "tenerife", nom: "Tenerife, aux Canaries", avis: "À regarder d'abord", special: "Sortie en mer pour voir dauphins et baleines, et volcan en téléphérique.",
+    duree: "7 jours", budget: [3300, 4600], marche: "Peu. Tout se fait en voiture.", savoir: "20 à 22 °C, mer à 19 °C : choisir une piscine chauffée.", genres: ["soleil", "animaux"] },
+  { id: "jura", nom: "Haut-Jura", avis: "À regarder d'abord", special: "Chiens de traîneau, luge et fondue au chalet.",
+    duree: "7 jours", budget: [2000, 3000], marche: "Peu. La balade en traîneau se fait assis.", savoir: "Neige non garantie. Certains mushers ne laissent conduire qu'à partir de 12 ans.", genres: ["neige", "animaux"] },
+  { id: "lozere", nom: "Lozère, avec les loups", special: "Une nuit dans un gîte avec vue sur les loups.",
+    duree: "4 à 7 jours", budget: [1500, 2500], marche: "Modérée. Le parc annonce une visite accessible.", savoir: "Le parc ferme en janvier et rouvre d'habitude vers le 7 février.", genres: ["animaux", "neige"] },
+  { id: "ferme", nom: "Séjour à la ferme, dans le Loiret", special: "Nourrir les animaux le matin, dormir en roulotte ou en cabane.",
+    duree: "4 à 7 jours", budget: [1500, 2500], marche: "Peu. À 1 h 30 de Paris.", savoir: "Family Ecolodge : ouverture en février à confirmer.", genres: ["animaux"] },
+  { id: "camargue", nom: "Camargue", special: "Taureaux, chevaux et flamants roses.",
+    duree: "4 à 7 jours", budget: [1500, 2500], marche: "Peu. Visite des élevages en charrette.", savoir: "Assez doux, avec parfois du mistral.", genres: ["animaux"] },
+  { id: "beauval", nom: "Beauval et les châteaux de la Loire", special: "Les pandas, et une nuit à l'hôtel du zoo.",
+    duree: "4 jours", budget: [1200, 1800], marche: "Modérée. Le zoo est grand, prévoir des pauses.", savoir: "Zoo ouvert toute l'année.", genres: ["animaux"] },
+  { id: "pairi", nom: "Pairi Daiza, en Belgique", special: "Se réveiller face aux loups ou aux ours.",
+    duree: "2 jours, à compléter", budget: [1200, 2000], marche: "Modérée. Le parc est grand.", savoir: "Dates 2027 pas encore publiées, réouverture probable début février.", genres: ["animaux"] },
+  { id: "londres", nom: "Londres", special: "Les studios Harry Potter, et le voyage en Eurostar.",
+    duree: "4 à 5 jours", budget: [2500, 3500], marche: "Modérée. Bus et taxis pour se reposer.", savoir: "Passeport obligatoire. Studios à réserver très tôt.", genres: [] },
+  { id: "berlin", nom: "Berlin en train de nuit", special: "S'endormir à Paris et se réveiller en Allemagne.",
+    duree: "4 à 5 jours", budget: [2000, 3000], marche: "Modérée.", savoir: "Trois départs par semaine. Froid sur place. Demander des couchettes basses.", genres: [] },
+  { id: "andalousie", nom: "Andalousie, autour de Jerez", special: "Le spectacle des chevaux andalous.",
+    duree: "7 jours", budget: [2500, 3500], marche: "Peu. Spectacle assis en tribune.", savoir: "Doux en février.", genres: ["soleil", "animaux"] },
+  { id: "malte", nom: "Malte", special: "Des grottes en barque et des remparts de chevaliers.",
+    duree: "7 jours", budget: [2500, 3800], marche: "Modérée. Petites distances, rues en pente.", savoir: "Mer fraîche. Les barques sortent selon la houle.", genres: ["soleil"] },
+  { id: "marrakech", nom: "Marrakech et le désert d'Agafay", special: "Une nuit sous la tente et une balade à dromadaire.",
+    duree: "5 à 7 jours", budget: [2800, 4000], marche: "Peu.", savoir: "C'est la période du ramadan. Nuits froides.", genres: ["soleil", "animaux"] },
+  { id: "madere", nom: "Madère", special: "Les dauphins en bateau et une nature spectaculaire.",
+    duree: "7 jours", budget: [3000, 4500], marche: "Modérée. Île en pente, voiture utile.", savoir: "Doux, avec quelques averses.", genres: ["soleil", "animaux"] },
+  { id: "pic", nom: "Pyrénées et nuit au Pic du Midi", special: "Regarder les étoiles à 2 877 mètres d'altitude.",
+    duree: "4 à 7 jours", budget: [3000, 4500], marche: "Peu. On monte en téléphérique.", savoir: "Altitude : demander l'avis du médecin. Chambres très demandées, âge minimum à vérifier.", genres: ["neige"] },
+  { id: "acores", nom: "Açores", special: "Les baleines et les volcans.",
+    duree: "7 jours", budget: [4000, 6000], marche: "Peu. Tout se fait en voiture.", savoir: "Temps changeant et mer souvent agitée.", genres: ["animaux"] },
+  { id: "glacier", nom: "Glacier Express, en Suisse", special: "Un train panoramique à travers les montagnes enneigées.",
+    duree: "4 à 5 jours", budget: [4500, 6500], marche: "Très peu. Assis toute la journée.", savoir: "Le prix dépend surtout des hôtels.", genres: ["neige"] },
+  { id: "islande", nom: "Islande", special: "Les geysers et peut-être des aurores boréales.",
+    duree: "7 jours", budget: [5500, 8000], marche: "Peu. Excursions en bus.", savoir: "Logements et repas très chers.", genres: ["neige"] },
+  { id: "laponie", nom: "Laponie", special: "Rennes, chiens de traîneau et motoneige.",
+    duree: "8 jours", budget: [10300, 11100], marche: "Peu, mais grand froid.", savoir: "Séjour organisé, repas et tenue grand froid compris.", genres: ["neige", "animaux"] }
+];
+
+/* Les filtres : un libellé et un test qui dit si l'idée est gardée */
+const FILTRES = [
+  { id: "tout",    nom: "Toutes",            test: () => true },
+  { id: "soleil",  nom: "Au soleil",         test: (i) => i.genres.includes("soleil") },
+  { id: "neige",   nom: "À la neige",        test: (i) => i.genres.includes("neige") },
+  { id: "animaux", nom: "Avec des animaux",  test: (i) => i.genres.includes("animaux") },
+  { id: "petit",   nom: "Moins de 3 000 €",  test: (i) => i.budget[1] <= 3000 },
+  { id: "coeurs",  nom: "Mes préférées",     test: (i) => coeurs.has(i.id) }
+];
+
+/* ============================================================
+   2. MÉMOIRE — les cœurs, gardés dans l'appareil seulement
+   try / catch : en navigation privée, localStorage peut être refusé
+   ============================================================ */
+const CLE = "voyage.coeurs";
+let coeurs = new Set();
+try { coeurs = new Set(JSON.parse(localStorage.getItem(CLE) || "[]")); } catch (e) { /* tant pis */ }
+const garder = () => { try { localStorage.setItem(CLE, JSON.stringify([...coeurs])); } catch (e) { /* tant pis */ } };
+
+/* ============================================================
+   3. AFFICHAGE
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+let filtre = "tout";
+// 4500 → « 4 500 » (espace insécable, à la française)
+const euros = (n) => n.toLocaleString("fr-FR");
+const prix = (i) => `${euros(i.budget[0])} à ${euros(i.budget[1])}\u00a0€`;
+const COEUR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.9a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1Z"/></svg>`;
+
+function dessiner() {
+  $("filtres").innerHTML = FILTRES.map((f) =>
+    `<button class="bouton" type="button" data-filtre="${f.id}" aria-pressed="${f.id === filtre}">${f.nom}</button>`).join("");
+
+  const vues = IDEES.filter(FILTRES.find((f) => f.id === filtre).test);
+  $("etat").textContent = vues.length ? `${vues.length} idée${vues.length > 1 ? "s" : ""}`
+    : "Pas encore de préférée : touchez le cœur d'une idée pour la garder ici.";
+
+  $("liste").innerHTML = vues.map((i) => `<tr>
+    <th scope="row">${i.nom}${i.avis ? `<br><span class="avis">${i.avis}</span>` : ""}</th>
+    <td class="special">${i.special}</td>
+    <td data-nom="Durée">${i.duree}</td>
+    <td data-nom="Budget"><span class="prix">${prix(i)}</span></td>
+    <td data-nom="Marche"><span>${i.marche}</span></td>
+    <td data-nom="À savoir"><span>${i.savoir}</span></td>
+    <td class="case-coeur"><button class="coeur" type="button" data-coeur="${i.id}" aria-pressed="${coeurs.has(i.id)}" aria-label="Garder : ${i.nom}">${COEUR}</button></td>
+  </tr>`).join("");
+
+  $("envoyer").hidden = coeurs.size === 0;
+}
+
+/* ============================================================
+   4. ACTIONS — un seul écouteur de clics pour toute la page
+   ============================================================ */
+document.addEventListener("click", (ev) => {
+  const f = ev.target.closest("[data-filtre]");
+  if (f) { filtre = f.dataset.filtre; dessiner(); document.querySelector(`[data-filtre="${filtre}"]`).focus(); return; }
+
+  const c = ev.target.closest("[data-coeur]");
+  if (c) {
+    const id = c.dataset.coeur;
+    coeurs.has(id) ? coeurs.delete(id) : coeurs.add(id);
+    garder();
+    // Dans « Mes préférées », l'idée retirée doit disparaître : on redessine.
+    // Ailleurs, on change seulement le bouton (la page ne bouge pas sous le doigt).
+    if (filtre === "coeurs") dessiner();
+    else { c.setAttribute("aria-pressed", coeurs.has(id)); $("envoyer").hidden = coeurs.size === 0; }
+  }
+});
+
+// « Envoyer mes préférées » : feuille de partage du téléphone, sinon copie du texte
+$("envoyer").addEventListener("click", async () => {
+  const texte = "Mes idées de voyage préférées :\n" +
+    IDEES.filter((i) => coeurs.has(i.id)).map((i) => `• ${i.nom} (${i.duree}, ${prix(i)})`).join("\n");
+  try {
+    if (navigator.share) await navigator.share({ text: texte });
+    else { await navigator.clipboard.writeText(texte); $("envoyer").textContent = "Liste copiée"; setTimeout(() => { $("envoyer").textContent = "Envoyer mes préférées"; }, 2500); }
+  } catch (e) { /* partage annulé : rien à faire */ }
+});
+
+$("version").textContent = VERSION;
+dessiner();
+
+// Service worker (PWA) : seulement en https (pas en test local)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
