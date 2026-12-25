@@ -2,9 +2,10 @@
 """
 arbre-chiffrer.py — chiffre / déchiffre les générations d'aujourd'hui de arbre/
 ------------------------------------------------------------------------------
-Pourquoi : le dépôt est PUBLIC. Les personnes vivantes (et les enfants) ne
-doivent donc jamais y apparaître en clair, même derrière une page protégée.
-On ne publie que arbre/vivants.json, illisible sans le « code famille ».
+Pourquoi : le dépôt est PUBLIC. Depuis la v1.5.0 de l'arbre, tout se lit sans code, mais une
+personne en vie n'a en clair (arbre/famille.js) que son nom et sa place. Ses dates, et les
+cousins en vie des branches alliées, sont dans arbre/vivants.json : un complément facultatif,
+illisible sans le « code famille ».
 
 Comment ça marche :
   1. PBKDF2 transforme le code famille en clé de 256 bits, avec 600 000 tours :

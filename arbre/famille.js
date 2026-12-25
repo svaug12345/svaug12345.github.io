@@ -1,0 +1,562 @@
+/* famille.js — la suite de l'arbre, EN CLAIR : le côté maternel, les familles alliées, les générations d'aujourd'hui.
+   Même forme que ancetres.js : personnes { id: { nom, prenom, fil, r (rangée), x (centre), n, d, notes… } } et unions.
+
+   LA RÈGLE (le dépôt est public) : pour une personne EN VIE (vivant: 1), on n'écrit ici que son nom, son prénom
+   et sa place. Jamais de date, de lieu ni de note. Ses dates sont dans vivants.json, chiffré : un complément
+   facultatif, qu'on lit avec le code famille (outils/arbre-chiffrer.py).
+
+   annexe: 1 = une personne qui n'a pas de place sur la grande feuille : on la voit en affichant sa lignée seule.
+   branches = les entrées du menu « Les lignées » : [personne, titre, sous-titre, mode (« anc », « desc » ou « tout »)]. */
+window.FAMILLE = {
+personnes: {
+  "jeanmarc": {"nom":"Vaugoude","prenom":"Jean-Marc","fil":"v","r":6,"x":175,"deux":1,"vivant":1},
+  "depoilly": {"nom":"Depoilly","prenom":"Michèle","fil":"v","r":6,"x":345,"vivant":1},
+  "mchristine": {"nom":"Vaugoude","prenom":"Marie-Christine","fil":"v","deux":1,"n":["17/10/1953","Paris 15e"],"d":["9/09/2026","Chaumont-en-Vexin"],"x":685,"r":6},
+  "philippeg": {"nom":"Guillemarre","prenom":"Philippe","fil":"l","r":6,"x":855,"vivant":1,"figure":["L'auteur de l'arbre Guillemarre","En août 2011, il dresse à la main l'arbre de sa famille : neuf générations, depuis un baptême de 1703."]},
+  "francois": {"nom":"Vaugoude","prenom":"François","fil":"v","r":6,"x":5,"deux":1,"vivant":1},
+  "florence": {"nom":"Mermet","prenom":"Florence","fil":"b","r":6,"x":-165,"vivant":1},
+  "denise": {"nom":"Duhet","prenom":"Denise","fil":"g","r":6,"x":2523,"vivant":1},
+  "henry": {"nom":"Gaujal","prenom":"Henry","fil":"g","r":6,"x":2693,"vivant":1},
+  "antoinette": {"nom":"Potier","prenom":"Antoinette","fil":"g","r":6,"x":2863,"vivant":1},
+  "monique": {"nom":"Gaujal","prenom":"Monique","fil":"g","r":6,"x":3181,"vivant":1},
+  "cossard": {"nom":"Cossard","prenom":"Jacques","fil":"g","r":6,"x":3351,"vivant":1},
+  "martin": {"nom":"Vaugoude","prenom":"Martin","fil":"v","r":7,"x":172,"deux":1,"vivant":1},
+  "cecile": {"nom":"Vaugoude","prenom":"Cécile","fil":"v","r":7,"x":348,"deux":1,"vivant":1},
+  "fabien": {"nom":"Guillemarre","prenom":"Fabien","fil":"v","r":7,"x":555,"deux":1,"vivant":1},
+  "quilis": {"nom":"Quilis","prenom":"Marie-Dorothée","fil":"v","r":7,"x":725,"vivant":1},
+  "felix": {"nom":"Guillemarre","prenom":"Félix","fil":"v","r":7,"x":905,"deux":1,"vivant":1},
+  "sebastien": {"nom":"Vaugoude","prenom":"Sébastien","fil":"v","r":7,"x":-830,"deux":1,"vivant":1},
+  "louise": {"nom":"Le Mière","prenom":"Louise","fil":"l","r":7,"x":-1000,"vivant":1},
+  "julien": {"nom":"Vaugoude","prenom":"Julien","fil":"v","r":7,"x":-540,"deux":1,"vivant":1},
+  "cathy": {"nom":"Pichol-Thievend","prenom":"Cathy","fil":"v","r":7,"x":-370,"vivant":1},
+  "adrien": {"nom":"Vaugoude","prenom":"Adrien","fil":"v","r":7,"x":-170,"deux":1,"vivant":1},
+  "pauline": {"nom":"Accelio","prenom":"Pauline","fil":"v","r":7,"x":0,"vivant":1},
+  "martine": {"nom":"Gaujal","prenom":"Martine","fil":"g","r":7,"x":2336,"vivant":1},
+  "dominique": {"nom":"Gaujal","prenom":"Dominique","fil":"g","r":7,"x":2512,"vivant":1},
+  "christopheg": {"nom":"Gaujal","prenom":"Christophe","fil":"g","r":7,"x":2688,"vivant":1},
+  "hugues": {"nom":"Gaujal","prenom":"Hugues","fil":"g","r":7,"x":2874,"vivant":1},
+  "catherine": {"nom":"Cossard","prenom":"Catherine","fil":"g","r":7,"x":3090,"vivant":1},
+  "patrick": {"nom":"Cossard","prenom":"Patrick","fil":"g","r":7,"x":3266,"vivant":1},
+  "philippec": {"nom":"Cossard","prenom":"Philippe","fil":"g","r":7,"x":3442,"vivant":1},
+  "theodore": {"nom":"Guillemarre","prenom":"Théodore","fil":"v","r":8,"x":552,"deux":1,"vivant":1},
+  "apolline": {"nom":"Guillemarre","prenom":"Apolline","fil":"v","r":8,"x":728,"deux":1,"vivant":1},
+  "nanon": {"nom":"Vaugoude","prenom":"Nanon","fil":"v","r":8,"x":-1091,"deux":1,"vivant":1},
+  "gaby": {"nom":"Vaugoude","prenom":"Gaby","fil":"v","r":8,"x":-915,"deux":1,"vivant":1},
+  "tom": {"nom":"Vaugoude","prenom":"Tom","fil":"v","r":8,"x":-739,"deux":1,"vivant":1},
+  "titouan": {"nom":"Vaugoude","prenom":"Titouan","fil":"v","r":8,"x":-543,"deux":1,"vivant":1},
+  "ava": {"nom":"Vaugoude","prenom":"Ava","fil":"v","r":8,"x":-367,"deux":1,"vivant":1},
+  "malo": {"nom":"Vaugoude","prenom":"Malo","fil":"v","r":8,"x":-173,"deux":1,"vivant":1},
+  "elouan": {"nom":"Vaugoude","prenom":"Elouan","fil":"v","r":8,"x":3,"deux":1,"vivant":1},
+  "louisf": {"nom":"Mermet","prenom":"Louis","fil":"b","r":6,"x":-335,"vivant":1},
+  "philippem": {"nom":"Mermet","prenom":"Philippe","fil":"b","r":5,"x":-845,"src":["papiers","captures"],"n":["10/02/1917","Romans (Drôme)"],"d":["31/07/2017","Dieppe"],"complet":"Philippe Alcide Amynthe","figure":["Le centenaire","Né pendant la Grande Guerre, il meurt à 100 ans passés. Dans les années 1950, il vit à Lomé, au Togo, où naissent deux de ses enfants."],"notes":["Il naît dix mois après la mort de son oncle Philippe Ceccaldi, tué à Douaumont : il porte son prénom.","Officier de la Légion d'honneur, d'après l'avis de décès publié par la famille.","Ses obsèques ont lieu le 3 août 2017 en l'église Saint-Jacques de Dieppe."],"trouve":[["Quand ses enfants naissent à Lomé, le Togo est un territoire sous tutelle, administré par la France. Il devient indépendant le 27 avril 1960.","togo"]],"photos":[["philippe-mermet-1936.jpg","Philippe Mermet vers 1936 : détail d'une photo de famille légendée."],["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
+  "jane": {"nom":"Domissy","prenom":"Jane","fil":"b","r":5,"x":-675,"src":["papiers","captures"],"n":["18/07/1922","Dieppe"],"d":["30/12/2010","Cannes"],"complet":"Jane Maxe Cécile","notes":["Fille d'Edgard, armateur à Dieppe, qui donnera à l'un de ses bateaux le prénom de sa petite-fille : Florence.","D'après deux arbres en ligne, un premier mariage, en janvier 1946, précède celui de 1949."]},
+  "felixm": {"nom":"Mermet","prenom":"Félix","fil":"b","r":4,"x":-1500,"src":["papiers"],"n":["28/06/1887","Romans (Drôme)"],"d":["5/12/1934","Romans (Drôme)"],"complet":"Félix Édouard Louis","notes":["Il meurt à 47 ans. Son fils Philippe en a 17."]},
+  "livie": {"nom":"Ceccaldi","prenom":"Livie","fil":"b","r":4,"x":-1330,"src":["papiers","echo","livieG"],"n":["18/03/1885","Saint-Pierre-de-Macoris (Saint-Domingue)"],"d":["28/06/1966","Romans (Drôme)"],"complet":"Livie Rose","figure":["Née sous les tropiques","Fille d'un Corse installé à Saint-Domingue, elle naît en 1885 à Saint-Pierre-de-Macoris, se marie à Paris et finit sa vie à Romans, dans la Drôme."],"notes":["Saint-Pierre-de-Macoris est sans doute San Pedro de Macorís, en République dominicaine.","Sa famille est corse : en 1916, « L'Écho de la Corse » range son frère Philippe parmi « les fils de la Corse » morts au front.","Elle perd son mari en 1934 et vit encore 31 ans à Romans."],"doute":"son lieu de naissance exact et le jour de son mariage (9 ou 10 juillet 1913)","trouve":[["Deux arbres en ligne la connaissent, avec les mêmes parents. L'un date son mariage du 9 juillet 1913, l'autre du 10 ; l'un écrit « Saint-Domingue », l'autre « Haïti ».","livieG"]],"photos":[["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
+  "edgard": {"nom":"Domissy","prenom":"Edgard","fil":"b","r":4,"x":-420,"src":["papiers","captures"],"n":["12/02/1892","Nesle (Somme)"],"d":["25/12/1971","Dieppe"],"complet":"Edgard Adrien Charles","figure":["L'armateur de Dieppe","Employé des contributions indirectes, il devient restaurateur, puis armateur de bateaux de pêche. L'un de ses bateaux s'appelle « La Florence », du prénom de sa petite-fille."],"notes":["Pendant la Grande Guerre, il sert au 161e régiment d'infanterie, puis comme infirmier militaire. Il habitait alors Saint-Quentin.","Il meurt le jour de Noël 1971, tombé dans un bassin du port de Dieppe. Yvonne, sa femme, était morte le 1er janvier de la même année.","Il repose au cimetière de Janval, à Dieppe, dans le caveau de la famille Sanson.","Le tableau de famille écrivait « 25/012/1971 » : deux arbres en ligne confirment le 25 décembre."]},
+  "yvonne": {"nom":"Sanson","prenom":"Yvonne","fil":"b","r":4,"x":-250,"src":["papiers","captures"],"n":["4/05/1886","Dieppe"],"d":["1/01/1971","Dieppe"],"complet":"Yvonne Rose Marie","notes":["Sixième de huit enfants. Deux sœurs meurent petites, un frère en 1902, vers vingt ans ; restent Henri, Lucien, Julien et Max.","Son père tient une épicerie à Dieppe."]},
+  "pfelix": {"nom":"Mermet","prenom":"Pierre Félix","fil":"b","r":3,"x":-2040,"src":["papiers"],"n":["16/04/1854","Romans (Drôme)"],"d":["1/07/1898","Romans (Drôme)"],"notes":["Le premier Mermet né à Romans. Il meurt à 44 ans."]},
+  "hortense": {"nom":"Picat","prenom":"Hortense","fil":"b","r":3,"x":-1870,"src":["papiers"],"n":["13/11/1853","Vinay (Isère)"],"d":["15/04/1930","Romans (Drôme)"],"complet":"Hortense Thérèse","notes":["Veuve à 44 ans, elle vit encore 32 ans à Romans."]},
+  "jthomas": {"nom":"Ceccaldi","prenom":"Jean Thomas","fil":"b","r":3,"x":-1700,"src":["papiers","ajaccio"],"n":["15/05/1839","Piana (Corse)"],"figure":["Un Corse aux Amériques","Né sans doute à Piana, en Corse, il vit dans les années 1880 sur l'île de Saint-Domingue, où naissent Livie et Philippe."],"notes":["Il se marie en novembre 1874, à 35 ans.","Cultivateur dans sa jeunesse, d'après le registre militaire."],"trouve":[["Un registre militaire d'Ajaccio cite un Jean Thomas Ceccaldi né le 15 mai 1839 à Piana, cultivateur, fils de Jean Baptiste Ceccaldi et de Livie Pietri : les mêmes parents que sur le tableau de famille.","ajaccio"]],"doute":"sa naissance à Piana : les parents correspondent, mais l'acte reste à lire"},
+  "jmassimi": {"nom":"Massimi","prenom":"Jeanne Marie","fil":"b","r":3,"x":-1530,"src":["papiers"]},
+  "lnsanson": {"nom":"Sanson","prenom":"Louis","fil":"b","r":3,"x":-420,"src":["papiers","captures"],"n":["1851"],"d":["1916"],"complet":"Louis Nicolas","notes":["Épicier à Dieppe, marchand d'eau minérale et gazeuse.","Il a huit enfants, nés entre 1877 et 1896."]},
+  "hjoutel": {"nom":"Joutel","prenom":"Henriette","fil":"b","r":3,"x":-250,"src":["papiers","captures"],"n":["1853"],"d":["1906"],"complet":"Henriette Marie Aglaé"},
+  "jpierre": {"nom":"Mermet","prenom":"Jean Pierre","fil":"b","r":2,"x":-2630,"src":["papiers"],"n":["3/01/1832","Biol (Isère)"],"d":["22/09/1894","Romans (Drôme)"],"figure":["Celui qui quitte le village","Il se marie à Biol en juin 1853. Dix mois plus tard, son fils naît à Romans : le couple a quitté le village pour la ville."]},
+  "beranger": {"nom":"Béranger","prenom":"Félicie","fil":"b","r":2,"x":-2460,"src":["papiers"],"n":["19/09/1834"],"d":["1881"],"complet":"Félicie Joséphine","doute":"l'année de son décès"},
+  "jbceccaldi": {"nom":"Ceccaldi","prenom":"Jean Baptiste","fil":"b","r":2,"x":-2290,"src":["papiers"]},
+  "pietri": {"nom":"Pietri","prenom":"Livie","fil":"b","r":2,"x":-2120,"src":["papiers"],"notes":["Sa petite-fille Livie Ceccaldi porte son prénom."]},
+  "amassimi": {"nom":"Massimi","prenom":"Antoine","fil":"b","r":2,"x":-1950,"src":["papiers"]},
+  "benedetti": {"nom":"de Benedetti","prenom":"Pauline","fil":"b","r":2,"x":-1780,"src":["papiers"],"complet":"Pauline Antoinette"},
+  "lesanson": {"nom":"Sanson","prenom":"Louis","fil":"b","r":2,"x":-760,"src":["papiers"],"n":["1826"],"d":["1871"],"complet":"Louis Eustache"},
+  "foure": {"nom":"Fouré","prenom":"Émilie","fil":"b","r":2,"x":-590,"src":["papiers"],"n":["1830"],"d":["1873"],"complet":"Émilie Désirée"},
+  "hajoutel": {"nom":"Joutel","prenom":"Henri","fil":"b","r":2,"x":-420,"src":["papiers","captures"],"n":["1828"],"d":["avant 1906"],"complet":"Henri Arcade","notes":["Le tableau de famille le faisait mourir en 1906, comme sa femme et sa fille. Les arbres en ligne disent autre chose : lui meurt avant 1906, sa femme après."]},
+  "massif": {"nom":"Massif","prenom":"Aglaé","fil":"b","r":2,"x":-250,"src":["papiers","captures"],"n":["1832"],"d":["après 1906"],"complet":"Aglaé Coelina"},
+  "pierre2": {"nom":"Mermet","prenom":"Pierre","fil":"b","r":1,"x":-2630,"src":["papiers"],"n":["2/11/1792"],"d":["19/10/1847","Biol (Isère)"],"notes":["Sa femme et lui naissent à un mois d'écart, à l'automne 1792."]},
+  "gandit": {"nom":"Gandit","prenom":"Marguerite","fil":"b","r":1,"x":-2460,"src":["papiers"],"n":["1/10/1792"],"d":["5/03/1843","Biol (Isère)"],"complet":"Marguerite Dorothée"},
+  "pierre1": {"nom":"Mermet","prenom":"Pierre","fil":"b","r":0,"x":-2630,"src":["papiers"],"n":["vers 1760"],"d":["1832"],"figure":["Le plus ancien Mermet","Né vers 1760, sous Louis XV. Il se marie en février 1789, cinq mois avant la prise de la Bastille."],"notes":["Il meurt en juin 1832."],"trouve":[["Les familles de Biol ont été reconstituées par le Club de généalogie du Nord-Isère, d'après l'état civil de 1793 à 1906. On y trouve les Gandit et les Dechenaux : de quoi vérifier cette branche.","biol"]]},
+  "dechenaux": {"nom":"Dechenaux","prenom":"Anne","fil":"b","r":0,"x":-2460,"src":["papiers"],"n":["1766"],"d":["1826"],"complet":"Anne Marguerite","notes":["Née en mars 1766, morte en février 1826."]},
+  "philippecec": {"nom":"Ceccaldi","prenom":"Philippe","fil":"b","r":4,"x":-1160,"src":["papiers","echo","lettre1916"],"n":["21/06/1889","Saint-Domingue"],"d":["12/04/1916","près de Douaumont (Meuse)"],"figure":["Tombé à Verdun","Adjudant, deux fois blessé depuis 1914, il est tué d'une balle au front le 12 avril 1916, près de Douaumont. Il a 26 ans."],"doute":"l'auteur de la lettre de janvier 1916, et sa fiche de « mort pour la France », à retrouver sur le site Mémoire des hommes","notes":["Blessé au bras à la bataille de la Marne, puis à la poitrine à Neuville-Saint-Vaast, le 25 septembre 1915, il retourne chaque fois au front.","Le journal n'écrit que « V… » et « D… » : on reconnaît Verdun et Douaumont. Il repose, dit l'article, « dans les Carrières ».","Dix mois après sa mort, sa sœur Livie a un fils : elle l'appelle Philippe."],"trouve":[["« L'Écho de la Corse » du 28 mai 1916 publie sa photo en uniforme et le récit de sa mort, dans sa 35e liste des « morts au champ d'honneur ».","echo"],["Début janvier 1916, une lettre du front arrive chez Félix et Livie : « Enfin, j'ai pu avoir une lettre de Livie après deux mois et demi d'absence. » Elle est sans doute de lui ; les pages suivantes, dans le dossier de famille, le diront.","lettre1916"]]},
+  "eugenecec": {"nom":"Ceccaldi","prenom":"Eugène","fil":"b","r":4,"x":-990,"src":["echo","papiers"],"figure":["Le frère qui voulut le remplacer","Payeur aux armées et journaliste, il demande au général de prendre la place de son frère, tué à la tête de sa section."],"notes":["Frère aîné de Philippe. Il écrit dans « L'Écho de la Corse ».","Il était à Verdun le jour où son frère est tombé : il l'avait embrassé la veille, au moment où Philippe rejoignait sa tranchée.","Le général accepte le jour même. Mais le ministre de la Guerre l'envoie d'abord suivre un cours, pour devenir sous-lieutenant."],"photos":[["eugene-ceccaldi-1936.jpg","Eugène Ceccaldi vers 1936 : détail d'une photo de famille légendée."],["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
+  "louisd": {"nom":"Domissy","prenom":"Louis","fil":"b","r":5,"x":-505,"src":["captures"],"n":["2/01/1920","Dieppe"],"d":["17/04/2004","Cannes"],"complet":"Louis Charles Julien","notes":["Le frère de Jane. Administrateur aux colonies.","Il se marie en 1950 à Grand-Lahou, en Côte d'Ivoire, avec sa cousine Edith Sanson.","Il repose à Dieppe, dans le caveau de la famille Sanson."]},
+  "julesd": {"nom":"Domissy","prenom":"Jules","fil":"b","r":3,"x":-760,"src":["papiers","captures"],"complet":"Jules Léopold","n":["1861"],"d":["avant 1919"],"notes":["Il meurt avant le mariage de son fils, en 1919.","Le tableau de famille ne donnait pas son prénom : il vient des arbres en ligne."]},
+  "mmassot": {"nom":"Massot","prenom":"Marie","fil":"b","r":3,"x":-590,"src":["papiers","captures"],"complet":"Marie Pauline Blanche","n":["2/10/1868","Gricourt (Aisne)"],"d":["8/02/1947","Saint-Quentin (Aisne)"],"figure":["L'institutrice","Née à Gricourt, dans l'Aisne, en 1868, elle est institutrice. Son fils Edgard deviendra armateur à Dieppe."],"notes":["Ses deux parents portent le même nom : Charles Massot et Pauline Alexandrine Massot."],"doute":"son nom : « Mansard » sur le tableau de famille, « Massot » dans les arbres en ligne (parfois Massat ou Rassot)"},
+  "emiled": {"nom":"Domissy","prenom":"Émile","fil":"b","r":2,"x":-1440,"src":["captures"],"complet":"Émile Adrien Jétude","n":["18/06/1837","Vermand (Aisne)"],"notes":["Tisseur, puis marchand.","Il a un frère, Cyrille Léopold, né en 1847."]},
+  "croquet": {"nom":"Croquet","prenom":"Zéphora","fil":"b","r":2,"x":-1270,"src":["captures"],"complet":"Marie Angèle Zéphora","n":["1841"],"d":["1909"],"trouve":[["Les relevés de mariages de l'Aisne la nomment Marie Angèle Zéphora Croquet, mariée à Maissemy avec Émile Adrien Domissy.","geneaC"]]},
+  "cmassot": {"nom":"Massot","prenom":"Charles","fil":"b","r":2,"x":-1100,"src":["captures"]},
+  "pamassot": {"nom":"Massot","prenom":"Pauline","fil":"b","r":2,"x":-930,"src":["captures"],"complet":"Pauline Alexandrine"},
+  "pfdomissy": {"nom":"Domissy","prenom":"Pierre François","fil":"b","r":1,"x":-1780,"src":["captures"],"n":["15/11/1812","Vermand (Aisne)"],"d":["24/02/1886","Vermand (Aisne)"],"notes":["Tisseur en coton.","Il a trois ans à la mort de son père."]},
+  "morant": {"nom":"Morant","prenom":"Éléonore","fil":"b","r":1,"x":-1610,"src":["captures"],"complet":"Marie Anne Éléonore","n":["1812"],"d":["1882"]},
+  "caadomissy": {"nom":"Domissy","prenom":"Charles","fil":"b","r":0,"x":-1780,"src":["captures"],"complet":"Charles Antoine Augustin","n":["27/08/1780","Vermand (Aisne)"],"d":["5/12/1815","Vermand (Aisne)"],"notes":["Manouvrier, puis boucher. Il meurt à 35 ans."]},
+  "hennesen": {"nom":"Hennesen","prenom":"Pélagie","fil":"b","r":0,"x":-1610,"src":["captures"],"complet":"Marie Agnès Pélagie","n":["1777"],"d":["1854"],"notes":["Veuve à 38 ans avec un fils de trois ans, elle vit encore 39 ans."]},
+  "ladomissy": {"nom":"Domissy","prenom":"Louis Auguste","fil":"b","r":-1,"x":-1780,"src":["captures"],"racine":1,"n":["1729"],"d":["1806"]},
+  "clerot": {"nom":"Clérot","prenom":"Marguerite","fil":"b","r":-1,"x":-1610,"src":["captures"],"racine":1,"n":["1737"],"d":["1785"]},
+  "jeandomissy": {"nom":"Domissy","prenom":"Jean","fil":"b","r":-2,"x":-1780,"src":["captures"],"racine":1,"d":["6/11/1745","Vermand (Aisne)"],"notes":["Berger, comme son père."],"doute":"ses parents : l'arbre en ligne le dit fils d'un Pierre né en 1709, ce qui est impossible puisque son propre fils naît en 1729. On le rattache ici au couple marié en 1698 ; à vérifier dans les registres de Vermand"},
+  "devraine": {"nom":"Devraine","prenom":"Marie","fil":"b","r":-2,"x":-1610,"src":["captures"],"racine":1,"n":["vers 1695"],"d":["1771"]},
+  "pierredomissy": {"nom":"Domissy","prenom":"Pierre","fil":"b","r":-3,"x":-1780,"src":["captures"],"racine":1,"figure":["Le berger de Vermand","Le plus ancien Domissy connu. Berger, il se marie à Vermand, en Picardie, le 29 juillet 1698."]},
+  "boinet": {"nom":"Boinet","prenom":"Barbe","fil":"b","r":-3,"x":-1610,"src":["captures"],"racine":1,"n":["1672"],"d":["1742"],"notes":["Un autre fils, Pierre, naît le 8 novembre 1709."]},
+  "asanson": {"nom":"Sanson","prenom":"Antoine","fil":"b","r":1,"x":-1440,"src":["captures"],"n":["1777"],"d":["1841"],"doute":"son deuxième prénom, coupé sur la copie d'écran (Louis ?)"},
+  "voisin": {"nom":"Voisin","prenom":"Catherine","fil":"b","r":1,"x":-1270,"src":["captures"],"n":["1795"],"d":["1839"]},
+  "jlfoure": {"nom":"Fouré","prenom":"Jean Louis","fil":"b","r":1,"x":-1100,"src":["captures"],"n":["1798"],"d":["1878"]},
+  "greboval": {"nom":"Gréboval","prenom":"Rose","fil":"b","r":1,"x":-930,"src":["captures"],"complet":"Rose Elyse","n":["1807"],"d":["1869"]},
+  "jbjoutel": {"nom":"Joutel","prenom":"Jean Baptiste","fil":"b","r":1,"x":-760,"src":["captures"],"n":["1803"]},
+  "varin": {"nom":"Varin","prenom":"Victoire","fil":"b","r":1,"x":-590,"src":["captures"],"n":["1805"]},
+  "umassif": {"nom":"Massif","prenom":"Ursin","fil":"b","r":1,"x":-420,"src":["captures"],"complet":"Ursin Jean","n":["1808"],"d":["1849"]},
+  "fremont": {"nom":"Fremont","prenom":"Catherine","fil":"b","r":1,"x":-250,"src":["captures"],"n":["1810"],"d":["1854"]},
+  "pascallm": {"nom":"Le Mière","prenom":"Pascal","fil":"l","r":6,"x":-1085,"vivant":1},
+  "mariannelq": {"nom":"Lequiller","prenom":"Marianne","fil":"l","r":6,"x":-915,"vivant":1},
+  "gulouis": {"nom":"Guillemarre","prenom":"Louis","fil":"l","r":5,"x":1600,"src":["guillemarre"],"n":["25/09/1912","Aumale"],"d":["9/07/1978","Aumale"],"notes":["Son frère Edmond, né en 1914, vit jusqu'en 2011."]},
+  "gufournot": {"nom":"Fournot","prenom":"Lucienne","fil":"l","r":5,"x":1770,"src":["guillemarre"],"complet":"Lucienne Henriette","n":["20/10/1917","Illois"],"d":["22/06/2008","Aumale"]},
+  "guemile": {"nom":"Guillemarre","prenom":"Émile","fil":"l","r":4,"x":1872,"src":["guillemarre"],"n":["8/08/1887","Aumale"],"d":["31/05/1947","Aumale"],"notes":["Il a une sœur aînée, Suzanne, et deux fils."],"complet":"Edmond Émile Louis","trouve":[["Un arbre en ligne le dit quincaillier, et date du 9 octobre 1911 son mariage avec Eugénie Juliette Boulongne.","geneaG"]]},
+  "guboulongne": {"nom":"Boulongne","prenom":"Eugénie","fil":"l","r":4,"x":2042,"src":["guillemarre"],"n":["27/08/1886","Campneuseville"],"d":["28/04/1961","Aumale"]},
+  "guedmond": {"nom":"Guillemarre","prenom":"Edmond","fil":"l","r":3,"x":2555,"src":["guillemarre"],"n":["24/05/1850","Richemont"],"d":["7/03/1913","Aumale"],"notes":["Né à Richemont, il se marie à Paris en 1884 et finit sa vie à Aumale.","Il a deux frères, Camille et Marius, et une sœur, Marie Amélie. L'arbre des Guillemarre suit les descendants de chacun, une couleur par branche."],"trouve":[["Un arbre en ligne donne le jour de son mariage avec Anna Émilie Duménil, le 29 août 1884, et trois lieux de sa vie : Richemont, Pantin et Aumale.","geneaG"]]},
+  "gudumenil": {"nom":"Dumenil","prenom":"Anna","fil":"l","r":3,"x":2725,"src":["guillemarre"],"complet":"Anna Émilie","n":["11/06/1856","Pantin"],"d":["22/08/1935","Aumale"]},
+  "gualphonse": {"nom":"Guillemarre","prenom":"Edmond Alphonse","fil":"l","r":2,"x":2555,"src":["guillemarre"],"n":["9/11/1826","L'Aigle"],"d":["17/06/1910","Richemont"],"figure":["Soixante ans ensemble","Mariés à Richemont en janvier 1850, Edmond Alphonse et Marcelinne meurent tous les deux en 1910, après soixante ans de mariage."],"notes":["Il n'a pas deux ans à la mort de son père.","Quatre enfants : Edmond, Marie Amélie, Camille Brutus et Marius Frédéric."],"trouve":[["Un arbre en ligne le dit menuisier à Richemont. Il le fait naître à L'Aigle le 4 novembre 1826 et mourir à Richemont le 17 juin 1910.","geneaG"]],"doute":"le jour de sa naissance : le 9 novembre 1826 sur l'arbre de la famille, le 4 novembre sur un arbre en ligne"},
+  "gunoblet": {"nom":"Noblet","prenom":"Marcelinne","fil":"l","r":2,"x":2725,"src":["guillemarre"],"n":["24/02/1828","Richemont"],"d":["1910","Richemont"]},
+  "guljdumenil": {"nom":"Dumenil","prenom":"Louis Joseph","fil":"l","r":2,"x":2895,"src":["guillemarre"],"n":["13/10/1813","Paris"],"d":["29/01/1881","Pantin"]},
+  "gusiroy": {"nom":"Siroy","prenom":"Olympe","fil":"l","r":2,"x":3065,"src":["guillemarre"],"complet":"Olympe Joséphine Dorothée","n":["22/10/1826"],"d":["1904"]},
+  "gujnl": {"nom":"Guillemarre","prenom":"Jean Nicolas","fil":"l","r":1,"x":2385,"src":["guillemarre"],"complet":"Jean Nicolas Louis","n":["6/06/1783","L'Aigle"],"d":["29/04/1828","L'Aigle"],"notes":["Il meurt à 44 ans. Son fils Edmond Alphonse a dix-sept mois."],"trouve":[["Les relevés de mariages de l'Eure le citent à La Guéroulde, avec Marie Anne Françoise Pélagie Houllier ; ceux de la Somme, pour le mariage d'un de leurs enfants.","geneaN"]]},
+  "guhoullier": {"nom":"Houllier","prenom":"Pélagie","fil":"l","r":1,"x":2555,"src":["guillemarre"],"complet":"Marie Françoise Pélagie","n":["16/11/1791","Brémont"],"d":["24/11/1850","Richemont"],"notes":["Veuve à 36 ans.","Sa fille Pélagie Marie, née en 1821, vivra 90 ans."],"doute":"son lieu de naissance, écrit « Brémont » sur l'arbre"},
+  "gulenoblet": {"nom":"Noblet","prenom":"Louis Épiphane","fil":"l","r":1,"x":2725,"src":["guillemarre"],"n":["12/05/1792","Richemont"],"d":["12/12/1865","Richemont"],"doute":"son année de naissance, corrigée à la main sur l'arbre"},
+  "gucanaple": {"nom":"Canaple","prenom":"Célestine","fil":"l","r":1,"x":2895,"src":["guillemarre"],"complet":"Marie Marguerite Célestine","n":["1802","Richemont"],"d":["29/10/1876","Richemont"]},
+  "guljbdumenil": {"nom":"Dumenil","prenom":"Louis","fil":"l","r":1,"x":3065,"src":["guillemarre"],"complet":"Louis Jean Baptiste","n":["26/08/1790","Médan (Yvelines)"],"d":["28/05/1856","Pantin"]},
+  "gubourgoin": {"nom":"Bourgoin","prenom":"Marie Catherine","fil":"l","r":1,"x":3235,"src":["guillemarre"],"n":["3/04/1787","Saint-Sauveur-sur-École"],"d":["28/06/1849","Pantin"]},
+  "gufjsiroy": {"nom":"Siroy","prenom":"François Joseph","fil":"l","r":1,"x":3405,"src":["guillemarre"],"n":["1783"]},
+  "gutoutin": {"nom":"Toutin","prenom":"Marie Nicole","fil":"l","r":1,"x":3575,"src":["guillemarre"],"n":["1790"]},
+  "gunicolas2": {"nom":"Guillemarre","prenom":"Nicolas","fil":"l","r":0,"x":2215,"src":["guillemarre"],"n":["27/08/1746","Chandai (Orne)"],"d":["10/05/1816","L'Aigle"]},
+  "gubordeaux": {"nom":"Bordeaux","prenom":"Marguerite","fil":"l","r":0,"x":2385,"src":["guillemarre"],"complet":"Marguerite Anne"},
+  "gumfhoullier": {"nom":"Houllier","prenom":"Marie François","fil":"l","r":0,"x":2555,"src":["guillemarre"],"n":["17/01/1753","Brémont"],"d":["18/12/1831","Richemont"],"notes":["Marie François est ici un prénom d'homme.","Sa femme meurt moins de trois mois après lui."]},
+  "gupetit": {"nom":"Petit","prenom":"Françoise","fil":"l","r":0,"x":2725,"src":["guillemarre"],"complet":"Françoise Pélagie","n":["1769","Richemont"],"d":["7/03/1832"],"notes":["Fille de Jean Petit et de Marie Marguerite Laforce."]},
+  "gunicolas1": {"nom":"Guillemarre","prenom":"Nicolas","fil":"l","r":-1,"x":1990,"src":["guillemarre"],"n":["5/12/1703","Chandai (Orne)"],"figure":["Le plus ancien Guillemarre","Baptisé à Chandai, dans l'Orne, le 5 décembre 1703. Il s'y marie en 1739."],"notes":["La date est celle de son baptême.","Fils de Jean Guillemarre et de Jacqueline Lorette."],"racine":1,"trouve":[["Guillemarre serait une forme de Guillemard, tiré du prénom Guillaume. Le nom est rare : 60 naissances en France de 1891 à 1990, surtout en Seine-Maritime (19) et dans l'Eure (15).","filaeG"]]},
+  "gugirard": {"nom":"Girard","prenom":"Anne","fil":"l","r":-1,"x":2160,"src":["guillemarre"],"n":["vers 1713"],"d":["21/05/1748","Chandai (Orne)"],"notes":["Elle meurt à 35 ans ; son fils Nicolas n'en a pas deux.","Fille de François Girard et de Michelle Le F…, dont le nom se lit mal."],"racine":1},
+  "gudhoullier": {"nom":"Houllier","prenom":"Denis","fil":"l","r":-1,"x":2330,"src":["guillemarre"],"n":["1710"],"notes":["Fils de Denis Houllier, marchand, et d'Élisabeth Yvon."],"doute":"son lieu de naissance, mal lisible sur l'arbre","racine":1},
+  "gucroise": {"nom":"Croisé","prenom":"Marie Anne","fil":"l","r":-1,"x":2500,"src":["guillemarre"],"notes":["Fille de Pierre Croisé et de Marie Magdelaine Boutin, de Vatierville."],"racine":1},
+  "gumadhoullier": {"nom":"Houllier","prenom":"Marie Madeleine","fil":"l","r":1,"x":0,"annexe":1,"src":["guillemarre"],"notes":["Veuve de Louis François Vincent, mort à La Guéroulde le 30 janvier 1823, elle se remarie avec Jean Charles Philibert Revelle, né en 1807 et mort à Richemont le 6 novembre 1863."],"doute":"sa place : l'arbre de la famille la note près des Houllier de Richemont, on la suppose sœur de Marie Françoise Pélagie","n":["8/03/1793","Richemont"],"d":["14/11/1866","Richemont"]},
+  "gupelagie": {"nom":"Guillemarre","prenom":"Pélagie","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Pélagie Marie","notes":["La sœur aînée d'Edmond Alphonse."],"n":["13/02/1821","L'Aigle"],"d":["18/03/1911","Les Landes-Vieilles-et-Neuves"]},
+  "gudaboval": {"nom":"Daboval","prenom":"François Auguste","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"],"n":["12/03/1816","Montmarquet"],"d":["14/05/1900","Richemont"]},
+  "guamedee": {"nom":"Daboval","prenom":"Amédée","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"n":["1846",""]},
+  "gumamelie": {"nom":"Guillemarre","prenom":"Marie Amélie","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"n":["8/03/1852","Richemont"],"d":["20/02/1944","Richemont"]},
+  "gucamille": {"nom":"Guillemarre","prenom":"Camille","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Camille Brutus","doute":"le lieu de sa mort, mal lisible sur l'arbre de la famille","n":["30/07/1853","Richemont"],"d":["14/07/1926",""]},
+  "gudingreville": {"nom":"Dingreville","prenom":"Aurore","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Aurore Sylvaine","n":["25/10/1850","Richemont"],"d":["20/10/1927",""]},
+  "gumarius": {"nom":"Guillemarre","prenom":"Marius","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Marius Frédéric","n":["20/04/1865","Richemont"],"d":["19/11/1948","Aumale"]},
+  "guduquesnoy": {"nom":"Duquesnoy","prenom":"Marie Pauline","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"notes":[],"n":["26/09/1876","Paris 3e"],"d":["28/09/1962","Aumale"]},
+  "gusuzanne": {"nom":"Guillemarre","prenom":"Suzanne","fil":"l","r":4,"x":0,"annexe":1,"src":["guillemarre"],"n":["25/09/1885","Aumale"],"d":["10/12/1960","Grugny"]},
+  "gumadeleine": {"nom":"Guillemarre","prenom":"Madeleine","fil":"l","r":4,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Madeleine Marie Rose","doute":"ses parents : Camille et Aurore, d'après la disposition de l'arbre de la famille","n":["2/05/1885","Campneuseville"],"d":["1952","Châteaudun"]},
+  "gumoulin": {"nom":"Moulin","prenom":"Fernand","fil":"l","r":4,"x":0,"annexe":1,"src":["guillemarre"],"figure":["Tombé à la Vaux-Marie","Le 7 septembre 1914, à 30 ans, il meurt à Rembercourt-aux-Pots, le jour où commencent les combats de la Vaux-Marie."],"notes":["Il laisse une petite fille, née en 1912."],"trouve":[["Les combats de la Vaux-Marie se déroulent du 7 au 10 septembre 1914, pendant la première bataille de la Marne. Les Allemands veulent prendre Rembercourt-aux-Pots : ils n'atteignent jamais le village.","vauxmarie"],["La nécropole nationale de Rembercourt-aux-Pots réunit 5 510 soldats français, tombés à la Vaux-Marie ou à l'arrière du front de Verdun.","rembercourt"]],"doute":"sa mort au combat est déduite du lieu et de la date : sa fiche de soldat reste à lire sur Mémoire des hommes","n":["20/04/1884","Saint-Évroult-Notre-Dame-du-Bois"],"d":["7/09/1914","Rembercourt-aux-Pots (Meuse)"]},
+  "gujean": {"nom":"Guillemarre","prenom":"Jean","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "gulorette": {"nom":"Lorette","prenom":"Jacqueline","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "gufgirard": {"nom":"Girard","prenom":"François","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "gulef": {"nom":"Le F…","prenom":"Michelle","fil":"l","r":-2,"x":0,"annexe":1,"doute":"son nom de famille, qui se lit mal sur l'arbre de la famille","src":["guillemarre"],"racine":1},
+  "gudenis": {"nom":"Houllier","prenom":"Denis","fil":"l","r":-2,"x":0,"annexe":1,"notes":["Marchand."],"src":["guillemarre"],"racine":1},
+  "guyvon": {"nom":"Yvon","prenom":"Élisabeth","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "gupcroise": {"nom":"Croisé","prenom":"Pierre","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "guboutin": {"nom":"Boutin","prenom":"Marie Magdelaine","fil":"l","r":-2,"x":0,"annexe":1,"notes":["De Vatierville."],"src":["guillemarre"],"racine":1},
+  "gujpetit": {"nom":"Petit","prenom":"Jean","fil":"l","r":-1,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "gulaforce": {"nom":"Laforce","prenom":"Marie Marguerite","fil":"l","r":-1,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
+  "guleduquesnoy": {"nom":"Duquesnoy","prenom":"Louis Eugène","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"]},
+  "gulallemand": {"nom":"Lallemand","prenom":"Marie Valentine","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"]},
+  "flaunay": {"nom":"Launay","prenom":"François","fil":"v","r":2,"x":0,"annexe":1,"notes":["Le père de Marceline, l'épouse de Victor Vaugoude."],"hors":1},
+  "poirier": {"nom":"Poirier","prenom":"Marie","fil":"v","r":2,"x":0,"annexe":1,"notes":["La mère de Marceline, l'épouse de Victor Vaugoude."],"hors":1}
+},
+unions: [
+  {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
+  {"parents":["maurice","jumeau"],"ajout":["henry","monique"]},
+  {"parents":["jeanmarc","depoilly"],"enfants":["martin","cecile"]},
+  {"parents":["mchristine","philippeg"],"enfants":["fabien","felix"]},
+  {"parents":["florence","francois"],"enfants":["sebastien","julien","adrien"]},
+  {"parents":["denise","henry"],"enfants":["martine","dominique","christopheg"]},
+  {"parents":["henry","antoinette"],"enfants":["hugues"]},
+  {"parents":["monique","cossard"],"enfants":["catherine","patrick","philippec"]},
+  {"parents":["fabien","quilis"],"enfants":["theodore","apolline"]},
+  {"parents":["sebastien","louise"],"enfants":["nanon","gaby","tom"]},
+  {"parents":["julien","cathy"],"enfants":["titouan","ava"]},
+  {"parents":["adrien","pauline"],"enfants":["malo","elouan"]},
+  {"parents":["pierre1","dechenaux"],"enfants":["pierre2"],"m":["1789","","Mariés en février 1789."]},
+  {"parents":["pierre2","gandit"],"enfants":["jpierre"],"m":["27/01/1816","Biol (Isère)"]},
+  {"parents":["jpierre","beranger"],"enfants":["pfelix"],"m":["11/06/1853","Biol (Isère)"]},
+  {"parents":["pfelix","hortense"],"enfants":["felixm"]},
+  {"parents":["jbceccaldi","pietri"],"enfants":["jthomas"]},
+  {"parents":["amassimi","benedetti"],"enfants":["jmassimi"]},
+  {"parents":["jthomas","jmassimi"],"enfants":["livie","philippecec","eugenecec"],"m":["1874","","Mariés en novembre 1874."]},
+  {"parents":["felixm","livie"],"enfants":["philippem"],"m":["9/07/1913","Paris"]},
+  {"parents":["lesanson","foure"],"enfants":["lnsanson"]},
+  {"parents":["hajoutel","massif"],"enfants":["hjoutel"]},
+  {"parents":["lnsanson","hjoutel"],"enfants":["yvonne"]},
+  {"parents":["edgard","yvonne"],"enfants":["louisd","jane"],"m":["19/05/1919","Dieppe","Le contrat de mariage est signé le 14 mai chez un notaire de Dieppe : certains arbres en ligne retiennent cette date."]},
+  {"parents":["philippem","jane"],"enfants":["louisf","florence"],"m":["24/11/1949","Dieppe"]},
+  {"parents":["julesd","mmassot"],"enfants":["edgard"],"m":["18/09/1890","Gricourt (Aisne)","Contrat de mariage signé deux jours plus tôt chez un notaire de Saint-Quentin."]},
+  {"parents":["emiled","croquet"],"enfants":["julesd"],"m":["22/08/1860","Maissemy (Aisne)"]},
+  {"parents":["cmassot","pamassot"],"enfants":["mmassot"]},
+  {"parents":["pfdomissy","morant"],"enfants":["emiled"],"m":["1/06/1836","Vermand (Aisne)"]},
+  {"parents":["caadomissy","hennesen"],"enfants":["pfdomissy"],"m":["31/07/1807","Vermand (Aisne)"]},
+  {"parents":["ladomissy","clerot"],"enfants":["caadomissy"],"m":["1759"]},
+  {"parents":["jeandomissy","devraine"],"enfants":["ladomissy"]},
+  {"parents":["pierredomissy","boinet"],"enfants":["jeandomissy"],"m":["29/07/1698","Vermand (Aisne)"]},
+  {"parents":["asanson","voisin"],"enfants":["lesanson"]},
+  {"parents":["jlfoure","greboval"],"enfants":["foure"]},
+  {"parents":["jbjoutel","varin"],"enfants":["hajoutel"]},
+  {"parents":["umassif","fremont"],"enfants":["massif"]},
+  {"parents":["pascallm","mariannelq"],"enfants":["louise"]},
+  {"parents":["gulouis","gufournot"],"enfants":["philippeg"],"m":["25/08/1947","Illois"]},
+  {"parents":["guemile","guboulongne"],"enfants":["gulouis"],"m":["9/10/1911","","Date relevée dans un arbre en ligne."]},
+  {"parents":["guedmond","gudumenil"],"enfants":["gusuzanne","guemile"],"m":["29/08/1884","Paris","Le jour vient d'un arbre en ligne. Les relevés de mariages citent aussi Pantin."]},
+  {"parents":["gualphonse","gunoblet"],"enfants":["guedmond","gumamelie","gucamille","gumarius"],"m":["7/01/1850","Richemont"]},
+  {"parents":["guljdumenil","gusiroy"],"enfants":["gudumenil"],"m":["24/03/1844","Paris 9e"]},
+  {"parents":["gujnl","guhoullier"],"enfants":["gupelagie","gualphonse"],"m":["8/02/1820","La Guéroulde"]},
+  {"parents":["gulenoblet","gucanaple"],"enfants":["gunoblet"],"m":["4/04/1826","Lignières ou Foucaucourt"]},
+  {"parents":["guljbdumenil","gubourgoin"],"enfants":["guljdumenil"]},
+  {"parents":["gufjsiroy","gutoutin"],"enfants":["gusiroy"]},
+  {"parents":["gunicolas2","gubordeaux"],"enfants":["gujnl"]},
+  {"parents":["gumfhoullier","gupetit"],"enfants":["guhoullier","gumadhoullier"],"m":["18/01/1791","Richemont"]},
+  {"parents":["gunicolas1","gugirard"],"enfants":["gunicolas2"],"m":["27/07/1739","Chandai (Orne)"]},
+  {"parents":["gudhoullier","gucroise"],"enfants":["gumfhoullier"],"m":["26/04/1740","Aubermesnil-aux-Érables"]},
+  {"parents":["gudaboval","gupelagie"],"enfants":["guamedee"],"m":["25/06/1844","Montmarquet"]},
+  {"parents":["gucamille","gudingreville"],"enfants":["gumadeleine"],"m":["31/01/1883","Richemont"]},
+  {"parents":["gumarius","guduquesnoy"],"enfants":[],"m":["22/06/1896","Paris"]},
+  {"parents":["gumoulin","gumadeleine"],"enfants":[]},
+  {"parents":["gujean","gulorette"],"enfants":["gunicolas1"]},
+  {"parents":["gufgirard","gulef"],"enfants":["gugirard"]},
+  {"parents":["gudenis","guyvon"],"enfants":["gudhoullier"]},
+  {"parents":["gupcroise","guboutin"],"enfants":["gucroise"]},
+  {"parents":["gujpetit","gulaforce"],"enfants":["gupetit"]},
+  {"parents":["guleduquesnoy","gulallemand"],"enfants":["guduquesnoy"]},
+  {"parents":["flaunay","poirier"],"enfants":["launay"]}
+],
+visite: [
+ {
+  "an": "1698",
+  "titre": "Côté maternel : les bergers de Vermand",
+  "texte": "Le 29 juillet 1698, à Vermand, en Picardie, le berger Pierre Domissy épouse Barbe Boinet. Leurs descendants restent au village plus d'un siècle et demi : berger, manouvrier et boucher, puis tisseurs de coton. En 1890, Jules Domissy épouse une institutrice ; leur fils finira armateur à Dieppe.",
+  "qui": [
+   "pierredomissy",
+   "boinet",
+   "jeandomissy",
+   "ladomissy",
+   "caadomissy",
+   "pfdomissy",
+   "emiled",
+   "julesd",
+   "mmassot"
+  ],
+  "fiche": "pierredomissy",
+  "src": [
+   "captures"
+  ]
+ },
+ {
+  "an": "1739",
+  "titre": "Les Guillemarre, de l'Orne à Aumale",
+  "texte": "Une autre famille rejoint l'arbre par un mariage : les Guillemarre. Nicolas, baptisé à Chandai en 1703, s'y marie le 27 juillet 1739. Ses descendants vivent à L'Aigle, puis à Richemont et à Aumale : un menuisier, puis un quincaillier. Leur arbre a été dressé à la main par Philippe Guillemarre, en août 2011.",
+  "qui": [
+   "gunicolas1",
+   "gugirard",
+   "gunicolas2",
+   "gujnl",
+   "gualphonse",
+   "guedmond",
+   "guemile",
+   "gulouis",
+   "philippeg"
+  ],
+  "fiche": "gunicolas1",
+  "src": [
+   "guillemarre",
+   "geneaG"
+  ]
+ },
+ {
+  "an": "1789",
+  "titre": "Côté maternel : les Mermet de Biol",
+  "texte": "En février 1789, Pierre Mermet épouse Anne Marguerite Dechenaux. La famille vit à Biol, un village de l'Isère. En juin 1853, leur petit-fils Jean Pierre s'y marie ; dix mois plus tard, son fils naît à Romans, dans la Drôme. Les Mermet ont quitté le village.",
+  "qui": [
+   "pierre1",
+   "dechenaux",
+   "pierre2",
+   "gandit",
+   "jpierre",
+   "beranger",
+   "pfelix"
+  ],
+  "fiche": "jpierre",
+  "src": [
+   "papiers",
+   "biol"
+  ]
+ },
+ {
+  "an": "1913",
+  "titre": "Romans, la Corse, Saint-Domingue",
+  "texte": "Le 9 juillet 1913, à Paris, Félix Mermet, de Romans, épouse Livie Ceccaldi. Elle est née à Saint-Pierre-de-Macoris, sur l'île de Saint-Domingue, d'un père sans doute venu de Piana, en Corse. Leur premier fils naîtra en 1917 : il s'appellera Philippe, comme l'oncle qu'il n'a pas connu.",
+  "qui": [
+   "felixm",
+   "livie",
+   "jthomas",
+   "jmassimi",
+   "philippem"
+  ],
+  "fiche": "livie",
+  "src": [
+   "papiers",
+   "ajaccio"
+  ]
+ },
+ {
+  "an": "1916",
+  "titre": "Deux frères à Verdun",
+  "texte": "Avril 1916. L'adjudant Philippe Ceccaldi, déjà blessé deux fois, est tué d'une balle au front près de Douaumont. Son frère Eugène, payeur aux armées, l'avait embrassé la veille. Il écrit aussitôt au général pour prendre sa place à la tête de la section. « L'Écho de la Corse » raconte l'histoire le 28 mai.",
+  "qui": [
+   "philippecec",
+   "eugenecec",
+   "livie",
+   "felixm"
+  ],
+  "fiche": "philippecec",
+  "src": [
+   "echo",
+   "papiers"
+  ]
+ },
+ {
+  "an": "1919",
+  "titre": "Dieppe, le port",
+  "texte": "Le 19 mai 1919, à Dieppe, Edgard Domissy, revenu de la guerre, épouse Yvonne Sanson, fille d'un épicier de la ville. Employé des contributions, il devient restaurateur, puis armateur de bateaux de pêche. L'un d'eux s'appellera « La Florence », comme sa petite-fille.",
+  "qui": [
+   "edgard",
+   "yvonne",
+   "lnsanson",
+   "hjoutel",
+   "louisd",
+   "jane"
+  ],
+  "fiche": "edgard",
+  "src": [
+   "papiers",
+   "captures"
+  ]
+ },
+ {
+  "an": "1949",
+  "titre": "De Dieppe à Lomé",
+  "texte": "Le 24 novembre 1949, à Dieppe, Philippe Mermet épouse Jane Domissy. Dans les années 1950, ils vivent à Lomé, au Togo, alors administré par la France : leurs deux enfants y naissent. Philippe, lui, vivra 100 ans.",
+  "qui": [
+   "philippem",
+   "jane",
+   "louisf",
+   "florence"
+  ],
+  "fiche": "philippem",
+  "bouton": "Voir la fiche de Philippe",
+  "src": [
+   "papiers",
+   "togo"
+  ]
+ },
+ {
+  "an": "2026",
+  "titre": "La quatorzième génération",
+  "texte": "Neuf cousins et cousines, de Théodore à Elouan. Au-dessus d'eux, les fils remontent sans se rompre : côté paternel jusqu'à la Creuse des années 1610, côté maternel jusqu'à la Picardie de 1698.",
+  "qui": [
+   "theodore",
+   "apolline",
+   "nanon",
+   "gaby",
+   "tom",
+   "titouan",
+   "ava",
+   "malo",
+   "elouan"
+  ],
+  "src": [
+   "feuille",
+   "papiers"
+  ]
+ }
+],
+sources: {
+ "papiers": [
+  "Tableau « Généalogie famille », dressé dans la famille en 2018",
+  ""
+ ],
+ "biol": [
+  "Geneanet, généalogie collective des familles de Biol, par le Club de généalogie du Nord-Isère",
+  "https://gw.geneanet.org/biolois_w"
+ ],
+ "akan": [
+  "Wikipédia (en anglais), les prénoms du jour de naissance",
+  "https://wikipedia.com/wiki/Akan_name"
+ ],
+ "togo": [
+  "Wikipédia (en anglais), le peuple éwé et l'indépendance du Togo",
+  "https://en.wikipedia.com/wiki/Ewe_tribe"
+ ],
+ "captures": [
+  "Arbres en ligne de cousins Domissy et Sanson (Geneanet), copiés dans le dossier de famille en août 2018",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=domissy&prenom=edgard"
+ ],
+ "echo": [
+  "« L'Écho de la Corse » du 28 mai 1916, coupure gardée dans la famille",
+  ""
+ ],
+ "lettre1916": [
+  "Lettre du front à Félix et Livie, janvier 1916, gardée dans la famille",
+  ""
+ ],
+ "ajaccio": [
+  "Geneanet, relevé d'un registre militaire d'Ajaccio",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=ceccaldi&prenom=jean+thomas"
+ ],
+ "livieG": [
+  "Geneanet, arbres en ligne où figure Livie Ceccaldi",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=ceccaldi&prenom=livie"
+ ],
+ "dit": [
+  "Indiqué par la famille",
+  ""
+ ],
+ "fairepart": [
+  "Geneanet, faire-part de mariage indexés",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=lequiller&prenom=marianne"
+ ],
+ "guillemarre": [
+  "Arbre de la famille Guillemarre, dressé à la main par Philippe Guillemarre en août 2011 : la source d'origine de cette branche",
+  ""
+ ],
+ "geneaG": [
+  "Geneanet, arbres en ligne où figurent les Guillemarre de Richemont et d'Aumale",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=guillemarre&prenom=edmond"
+ ],
+ "geneaN": [
+  "Geneanet, relevés de mariages de l'Eure et de la Somme",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=guillemarre&prenom=nicolas"
+ ],
+ "filaeG": [
+  "Filae, le nom Guillemarre",
+  "https://www.filae.com/nom-de-famille/GUILLEMARRE.html"
+ ],
+ "vauxmarie": [
+  "Cirkwi, le monument de la bataille de la Vaux-Marie",
+  "https://www.cirkwi.com/en/point-interet/1627876-monuments-de-la-bataille-de-vaux-marie"
+ ],
+ "rembercourt": [
+  "Chemins de mémoire, la nécropole nationale de Rembercourt-aux-Pots",
+  "https://www.cheminsdememoire.gouv.fr/en/node/3517"
+ ],
+ "geneaC": [
+  "Geneanet, relevés de mariages de l'Aisne",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=croquet&prenom=zephora"
+ ]
+},
+branches: [
+ [
+  "philippem",
+  "Les Mermet et les Ceccaldi",
+  "De Biol à Romans, avec la Corse et Saint-Domingue"
+ ],
+ [
+  "jane",
+  "Les Domissy et les Sanson",
+  "Des bergers de Vermand au port de Dieppe"
+ ],
+ [
+  "gualphonse",
+  "Les Guillemarre",
+  "De Chandai à Aumale depuis 1703, ancêtres et descendants",
+  "tout"
+ ]
+],
+lieux: [
+ {
+  "id": "dauphine",
+  "nom": "Dauphiné",
+  "lat": 45.2,
+  "lon": 5.15,
+  "fil": "b",
+  "place": [
+   10,
+   4,
+   "start"
+  ],
+  "re": "Romans|Biol|Vinay",
+  "titre": "Biol et Romans, en Dauphiné",
+  "texte": "Le côté maternel : les Mermet vivent à Biol, un village de l'Isère, puis à Romans, dans la Drôme, à partir de 1854."
+ },
+ {
+  "id": "dieppe",
+  "nom": "Dieppe",
+  "lat": 49.92,
+  "lon": 1.08,
+  "fil": "b",
+  "place": [
+   -10,
+   4,
+   "end"
+  ],
+  "re": "Dieppe",
+  "titre": "Dieppe",
+  "texte": "La ville des Sanson, épiciers, puis des Domissy, armateurs. Philippe Mermet et Jane Domissy s'y marient en 1949 ; il y meurt à 100 ans."
+ },
+ {
+  "id": "vermand",
+  "nom": "Vermand",
+  "lat": 49.87,
+  "lon": 3.15,
+  "fil": "b",
+  "place": [
+   0,
+   -13,
+   "middle"
+  ],
+  "re": "Vermand|Maissemy|Gricourt|Saint-Quentin|Nesle",
+  "titre": "Vermand, en Picardie",
+  "texte": "Le pays des Domissy, de 1698 aux années 1860 : bergers, puis tisseurs de coton. Leurs épouses viennent des villages voisins, autour de Saint-Quentin."
+ }
+],
+trajets: [
+ [
+  "dauphine",
+  "paris",
+  "b"
+ ],
+ [
+  "dieppe",
+  "paris",
+  "b"
+ ],
+ [
+  "vermand",
+  "dieppe",
+  "b"
+ ]
+],
+groupes: [
+ {
+  "titre": "Le côté maternel et les familles alliées",
+  "intro": "Des papiers gardés dans la famille, des arbres en ligne de cousins, et de quoi replacer chacun dans son temps.",
+  "cles": [
+   "papiers",
+   "captures",
+   "echo",
+   "lettre1916",
+   "ajaccio",
+   "livieG",
+   "biol",
+   "togo",
+   "dit",
+   "guillemarre",
+   "geneaG",
+   "geneaN",
+   "filaeG",
+   "vauxmarie",
+   "rembercourt",
+   "geneaC"
+  ]
+ }
+],
+limites: [
+ "Côté maternel, la lignée Domissy vient d'arbres en ligne de cousins : les registres de Vermand restent à lire, surtout pour Jean, mort en 1745, dont le lien avec ses parents est déduit.",
+ "La naissance de Jean Thomas Ceccaldi à Piana est probable, pas prouvée.",
+ "Les frères et sœurs de Philippe Mermet, de Livie Ceccaldi et de Félix Mermet, cités sur le tableau de famille, ne sont pas encore placés sur l'arbre.",
+ "Côté Le Mière et Lequiller, on ne connaît encore que les parents de Louise. Avec les noms, les dates et les lieux de ses quatre grands-parents, on pourra remonter dans les registres.",
+ "Chez les Guillemarre, les branches de Camille et de Marius sont placées d'après la disposition de l'arbre dressé par Philippe Guillemarre : aucun acte n'a encore été lu.",
+ "Les personnes en vie n'ont ici ni date ni lieu : seulement leur nom et leur place dans l'arbre.",
+ "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres."
+]
+};
