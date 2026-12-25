@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-25T19:22+00:00",
+ "maj": "2026-12-25T23:28+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -88,6 +88,19 @@
    "image": "https://sf.maison-travaux.fr/wp-content/uploads/2026/12/shutterstock_2701265227-1-1200x660.jpg"
   },
   {
+   "id": "e8bf28e037b2",
+   "titre": "Magasins ouverts à Noël en Provence : boulangeries, commerces… où faire vos achats ce vendredi 25 décembre ?",
+   "lien": "https://www.laprovence.com/article/economie/8793464646731414/magasins-ouverts-a-noel-en-provence-boulangeries-commerces-ou-faire-vos-achats-ce-vendredi-25-decembre",
+   "source": "autres",
+   "media": "La Provence",
+   "site": "laprovence.com",
+   "date": "2026-12-25T08:19+00:00",
+   "vu_le": "2026-12-25T23:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-25",
+   "image": "https://pictures.laprovence.com/cdn-cgi/image/width=1200,quality=80,format=auto,/media/melody/2026/12/25/shoppiing-dans-galerie-de-avant-cap-29112026ple01-1798186756_afcb7e975c0b693db7e975c0b87db7v_.jpg"
+  },
+  {
    "id": "438b670f038d",
    "titre": "Bonnes idées / Bonnes pratiques (123) : comment Ikea veut redonner de la valeur au prix en magasin...",
    "lien": "https://www.olivierdauvers.fr/2026/12/25/bonnes-idees-bonnes-pratiques-123-comment-ikea-veut-redonner-de-la-valeur-au-prix-en-magasin/",
@@ -124,6 +137,18 @@
    "resume": "Malgré le jour férié du 26 décembre en Moselle, quelques magasins seront tout de même ouverts à Metz. Voici une liste non exhaustive pour faire ses courses de dernière minute.",
    "enrichi": "2026-12-25",
    "image": "https://static.actu.fr/uploads/2026/11/9aeb27b2700b6beeb27b2700b92fb2v.jpeg"
+  },
+  {
+   "id": "fc837d8c0b39",
+   "titre": "Crèmerie : Nestlé I love Kéfir, fer de lance de la démocratisation du kéfir",
+   "lien": "https://www.lsa-conso.fr/marches/cremerie/cremerie-nestle-i-love-kefir-fer-de-lance-de-la-democratisation-du-kefir.LVFXT235EJKHTL5U5FB6XKS5JY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-24T15:01+00:00",
+   "vu_le": "2026-12-25T23:28+00:00",
+   "resume": "",
+   "enrichi": "2026-12-25"
   },
   {
    "id": "46c60b44bc52",
@@ -400,6 +425,19 @@
    "resume": "Ici, au-delà d’informer et d’analyser, je balance (souvent le samedi 🤣) et j’encense ! Aujourd’hui, j’encense… Quelle cohérence entre le produit (un chocolat/orange) et sa présentation… Difficile de faire plus abouti. Sans doute un business case intéressant pour des profs de marketing qui passeraient ici ! Profitez, c’est 🎁. De rien. #LŒILGRANDECONSO chez Carrefour à …",
    "enrichi": "2026-12-22",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-36-scaled.jpg"
+  },
+  {
+   "id": "e9d5679a0d8f",
+   "titre": "[ ÉTUDE EXCLU ] Que font les clients en cas de déréférencement de leur marque ? L'exemple Sodebo/Intermarché...",
+   "lien": "https://www.olivierdauvers.fr/2026/12/22/etude-exclu-que-font-les-clients-en-cas-de-dereferencement-de-leur-marque-lexemple-sodebo-intermarche/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-22T16:32+00:00",
+   "vu_le": "2026-12-25T23:28+00:00",
+   "resume": "C’était l’un des premiers conflits de la saison 2026/27 des négos : Intermarché et Sodebo. L’espace de quelques semaines, les références du leader français de la pizza fraîche ont quasiment disparu des rayons des Mousquetaires (ainsi que je l’avais révélé ici dès le 10 novembre). Sur cette période, et avec la complicité de l’application de …",
+   "enrichi": "2026-12-25",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/DGC-Pizza-Sodebo-ventes-2-scaled.jpg"
   },
   {
    "id": "19613e8c7d91",
