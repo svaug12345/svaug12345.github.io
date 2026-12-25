@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.14.2
+  Version 1.14.3
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.14.3 (26/12/2026) : LACENAS (données seulement). Aux archives du Rhône : mariage Coste × Germain de
+     Montauzan (7 décembre 1909) et naissance de Marie Raymonde (1881). Deux ancêtres de plus (parents de
+     François Coste). Référence seule : le site interdit de diffuser ses images.
    • v1.14.2 (25/12/2026) : sur la grande feuille, la lignée de la personne choisie montre une pastille « ▲ n »
      au-dessus de quelqu'un dont les parents n'ont pas de place sur la feuille (ils semblaient manquer) :
      la toucher ouvre l'arbre des ancêtres, où ils sont tous.
@@ -542,14 +545,14 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.14.2"></script>
-  <script src="racines.js?v=1.14.2"></script>
-  <script src="recits.js?v=1.14.2"></script>
-  <script src="famille.js?v=1.14.2"></script>
+  <script src="ancetres.js?v=1.14.3"></script>
+  <script src="racines.js?v=1.14.3"></script>
+  <script src="recits.js?v=1.14.3"></script>
+  <script src="famille.js?v=1.14.3"></script>
   <script>
 "use strict";
-const VERSION = "1.14.2";
-const DATE_VERSION = "25 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
+const VERSION = "1.14.3";
+const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
 // Les vues spéciales dessinées dans la toile : [nom court (bouton de la barre), début du titre de la barre]

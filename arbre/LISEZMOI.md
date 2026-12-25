@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.14.2 (25 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.14.3 (26 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -49,6 +49,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.0 | L'arbre de quelqu'un : on choisit une personne (« Arbre de… ») et il ne reste que ses ancêtres, sur quatre générations ; réglage du nombre de générations, pastille « ▲ » pour remonter une seule branche, dernier arbre regardé rouvert sur l'appareil. À l'inverse, « Masquer sa branche » enlève quelqu'un et ses ancêtres. |
 | 1.14.1 | Branche Le Mière : cinq actes lus (Paris 17e, Versailles, Saint-Cyr-l'École, Creuse), huit ancêtres de plus (parents Le Mière, Blot, Lequiller), données seulement. |
 | 1.14.2 | Sur la grande feuille, une pastille « ▲ » signale les ancêtres de la personne choisie qui n'y ont pas de place, et ouvre l'arbre où ils sont tous. |
+| 1.14.3 | Lacenas, aux archives du Rhône : mariage Coste × Germain de Montauzan (1909), naissance de Marie Raymonde (1881), parents de François Coste. Données seulement. |
 
 
 ## Les fichiers
