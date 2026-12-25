@@ -52,6 +52,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.3 | Lacenas, aux archives du Rhône : mariage Coste × Germain de Montauzan (1909), naissance de Marie Raymonde (1881), parents de François Coste. Données seulement. |
 | 1.14.4 | Deux mariages lus : Lequiller × Courtillat (Paris 2e, 1914) et Blot × Souchard (Versailles, 1881) ; huit ancêtres de plus du côté de Louise. Données seulement. |
 | 1.14.5 | Naissance d'Henri Blot (Paris, 1852, état civil reconstitué) mariage de ses parents, Blot × Fisanne (Versailles, 1848), naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne. Données seulement. |
+| 1.16.1 | On ne « décroche » plus : dans l'arbre de quelqu'un, toucher une autre personne ouvre sa fiche sans changer le centre ; « Le mettre au centre » est dans la fiche. |
 | 1.16.0 | La navigation repensée : la page s'ouvre sur la « famille proche » d'une personne (parents, grands-parents, conjoint, enfants), toucher quelqu'un le met au centre, bouton maison, recherche toujours visible, un seul endroit pour changer de vue ; la grande feuille reste à un bouton. |
 | 1.15.2 | Retour à la vue compacte : les réglages de la 1.15.0 sont remis (quelques générations à la fois, pastilles ▲ / ▼ pour ouvrir le reste). |
 | 1.15.1 | (annulée par la 1.15.2) Toute la lignée d'un coup : choisir quelqu'un affiche tous ses ancêtres et tous ses descendants, sans coupure, sur téléphone comme sur grand écran. |

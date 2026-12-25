@@ -22,6 +22,10 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.16.1 (26/12/2026) : ON NE « DÉCROCHE » PLUS (demande de Seb). Dans l'arbre de quelqu'un (famille proche ou
+     lignée), toucher une autre personne ouvre sa fiche SANS changer la personne du centre : on remonte une branche avec
+     les pastilles ▲, on lit les fiches en chemin, l'arbre reste celui de la personne qu'on inspecte. Pour changer de
+     centre : le lien « Le mettre au centre » de la fiche. Ce que dit la v1.16.0 de « toucher = mettre au centre » est périmé.
    • v1.16.0 (26/12/2026) : LA NAVIGATION REPENSÉE (demande de Seb), avec les mécaniques des grands sites de généalogie.
      1. UNE PERSONNE AU CENTRE : nouvelle vue « famille proche » (mode "proche" de focaliser(), foyer.pres) = la personne,
         ses parents et grands-parents au-dessus, son conjoint et ses enfants en dessous ; les pastilles ▲ / ▼ ouvrent le
@@ -613,13 +617,13 @@
   <div id="qui-carte" hidden><span id="qc-nom"></span><button id="qc-vue">Vue</button><button id="qc-arbre">Son arbre</button><button id="qc-fiche">Sa fiche</button></div>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.16.0"></script>
-  <script src="racines.js?v=1.16.0"></script>
-  <script src="recits.js?v=1.16.0"></script>
-  <script src="famille.js?v=1.16.0"></script>
+  <script src="ancetres.js?v=1.16.1"></script>
+  <script src="racines.js?v=1.16.1"></script>
+  <script src="recits.js?v=1.16.1"></script>
+  <script src="famille.js?v=1.16.1"></script>
   <script>
 "use strict";
-const VERSION = "1.16.0";
+const VERSION = "1.16.1";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1131,7 +1135,7 @@ function toucher(id) {
   if ((foyer && (foyer.id === id || foyer.ou)) || pointe === id) return ouvrir(() => fiche(id));
   if (!etroit() && fichee) return ouvrir(() => fiche(id));        // grand écran, une fiche est déjà ouverte : on feuillette
   if (!panneau.hidden && etroit()) fermer();
-  if (foyer && foyer.pres) return voirDe(id);                     // dans la famille proche : toucher quelqu'un le met au centre
+  if (foyer) return ouvrir(() => fiche(id));                      // v1.16.1 : dans l'arbre de quelqu'un, toucher un autre ouvre sa fiche SANS quitter cet arbre ; « Le mettre au centre » est dans la fiche
   pointe = id; majBarre(); choisir([id]);                         // ailleurs : on le désigne, la carte propose « Son arbre » et « Sa fiche »
 }
 
@@ -1796,7 +1800,7 @@ function fiche(id) {
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${proches(id, parents, unions)}
-    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
+    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : foyer ? "Le mettre au centre" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
     ${(p.photos || []).map(([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`).join("")}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
@@ -2271,7 +2275,7 @@ addEventListener("resize", appliquer);
   fusionner(window.FAMILLE);                  // la suite de l'arbre, en clair : plus besoin de code
   dessiner();
   // Téléphone : on arrive sur l'arbre complet, sans le menu par-dessus (il est dans les rubriques du bas)
-  if (etroit()) { panneau.hidden = true; onglet("arbre"); $("astuce").textContent = "Touchez quelqu'un pour le mettre au centre. Glissez pour vous promener, pincez pour zoomer."; } else accueil();
+  if (etroit()) { panneau.hidden = true; onglet("arbre"); $("astuce").textContent = "Touchez quelqu'un pour lire sa fiche, ▲ pour remonter. Glissez pour vous promener, pincez pour zoomer."; } else accueil();
   try { $("astuce").hidden = !matchMedia("(pointer: coarse)").matches || !!localStorage.getItem("arbre.astuce"); } catch (e) { /* mémoire bloquée : pas de mode d'emploi */ }
   setTimeout(() => { $("astuce").hidden = true; }, 9000);                  // il s'efface seul ; touché l'arbre, il ne revient plus
   // Départ : tout l'arbre, sur téléphone comme sur grand écran (v1.15.0)
