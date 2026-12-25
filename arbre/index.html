@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Vaugoude & Malherbaud — l'arbre de famille
-  Version 1.4.0
+  Version 1.4.1
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -21,6 +21,8 @@
   outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
 
   Historique :
+   • v1.4.1 (25/12/2026) : « Tout voir » s'élargit aussi à droite quand la partie chiffrée ajoute des étiquettes
+     (une famille alliée et ses ancêtres).
    • v1.4.0 (25/12/2026) : LE TÉLÉPHONE D'ABORD. Sous 760 px, les rubriques (Arbre, Récit, Figures,
      Chercher, Menu) sont en bas de l'écran, à portée de pouce ; le panneau a trois crans et suit
      le doigt (caler, lacher) ; l'arbre glisse sur son élan (glisser) ; deux appuis rapprochent
@@ -338,12 +340,12 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.4.0"></script>
-  <script src="racines.js?v=1.4.0"></script>
-  <script src="recits.js?v=1.4.0"></script>
+  <script src="ancetres.js?v=1.4.1"></script>
+  <script src="racines.js?v=1.4.1"></script>
+  <script src="recits.js?v=1.4.1"></script>
   <script>
 "use strict";
-const VERSION = "1.4.0";
+const VERSION = "1.4.1";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
 
@@ -541,7 +543,9 @@ function couture(d, fil, deux, dir) {
 function dessiner() {
   calculerLignee();
   const P = A.personnes;
-  let svg = `<text x="2420" y="470">Vaugoude</text><text x="2420" y="592">&amp; Malherbaud</text>`;
+  // Le grand titre occupe un coin vide de la feuille. Si la partie chiffrée y pose des étiquettes, on ne le dessine pas.
+  const coinLibre = !Object.values(A.personnes).some((p) => p.x > 2300 && p.x < 3420 && Y(p.r) + H > 370 && Y(p.r) < 630);
+  let svg = coinLibre ? `<text x="2420" y="470">Vaugoude</text><text x="2420" y="592">&amp; Malherbaud</text>` : "";
   let html = "";
 
   for (const u of A.unions) {
@@ -601,7 +605,7 @@ let bord = null;                            // limites(), calculé à chaque des
 // La feuille de la famille : ce que montre « Tout voir »
 // La feuille de la famille, sans les racines. Elle s'élargit à gauche quand la partie chiffrée apporte la branche maternelle.
 const boite = () => ({ x0: Math.min(0, ...Object.values(A.personnes).filter((p) => !p.racine).map((p) => p.x - L / 2)) - 20,
-  y0: 20, x1: 3580, y1: ouvert ? Y(8) + H + 20 : Y(6) + H + 20 });
+  y0: 20, x1: Math.max(3580, ...Object.values(A.personnes).filter((p) => !p.racine).map((p) => p.x + L / 2 + 20)), y1: ouvert ? Y(8) + H + 20 : Y(6) + H + 20 });
 
 /* ---------- La frise : une année approchée devant chaque rangée ----------
    Chaque rangée est une génération. On affiche l'année de naissance
