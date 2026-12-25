@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-25T01:26+00:00",
+ "maj": "2026-12-25T12:22+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,44 @@
   }
  ],
  "articles": [
+  {
+   "id": "ce3b01518e96",
+   "titre": "Lessive : Carrefour a encore grillé la concurrence",
+   "lien": "https://www.olivierdauvers.fr/2026/12/25/lessive-carrefour-a-encore-grille-la-concurrence/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-25T12:19+00:00",
+   "vu_le": "2026-12-25T12:22+00:00",
+   "resume": "Par tradition, les opérations “blanc” démarrent le lendemain de Noël. Ça sera par exemple le cas demain chez Auchan ou Leclerc (dont les tracts commencent le 26). Depuis l’an dernier, Carrefour a entrepris de griller la concurrence en implantant ses palettes de lessive avant Noël. Elles sont en effet en magasin depuis lundi (et les …",
+   "enrichi": "2026-12-25",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/IMG_3331-2-scaled.jpg"
+  },
+  {
+   "id": "e8b174d7e517",
+   "titre": "Carrefour, Intermarché, Leclerc, Lidl… Ce vendredi 25 décembre, voici où faire vos courses malgré les fermetures de Noël",
+   "lien": "https://www.maison-travaux.fr/actualites/carrefour-intermarche-leclerc-lidl-ce-vendredi-25-decembre-voici-ou-faire-vos-courses-malgre-les-fermetures-de-noel-671403.html",
+   "source": "autres",
+   "media": "Maison & Travaux",
+   "site": "maison-travaux.fr",
+   "date": "2026-12-25T09:20+00:00",
+   "vu_le": "2026-12-25T12:22+00:00",
+   "resume": "Quels supermarchés seront ouverts ce vendredi 25 décembre 2026 ? Carrefour, Lidl, Intermarché, Leclerc… Voici où effectuer vos achats de dernière minute.",
+   "enrichi": "2026-12-25",
+   "image": "https://sf.maison-travaux.fr/wp-content/uploads/2026/12/shutterstock_2701265227-1-1200x660.jpg"
+  },
+  {
+   "id": "2f841557544b",
+   "titre": "[Le chiffre du jour] Grande distribution : la folle croissance du e-commerce alimentaire, portée par le succès du drive",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/le-chiffre-du-jour-grande-distribution-la-folle-croissance-du-e-commerce-alimentaire-portee-par-le-succes-du-drive.LYOIY6AQWNE3BGD3T4JXAT6Z24.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-25T04:46+00:00",
+   "vu_le": "2026-12-25T12:22+00:00",
+   "resume": "",
+   "enrichi": "2026-12-25"
+  },
   {
    "id": "46c60b44bc52",
    "titre": "Supermarchés, centres commerciaux, pharmacies… voici ce qui est ouvert et fermé ce 25 décembre",
@@ -9559,29 +9597,6 @@
    "resume": "Après une première ouverture près de Lille à l’été 2026, le deuxième magasin Match Frais de France sous ce format ouvre ses portes le mercredi 4 novembre 2026 à Thillois.",
    "enrichi": "2026-11-21",
    "image": "https://remeng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2026/10/27/node_836564/15542079/public/2026/10/27/110231020.jpeg?itok=zIN8gOUd1793115823"
-  },
-  {
-   "id": "b1c55064bd63",
-   "titre": "[ EXCLU ] Carrefour ouvre son hyper de Gennevilliers à un shop-in-shop Boom",
-   "lien": "https://www.olivierdauvers.fr/2026/10/26/exclu-carrefour-ouvre-son-hyper-de-gennevilliers-a-un-shop-in-shop-boom/",
-   "source": "dauvers",
-   "date": "2026-10-26T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "J’vous avais présenté le premier magasin de Boom à Pontault-Combault l’an dernier (revoir ici). Voici à présent le premier shop-in-shop de l’enseigne chez Carrefour. Pour Carrefour, c’est loin d’être une première et quand même le signe d’une forme d’errance sur le terrain des petits prix : il y a notamment eu les corners Bonnes affaires …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/1-7.jpg"
-  },
-  {
-   "id": "487c7c3ce347",
-   "titre": "Grande distribution : en rachetant Codifrance, Carrefour consolide sa branche proximité et fragilise celle de Francap [Analyse]",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/grande-distribution-en-rachetant-codifrance-carrefour-consolide-sa-branche-proximite-et-fragilise-celle-de-francap-analyse.WB7J6CYO6JF5FPHB5WB4M2Y2IM.html",
-   "source": "lsa",
-   "date": "2026-10-26T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
   }
  ]
 }
