@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.14.4
+  Version 1.14.5
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,8 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.14.5 (26/12/2026) : HENRI BLOT (données seulement). Son acte de naissance (Paris, 11 mars 1852), retrouvé
+     dans l'état civil reconstitué, le mariage de ses parents (Versailles, 1848) et la naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne (six annexes).
    • v1.14.4 (26/12/2026) : DEUX MARIAGES (données seulement). Lequiller × Courtillat (Paris 2e, 30 mai 1914) et
      Blot × Souchard (Versailles, 5 novembre 1881) : dates et lieux de naissance des quatre mariés, et leurs
      huit parents en annexe (Lequiller, Herbet, Courtillat, Depêche, Blot, Tisanne, Souchard, Boucher).
@@ -272,6 +274,7 @@
     /* La pastille « ▲ 12 » posée au-dessus d'un ancêtre dont on n'a pas dessiné les parents : la toucher fait remonter CETTE branche */
     .monter { position: absolute; z-index: 3; transform: translateX(-50%); height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: var(--v); color: var(--encre);
       font: 800 19px/40px var(--sans); font-variant-numeric: lining-nums; white-space: nowrap; box-shadow: 0 0 0 3px var(--toile-ombre), 0 6px 14px rgba(10, 20, 60, .4); }
+    .monter.bas { box-shadow: 0 -2px 0 rgba(0, 0, 0, .12) inset; }      /* ▼ : les descendants pas encore montrés */
     .loin .monter { height: 56px; padding: 0 20px; border-radius: 28px; font-size: 29px; line-height: 56px; }
     @media (hover: hover) { .monter:hover { background: #fff; } }
     /* ---------- Les vues spéciales : roue, éventail, frise (dessinées dans la toile, à la place des étiquettes) ---------- */
@@ -485,9 +488,26 @@
        et suit le doigt quand on tire sa poignée (voir caler()).
        ============================================================ */
     #onglets { display: none; }
+    #qui-carte, #barre #b-famille { display: none; }
     @media (max-width: 759px) {
+      /* v1.15.0 : sur téléphone, toucher quelqu'un = son arbre (ancêtres au-dessus, descendants en dessous).
+         La barre à cinq modes n'existe plus ici : une petite carte en bas dit de qui c'est l'arbre et ouvre sa fiche,
+         et un seul bouton en haut ramène à toute la famille. */
+      #foyer { display: none !important; }
+      #qui-carte { position: fixed; z-index: 6; left: 10px; right: 10px; bottom: calc(var(--onglets) + 10px); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px;
+        border-radius: 14px; border-left: 7px solid var(--c, var(--v)); background: var(--papier); color: var(--encre); box-shadow: 0 6px 22px rgba(10, 20, 60, .5); }
+      #qui-carte[hidden], #panneau:not([hidden]) ~ #qui-carte { display: none; }
+      #qc-nom { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+      #qc-nom b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
+      #qc-nom small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; opacity: .75; font-variant-numeric: lining-nums; }
+      #qui-carte button { min-height: 46px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--toile-ombre); color: #fff; font: 700 15px/1 var(--sans); white-space: nowrap; }
+      #qui-carte button[hidden] { display: none; }
+      #qui-carte #qc-arbre { background: var(--v); color: var(--encre); }
+      #barre #b-tout, #barre #b-lignee { display: none; }
+      body.choix #barre #b-famille { display: inline-block; }
+      body.foyer #b-ici { top: calc(62px + env(safe-area-inset-top)); }
       :root { --onglets: calc(58px + env(safe-area-inset-bottom)); }
-      #onglets { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; height: var(--onglets); padding: 0 4px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, 1fr);
+      #onglets { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; height: var(--onglets); padding: 0 4px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(3, 1fr);
         background: var(--toile-ombre); box-shadow: 0 -2px 16px rgba(10, 20, 60, .55); }
       #onglets button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 58px; padding: 0; border: 0; background: none; color: #b4c2ec;
         font: 700 12.5px/1.2 var(--sans); -webkit-tap-highlight-color: transparent; }
@@ -495,7 +515,7 @@
       #onglets button[aria-current="true"] { color: #fff; }
       #onglets button[aria-current="true"] svg { stroke: var(--v); }
       #onglets button:active { transform: scale(.94); }
-      #barre { justify-content: flex-end; }
+      #barre { justify-content: flex-start; }
       #barre #b-menu, #barre #b-figures, #barre #b-cherche { display: none; }      /* ces trois-là sont dans les rubriques du bas */
       #barre button { min-height: 40px; background: rgba(20, 42, 104, .92); }
       #panneau, #panneau.grand, #panneau.bas { bottom: var(--onglets); padding: 0 20px 18px; transition: max-height .28s cubic-bezier(.2, .8, .2, 1); }
@@ -516,6 +536,7 @@
 
   <nav id="barre" aria-label="Commandes">
     <button id="b-menu">Menu</button>
+    <button id="b-famille">‹ Toute la famille</button>
     <button id="b-tout">Tout voir</button>
     <button id="b-lignee" aria-pressed="false">Arbre de…</button>
     <button id="b-exclus" hidden aria-label="Réafficher les branches masquées"></button>
@@ -537,8 +558,6 @@
   <!-- TÉLÉPHONE : les rubriques sont en bas de l'écran, à portée de pouce (cachées sur grand écran) -->
   <nav id="onglets" aria-label="Rubriques">
     <button data-onglet="arbre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5V12M5.5 16.5V12h13v4.5"/></svg>Arbre</button>
-    <button data-onglet="visite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-5-2-8.5-1.5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></svg>Récit</button>
-    <button data-onglet="figures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9z"/></svg>Figures</button>
     <button data-onglet="cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>Chercher</button>
     <button data-onglet="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   </nav>
@@ -546,15 +565,17 @@
   <div id="astuce" hidden>Glissez pour vous promener, pincez pour zoomer, touchez une étiquette pour lire une vie.</div>
 
   <section id="panneau" aria-live="polite"></section>
+  <!-- TÉLÉPHONE : de qui on regarde l'arbre, et le bouton pour en savoir plus (après le panneau : la feuille de style la cache quand il est ouvert) -->
+  <div id="qui-carte" hidden><span id="qc-nom"></span><button id="qc-arbre">Son arbre</button><button id="qc-fiche">Sa fiche</button></div>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.14.4"></script>
-  <script src="racines.js?v=1.14.4"></script>
-  <script src="recits.js?v=1.14.4"></script>
-  <script src="famille.js?v=1.14.4"></script>
+  <script src="ancetres.js?v=1.14.5"></script>
+  <script src="racines.js?v=1.14.5"></script>
+  <script src="recits.js?v=1.14.5"></script>
+  <script src="famille.js?v=1.14.5"></script>
   <script>
 "use strict";
-const VERSION = "1.14.4";
+const VERSION = "1.14.5";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -809,6 +830,11 @@ function dessiner() {
 
 
   fils.innerHTML = svg;
+  // Vers le bas, même principe que ▲ : là où grappe() s'est arrêtée, une pastille ▼ dit combien de descendants restent à montrer
+  if (foyer) for (const id of coupesBas) if (P[id] && !P[id].cache) {
+    const n = Object.keys(suite(id)).filter((q) => P[q].cache && !P[q].fantome).length; if (!n) continue;
+    html += `<button class="monter bas" data-descend="${id}" style="left:${P[id].x}px;top:${Y(P[id].r) + H + 14}px" aria-label="Descendre : ${n} descendant${n > 1 ? "s" : ""} ${deQui(sur(P[id].prenom))} plus bas">▼ ${n}</button>`;
+  }
   monde.querySelectorAll(".etiquette, .noeud, .poche, .monter").forEach((e) => e.remove());
   monde.insertAdjacentHTML("beforeend", html);
   // Une vue spéciale (roue, éventail, frise) : tout le monde est caché, un seul dessin prend la place
@@ -893,7 +919,7 @@ function libre() {
 }
 function libreSansBarre() {
   const w = innerWidth, h = innerHeight, r = panneau.getBoundingClientRect();
-  if (panneau.hidden) return { x: 0, y: 64, w, h: h - 64 - piedH() };
+  if (panneau.hidden) return { x: 0, y: 64, w, h: h - 64 - piedH() - carteH() };
   if (w >= 760) return { x: 0, y: 64, w: r.left, h: h - 64 };
   // Sur téléphone, le panneau est peut-être en train de glisser vers son cran : on compte avec sa hauteur d'arrivée
   const haut = Math.min(panneau.scrollHeight, parseFloat(panneau.style.maxHeight) || r.height);
@@ -995,8 +1021,11 @@ scene.addEventListener("scroll", () => { scene.scrollTop = scene.scrollLeft = 0;
 scene.addEventListener("click", (e) => {
   if (bouge > 8 && e.detail) return;        // c'était un glissement, pas un appui
   const m = e.target.closest("[data-monte]"), c = e.target.closest("[data-id]");
+  const d = e.target.closest("[data-descend]");
   if (m) monter(m.dataset.monte);            // la pastille ▲ : on remonte cette branche
-  else if (c) { const id = c.dataset.id; if (navigator.vibrate) navigator.vibrate(8); ouvrir(() => fiche(id)); }
+  else if (d) descendre(d.dataset.descend);  // la pastille ▼ : on descend celle-là
+  // Une étiquette : sur grand écran sa fiche ; sur téléphone son arbre (voir toucher())
+  else if (c) { const id = c.dataset.id; if (navigator.vibrate) navigator.vibrate(8); if (etroit()) toucher(id); else ouvrir(() => fiche(id)); }
   else if (e.target.closest("[data-code]")) ouvrir(demanderCode);
   else {
     const t = performance.now(), deux = t - dernierAppui.t < 330 && Math.hypot(e.clientX - dernierAppui.x, e.clientY - dernierAppui.y) < 34;
@@ -1028,10 +1057,10 @@ function ouvrir(vue, remplace) {
 }
 function reculer(parLeTelephone) {
   if (pile.length) { const [vue, defile] = pile.pop(); vueCourante = vue; vue(); panneau.scrollTop = defile; }
-  else if (vueCourante !== accueil) accueil();
+  else if (vueCourante !== accueil && !etroit()) accueil();      // sur téléphone, une fiche ouverte depuis l'arbre se referme sur l'arbre, pas sur le menu
   else fermer(parLeTelephone);
 }
-const lienRetour = () => `<button class="lien retour" data-act="retour">‹ ${pile.length && pile[pile.length - 1][0] !== accueil ? "Retour" : "Menu"}</button>`;
+const lienRetour = () => etroit() && !pile.length ? "" : `<button class="lien retour" data-act="retour">‹ ${pile.length && pile[pile.length - 1][0] !== accueil ? "Retour" : "Menu"}</button>`;
 
 /* Le bouton « retour » du téléphone : tant qu'un panneau est ouvert, on garde une entrée
    « sentinelle » dans l'historique du navigateur. Le bouton la consomme, on recule d'une
@@ -1040,9 +1069,24 @@ let sentinelle = false, onRetire = false;
 function garder() { if (!sentinelle) { history.pushState({ arbre: 1 }, ""); sentinelle = true; } }
 addEventListener("popstate", () => {
   sentinelle = false;
-  if (onRetire) { onRetire = false; if (!panneau.hidden) garder(); return; }   // c'est nous qui avons retiré la sentinelle
-  if (!panneau.hidden) reculer(true);
+  if (onRetire) { onRetire = false; if (!panneau.hidden || gardeArbre()) garder(); return; }   // c'est nous qui avons retiré la sentinelle
+  if (!panneau.hidden) { reculer(true); if (panneau.hidden && gardeArbre()) garder(); }
+  else if (gardeArbre()) arriere();           // panneau fermé, sur téléphone, dans l'arbre de quelqu'un : la personne d'avant
 });
+/* Sur téléphone, le bouton retour sert aussi à l'arbre : on revient à la personne qu'on regardait avant
+   (« trace » les garde), puis à toute la famille. La sentinelle reste donc en place tant qu'on est chez quelqu'un. */
+const gardeArbre = () => etroit() && !!foyer;
+let trace = [], enArriere = false;
+function arriere() {
+  const q = trace.pop();
+  if (q && A.personnes[q]) { enArriere = true; focaliser(q, "tout"); enArriere = false; } else toutLeMonde();
+}
+// Toucher une étiquette sur téléphone : son arbre. La personne dont c'est déjà l'arbre (ou une case de la roue, de la frise) : sa fiche.
+function toucher(id) {
+  if (foyer && (foyer.id === id || foyer.ou)) return ouvrir(() => fiche(id));
+  if (!panneau.hidden) fermer();
+  voirDe(id);
+}
 
 const POIGNEE = `<button id="poignee" aria-label="Agrandir ou réduire le panneau"></button>`;
 function montrer(html, focus, grand) {
@@ -1060,6 +1104,7 @@ function montrer(html, focus, grand) {
    Tiré tout en bas, il se ferme. Un simple appui sur la poignée monte d'un cran. */
 const etroit = () => innerWidth < 760;
 const piedH = () => (etroit() ? $("onglets").offsetHeight : 0);       // la hauteur des rubriques du bas
+const carteH = () => (etroit() && !$("qui-carte").hidden ? $("qui-carte").offsetHeight + 16 : 0);      // et celle de la carte « de qui est cet arbre »
 const crans = () => { const h = innerHeight - piedH(); return [100, Math.round(h * .52), h - 64]; };
 let cran = 1;
 function caler(n) {
@@ -1129,7 +1174,7 @@ function fermer(parLeTelephone) {
   panneau.hidden = true; etape = -1; pile = []; vueCourante = null; fichee = null; choisir(); monde.classList.remove("montre-figures");
   onglet("arbre");
   // Fermé par la croix : on retire nous-mêmes la sentinelle de l'historique
-  if (sentinelle && parLeTelephone !== true) { onRetire = true; history.back(); }
+  if (sentinelle && parLeTelephone !== true && !gardeArbre()) { onRetire = true; history.back(); }
 }
 const gens = () => Object.entries(A.personnes).filter(([, p]) => !p.fantome);   // tout le monde, sauf le « père inconnu »
 
@@ -1138,7 +1183,7 @@ function accueil() {
   const P = gens().map(([, p]) => p), rangs = P.map((p) => p.r);
   montrer(`${CROIX}<h1>L'arbre de famille</h1>
     <p class="chapo">${P.length} vies · ${Math.max(...rangs) - Math.min(...rangs) + 1} générations · de 1618 ${ouvert ? "à aujourd'hui" : "aux années 1930"}</p>
-    <p>Un champion olympique, un enfant sans père devenu bâtisseur de Paris, une mariée de 14 ans… Touchez une étiquette pour lire une vie, ou choisissez.</p>
+    <p>Un champion olympique, un enfant sans père devenu bâtisseur de Paris, une mariée de 14 ans… ${etroit() ? "Touchez quelqu'un sur l'arbre pour voir le sien" : "Touchez une étiquette pour lire une vie"}, ou choisissez.</p>
     <button class="champ" data-act="cherche">${LOUPE} Chercher un prénom, un nom, un village…</button>
     <div class="menu">
       <button class="fort" data-act="visite"><strong>La visite guidée</strong>${A.visite.length} étapes, de 1618 à ${ouvert ? "nos jours" : "1929"}</button>
@@ -1243,8 +1288,10 @@ const chezSoi = {};                         // la place de chacun sur la grande 
 
 /* Les descendants de quelqu'un, rangés comme un mobile : ses enfants côte à côte, le couple
    centré au-dessus. Même résultat que bloc() : { x: place de chacun, bords: rangée → [gauche, droite] } */
-function grappe(id, vus = new Set()) {
+let coupesBas = new Set(), ouvertsBas = {};  // comme coupes et ouverts, mais vers le bas : où la descendance est coupée, et les branches descendues à la main
+function grappe(id, vus = new Set(), reste = Infinity, plus) {
   const P = A.personnes; vus.add(id);
+  if (plus && plus[id]) reste = Math.max(reste, plus[id]);
   // Le couple : la personne, son premier conjoint à droite, le deuxième à gauche, etc.
   const couple = { [id]: 0 }, cote = new Map(); let n = 0;
   const unions = A.unions.filter((u) => u.parents.includes(id));
@@ -1253,7 +1300,8 @@ function grappe(id, vus = new Set()) {
   // Les enfants : ceux du conjoint de gauche à gauche. Chacun arrive avec sa propre grappe ; on les serre.
   const rang = { x: {}, bords: {} }, enfants = [];
   for (const u of unions.slice().sort((a, b) => (cote.get(a) || 0) - (cote.get(b) || 0))) for (const e of u.enfants) if (P[e] && !vus.has(e)) {
-    const b = grappe(e, vus);
+    if (reste <= 0) { coupesBas.add(id); continue; }               // on s'arrête là : dessiner() y posera une pastille ▼
+    const b = grappe(e, vus, reste - 1, plus);
     ajouter(rang, b, enfants.length ? ecartMini(rang, b) : 0); enfants.push(e);
   }
   // Le couple se centre au-dessus de ses enfants
@@ -1276,10 +1324,11 @@ function focaliser(id, mode, discret) {
   if (VUES[mode] && (mode === "frise" || aParents)) {            // une vue spéciale : plus aucune étiquette, dessiner() fait le reste
     if (foyer) for (const q in chezSoi) P[q].x = chezSoi[q]; else for (const q in P) chezSoi[q] = P[q].x;
     for (const q in P) P[q].cache = true;
-    coupes = new Set(); ouverts = {};
-    foyer = { id, mode }; elu = id;
+    coupes = new Set(); ouverts = {}; coupesBas = new Set(); ouvertsBas = {};
+    suivre(id); foyer = { id, mode }; elu = id;
     majBarre(); dessiner();
     if (!discret) cadrer(foyer.b0 || boite(), .05, 1, 900);
+    if (etroit()) garder();
     return;
   }
   if (VUES[mode]) mode = null;                                   // une roue demandée pour quelqu'un sans parents connus
@@ -1288,23 +1337,28 @@ function focaliser(id, mode, discret) {
   if (foyer) for (const q in chezSoi) P[q].x = chezSoi[q];       // bloc() lit les rangées, pas les places : on repart quand même de la grande feuille
   else for (const q in P) chezSoi[q] = P[q].x;
   // Les ancêtres : « niveaux » générations seulement, plus les branches ouvertes à la main (oubliées quand on change de personne)
-  if (!foyer || foyer.id !== id) ouverts = {};
-  coupes = new Set();
-  const haut = mode !== "desc" ? bloc(id, niveaux ? niveaux - 1 : Infinity, ouverts).x : {}, bas = mode !== "anc" ? grappe(id).x : {};
+  if (!foyer || foyer.id !== id) { ouverts = {}; ouvertsBas = {}; }
+  coupes = new Set(); coupesBas = new Set();
+  // Les descendants : tous sur grand écran ; deux générations sur téléphone, le reste derrière les pastilles ▼
+  const haut = mode !== "desc" ? bloc(id, niveaux ? niveaux - 1 : Infinity, ouverts).x : {};
+  const bas = mode !== "anc" ? grappe(id, new Set(), etroit() ? 2 : Infinity, ouvertsBas).x : {};
   const dx = id in haut && id in bas ? haut[id] - bas[id] : 0, x = { ...haut };
   for (const q in bas) x[q] = bas[q] + dx;                       // les deux moitiés se rejoignent sur la personne choisie
   for (const q of masques()) if (q !== id) delete x[q];          // les branches masquées (atteintes par un autre chemin, ou côté descendants)
   for (const q in P) { P[q].cache = !(q in x); if (q in x) P[q].x = Math.round(x[q] - x[id]) + 2000; }
-  foyer = { id, mode }; elu = id;
+  suivre(id); foyer = { id, mode }; elu = id;
   majBarre(); dessiner(); choisir([id]);
   if (!discret) cadrer(boite(), .08, 1, 900);
+  if (etroit()) garder();                                         // le bouton retour du téléphone ramènera à la personne d'avant
 }
+// On note d'où l'on vient, pour le bouton retour du téléphone (sauf quand c'est justement lui qui nous ramène)
+function suivre(id) { if (foyer && foyer.id !== id && !enArriere) { trace.push(foyer.id); if (trace.length > 30) trace.shift(); } }
 function defocaliser() {
   if (!foyer) return;
   const P = A.personnes;
   const masq = masques();
   for (const q in P) { if (q in chezSoi) P[q].x = chezSoi[q]; P[q].cache = !!P[q].annexe || masq.has(q); }
-  foyer = null; coupes = new Set(); ouverts = {};
+  foyer = null; coupes = new Set(); ouverts = {}; coupesBas = new Set(); ouvertsBas = {}; trace = [];
   majBarre(); dessiner(); toutVoir(900);           // la personne choisie reste choisie : sa lignée est en lumière dans le grand arbre
 }
 // Plus personne de choisi : tout l'arbre, sans rien d'estompé
@@ -1317,6 +1371,12 @@ function majBarre() {
   const id = foyer ? foyer.id : elu, p = id && A.personnes[id];
   $("foyer").hidden = !p; document.body.classList.toggle("foyer", !!foyer); regler();
   $("b-exclus").hidden = !exclus.size; $("b-exclus").textContent = `${exclus.size} masquée${exclus.size > 1 ? "s" : ""} ×`;
+  // Téléphone : la carte du bas (de qui est cet arbre, et « Sa fiche ») et le bouton « Toute la famille »
+  $("qui-carte").hidden = !p; document.body.classList.toggle("choix", !!p);
+  if (p) { const v = foyer && VUES[foyer.mode], an = [annee(p.n), annee(p.d)].filter(Boolean).join(" – ");
+    $("qui-carte").style.setProperty("--c", `var(--${p.fil})`);
+    $("qc-nom").innerHTML = `<b>${sur(p.prenom)} ${sur(p.nom)}</b><small>${[v ? v[0] : foyer ? "Son arbre" : "", an].filter(Boolean).join(" · ")}</small>`;
+    $("qc-arbre").hidden = !!foyer; }
   if (!p) return;
   $("astuce").hidden = true;                                     // le mode d'emploi du départ gênerait la barre
   const sp = foyer && VUES[foyer.mode];                          // une vue spéciale est à l'écran ?
@@ -1381,16 +1441,32 @@ function monter(id) {
   const l = libre(), y = vue.y + Y(Math.max(P[id].r - 2, Math.min(...visibles().map((p) => p.r)))) * k;
   voler({ k, x: vue.x, y: vue.y + Math.max(0, l.y + 70 - y) }, 500);
 }
-/* « L'arbre de… » : la dernière personne choisie et les précédentes sont gardées dans CET appareil
-   (localStorage : des identifiants, rien d'autre), pour rouvrir la page sur « son » arbre. */
+// La pastille ▼ : deux générations de plus sous cette personne, qui ne bouge pas à l'écran
+function descendre(id) {
+  if (!foyer) return;
+  const P = A.personnes, k = vue.k, sx = vue.x + P[id].x * k;
+  ouvertsBas[id] = (ouvertsBas[id] || 0) + 2;
+  focaliser(foyer.id, foyer.mode, true);
+  vue.x = sx - P[id].x * k; appliquer();
+  const l = libre(), bas = vue.y + (Y(P[id].r + 1) + H) * k;      // le bas de la rangée de ses enfants doit se voir
+  voler({ k, x: vue.x, y: vue.y - Math.max(0, bas - (l.y + l.h)) }, 500);
+}
+/* « L'arbre de… » : les dernières personnes choisies sont gardées dans CET appareil (localStorage : des
+   identifiants, rien d'autre) pour les reproposer. Depuis la v1.15.0 la page s'ouvre TOUJOURS sur l'arbre
+   complet (demande de Seb) : on ne rouvre plus le dernier arbre regardé. Sur téléphone, « son arbre » =
+   ses ancêtres ET ses descendants ; sur grand écran, ses ancêtres (les autres modes sont dans la barre). */
 const memoire = (cle) => { try { return localStorage.getItem(cle) || ""; } catch (e) { return ""; } };
 const recents = () => { try { return JSON.parse(memoire("arbre.recents") || "[]").filter((q) => A.personnes[q] && !A.personnes[q].fantome); } catch (e) { return []; } };
-function voirDe(id, mode = "anc") {
-  try { localStorage.setItem("arbre.recents", JSON.stringify([id, ...recents().filter((q) => q !== id)].slice(0, 6))); localStorage.setItem("arbre.de", id); } catch (e) { /* mémoire bloquée : tant pis */ }
+function voirDe(id, mode = etroit() ? "tout" : "anc") {
+  try { localStorage.setItem("arbre.recents", JSON.stringify([id, ...recents().filter((q) => q !== id)].slice(0, 6))); } catch (e) { /* mémoire bloquée : tant pis */ }
   focaliser(id, mode);
 }
 // Revoir toute la famille : on oublie aussi de qui on regardait l'arbre
-function toutLeMonde() { try { localStorage.removeItem("arbre.de"); } catch (e) { /* tant pis */ } relacher(); }
+function toutLeMonde() {
+  try { localStorage.removeItem("arbre.de"); } catch (e) { /* tant pis */ }      // reste d'avant la v1.15.0
+  if (etroit() && sentinelle && panneau.hidden && !onRetire) { onRetire = true; history.back(); }      // le bouton retour n'a plus rien à défaire
+  relacher();
+}
 // Les descendants de quelqu'un, avec leurs conjoints (et le sien)
 function descente(id, s = new Set()) {
   for (const u of A.unions) if (u.parents.includes(id)) {
@@ -1612,6 +1688,12 @@ function liste(titre, ids) {
     return p.fantome ? `<span>Père inconnu</span>` : `<button data-act="gens" data-id="${id}">${p.figure ? "★ " : ""}${sur(p.prenom)} ${sur(p.nom)}</button>`; }).join("") + `</div>`;
 }
 
+// Téléphone : dans la fiche de la personne dont on regarde l'arbre, les autres façons de le voir (la barre à modes n'y est plus)
+function autresModes(id, parents, unions) {
+  if (!etroit() || !foyer || foyer.id !== id || VUES[foyer.mode] || !parents || !unions.length) return "";
+  return [["anc", "Ses ancêtres seuls"], ["desc", "Sa descendance seule"], ["tout", "Ancêtres et descendants"]].filter(([m]) => m !== foyer.mode)
+    .map(([m, t]) => `<button class="lien" data-act="vue" data-id="${id}" data-mode="${m}">${t}</button>`).join("");
+}
 function fiche(id) {
   etape = -1;
   const p = A.personnes[id];
@@ -1622,8 +1704,9 @@ function fiche(id) {
   // Un ancêtre de la personne affichée, plus haut que les générations montrées : on remonte jusqu'à lui, sans quitter son arbre
   if (!ici && p.cache && foyer && !VUES[foyer.mode] && foyer.mode !== "desc") { const c = chemin(foyer.id, id);
     if (c) { for (const q of c.slice(0, -1)) ouverts[q] = Math.max(ouverts[q] || 0, 1); focaliser(foyer.id, foyer.mode, true); } }
-  if (!ici && p.cache && foyer) defocaliser();
-  if (!ici && p.cache) focaliser(id, "tout", true);
+  if (etroit()) { if (!ici && (!foyer || p.cache)) focaliser(id, "tout", true); }      // téléphone : lire quelqu'un, c'est être dans son arbre
+  else { if (!ici && p.cache && foyer) defocaliser();
+    if (!ici && p.cache) focaliser(id, "tout", true); }
   fichee = id;
   if (!foyer && elu !== id) { elu = id; dessiner(); }           // sa lignée en lumière, le reste s'estompe
   majBarre();
@@ -1654,7 +1737,7 @@ function fiche(id) {
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${proches(id, parents, unions)}
-    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : parents ? "N'afficher que ses ancêtres" : "N'afficher que sa descendance"}</button><button class="lien" data-act="vues" data-id="${id}">Roue, frise, listes…</button>${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
+    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : etroit() ? "Voir son arbre" : parents ? "N'afficher que ses ancêtres" : "N'afficher que sa descendance"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Roue, frise, listes…</button>${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
     ${(p.photos || []).map(([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`).join("")}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
@@ -2077,12 +2160,16 @@ $("foyer").addEventListener("click", (e) => {
     if (!foyer) return;
     const max = hauteur(id), n = niveaux ? Math.min(niveaux, max) : max;
     niveaux = +b.dataset.niv ? Math.max(2, Math.min(max, n + +b.dataset.niv)) : 0;
-    ouverts = {}; focaliser(id, foyer.mode);
+    ouverts = {}; ouvertsBas = {}; focaliser(id, foyer.mode);
   }
   else if (b.dataset.mode === "vues") ouvrir(() => vues(id));                                                          // roue, éventail, frise, listes
   else if (b.dataset.mode) focaliser(id, b.dataset.mode);
   else { fermer(); toutLeMonde(); }                                                                                    // la croix
 });
+// Téléphone : le bouton du haut et la carte du bas
+$("b-famille").onclick = () => { fermer(); toutLeMonde(); };
+$("qc-fiche").onclick = () => { const id = foyer ? foyer.id : elu; if (id) ouvrir(() => fiche(id)); };
+$("qc-arbre").onclick = () => { if (elu) voirDe(elu); };
 $("b-exclus").onclick = () => exclure();      // « n masquées × » : tout réafficher
 $("b-menu").onclick = accueil;
 $("b-figures").onclick = () => ouvrir(figures);
@@ -2110,18 +2197,17 @@ addEventListener("resize", appliquer);
   if (!code) try { code = localStorage.getItem("arbre.code") || ""; } catch (e) {}
   planterRacines(); placerRacines(); raconter();
   fusionner(window.FAMILLE);                  // la suite de l'arbre, en clair : plus besoin de code
-  dessiner(); accueil();
+  dessiner();
+  // Téléphone : on arrive sur l'arbre complet, sans le menu par-dessus (il est dans les rubriques du bas)
+  if (etroit()) { panneau.hidden = true; onglet("arbre"); $("astuce").textContent = "Touchez quelqu'un pour voir son arbre. Glissez pour vous promener, pincez pour zoomer."; } else accueil();
   try { $("astuce").hidden = !matchMedia("(pointer: coarse)").matches || !!localStorage.getItem("arbre.astuce"); } catch (e) { /* mémoire bloquée : pas de mode d'emploi */ }
   setTimeout(() => { $("astuce").hidden = true; }, 9000);                  // il s'efface seul ; touché l'arbre, il ne revient plus
-  // Départ : sur grand écran tout l'arbre, sur téléphone le mariage de 1921
-  if (innerWidth >= 760) toutVoir(0); else cadrer({ x0: 480, x1: 1520, y0: Y(3), y1: Y(5) + H }, .33, 1, 0);
+  // Départ : tout l'arbre, sur téléphone comme sur grand écran (v1.15.0)
+  toutVoir(0);
   if (code && await dechiffrer(code) === "ok") {
-    dessiner(); accueil(); if (innerWidth >= 760) toutVoir();
+    dessiner(); if (!etroit()) accueil(); toutVoir();
   }
   if (voulu && A.personnes[voulu] && !A.personnes[voulu].fantome) ouvrir(() => fiche(voulu));
-  // Sinon : la personne dont on regardait l'arbre la dernière fois sur cet appareil
-  // (sur téléphone on range le menu, sinon l'arbre n'aurait qu'une bande de quelques centimètres)
-  else { const de = memoire("arbre.de"); if (A.personnes[de] && !A.personnes[de].fantome) { if (etroit()) fermer(); focaliser(de, "anc"); } }
 })();
 
 // Service worker (PWA) : seulement en https (pas en test local)
