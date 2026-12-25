@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.12.1
+  Version 1.13.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,13 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.13.0 (25/12/2026) : RECHERCHES DU SOIR. Trois actes de Paris de plus (mariage Jumeau × Daigneau et
+     naissance de Suzanne Jumeau en 1906, décès de Joséphine Seignot en 1909), les fiches « Mort pour la
+     France » de Charles Mermet et de Philippe Antoine Ceccaldi (Mémoire des hommes), le fichier des décès
+     de l'INSEE pour Jean Lequiller et Denise Black. Six ancêtres de plus (parents et grands-parents de
+     Suzanne Jumeau, parents de Barthélemy Ducoin), dates de décès des Gaujal reprises d'un arbre en ligne
+     (dit dans « doute »). Marie « Dets » s'appelle en fait Marie Diot. Le bloc « Les actes » accepte une
+     image qui ne vient pas des Archives de Paris (le texte du lien et la légende s'adaptent).
    • v1.12.1 (25/12/2026) : le numéro de version et sa date sont affichés en bas du menu (VERSION et
      DATE_VERSION, à changer ensemble). Jean Lequiller et Denise Black, décédés, ont leur fiche.
    • v1.12.0 (25/12/2026) : VOIR LES ACTES. Pour qu'on puisse vérifier chaque information : nouveau champ
@@ -497,13 +504,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.12.1"></script>
-  <script src="racines.js?v=1.12.1"></script>
-  <script src="recits.js?v=1.12.1"></script>
-  <script src="famille.js?v=1.12.1"></script>
+  <script src="ancetres.js?v=1.13.0"></script>
+  <script src="racines.js?v=1.13.0"></script>
+  <script src="recits.js?v=1.13.0"></script>
+  <script src="famille.js?v=1.13.0"></script>
   <script>
 "use strict";
-const VERSION = "1.12.1";
+const VERSION = "1.13.0";
 const DATE_VERSION = "25 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1480,7 +1487,7 @@ function fiche(id) {
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
   const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${a[2]
-    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">Voir l'acte</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">La double page, aux Archives ↗</a>`
+    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">Voir l'acte</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">${a[2].includes("archives.paris.fr") ? "La double page, aux Archives ↗" : "Le document en grand ↗"}</a>`
     : `<a href="https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil" target="_blank" rel="noopener">Le chercher aux Archives de Paris ↗</a>`}</li>`;
   const temps = epoque(p), place = lignee(id);
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
@@ -1845,7 +1852,7 @@ panneau.addEventListener("click", (e) => {
      gens: () => ouvrir(() => fiche(id)),
      // « Voir l'acte » : on glisse l'image sous la ligne (un second appui la retire) ; toucher l'image l'ouvre en grand
      acte: () => { const li = b.closest("li"), f = li.querySelector("figure"); if (f) { f.remove(); b.textContent = "Voir l'acte"; return; }
-       li.insertAdjacentHTML("beforeend", `<figure><a href="${sur(b.dataset.img.replace("/1400,/", "/full/"))}" target="_blank" rel="noopener"><img src="${sur(b.dataset.img)}" alt="Image de l'acte dans le registre"></a><figcaption>Image : Archives de Paris. Touchez-la pour l'agrandir.</figcaption></figure>`);
+       li.insertAdjacentHTML("beforeend", `<figure><a href="${sur(b.dataset.img.replace("/1400,/", "/full/"))}" target="_blank" rel="noopener"><img src="${sur(b.dataset.img)}" alt="Image de l'acte dans le registre"></a><figcaption>Image : ${b.dataset.img.includes("archives.paris.fr") ? "Archives de Paris" : "Mémoire des hommes, ministère des Armées"}. Touchez-la pour l'agrandir.</figcaption></figure>`);
        b.textContent = "Masquer l'acte"; },
      partager: () => {
        const p = A.personnes[id], qui = `${p.prenom} ${p.nom}`, url = location.origin + location.pathname + "#qui=" + id;
