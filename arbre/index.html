@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Vaugoude & Malherbaud — l'arbre de famille
-  Version 1.3.0
+  Version 1.4.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -21,6 +21,15 @@
   outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
 
   Historique :
+   • v1.4.0 (25/12/2026) : LE TÉLÉPHONE D'ABORD. Sous 760 px, les rubriques (Arbre, Récit, Figures,
+     Chercher, Menu) sont en bas de l'écran, à portée de pouce ; le panneau a trois crans et suit
+     le doigt (caler, lacher) ; l'arbre glisse sur son élan (glisser) ; deux appuis rapprochent
+     (approcher) ; « Revenir à l'arbre » apparaît quand on s'est perdu dans le bleu ; pendant la
+     visite, on feuillette en glissant, et une barre dit où l'on en est ; la famille proche est
+     en tête de chaque fiche (proches) ; « La liste » range tout le monde par génération.
+     Données revérifiées : mariage de 1848, âge du maître d'école, sens du nom Malherbaud,
+     maçons limousins de Paris, choix du maître par les notables. La partie chiffrée peut
+     apporter ses propres racines, ses sources groupées et ses doutes.
    • v1.3.0 (25/12/2026) : L'ARBRE RACONTE. Un menu d'accueil ; les « figures » (étoile sur les
      étiquettes des destins pas ordinaires) ; chaque fiche dit son époque (règne, âge aux grands
      événements) et sa place dans la lignée ; une carte cousue des origines ; « En chiffres » ;
@@ -70,14 +79,14 @@
     :root {
       --toile: #1d3a8a;  --toile-ombre: #142a68;  --motif: #a9bdf0;
       --papier: #fbfcff;  --carreau: #dbe4f7;  --encre: #1a2447;  --gris: #505c80;
-      --v: #f6bd3a;  --m: #ea4a3d;  --g: #4fc08d;  --b: #c4a3ff;   /* les fils, sur la toile (b = branche maternelle) */
-      --v-encre: #966400;  --m-encre: #c22d21;  --g-encre: #1b7a50;  --b-encre: #6a3fc0;  /* les mêmes, lisibles sur papier */
+      --v: #f6bd3a;  --m: #ea4a3d;  --g: #4fc08d;  --b: #c4a3ff;  --l: #6fd6ea;   /* les fils, sur la toile (b = branche maternelle, l = une belle-famille, dans la partie chiffrée) */
+      --v-encre: #966400;  --m-encre: #c22d21;  --g-encre: #1b7a50;  --b-encre: #6a3fc0;  --l-encre: #0d6c84;  /* les mêmes, lisibles sur papier */
       --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
       --main: "Playwrite FR", "Segoe Script", cursive;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--toile); }
+    html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--toile); }   /* pas de « tirer pour actualiser » pendant qu'on se promène */
     body { font: 400 17px/1.4 var(--sans); color: var(--encre); }
     button, input { font: inherit; color: inherit; }
     button { cursor: pointer; }
@@ -94,7 +103,7 @@
     #fils { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
     #fils path { fill: none; stroke-linecap: round; transition: opacity .35s; }
     #fils .ombre { stroke: var(--toile-ombre); stroke-width: 8; opacity: .55; }
-    #fils .v { stroke: var(--v); }  #fils .m { stroke: var(--m); }  #fils .g { stroke: var(--g); }  #fils .b { stroke: var(--b); }
+    #fils .v { stroke: var(--v); }  #fils .m { stroke: var(--m); }  #fils .g { stroke: var(--g); }  #fils .b { stroke: var(--b); }  #fils .l { stroke: var(--l); }
     #fils .x { stroke: var(--motif); }
     #fils .point { stroke-width: 5; stroke-dasharray: 13 10; }
     /* Deux fils sur le même chemin : chacun fait un point sur deux */
@@ -116,7 +125,7 @@
       background-size: 9px 9px; box-shadow: 0 3px 0 var(--toile-ombre), 0 8px 18px rgba(10, 20, 60, .35);
       display: block; transition: opacity .35s, transform .2s; }
     .etiquette::after { content: ""; position: absolute; inset: 5px; border: 2px dashed var(--c); border-radius: 2px; pointer-events: none; }
-    .etiquette.v { --c: var(--v-encre); }  .etiquette.m { --c: var(--m-encre); }  .etiquette.g { --c: var(--g-encre); }  .etiquette.b { --c: var(--b-encre); }
+    .etiquette.v { --c: var(--v-encre); }  .etiquette.m { --c: var(--m-encre); }  .etiquette.g { --c: var(--g-encre); }  .etiquette.b { --c: var(--b-encre); }  .etiquette.l { --c: var(--l-encre); }
     .etiquette b { display: block; font-size: 13.500px; line-height: 1.2; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--c); white-space: nowrap; }
     .etiquette i { display: flex; align-items: center; justify-content: center; height: 42px; font: 400 17px/1.25 var(--main); color: var(--encre); white-space: nowrap; }
     .etiquette i.long { font-size: 13px; }
@@ -137,7 +146,7 @@
     .loin .etiquette i.long { font-size: 16.500px; }
     /* … et le papier prend la couleur du fil : les branches se lisent d'un coup d'œil */
     .loin .etiquette:not(.fantome) { background-image: none; }
-    .loin .etiquette.v { background-color: #ffe9b3; }  .loin .etiquette.m { background-color: #ffd3cd; }  .loin .etiquette.g { background-color: #cdf0dd; }  .loin .etiquette.b { background-color: #e4d8ff; }
+    .loin .etiquette.v { background-color: #ffe9b3; }  .loin .etiquette.m { background-color: #ffd3cd; }  .loin .etiquette.g { background-color: #cdf0dd; }  .loin .etiquette.b { background-color: #e4d8ff; }  .loin .etiquette.l { background-color: #cdeff6; }
     /* Lignée directe : le reste s'efface */
     .lignee .etiquette:not(.direct), .lignee .noeud:not(.direct) { opacity: .22; }
     .lignee #fils path:not(.direct) { opacity: .13; }
@@ -221,7 +230,7 @@
     #france .cote { stroke: #fff; stroke-width: 1.5; stroke-dasharray: 5 4; opacity: .8; }
     #france .cote.loin { opacity: .4; }
     #france .fil { stroke-width: 2.6; stroke-dasharray: 7 5; }
-    #france .v { stroke: var(--v); fill: var(--v); }  #france .m { stroke: var(--m); fill: var(--m); }  #france .g { stroke: var(--g); fill: var(--g); }  #france .b { stroke: var(--b); fill: var(--b); }
+    #france .v { stroke: var(--v); fill: var(--v); }  #france .m { stroke: var(--m); fill: var(--m); }  #france .g { stroke: var(--g); fill: var(--g); }  #france .b { stroke: var(--b); fill: var(--b); }  #france .l { stroke: var(--l); fill: var(--l); }
     #france .or { stroke: #ffd45c; fill: #ffd45c; }  #france .x { fill: #fff; }
     #france .fil { fill: none; }
     #france .lieu { cursor: pointer; }
@@ -252,6 +261,50 @@
     }
     @media (max-width: 420px) { #barre button { padding: 0 9px; font-size: 15px; } #b-figures { width: 44px; } #b-figures span { display: none; } }
     @media (max-width: 350px) { #barre { gap: 4px; } #barre button { padding: 0 6px; font-size: 14px; } }
+    /* La famille proche, en tête de fiche : une ligne de boutons qu'on fait défiler du pouce */
+    .defile { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .defile::-webkit-scrollbar { display: none; }
+    .proches { margin: 12px -20px 0; padding: 0 20px; }
+    .proches button { flex: none; min-height: 48px; padding: 4px 12px 5px; border: 1px solid #b9c6e8; border-left: 5px solid var(--c, #b9c6e8); border-radius: 6px; background: #edf2fe; font-weight: 700; line-height: 1.15; text-align: left; white-space: nowrap; }
+    .proches small { display: block; font-weight: 400; font-size: 13px; color: var(--gris); }
+    /* La visite : une barre dit où l'on en est */
+    .avance { height: 4px; margin: 4px 44px 10px 0; border-radius: 2px; background: var(--carreau); overflow: hidden; }
+    .avance i { display: block; height: 100%; border-radius: 2px; background: var(--toile); }
+    #panneau h3 small { font-weight: 400; color: var(--gris); }
+    /* « Revenir à l'arbre » : apparaît quand il n'y a plus aucune étiquette à l'écran */
+    #b-ici { position: fixed; z-index: 5; top: calc(62px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px;
+      background: var(--v); color: var(--encre); font-weight: 800; white-space: nowrap; box-shadow: 0 3px 14px rgba(10, 20, 60, .5); }
+    /* Le mode d'emploi, à la première visite sur un écran tactile */
+    #astuce { position: fixed; z-index: 5; top: calc(60px + env(safe-area-inset-top)); left: 12px; right: 12px; max-width: 340px; margin: 0 auto; padding: 9px 14px; border-radius: 10px;
+      background: rgba(10, 20, 60, .86); color: #fff; font-size: 15px; line-height: 1.3; text-align: center; pointer-events: none; }
+
+    /* ============================================================
+       TÉLÉPHONE (moins de 760 px) : tout se pilote au pouce.
+       Les rubriques sont en bas de l'écran ; en haut il ne reste que
+       deux raccourcis ; le panneau s'arrête au-dessus des rubriques
+       et suit le doigt quand on tire sa poignée (voir caler()).
+       ============================================================ */
+    #onglets { display: none; }
+    @media (max-width: 759px) {
+      :root { --onglets: calc(58px + env(safe-area-inset-bottom)); }
+      #onglets { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; height: var(--onglets); padding: 0 4px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, 1fr);
+        background: var(--toile-ombre); box-shadow: 0 -2px 16px rgba(10, 20, 60, .55); }
+      #onglets button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 58px; padding: 0; border: 0; background: none; color: #b4c2ec;
+        font: 700 12.5px/1.2 var(--sans); -webkit-tap-highlight-color: transparent; }
+      #onglets svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      #onglets button[aria-current="true"] { color: #fff; }
+      #onglets button[aria-current="true"] svg { stroke: var(--v); }
+      #onglets button:active { transform: scale(.94); }
+      #barre { justify-content: flex-end; }
+      #barre #b-menu, #barre #b-figures, #barre #b-cherche { display: none; }      /* ces trois-là sont dans les rubriques du bas */
+      #barre button { min-height: 40px; background: rgba(20, 42, 104, .92); }
+      #panneau, #panneau.grand, #panneau.bas { bottom: var(--onglets); padding: 0 20px 18px; transition: max-height .28s cubic-bezier(.2, .8, .2, 1); }
+      #panneau.tire { transition: none; }
+      #poignee { width: calc(100% + 40px); height: 28px; margin: 0 -20px; background: var(--papier); border-radius: 14px 14px 0 0; cursor: grab; }
+      #poignee::before { margin-top: 9px; }
+      #poignee::after { content: none; }
+      #fermer { top: 22px; }
+    }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -271,15 +324,26 @@
     <button class="zoom" id="b-moins" aria-label="Réduire">−</button>
   </nav>
 
+  <!-- TÉLÉPHONE : les rubriques sont en bas de l'écran, à portée de pouce (cachées sur grand écran) -->
+  <nav id="onglets" aria-label="Rubriques">
+    <button data-onglet="arbre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5V12M5.5 16.5V12h13v4.5"/></svg>Arbre</button>
+    <button data-onglet="visite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-5-2-8.5-1.5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5c-3.5-.5-6.5 0-8.5 1.5zM12 6.5v13"/></svg>Récit</button>
+    <button data-onglet="figures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9z"/></svg>Figures</button>
+    <button data-onglet="cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>Chercher</button>
+    <button data-onglet="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  </nav>
+  <button id="b-ici" hidden>Revenir à l'arbre</button>
+  <div id="astuce" hidden>Glissez pour vous promener, pincez pour zoomer, touchez une étiquette pour lire une vie.</div>
+
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.3.0"></script>
-  <script src="racines.js?v=1.3.0"></script>
-  <script src="recits.js?v=1.3.0"></script>
+  <script src="ancetres.js?v=1.4.0"></script>
+  <script src="racines.js?v=1.4.0"></script>
+  <script src="recits.js?v=1.4.0"></script>
   <script>
 "use strict";
-const VERSION = "1.3.0";
+const VERSION = "1.4.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
 
@@ -318,6 +382,8 @@ function fusionner(v) {
   Object.assign(R.sources, v.sources || {});
   BRANCHES.push(...(v.branches || []));
   R.lieux.push(...(v.lieux || [])); R.trajets.push(...(v.trajets || []));
+  R.groupes.push(...(v.groupes || [])); R.limites.push(...(v.limites || []));
+  nbRacines += Object.values(v.personnes).filter((p) => p.racine).length;   // ses ancêtres d'avant 1794 ont déjà leur place
   A.cible = v.cible;
   ouvert = true;
 }
@@ -390,8 +456,8 @@ function lignee(id) {
 }
 // D'où vient ce qu'on sait de cette personne
 function origine(id, p) {
-  if (p.racine) return `Source : ${refs(R.branches[id[0]])}. Relevé dans des arbres en ligne, pas encore vérifié dans les registres. <a href="https://www.geneanet.org/fonds/individus/?go=1&nom=${encodeURIComponent(p.nom)}&prenom=${encodeURIComponent(p.prenom)}" target="_blank" rel="noopener">Chercher ce nom sur Geneanet</a>`;
   if (p.src) return `Source : ${refs(p.src)}.`;
+  if (p.racine) return `Source : ${refs(R.branches[id[0]])}. Relevé dans des arbres en ligne, pas encore vérifié dans les registres. <a href="https://www.geneanet.org/fonds/individus/?go=1&nom=${encodeURIComponent(p.nom)}&prenom=${encodeURIComponent(p.prenom)}" target="_blank" rel="noopener">Chercher ce nom sur Geneanet</a>`;
   if (p.hors) return "Cette personne n'est pas sur la feuille de la famille : elle vient des sources citées plus haut.";
   return `Source : la feuille manuscrite de la famille${p.trouve ? ", complétée par les recherches citées plus haut" : ""}.`;
 }
@@ -559,19 +625,25 @@ function appliquer() {
   scene.style.backgroundSize = `${motif}px ${motif}px`;
   scene.style.backgroundPosition = `${vue.x}px ${vue.y}px`;
   // La frise suit : de loin, on n'affiche qu'une rangée sur deux, puis sur quatre
-  const pas = 238 * vue.k, un = pas < 13 ? 4 : pas < 26 ? 2 : 1;
+  const pas = 238 * vue.k, un = pas < 13 ? 4 : pas < 26 ? 2 : 1, pied = piedH();
   for (const e of frise.children) {
     const r = +e.dataset.r, y = vue.y + (Y(r) + H / 2) * vue.k;
-    e.hidden = ((r % un) + un) % un !== 0 || y < 74 || y > h - 12;
+    e.hidden = ((r % un) + un) % un !== 0 || y < 74 || y > h - 12 - pied;
     e.style.top = y + "px";
   }
+  // Plus aucune étiquette à l'écran ? On propose de revenir à l'arbre
+  const lx = L * vue.k, ly = H * vue.k;
+  $("b-ici").hidden = Object.values(A.personnes).some((p) => { const x = vue.x + p.x * vue.k, y = vue.y + Y(p.r) * vue.k; return x > -lx && x < w + lx && y > -ly && y < h - pied; });
 }
 
 // La partie de l'écran qui n'est pas cachée par la barre ni le panneau
 function libre() {
   const w = innerWidth, h = innerHeight, r = panneau.getBoundingClientRect();
-  if (panneau.hidden) return { x: 0, y: 64, w, h: h - 64 };
-  return w >= 760 ? { x: 0, y: 64, w: r.left, h: h - 64 } : { x: 0, y: 64, w, h: r.top - 64 };
+  if (panneau.hidden) return { x: 0, y: 64, w, h: h - 64 - piedH() };
+  if (w >= 760) return { x: 0, y: 64, w: r.left, h: h - 64 };
+  // Sur téléphone, le panneau est peut-être en train de glisser vers son cran : on compte avec sa hauteur d'arrivée
+  const haut = Math.min(panneau.scrollHeight, parseFloat(panneau.style.maxHeight) || r.height);
+  return { x: 0, y: 64, w, h: Math.max(60, h - piedH() - haut - 64) };
 }
 
 function voler(cible, duree = 900) {
@@ -611,10 +683,13 @@ function zoomer(f, cx = innerWidth / 2, cy = innerHeight / 2) {
 /* ---------- Les gestes : un doigt = glisser, deux doigts = pincer, molette = zoom ---------- */
 const doigts = new Map();
 let bouge = 0, ecart = 0;
+const elan = { x: 0, y: 0, t: 0 };          // la vitesse du doigt (pixels par milliseconde) : l'arbre continue sur sa lancée
 scene.addEventListener("pointerdown", (e) => {
   if (e.button) return;
   vol++; if (!doigts.size) bouge = 0;
   doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); ecart = 0;
+  elan.x = elan.y = 0; elan.t = performance.now();
+  if (!$("astuce").hidden) { $("astuce").hidden = true; try { localStorage.setItem("arbre.astuce", "1"); } catch (err) { /* tant pis */ } }
 });
 addEventListener("pointermove", (e) => {
   const d = doigts.get(e.pointerId); if (!d) return;
@@ -624,6 +699,9 @@ addEventListener("pointermove", (e) => {
   if (bouge > 6) scene.classList.add("tire");
   const n = doigts.size;
   vue.x += dx / n; vue.y += dy / n;
+  // La vitesse, lissée sur quelques images ; à deux doigts (on pince), pas d'élan
+  const t = performance.now(), dt = Math.max(1, t - elan.t); elan.t = t;
+  if (n === 1) { elan.x = .6 * elan.x + .4 * dx / dt; elan.y = .6 * elan.y + .4 * dy / dt; } else elan.x = elan.y = 0;
   if (n === 2) {
     const [a, b] = [...doigts.values()], dist = Math.hypot(a.x - b.x, a.y - b.y);
     if (ecart) zoomer(dist / ecart, (a.x + b.x) / 2, (a.y + b.y) / 2);
@@ -631,7 +709,30 @@ addEventListener("pointermove", (e) => {
   }
   if (bouge > 6) appliquer();
 });
-const lever = (e) => { doigts.delete(e.pointerId); ecart = 0; if (!doigts.size) scene.classList.remove("tire"); };
+const lever = (e) => {
+  const tenait = doigts.delete(e.pointerId); ecart = 0;
+  if (doigts.size) { elan.x = elan.y = 0; return; }
+  scene.classList.remove("tire");
+  // Lâché en plein mouvement : l'arbre continue sur son élan, puis ralentit (comme une carte sur un téléphone)
+  if (tenait && bouge > 8 && e.type === "pointerup" && performance.now() - elan.t < 90 && Math.hypot(elan.x, elan.y) > .25 && !calme.matches) glisser();
+};
+function glisser() {
+  const n = ++vol; let t0 = performance.now();
+  (function image(t) {
+    if (n !== vol) return;                  // un doigt s'est reposé, ou la caméra est partie ailleurs : on s'arrête net
+    const dt = Math.min(34, Math.max(0, t - t0)); t0 = t;
+    vue.x += elan.x * dt; vue.y += elan.y * dt;
+    const f = .994 ** dt; elan.x *= f; elan.y *= f;
+    appliquer();
+    if (Math.hypot(elan.x, elan.y) > .03) requestAnimationFrame(image);
+  })(t0);
+}
+// Deux appuis rapides au même endroit : on s'approche de cet endroit
+let dernierAppui = { t: 0, x: 0, y: 0 };
+function approcher(cx, cy) {
+  const k = Math.min(K_MAX, vue.k * 2), q = k / vue.k;
+  voler({ k, x: cx - (cx - vue.x) * q, y: cy - (cy - vue.y) * q }, 280);
+}
 addEventListener("pointerup", lever); addEventListener("pointercancel", lever);
 scene.addEventListener("wheel", (e) => { e.preventDefault(); vol++; zoomer(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY); }, { passive: false });
 scene.addEventListener("scroll", () => { scene.scrollTop = scene.scrollLeft = 0; });   // le navigateur ne doit pas défiler tout seul
@@ -639,8 +740,13 @@ scene.addEventListener("scroll", () => { scene.scrollTop = scene.scrollLeft = 0;
 scene.addEventListener("click", (e) => {
   if (bouge > 8 && e.detail) return;        // c'était un glissement, pas un appui
   const c = e.target.closest("[data-id]");
-  if (c) { const id = c.dataset.id; ouvrir(() => fiche(id)); }
+  if (c) { const id = c.dataset.id; if (navigator.vibrate) navigator.vibrate(8); ouvrir(() => fiche(id)); }
   else if (e.target.closest("[data-code]")) ouvrir(demanderCode);
+  else {
+    const t = performance.now(), deux = t - dernierAppui.t < 330 && Math.hypot(e.clientX - dernierAppui.x, e.clientY - dernierAppui.y) < 34;
+    dernierAppui = { t: deux ? 0 : t, x: e.clientX, y: e.clientY };
+    if (deux) approcher(e.clientX, e.clientY);
+  }
 });
 // Au clavier (touche Tab) : la caméra suit l'étiquette sélectionnée
 scene.addEventListener("focusin", (e) => {
@@ -685,23 +791,78 @@ addEventListener("popstate", () => {
 const POIGNEE = `<button id="poignee" aria-label="Agrandir ou réduire le panneau"></button>`;
 function montrer(html, focus, grand) {
   panneau.hidden = false; panneau.innerHTML = POIGNEE + html; panneau.scrollTop = 0;
-  panneau.classList.remove("bas");
-  panneau.classList.toggle("grand", !!grand);        // les panneaux à lire prennent plus de place sur téléphone
+  caler(grand ? 2 : 1);                              // les panneaux à lire prennent plus de place sur téléphone
   monde.classList.remove("montre-figures");
   if (location.hash) history.replaceState(history.state, "", location.pathname);   // le lien « #qui=… » d'une fiche ne vaut que pour elle
   garder();
   if (focus) { const f = panneau.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
+  onglet(etape >= 0 ? "visite" : vueCourante === figures ? "figures" : vueCourante === recherche ? "cherche" : vueCourante === accueil ? "menu" : "");
 }
-// La poignée : un appui agrandit ou réduit ; on peut aussi la tirer vers le haut ou vers le bas
+/* ---------- Le panneau sur téléphone : trois crans, et il suit le doigt ----------
+   cran 0 = on voit surtout l'arbre ; 1 = la moitié de l'écran ; 2 = presque tout, pour lire.
+   On tire la poignée : le panneau suit le doigt, puis se cale sur le cran voisin.
+   Tiré tout en bas, il se ferme. Un simple appui sur la poignée monte d'un cran. */
+const etroit = () => innerWidth < 760;
+const piedH = () => (etroit() ? $("onglets").offsetHeight : 0);       // la hauteur des rubriques du bas
+const crans = () => { const h = innerHeight - piedH(); return [100, Math.round(h * .52), h - 64]; };
+let cran = 1;
+function caler(n) {
+  cran = n;
+  panneau.classList.toggle("bas", n === 0); panneau.classList.toggle("grand", n === 2);
+  panneau.style.maxHeight = etroit() ? crans()[n] + "px" : "";         // sur grand écran, la feuille de style décide
+}
 let prise = null;
-panneau.addEventListener("pointerdown", (e) => { if (e.target.id === "poignee") prise = e.clientY; });
-addEventListener("pointercancel", () => { prise = null; });
-addEventListener("pointerup", (e) => {
-  if (prise === null) return;
-  const dy = e.clientY - prise, c = panneau.classList; prise = null;
-  if (Math.abs(dy) < 12 ? c.contains("bas") || !c.contains("grand") : dy < 0) c.contains("bas") ? c.remove("bas") : c.add("grand");   // on monte d'un cran
-  else c.contains("grand") ? c.remove("grand") : c.add("bas");                                                                    // on descend d'un cran
+panneau.addEventListener("pointerdown", (e) => {
+  if (e.target.id !== "poignee" || !etroit()) return;
+  prise = { y: e.clientY, h: panneau.offsetHeight, dy: 0 };
+  panneau.classList.add("tire");                                        // pendant le geste, pas d'animation : il colle au doigt
+  try { e.target.setPointerCapture(e.pointerId); } catch (err) { /* vieux navigateur */ }
 });
+panneau.addEventListener("pointermove", (e) => {
+  if (!prise) return;
+  prise.dy = e.clientY - prise.y;
+  if (Math.abs(prise.dy) > 4) { panneau.classList.remove("bas"); panneau.style.maxHeight = Math.max(48, Math.min(crans()[2], prise.h - prise.dy)) + "px"; }
+});
+function lacher() {
+  if (!prise) return;
+  const { dy, h } = prise, c = crans(), ici = Math.min(c[2], h - dy);
+  prise = null; panneau.classList.remove("tire");
+  if (Math.abs(dy) < 8) return caler(cran === 2 ? 1 : cran + 1);         // un appui : un cran plus haut (tout en haut : retour au milieu)
+  if (dy > 0 && (ici < 70 || cran === 0)) return fermer();               // tiré tout en bas : on ferme
+  // Sinon : le premier cran rencontré dans le sens du geste
+  let n = dy < 0 ? c.findIndex((v) => v >= ici - 30) : 2 - [...c].reverse().findIndex((v) => v <= ici + 30);
+  if (n < 0 || n > 2) n = dy < 0 ? 2 : 0;
+  caler(n);
+}
+panneau.addEventListener("pointerup", lacher); panneau.addEventListener("pointercancel", lacher);
+addEventListener("resize", () => { if (!panneau.hidden) caler(cran); });
+
+// Pendant la visite, on feuillette : glisser le panneau vers la gauche = étape suivante, vers la droite = la précédente
+let frole = null;
+panneau.addEventListener("touchstart", (e) => {
+  frole = e.touches.length === 1 && etape >= 0 && !e.target.closest("#poignee, .defile") ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+panneau.addEventListener("touchend", (e) => {
+  if (!frole) return;
+  const t = e.changedTouches[0], dx = t.clientX - frole.x, dy = t.clientY - frole.y, n = etape; frole = null;
+  if (Math.abs(dx) < 70 || Math.abs(dx) < 2.5 * Math.abs(dy)) return;      // pas assez franc, ou plutôt vertical : on lisait
+  if (dx < 0 && n < A.visite.length - 1) ouvrir(() => visite(n + 1), true);
+  if (dx > 0 && n > 0) ouvrir(() => visite(n - 1), true);
+}, { passive: true });
+
+/* ---------- Les rubriques du bas (téléphone) ----------
+   Une rubrique repart toujours du menu : « ‹ Menu » y ramène. « Arbre » ferme le panneau ;
+   déjà fermé, il recadre toute la feuille. « Récit » reprend la visite là où on l'avait laissée. */
+let dernier = 0;                           // la dernière étape lue de la visite
+function onglet(nom) { for (const b of $("onglets").children) b.setAttribute("aria-current", b.dataset.onglet === nom); }
+$("onglets").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const n = b.dataset.onglet;
+  if (n === "arbre") { if (panneau.hidden) { regler(false); toutVoir(); } else fermer(); return; }
+  pile = []; vueCourante = accueil;
+  ({ visite: () => ouvrir(() => visite(Math.min(dernier, A.visite.length - 1))), figures: () => ouvrir(figures), cherche: () => ouvrir(recherche), menu: accueil })[n]();
+});
+$("b-ici").onclick = () => toutVoir();
 const CROIX = `<button id="fermer" data-act="fermer" aria-label="Fermer">×</button>`;
 const LOUPE = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>`;
 function choisir(ids = []) {
@@ -710,6 +871,7 @@ function choisir(ids = []) {
 }
 function fermer(parLeTelephone) {
   panneau.hidden = true; etape = -1; pile = []; vueCourante = null; choisir(); monde.classList.remove("montre-figures");
+  onglet("arbre");
   // Fermé par la croix : on retire nous-mêmes la sentinelle de l'historique
   if (sentinelle && parLeTelephone !== true) { onRetire = true; history.back(); }
 }
@@ -728,7 +890,8 @@ function accueil() {
       <button data-act="racines"><strong>Les racines</strong>Avant 1794, branche par branche</button>
       <button data-act="carte"><strong>La carte</strong>D'où ils venaient</button>
       <button data-act="chiffres"><strong>En chiffres</strong>Records et curiosités</button>
-      <button class="large" data-act="sources"><strong>Les sources</strong>D'où vient chaque information, et ce qui reste à prouver</button>
+      <button data-act="liste"><strong>La liste</strong>Tout le monde, par génération</button>
+      <button data-act="sources"><strong>Les sources</strong>Et ce qui reste à prouver</button>
       ${ouvert ? "" : `<button class="large" data-act="code"><strong>Code famille</strong>Ouvrir les générations d'aujourd'hui</button>`}
     </div>`);
 }
@@ -764,9 +927,9 @@ panneau.addEventListener("keydown", (e) => { if (e.target.id === "cherche" && e.
 
 /* ---------- La visite guidée et son sommaire ---------- */
 function visite(n) {
-  regler(false); etape = n;
+  regler(false); etape = dernier = n;
   const v = A.visite[n], fin = n === A.visite.length - 1;
-  montrer(`${CROIX}${lienRetour()}<div class="an">${sur(v.an)}</div><h2>${sur(v.titre)}</h2><p>${sur(v.texte)}</p>
+  montrer(`${CROIX}${lienRetour()}<div class="avance" role="img" aria-label="Étape ${n + 1} sur ${A.visite.length}"><i style="width:${Math.round((n + 1) / A.visite.length * 100)}%"></i></div><div class="an">${sur(v.an)}</div><h2>${sur(v.titre)}</h2><p>${sur(v.texte)}</p>
     ${v.src ? `<p class="src">Sources : ${refs(v.src)}</p>` : ""}
     <div class="boutons"><button class="bouton" data-act="avant"${n ? "" : " disabled"}>Précédent</button>
     <button class="bouton plein" data-act="${fin ? "fin" : "apres"}">${fin ? (ouvert ? "Voir tout l'arbre" : "Ouvrir la suite") : "Suivant"}</button>
@@ -891,7 +1054,33 @@ function sources() {
     <p class="src">Recherches faites le 25 décembre 2026. Une erreur, un papier de famille retrouvé ? L'arbre se corrige.</p>`, "", true);
 }
 
+/* ---------- La liste : tout le monde, génération par génération ----------
+   Sur un téléphone, l'arbre entier est très grand : la liste permet de retrouver
+   quelqu'un sans se promener. L'année affichée est celle de la frise (naissance moyenne de la rangée). */
+function generations() {
+  regler(false); choisir(); etape = -1;
+  const parRang = {};
+  for (const [id, p] of gens()) (parRang[p.r] || (parRang[p.r] = [])).push([id, p]);
+  const rangs = Object.keys(parRang).map(Number).sort((a, b) => b - a);          // les plus récents d'abord
+  montrer(`${CROIX}${lienRetour()}<h2>La liste</h2><p>${gens().length} personnes, des plus récentes aux plus anciennes.</p>` + rangs.map((r) => {
+    const e = frise.querySelector(`[data-r="${r}"]`);
+    return `<h3>${e ? "Nés vers " + e.textContent.slice(1) : "Génération"} <small>· ${parRang[r].length}</small></h3><ul class="etapes trouves">` +
+      parRang[r].sort((a, b) => a[1].x - b[1].x).map(([id, p]) =>
+        `<li><button data-act="gens" data-id="${id}"><b>${annees(p) || "?"}</b><span>${p.figure ? "★ " : ""}${sur(p.prenom)} ${sur(p.nom)}</span></button></li>`).join("") + `</ul>`;
+  }).join(""), "", true);
+}
+
 /* ---------- La fiche d'une personne ---------- */
+/* La famille proche, en tête de fiche : parents, conjoint, enfants sur une ligne qu'on fait
+   défiler du pouce. On passe ainsi d'une personne à l'autre sans chercher dans l'arbre. */
+function proches(id, parents, unions) {
+  const puce = (q, role) => { const p = A.personnes[q];
+    return !p || p.fantome ? "" : `<button data-act="gens" data-id="${q}" style="--c:var(--${p.fil})"><small>${role}</small>${p.figure ? "★ " : ""}${sur(p.prenom)} ${sur(p.nom)}</button>`; };
+  const t = [...(parents ? parents.parents.map((q) => puce(q, "Parent")) : []),
+    ...unions.flatMap((u) => u.parents.filter((q) => q !== id).map((q) => puce(q, "Union"))),
+    ...unions.flatMap((u) => u.enfants.map((q) => puce(q, "Enfant")))].join("");
+  return t ? `<nav class="proches defile" aria-label="Sa famille proche">${t}</nav>` : "";
+}
 function liste(titre, ids) {
   ids = ids.filter((id) => A.personnes[id]);
   if (!ids.length) return "";
@@ -923,14 +1112,13 @@ function fiche(id) {
   const temps = epoque(p), place = lignee(id);
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
+    ${proches(id, parents, unions)}
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
     ${temps || place ? `<h3>Son époque</h3>${temps ? `<p class="epoque">${temps}</p>` : ""}${place ? `<p class="epoque">${place}</p>` : ""}` : ""}
     ${p.trouve ? `<h3>Ce qu'on a retrouvé</h3><ul class="trouve">${p.trouve.map(trouvaille).join("")}</ul>` : ""}
     ${p.achats ? `<h3>Ses achats</h3><table>${p.achats.map((a) => `<tr>${a.map((c) => `<td>${sur(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
-    ${parents ? liste("Parents", parents.parents) : ""}
-    ${liste("Union", unions.flatMap((u) => u.parents.filter((q) => q !== id)))}
-    ${liste("Enfants", unions.flatMap((u) => u.enfants))}
+    ${parents && parents.parents.some((q) => (A.personnes[q] || {}).fantome) ? `<p class="doute">Père inconnu.</p>` : ""}
     ${parents ? liste("Frères et sœurs", parents.enfants.filter((q) => q !== id)) : ""}
     ${p.doute ? `<p class="doute">À vérifier : ${sur(p.doute)}.</p>` : ""}
     <p class="src">${origine(id, p)}</p>
@@ -955,7 +1143,7 @@ panneau.addEventListener("click", (e) => {
   const id = b.dataset.id, n = etape;
   ({ fermer, accueil, retour: () => reculer(),
      figures: () => ouvrir(figures), racines: () => ouvrir(racines), chiffres: () => ouvrir(chiffres), sources: () => ouvrir(sources),
-     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrir(() => carte()),
+     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrir(() => carte()), liste: () => ouvrir(generations),
      visite: () => ouvrir(() => visite(0)), avant: () => ouvrir(() => visite(n - 1), true), apres: () => ouvrir(() => visite(n + 1), true),
      sommaire: () => ouvrir(sommaire, true), etape: () => { const k = +b.dataset.n; ouvrir(() => visite(k), true); },
      lieu: () => ouvrir(() => carte(id), true),
@@ -1038,6 +1226,8 @@ addEventListener("resize", appliquer);
   if (!code) try { code = localStorage.getItem("arbre.code") || ""; } catch (e) {}
   planterRacines(); placerRacines(); raconter();
   dessiner(); accueil();
+  try { $("astuce").hidden = !matchMedia("(pointer: coarse)").matches || !!localStorage.getItem("arbre.astuce"); } catch (e) { /* mémoire bloquée : pas de mode d'emploi */ }
+  setTimeout(() => { $("astuce").hidden = true; }, 9000);                  // il s'efface seul ; touché l'arbre, il ne revient plus
   // Départ : sur grand écran tout l'arbre, sur téléphone le mariage de 1921
   if (innerWidth >= 760) toutVoir(0); else cadrer({ x0: 480, x1: 1520, y0: Y(3), y1: Y(5) + H }, .33, 1, 0);
   if (code && await dechiffrer(code) === "ok") {

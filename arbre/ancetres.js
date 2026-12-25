@@ -49,7 +49,7 @@ window.ARBRE = {
         ["13/03/1906", "1 ha 97", "3 400 F"] ] },
     annel: { nom: "Lascour-Giraud", prenom: "Anne", fil: "m", n: ["28/06/1841", "les Jarousses"], d: ["1/06/1879", "les Jarousses"], x: 1835, r: 2, doute: "l'année de son décès" },
     /* ----- Rangée 3 ----- */
-    jeannette: { nom: "Vaugoude", prenom: "Jeannette", fil: "v", n: ["25/01/1848"], x: 74, r: 3 },
+    jeannette: { nom: "Vaugoude", prenom: "Jeannette", fil: "v", n: ["25/01/1848"], x: 74, r: 3, notes: ["Elle naît trois mois avant le mariage de ses parents, célébré en mai 1848."] },
     rosalie: { nom: "Vaugoude", prenom: "Rosalie", fil: "v", n: ["11/08/1862"], x: 420, r: 3, trouve: [["Elle est la mère de Maurice Schilles, champion olympique de cyclisme en 1908.", "Geneastar", "https://www.geneastar.org/celebrite/schillesmau/maurice-schilles"]] },
     schilles: { hors: 1, nom: "Schilles", prenom: "Louis", complet: "Louis Auguste", fil: "v", n: ["1849"], x: 250, r: 3, trouve: [["Mari de Rosalie : il n'est pas sur la feuille de la famille.", "Geneastar", "https://www.geneastar.org/celebrite/schillesmau/maurice-schilles"]] },
     victor: { nom: "Vaugoude", prenom: "Victor", fil: "v", n: ["31/08/1852", "Puteaux"], d: ["25/04/1920", "Puteaux"], x: 615, r: 3 },
@@ -84,7 +84,7 @@ window.ARBRE = {
     { parents: ["schilles", "rosalie"], enfants: ["maurices"] },
     { parents: ["inconnu", "leonarde"], enfants: ["christophe2"] },
     { parents: ["pierrel", "roussy"], m: ["22/02/1838", "Montaigut"], enfants: ["annel"] },
-    { parents: ["jacquesv1", "fendt"], m: ["2/05/1849"], enfants: ["jeannette", "victor", "rosalie"] },
+    { parents: ["jacquesv1", "fendt"], m: ["2/05/1848", "Neuilly-sur-Seine", "La feuille de famille écrit 1849 ; l'état civil relevé en ligne dit le 2 mai 1848."], enfants: ["jeannette", "victor", "rosalie"] },
     { parents: ["christophe2", "annel"], m: ["14/02/1860", "Montaigut-le-Blanc", "Contrat chez le notaire de Saint-Vaury, le 2 février 1860."], enfants: ["genevieve", "alexandre", "auguste", "jbm"] },
     { parents: ["victor", "launay"], enfants: ["victorm", "marcelf", "jacquesv2"] },
     { parents: ["jbm", "granger"], m: ["11/01/1898", "Paris 14e"], enfants: ["annette0", "annette"] },
