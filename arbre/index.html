@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.14.5
+  Version 1.15.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,15 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.15.0 (26/12/2026) : LE TÉLÉPHONE, PLUS SIMPLE (demande de Seb : trop compliqué sur smartphone). Sous 760 px,
+     toucher quelqu'un = SON ARBRE : ses ancêtres au-dessus, ses descendants en dessous, rien d'autre. Une carte en
+     bas dit de qui c'est l'arbre, avec « Sa fiche » pour en savoir plus ; un seul bouton en haut, « ‹ Toute la
+     famille ». Toucher quelqu'un d'autre recentre sur lui, le bouton retour du téléphone revient à la personne
+     d'avant. La barre à cinq modes et le réglage des générations n'y sont plus : pastilles ▲ vers le haut, et
+     nouvelles pastilles ▼ vers le bas (deux générations de descendants au départ). Trois rubriques en bas (Arbre,
+     Chercher, Menu ; le récit et les figures sont dans le menu). La page s'ouvre toujours sur l'arbre complet,
+     sur téléphone comme sur grand écran : on ne rouvre plus le dernier arbre regardé. Grand écran inchangé.
+     (Le code de cette navigation est parti en ligne par mégarde avec la v1.14.5, qui n'annonçait que des données.)
    • v1.14.5 (26/12/2026) : HENRI BLOT (données seulement). Son acte de naissance (Paris, 11 mars 1852), retrouvé
      dans l'état civil reconstitué, le mariage de ses parents (Versailles, 1848) et la naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne (six annexes).
    • v1.14.4 (26/12/2026) : DEUX MARIAGES (données seulement). Lequiller × Courtillat (Paris 2e, 30 mai 1914) et
@@ -569,13 +578,13 @@
   <div id="qui-carte" hidden><span id="qc-nom"></span><button id="qc-arbre">Son arbre</button><button id="qc-fiche">Sa fiche</button></div>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.14.5"></script>
-  <script src="racines.js?v=1.14.5"></script>
-  <script src="recits.js?v=1.14.5"></script>
-  <script src="famille.js?v=1.14.5"></script>
+  <script src="ancetres.js?v=1.15.0"></script>
+  <script src="racines.js?v=1.15.0"></script>
+  <script src="recits.js?v=1.15.0"></script>
+  <script src="famille.js?v=1.15.0"></script>
   <script>
 "use strict";
-const VERSION = "1.14.5";
+const VERSION = "1.15.0";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1448,8 +1457,9 @@ function descendre(id) {
   ouvertsBas[id] = (ouvertsBas[id] || 0) + 2;
   focaliser(foyer.id, foyer.mode, true);
   vue.x = sx - P[id].x * k; appliquer();
-  const l = libre(), bas = vue.y + (Y(P[id].r + 1) + H) * k;      // le bas de la rangée de ses enfants doit se voir
-  voler({ k, x: vue.x, y: vue.y - Math.max(0, bas - (l.y + l.h)) }, 500);
+  // Les deux rangées apparues (et leurs pastilles) doivent se voir, sans faire sortir la personne touchée par le haut
+  const l = libre(), bas = vue.y + (Y(P[id].r + 2) + H + 64) * k, marge = vue.y + Y(P[id].r) * k - l.y - 10;
+  voler({ k, x: vue.x, y: vue.y - Math.max(0, Math.min(bas - (l.y + l.h), marge)) }, 500);
 }
 /* « L'arbre de… » : les dernières personnes choisies sont gardées dans CET appareil (localStorage : des
    identifiants, rien d'autre) pour les reproposer. Depuis la v1.15.0 la page s'ouvre TOUJOURS sur l'arbre
