@@ -268,7 +268,7 @@ personnes: {
   "fleveque": {"nom":"Lévêque","prenom":"François","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"d":["avant 1868","Nantes"],"notes":["Marinier à Nantes."],"doute":"tout vient d'un arbre en ligne qui cite l'acte de mariage de sa fille, pas encore relu par nous","trouve":[["Père de Modeste, mort avant le mariage de sa fille.","geneaGa"]]},
   "pridel": {"nom":"Pridel","prenom":"Modeste","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"n":["vers 1817"],"d":["après 1868"],"notes":["Journalière à Nantes."],"doute":"tout vient d'un arbre en ligne qui cite l'acte de mariage de sa fille, pas encore relu par nous","trouve":[["Mère de Modeste, à qui elle donne son prénom. Elle a 51 ans et assiste au mariage de sa fille en 1868.","geneaGa"]]},
   "jeanlq": {"nom":"Lequiller","prenom":"Jean","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee","yvelines"],"notes":["La famille le disait né à Saint-Cyr-l'École : son acte de naissance y est."],"complet":"Jean Raymond","n":["13/08/1916","Saint-Cyr-l'École"],"d":["4/12/1973","Oxford (Royaume-Uni)"],"trouve":[["Né le 13 août 1916 à quatre heures du soir, 2 rue Saint-Louis, à Saint-Cyr-l'École. Son père, capitaine, y est en garnison ; ses parents habitent d'ordinaire Paris, 12 rue Dupont-de-l'Eure. La marge dit qu'il est mort à Oxford le 4 décembre 1973 ; l'acte a été dressé au consulat de France à Londres.","yvelines"],["Le fichier des décès donne les mêmes dates.","insee"]],"actes":[["Naissance de Jean Raymond Lequiller, 13 août 1916, Saint-Cyr-l'École","Archives départementales des Yvelines, 4E 7297, vue 15, acte n° 34"]]},
-  "deniseblack": {"nom":"Black","prenom":"Denise","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee"],"notes":["La famille la disait née à Londres : le fichier des décès le confirme, et la famille a reconnu la personne."],"complet":"Denise Rose Mary","n":["16/01/1926","Londres"],"d":["1/12/2001","Louveciennes"],"trouve":[["Le fichier des décès connaît une Denise Rose Mary Black, née à Londres le 16 janvier 1926 et morte à Louveciennes le 1er décembre 2001.","insee"]]},
+  "deniseblack": {"nom":"Black","prenom":"Denise","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee","gro"],"notes":["La famille la disait née à Londres : le fichier des décès le confirme, et la famille a reconnu la personne."],"complet":"Denise Rose Mary","n":["16/01/1926","Londres (Kensington)"],"d":["1/12/2001","Louveciennes"],"trouve":[["Le fichier des décès connaît une Denise Rose Mary Black, née à Londres le 16 janvier 1926 et morte à Louveciennes le 1er décembre 2001.","insee"],["L'index anglais a une Denise R. N. B. M. Black déclarée à Kensington, à Londres, au premier trimestre de 1926 ; sa mère est née Tyndall.","gro"]],"doute":"l'index anglais lui donne cinq prénoms (D., R., N., B., M.) : on n'en connaît que trois","actes":[["Index des naissances, janvier-mars 1926, Kensington","General Register Office (index FreeBMD), Kensington, volume 1a, page 149"]]},
   "jducoin": {"nom":"Ducoin","prenom":"Jean","fil":"g","r":2,"x":0,"annexe":1,"src":["creuse","geneaGa"],"n":["vers 1832"],"d":["1900"],"notes":["Dit « le Jeune ». Maçon ; il ne sait pas signer."],"doute":"son année de naissance (23 ans en septembre 1855 ; un arbre en ligne écrit 1830) et celle de sa mort, reprise de cet arbre","trouve":[["En septembre 1855, il déclare la naissance de son fils Barthélemy, né au village de Bourdaleix.","creuse"]],"actes":[["Naissance de Barthélemy Ducoin, 11 septembre 1855, Saint-Dizier-Leyrenne","Archives départementales de la Creuse, 4E 210/22, vue 32, acte n° 25"]]},
   "dubost": {"nom":"Dubost","prenom":"Anne","fil":"g","r":2,"x":0,"annexe":1,"src":["creuse","geneaGa"],"n":["vers 1831"],"d":["1908"],"doute":"son année de naissance (24 ans en septembre 1855 ; un arbre en ligne écrit 1829) et celle de sa mort, reprise de cet arbre","actes":[["Naissance de Barthélemy Ducoin, 11 septembre 1855, Saint-Dizier-Leyrenne","Archives départementales de la Creuse, 4E 210/22, vue 32, acte n° 25"]]},
   "ljumeau": {"nom":"Jumeau","prenom":"Louis Alcide","fil":"g","r":4,"x":0,"annexe":1,"src":["paris","geneaGa"],"n":["22/04/1870","Loreux (Loir-et-Cher)"],"d":["8/12/1940","La Baule"],"doute":"son décès, repris d'un arbre en ligne","notes":["Fils d'Honorine Jumeau, marchande de chaussures à Romorantin ; son père n'est pas nommé.","Veuf de Louise Laurent quand il se remarie, en 1906."],"trouve":[["Représentant de commerce à son mariage, il est marchand de vin, rue Saussure, à la naissance de sa fille, dix mois plus tard.","paris"]],"actes":[["Mariage Jumeau × Daigneau, 25 janvier 1906, Paris 17e","Archives de Paris, 17M 281, vue 14, acte n° 149","https://archives.paris.fr/_recherche-images/show/445133/image/322254/13/pct:0,0,52,100/1400,/0/default.jpg"],["Naissance de Suzanne Marguerite Jumeau, 24 novembre 1906, Paris 17e","Archives de Paris, 17N 221, vue 11, acte n° 2760","https://archives.paris.fr/_recherche-images/show/432940/image/310061/10/pct:48,0,52,100/1400,/0/default.jpg"]]},
@@ -320,7 +320,9 @@ personnes: {
   "cflemiere": {"nom":"Le Mière","prenom":"Charles François","fil":"l","r":1,"x":0,"annexe":1,"src":["manche"],"n":["vers 1755"],"d":["après 1793"],"doute":"son année de naissance (38 ans en décembre 1793) ; sa qualité : l'acte le dit « capitaine » dans sa commune, un mot est mal lu","trouve":[["Père d'Alexis Aimable. Il habite le village de La Haulle, à Gratot, et déclare lui-même la naissance de son fils.","manche"]],"actes":[["Naissance d'Alexis Aimable Le Mière, 17 décembre 1793, Gratot","Archives départementales de la Manche, 5 Mi 1833, Gratot 1793-1803, vue 15"]]},
   "mjfillastre": {"nom":"Fillastre","prenom":"Marie Jeanne","fil":"l","r":1,"x":0,"annexe":1,"src":["manche"],"d":["après 1793"],"doute":"son nom, lu Fillastre dans l'acte de naissance de son fils ; on ne connaît d'elle que cet acte","actes":[["Naissance d'Alexis Aimable Le Mière, 17 décembre 1793, Gratot","Archives départementales de la Manche, 5 Mi 1833, Gratot 1793-1803, vue 15"]]},
   "jjlemiere": {"nom":"Le Mière","prenom":"Julien Joachim","fil":"l","r":0,"x":0,"annexe":1,"src":["manche"],"d":["avant 1814"],"notes":["Marin."],"doute":"on ne connaît de lui que l'acte de mariage de son fils, qui le dit mort","trouve":[["Père de Victor Le Mière. En août 1814, au mariage de son fils, il est mort ; l'acte le dit « en son vivant marin ».","manche"]],"actes":[["Mariage de Victor Le Mière et de Constance Quentin, 4 août 1814, Saint-Malo-de-la-Lande","Archives départementales de la Manche, 5 Mi 1318, Saint-Malo-de-la-Lande 1813-1822, vues 29-30"]]},
-  "mquentin": {"nom":"Quentin","prenom":"Marie","fil":"l","r":0,"x":0,"annexe":1,"src":["manche"],"d":["après 1814"],"doute":"son nom (Quentin, « dite Catin ») ; on ne sait rien d'autre d'elle","trouve":[["Mère de Constance. Elle est présente au mariage de sa fille, en août 1814, et y consent.","manche"]],"actes":[["Mariage de Victor Le Mière et de Constance Quentin, 4 août 1814, Saint-Malo-de-la-Lande","Archives départementales de la Manche, 5 Mi 1318, Saint-Malo-de-la-Lande 1813-1822, vues 29-30"]]}
+  "mquentin": {"nom":"Quentin","prenom":"Marie","fil":"l","r":0,"x":0,"annexe":1,"src":["manche"],"d":["après 1814"],"doute":"son nom (Quentin, « dite Catin ») ; on ne sait rien d'autre d'elle","trouve":[["Mère de Constance. Elle est présente au mariage de sa fille, en août 1814, et y consent.","manche"]],"actes":[["Mariage de Victor Le Mière et de Constance Quentin, 4 août 1814, Saint-Malo-de-la-Lande","Archives départementales de la Manche, 5 Mi 1318, Saint-Malo-de-la-Lande 1813-1822, vues 29-30"]]},
+  "ianblack": {"nom":"Black","prenom":"Ian","fil":"l","r":4,"x":0,"annexe":1,"complet":"Ian E.","src":["gro"],"doute":"on ne connaît de lui que cette ligne d'index ; un Ian Embleton Black naît à Guildford au printemps 1901, c'est peut-être lui ; l'acte de mariage, à commander en Angleterre, le dirait","trouve":[["Ian E. Black épouse Doris M. Tyndall à Kensington, à Londres, à l'été 1924.","gro"]],"actes":[["Index des mariages, juillet-septembre 1924, Kensington","General Register Office (index FreeBMD), Kensington, volume 1a, page 546"]]},
+  "dtyndall": {"nom":"Tyndall","prenom":"Doris","fil":"l","r":4,"x":0,"annexe":1,"complet":"Doris M.","src":["gro"],"doute":"on ne connaît d'elle que cette ligne d'index ; une Doris Margaret Tyndall naît à Crediton, dans le Devon, à la fin de 1899, c'est peut-être elle","trouve":[["Doris M. Tyndall épouse Ian E. Black à Kensington à l'été 1924. Denise est leur seul enfant dans l'index.","gro"]],"actes":[["Index des mariages, juillet-septembre 1924, Kensington","General Register Office (index FreeBMD), Kensington, volume 1a, page 546"]]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -461,7 +463,8 @@ unions: [
   {"parents":["jusanson","yjoseph"],"enfants":["edithsanson"]},
   {"parents":["louisd","edithsanson"],"enfants":[],"m":["22/04/1950","Grand-Lahou (Côte d'Ivoire)"]},
   {"parents":["cflemiere","mjfillastre"],"enfants":["lmalexis"]},
-  {"parents":["mquentin"],"enfants":["cquentin"]}
+  {"parents":["mquentin"],"enfants":["cquentin"]},
+  {"parents":["ianblack","dtyndall"],"enfants":["deniseblack"],"m":["été 1924","Londres (Kensington)"]}
 ],
 visite: [
  {
@@ -851,6 +854,10 @@ sources: {
  "valdemarne": [
   "Archives départementales du Val-de-Marne, état civil en ligne",
   "https://archives.valdemarne.fr/"
+ ],
+ "gro": [
+  "Index de l'état civil d'Angleterre et du pays de Galles (General Register Office), transcrit par FreeBMD",
+  "https://www.freebmd.org.uk/"
  ]
 },
 branches: [
@@ -987,7 +994,8 @@ groupes: [
    "creuse",
    "rhone",
    "tableauO",
-   "valdemarne"
+   "valdemarne",
+   "gro"
   ]
  },
  {
