@@ -48,6 +48,7 @@ Ne pas supprimer ni modifier `CNAME` (sinon baiji.fr ne répond plus) ni `.well-
 | Dossier | Titre de la page |
 |---|---|
 | [`agent-double/`](https://baiji.fr/agent-double/confidentialite.html) | politique de confidentialité du jeu Android Agent Double |
+| [`arbre/`](https://baiji.fr/arbre/) | L'arbre de famille |
 | [`assistant-fournisseurs/`](https://baiji.fr/assistant-fournisseurs/) | Assistant fournisseurs Carrefour |
 | [`assistant-nexus/`](https://baiji.fr/assistant-nexus/) | Assistant Nexus Carrefour |
 | [`atelier-polices/`](https://baiji.fr/atelier-polices/) | Atelier de polices |

@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.58.0
+  Version 1.59.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,7 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.59.0 : carte « L'arbre de famille » (arbre/) dans « Famille & amis », nouveau picto « arbre »
    • v1.58.0 : carte « Où partir ? » (idees-voyage/, idées de voyage à comparer en famille)
      dans « Famille & amis », nouveau picto « boussole »
    • v1.57.0 : carte « Noël sur les murs » (noel.baiji.fr, vidéo mapping de Noël au projecteur,
@@ -852,6 +853,8 @@
       appel: `<path d="M13 2a9 9 0 0 1 9 9"/> <path d="M13 6a5 5 0 0 1 5 5"/> <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>`,  // phone-call
       camion: `<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/> <path d="M15 18H9"/> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/> <circle cx="17" cy="18" r="2"/> <circle cx="7" cy="18" r="2"/>`,  // truck
       poignee: `<path d="m11 17 2 2a1 1 0 1 0 3-3"/> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/> <path d="m21 3 1 11h-2"/> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/> <path d="M3 4h8"/>`,  // handshake
+      // tree-deciduous : la carte « L'arbre de famille »
+      arbre: `<path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" /> <path d="M12 19v3" />`,
       boussole: `<circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />`,
       ecole: `<path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M18 4.933V21" /> <path d="m4 6 7.106-3.79a2 2 0 0 1 1.788 0L20 6" /> <path d="m6 11-3.52 2.147a1 1 0 0 0-.48.854V19a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a1 1 0 0 0-.48-.853L18 11" /> <path d="M6 4.933V21" /> <circle cx="12" cy="9" r="2" />`,  // lycées (Lucide « school »)
       toque: `<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>`,  // graduation-cap
@@ -912,6 +915,10 @@
         desc: "Entraînement au code : examens blancs de 40 questions, 10 thèmes, panneaux et suivi des erreurs",
         courte: "Réviser le code",
         url: "code/" },
+      { id: "arbre", nom: "L'arbre de famille", icone: "arbre",
+        desc: "L'arbre de famille depuis 1794, avec une visite guidée ; les générations d'aujourd'hui s'ouvrent avec le code famille",
+        courte: "Neuf générations",
+        url: "arbre/" },
       { id: "idees-voyage", nom: "Où partir ?", icone: "boussole",
         desc: "Des idées de voyage à comparer en famille : ce qui est spécial, durée, budget et marche",
         courte: "Idées de voyage",
@@ -1149,6 +1156,7 @@
       "paraphe":      "police écriture manuscrite font typographie lettres gabou",
       "journal":      "statistiques stats visites logs audience suivi services surveillance pannes nas site baiji",
       // Famille & amis
+      "arbre":        "généalogie arbre généalogique ancêtres famille histoire creuse puteaux malherbaud gaujal grands-parents cousins",
       "idees-voyage": "voyage voyages vacances février idées partir égypte nil canaries tenerife jura neige soleil animaux budget grand-mère",
       "lycees":       "lycée lycee lycées lycees seconde 3e troisième orientation affelnet voeux vœux sciences prépa bac mentions blaise pascal vallée de chevreuse orsay palaiseau international essouriau portes ouvertes trajet rer",
       "code":         "code de la route permis conduite accompagnée aac panneaux examen nanon voiture école ado",
@@ -1213,7 +1221,7 @@
         { nom: "Carrefour · Achats", projets: ["veille", "magasin-3d", "table-negociation", "salle-negociation", "pochpoch"] },
         { nom: "Carrefour · Nexus & fournisseurs", projets: ["nexus", "equipe-nexus", "prospection-nexus", "fournisseurs"] },
         { nom: "Formation", projets: ["epuration", "entretien-tuteur", "fart"] },
-        { nom: "Famille & amis", projets: ["idees-voyage", "noel-murs", "monique", "grand-verdict", "sos-amitie"] },
+        { nom: "Famille & amis", projets: ["arbre", "idees-voyage", "noel-murs", "monique", "grand-verdict", "sos-amitie"] },
         { nom: "Sites & démos", projets: ["julien", "villa-marces", "location"] },
         { nom: "Jeux", projets: ["trois-lucioles", "undercover", "quiz-vacances", "en-route", "unknown-waters"] }
       ],

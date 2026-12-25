@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<!--
+  Vaugoude & Malherbaud — l'arbre de famille
+  Version 1.0.0
+  ------------------------------------------------------------
+  À quoi sert la page : se promener dans l'arbre généalogique, relevé
+  sur la grande feuille à carreaux de la famille. L'habillage reprend la
+  photo : la nappe bleue à petits motifs, les étiquettes à carreaux et
+  des fils cousus d'une génération à l'autre (jaune = Vaugoude,
+  rouge = Malherbaud, vert = Gaujal, jaune ET rouge après 1921).
+
+  Les fichiers :
+   • ancetres.js   : les générations anciennes, en clair (données + visite) ;
+   • vivants.json  : les générations d'aujourd'hui, CHIFFRÉES ;
+   • index.html    : l'affichage (ce fichier).
+
+  ⚠️ Le dépôt est PUBLIC : aucun nom ni date de personne vivante ici,
+  ni dans ancetres.js. Pour corriger les données chiffrées, voir
+  outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
+
+  Historique :
+   • v1.0.0 (25/12/2026) : première version.
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vaugoude &amp; Malherbaud · L'arbre de famille</title>
+  <meta name="description" content="L'arbre de famille, cousu fil à fil depuis 1794.">
+  <!-- Page perso : on demande aux moteurs de recherche de ne pas la référencer -->
+  <meta name="robots" content="noindex">
+
+  <!-- PWA : la page est installable sur téléphone (fichiers faits par outils/generer-pwa.py) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="icon" href="icones/icone-192.png">
+  <meta name="theme-color" content="#1d3a8a">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Compteur de visites de baiji.fr (voir /journal.js) : il n'envoie que le nom de la page -->
+  <script src="/journal.js" defer></script>
+
+  <style>
+    /* ---------- Polices (copiées dans polices/, licence SIL OFL) ----------
+       Playwrite FR = l'écriture cursive apprise à l'école, pour les prénoms ;
+       Alegreya Sans = tout le reste. */
+    @font-face { font-family: "Playwrite FR"; src: url(polices/playwrite-fr.woff2) format("woff2"); font-weight: 100 400; font-display: swap; }
+    @font-face { font-family: "Alegreya Sans"; src: url(polices/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Alegreya Sans"; src: url(polices/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "Alegreya Sans"; src: url(polices/alegreya-sans-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+
+    :root {
+      --toile: #1d3a8a;  --toile-ombre: #142a68;  --motif: #a9bdf0;
+      --papier: #fbfcff;  --carreau: #dbe4f7;  --encre: #1a2447;  --gris: #505c80;
+      --v: #f6bd3a;  --m: #ea4a3d;  --g: #4fc08d;            /* les fils, sur la toile */
+      --v-encre: #966400;  --m-encre: #c22d21;  --g-encre: #1b7a50;  /* les mêmes, lisibles sur papier */
+      --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+      --main: "Playwrite FR", "Segoe Script", cursive;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--toile); }
+    body { font: 400 17px/1.4 var(--sans); color: var(--encre); }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    /* ---------- La scène : la toile qu'on déplace ----------
+       Le motif est un petit SVG répété ; le script décale et agrandit ce
+       fond en même temps que l'arbre, la toile semble donc infinie. */
+    #scene { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+      background-color: var(--toile);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='%23a9bdf0' opacity='.34'%3E%3Cg id='a'%3E%3Cellipse cx='30' cy='22' rx='3' ry='6'/%3E%3Cellipse cx='23' cy='29' rx='3' ry='5.500' transform='rotate(-55 23 29)'/%3E%3Cellipse cx='37' cy='29' rx='3' ry='5.500' transform='rotate(55 37 29)'/%3E%3Cpath d='M29.200 28h1.600v14h-1.600z'/%3E%3Ccircle cx='30' cy='46' r='1.800'/%3E%3C/g%3E%3Cuse href='%23a' x='60' y='60'/%3E%3Ccircle cx='90' cy='32' r='2'/%3E%3Ccircle cx='30' cy='92' r='2'/%3E%3C/g%3E%3C/svg%3E"); }
+    #scene.tire { cursor: grabbing; }
+    #monde { position: absolute; left: 0; top: 0; width: 3620px; height: 2160px; transform-origin: 0 0; }
+    #fils { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    #fils path { fill: none; stroke-linecap: round; transition: opacity .35s; }
+    #fils .ombre { stroke: var(--toile-ombre); stroke-width: 8; opacity: .55; }
+    #fils .v { stroke: var(--v); }  #fils .m { stroke: var(--m); }  #fils .g { stroke: var(--g); }
+    #fils .x { stroke: var(--motif); }
+    #fils .point { stroke-width: 5; stroke-dasharray: 13 10; }
+    /* Deux fils sur le même chemin : chacun fait un point sur deux */
+    #fils .deux { stroke-width: 5; stroke-dasharray: 13 33; }
+    #fils .deux.m { stroke-dashoffset: -23; }
+    #fils text { font: 400 94px var(--main); fill: none; stroke: #fff; stroke-width: 3.500; stroke-dasharray: 11 5; stroke-linecap: round; }
+
+    /* ---------- Les étiquettes cousues ---------- */
+    .etiquette { position: absolute; width: 156px; height: 116px; padding: 15px 8px 0; border: 0; border-radius: 4px; text-align: center;
+      background-color: var(--papier); background-image: linear-gradient(var(--carreau) 1px, transparent 1px), linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
+      background-size: 9px 9px; box-shadow: 0 3px 0 var(--toile-ombre), 0 8px 18px rgba(10, 20, 60, .35);
+      display: block; transition: opacity .35s, transform .2s; }
+    .etiquette::after { content: ""; position: absolute; inset: 5px; border: 2px dashed var(--c); border-radius: 2px; pointer-events: none; }
+    .etiquette.v { --c: var(--v-encre); }  .etiquette.m { --c: var(--m-encre); }  .etiquette.g { --c: var(--g-encre); }
+    .etiquette b { display: block; font-size: 13.500px; line-height: 1.2; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--c); white-space: nowrap; }
+    .etiquette i { display: flex; align-items: center; justify-content: center; height: 42px; font: 400 17px/1.25 var(--main); color: var(--encre); white-space: nowrap; }
+    .etiquette i.long { font-size: 13px; }
+    .etiquette small { display: block; font-size: 14.500px; line-height: 1.2; color: var(--gris); font-variant-numeric: tabular-nums; }
+    .etiquette.fantome { background: transparent; box-shadow: none; cursor: inherit; }
+    .etiquette.fantome::after { border-color: var(--motif); }
+    .etiquette.fantome b, .etiquette.fantome i { color: #dce5ff; }
+    .etiquette.choisie { box-shadow: 0 0 0 5px var(--v), 0 12px 28px rgba(10, 20, 60, .5); z-index: 2; }
+    @media (hover: hover) { button.etiquette:hover { transform: translateY(-3px); } }
+    /* Vu de loin : on ne garde que le prénom, en grand */
+    .loin .etiquette { padding-top: 0; }
+    .loin .etiquette b, .loin .etiquette small { display: none; }
+    .loin .etiquette i { height: 100%; font-size: 27px; }
+    .loin .etiquette i.moyen { font-size: 23px; }
+    .loin .etiquette i.long { font-size: 16.500px; }
+    /* … et le papier prend la couleur du fil : les branches se lisent d'un coup d'œil */
+    .loin .etiquette:not(.fantome) { background-image: none; }
+    .loin .etiquette.v { background-color: #ffe9b3; }  .loin .etiquette.m { background-color: #ffd3cd; }  .loin .etiquette.g { background-color: #cdf0dd; }
+    /* Lignée directe : le reste s'efface */
+    .lignee .etiquette:not(.direct), .lignee .noeud:not(.direct) { opacity: .22; }
+    .lignee #fils path:not(.direct) { opacity: .13; }
+    /* Le nœud entre deux époux, avec l'année du mariage */
+    .noeud { position: absolute; transform: translate(-50%, -50%); z-index: 3; min-width: 14px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--encre); color: #fff; font: 700 12px/20px var(--sans); text-align: center; pointer-events: none; transition: opacity .35s; }
+    /* La poche fermée : là où commencent les générations chiffrées */
+    .poche { position: absolute; width: 326px; height: 116px; border: 3px dashed var(--motif); border-radius: 6px; background: var(--toile-ombre); color: #fff; text-align: center; padding: 0 20px; line-height: 1.25; }
+    .poche strong { display: block; font-size: 20px; font-weight: 700; }
+
+    /* ---------- Les commandes ---------- */
+    #barre { position: fixed; z-index: 5; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 6px; justify-content: center; pointer-events: none; }
+    #barre button { pointer-events: auto; min-height: 44px; padding: 0 13px; border: 0; border-radius: 6px; background: var(--toile-ombre); color: #fff; font-weight: 700; font-size: 16px; white-space: nowrap; box-shadow: 0 2px 10px rgba(10, 20, 60, .4); }
+    #barre button[aria-pressed="true"] { background: var(--v); color: var(--encre); }
+    #barre .zoom { display: none; }
+
+    /* ---------- Le panneau : en bas sur téléphone, à droite sur grand écran ---------- */
+    #panneau { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; max-height: 52dvh; overflow: auto; overscroll-behavior: contain;
+      padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); background: var(--papier); border-radius: 14px 14px 0 0; box-shadow: 0 -8px 34px rgba(10, 20, 60, .45); }
+    #panneau :focus-visible { outline-color: var(--toile); }
+    #panneau h1, #panneau h2 { margin: 0; text-wrap: balance; }
+    #panneau h1 { font: 400 25px/1.55 var(--main); }
+    #panneau h2 { font: 400 22px/1.5 var(--main); padding-right: 44px; }
+    #panneau h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 800; }
+    #panneau p { margin: 8px 0 0; max-width: 60ch; }
+    #panneau .nom { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+    #panneau .an { font-weight: 800; font-size: 30px; line-height: 1; color: var(--toile); font-variant-numeric: tabular-nums; }
+    #panneau dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0 0; }
+    #panneau dt { color: var(--gris); }  #panneau dd { margin: 0; font-weight: 700; }
+    #panneau .doute { color: var(--gris); font-size: 16px; }
+    #panneau table { width: 100%; border-collapse: collapse; font-size: 16px; }
+    #panneau td { padding: 6px 10px 6px 0; border-top: 1px solid var(--carreau); vertical-align: top; }
+    #panneau td:last-child { text-align: right; padding-right: 0; white-space: nowrap; font-weight: 700; }
+    #panneau td:first-child { white-space: nowrap; color: var(--gris); }
+    .boutons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .bouton { min-height: 46px; padding: 0 18px; border: 2px solid var(--toile); border-radius: 6px; background: transparent; color: var(--toile); font-weight: 700; }
+    .bouton.plein { background: var(--toile); color: #fff; }
+    .bouton:disabled { opacity: .4; cursor: default; }
+    .parents { display: flex; flex-wrap: wrap; gap: 6px; }
+    .parents button { min-height: 44px; padding: 0 13px; border: 1px solid #b9c6e8; border-radius: 6px; background: #edf2fe; font-weight: 700; }
+    #fermer { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; }
+    #panneau input { width: 100%; min-height: 48px; margin-top: 12px; padding: 0 14px; border: 2px solid var(--toile); border-radius: 6px; background: #fff; font-size: 18px; }
+    #erreur { color: var(--m-encre); font-weight: 700; min-height: 1.4em; }
+
+    @media (min-width: 760px) {
+      #panneau { left: auto; right: 16px; top: 16px; bottom: auto; width: 370px; max-height: calc(100dvh - 32px); border-radius: 10px; padding: 26px 24px 24px; }
+      #barre { justify-content: flex-start; left: 16px; top: 16px; right: 400px; flex-wrap: wrap; }
+      #barre .zoom { display: block; width: 44px; padding: 0; font-size: 22px; }
+    }
+    @media (max-width: 370px) { #barre button { padding: 0 9px; font-size: 15px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main id="scene" aria-label="Arbre de famille : glisser pour se déplacer, pincer pour zoomer">
+    <div id="monde"><svg id="fils" viewBox="0 0 3620 2160" aria-hidden="true"></svg></div>
+  </main>
+
+  <nav id="barre" aria-label="Commandes">
+    <button id="b-tout">Tout voir</button>
+    <button id="b-lignee" aria-pressed="false">Lignée directe</button>
+    <button id="b-visite">Visite</button>
+    <button id="b-code">Code</button>
+    <button class="zoom" id="b-plus" aria-label="Agrandir">+</button>
+    <button class="zoom" id="b-moins" aria-label="Réduire">−</button>
+  </nav>
+
+  <section id="panneau" aria-live="polite"></section>
+
+  <script src="ancetres.js"></script>
+  <script>
+"use strict";
+const VERSION = "1.0.0";
+const $ = (id) => document.getElementById(id);
+const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
+
+/* ============================================================
+   1. LES DONNÉES
+   A = l'arbre affiché. Au départ : les ancêtres (ancetres.js).
+   Une fois le code tapé, fusionner() y ajoute les vivants.
+   ============================================================ */
+const A = window.ARBRE;
+let ouvert = false;                         // les générations récentes sont-elles déchiffrées ?
+const L = 156, H = 116;                     // taille d'une étiquette
+const Y = (r) => 40 + r * 238;              // rangée → hauteur sur la toile
+const sur = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const annee = (d) => (d && d[0] ? d[0].slice(-4) : "");
+
+// « 23/11/1794 » → « 23 novembre 1794 » ; « 1899 » reste « 1899 »
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+function enLettres(d) {
+  const p = d.split("/");
+  return p.length < 3 ? d : `${+p[0] === 1 ? "1er" : +p[0]} ${MOIS[p[1] - 1]} ${p[2]}`;
+}
+const dateLieu = (d) => [d[0] && enLettres(d[0]), d[1]].filter(Boolean).map(sur).join(", ");
+
+function fusionner(v) {
+  Object.assign(A.personnes, v.personnes);
+  for (const u of v.unions) {
+    // « ajout » = des enfants à rattacher à un couple déjà connu
+    if (u.ajout) A.unions.find((k) => k.parents.join() === u.parents.join()).enfants.push(...u.ajout);
+    else A.unions.push(u);
+  }
+  A.visite.push(...v.visite);
+  A.cible = v.cible;
+  ouvert = true;
+}
+
+/* ============================================================
+   2. LE DESSIN : des étiquettes (HTML) posées sur des fils (SVG)
+   ============================================================ */
+let direct = new Set();                     // la lignée directe de A.cible
+
+function calculerLignee() {
+  direct = new Set([A.cible]);
+  // On remonte : tant qu'on trouve les parents de quelqu'un de la lignée, on les ajoute
+  const remonter = (id) => { const u = A.unions.find((k) => k.enfants.includes(id)); if (u) u.parents.forEach((p) => { direct.add(p); remonter(p); }); };
+  remonter(A.cible);
+  // On descend : conjoint et enfants de la personne centrale
+  A.unions.filter((k) => k.parents.includes(A.cible)).forEach((k) => {
+    k.parents.forEach((p) => direct.add(p)); if (ouvert) k.enfants.forEach((p) => direct.add(p)); });
+}
+
+// Une couture = une ombre + un fil (ou deux fils entrelacés)
+function couture(d, fil, deux, dir) {
+  const c = dir ? " direct" : "";
+  return `<path class="ombre${c}" d="${d}"/>` + (deux
+    ? `<path class="deux v${c}" d="${d}"/><path class="deux m${c}" d="${d}"/>`
+    : `<path class="point ${fil}${c}" d="${d}"/>`);
+}
+
+function dessiner() {
+  calculerLignee();
+  const P = A.personnes;
+  let svg = `<text x="60" y="92">Vaugoude</text><text x="60" y="214">&amp; Malherbaud</text>`;
+  let html = "";
+
+  for (const u of A.unions) {
+    const [a, b] = u.parents.map((id) => P[id]);
+    const cx = (a.x + b.x) / 2, y = Y(a.r);
+    const dirCouple = u.parents.every((id) => direct.has(id));
+    const an = annee(u.m);
+    html += `<span class="noeud${dirCouple ? " direct" : ""}" style="left:${cx}px;top:${y + H - 20}px">${an || ""}</span>`;
+    for (const id of u.enfants) {
+      const e = P[id], y2 = Y(e.r), y1 = y + H - 20, milieu = (y + H + y2) / 2 + 6;
+      // Courbe douce : descend du nœud, passe à l'horizontale, retombe sur l'enfant
+      const d = `M${cx} ${y1} C${cx} ${milieu + 34} ${e.x} ${milieu - 40} ${e.x} ${y2 + 4}`;
+      svg += couture(d, u.parents.includes("inconnu") ? "m" : (a.fil === "x" ? b.fil : b.fil === "g" ? "g" : a.fil), u.deux, dirCouple && direct.has(id));
+    }
+    // Le petit bout de fil qui relie les deux époux
+    svg = `<path class="ombre${dirCouple ? " direct" : ""}" d="M${a.x} ${y + H / 2} H${b.x}"/>` + svg;
+  }
+
+  for (const [id, p] of Object.entries(P)) {
+    const t = p.prenom.length, long = t > 10 ? ' class="long"' : t > 7 ? ' class="moyen"' : "";
+    const n = annee(p.n), d = annee(p.d);
+    const dates = n && d ? `${n} – ${d}` : n ? n : d ? `† ${d}` : "";
+    const style = `left:${p.x - L / 2}px;top:${Y(p.r)}px`;
+    const dans = `<b>${sur(p.nom)}</b><i${long}>${sur(p.prenom)}</i><small>${dates}</small>`;
+    html += p.fantome
+      ? `<div class="etiquette fantome${direct.has(id) ? " direct" : ""}" style="${style}">${dans}</div>`
+      : `<button class="etiquette ${p.fil}${direct.has(id) ? " direct" : ""}" data-id="${id}" style="${style}">${dans}</button>`;
+  }
+
+  // Tant que c'est verrouillé : deux « poches » cousues à la place des descendants
+  if (!ouvert) for (const [x, x0, fil, deux] of [[1000, 1000, "v", 1], [2950, 2950, "g", 0]]) {
+    svg += couture(`M${x0} ${Y(5) + H - 20} V${Y(6) + 4}`, fil, deux, false);
+    html += `<button class="poche" data-code style="left:${x - 163}px;top:${Y(6)}px"><strong>La suite est dans la poche</strong>Ouvrir avec le code famille</button>`;
+  }
+
+  fils.innerHTML = svg;
+  monde.querySelectorAll(".etiquette, .noeud, .poche").forEach((e) => e.remove());
+  monde.insertAdjacentHTML("beforeend", html);
+  $("b-code").hidden = ouvert;
+}
+
+/* ============================================================
+   3. LA CAMÉRA : vue = {x, y, k}  (décalage en pixels, zoom)
+   ============================================================ */
+const vue = { x: 0, y: 0, k: .3 };
+const K_MAX = 2;
+const calme = matchMedia("(prefers-reduced-motion: reduce)");
+let vol = 0;                                // numéro de l'animation en cours
+
+const boite = () => ({ x0: 40, y0: 20, x1: 3580, y1: ouvert ? Y(8) + H + 20 : Y(6) + H + 20 });
+
+function appliquer() {
+  // On garde toujours un morceau d'arbre à l'écran
+  const b = boite(), w = innerWidth, h = innerHeight, m = 120;
+  vue.x = Math.min(w - m - b.x0 * vue.k, Math.max(m - b.x1 * vue.k, vue.x));
+  vue.y = Math.min(h - m - b.y0 * vue.k, Math.max(m - b.y1 * vue.k, vue.y));
+  monde.style.transform = `translate(${vue.x}px, ${vue.y}px) scale(${vue.k})`;
+  monde.classList.toggle("loin", vue.k < .5);
+  const motif = 120 * Math.max(.45, Math.min(1.2, vue.k * 1.1));      // la toile suit
+  scene.style.backgroundSize = `${motif}px ${motif}px`;
+  scene.style.backgroundPosition = `${vue.x}px ${vue.y}px`;
+}
+
+// La partie de l'écran qui n'est pas cachée par la barre ni le panneau
+function libre() {
+  const w = innerWidth, h = innerHeight, r = panneau.getBoundingClientRect();
+  if (panneau.hidden) return { x: 0, y: 64, w, h: h - 64 };
+  return w >= 760 ? { x: 0, y: 64, w: r.left, h: h - 64 } : { x: 0, y: 64, w, h: r.top - 64 };
+}
+
+function voler(cible, duree = 900) {
+  const n = ++vol;
+  if (calme.matches || !duree) { Object.assign(vue, cible); appliquer(); return; }
+  const de = { ...vue }, l = libre(), c = { x: l.x + l.w / 2, y: l.y + l.h / 2 };
+  // On anime le point de la toile situé au centre, plus naturel que les décalages
+  const pt = (v) => ({ x: (c.x - v.x) / v.k, y: (c.y - v.y) / v.k });
+  const p0 = pt(de), p1 = pt(cible), t0 = performance.now();
+  (function image(t) {
+    if (n !== vol) return;                  // un geste ou un autre vol a pris la main
+    const u = Math.min(1, Math.max(0, (t - t0) / duree)), e = u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+    vue.k = de.k * (cible.k / de.k) ** e;
+    vue.x = c.x - (p0.x + (p1.x - p0.x) * e) * vue.k;
+    vue.y = c.y - (p0.y + (p1.y - p0.y) * e) * vue.k;
+    appliquer();
+    if (u < 1) requestAnimationFrame(image);
+  })(t0);
+}
+
+function cadrer(b, kmin, kmax, duree) {
+  const l = libre(), marge = 26;
+  const k = Math.max(kmin, Math.min(kmax, (l.w - 2 * marge) / (b.x1 - b.x0), (l.h - 2 * marge) / (b.y1 - b.y0)));
+  voler({ k, x: l.x + l.w / 2 - (b.x0 + b.x1) / 2 * k, y: l.y + l.h / 2 - (b.y0 + b.y1) / 2 * k }, duree);
+}
+const toutVoir = (duree) => cadrer(boite(), .08, 1, duree);
+function cadrerGens(ids, kmin = .1, duree) {
+  const g = ids.map((id) => A.personnes[id]);
+  cadrer({ x0: Math.min(...g.map((p) => p.x)) - L / 2, x1: Math.max(...g.map((p) => p.x)) + L / 2,
+           y0: Math.min(...g.map((p) => Y(p.r))), y1: Math.max(...g.map((p) => Y(p.r))) + H }, kmin, 1.15, duree);
+}
+function zoomer(f, cx = innerWidth / 2, cy = innerHeight / 2) {
+  const k = Math.min(K_MAX, Math.max(.08, vue.k * f)), q = k / vue.k;
+  vue.x = cx - (cx - vue.x) * q; vue.y = cy - (cy - vue.y) * q; vue.k = k; appliquer();
+}
+
+/* ---------- Les gestes : un doigt = glisser, deux doigts = pincer, molette = zoom ---------- */
+const doigts = new Map();
+let bouge = 0, ecart = 0;
+scene.addEventListener("pointerdown", (e) => {
+  if (e.button) return;
+  vol++; if (!doigts.size) bouge = 0;
+  doigts.set(e.pointerId, { x: e.clientX, y: e.clientY }); ecart = 0;
+});
+addEventListener("pointermove", (e) => {
+  const d = doigts.get(e.pointerId); if (!d) return;
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  bouge += Math.abs(dx) + Math.abs(dy);
+  d.x = e.clientX; d.y = e.clientY;
+  if (bouge > 6) scene.classList.add("tire");
+  const n = doigts.size;
+  vue.x += dx / n; vue.y += dy / n;
+  if (n === 2) {
+    const [a, b] = [...doigts.values()], dist = Math.hypot(a.x - b.x, a.y - b.y);
+    if (ecart) zoomer(dist / ecart, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    ecart = dist;
+  }
+  if (bouge > 6) appliquer();
+});
+const lever = (e) => { doigts.delete(e.pointerId); ecart = 0; if (!doigts.size) scene.classList.remove("tire"); };
+addEventListener("pointerup", lever); addEventListener("pointercancel", lever);
+scene.addEventListener("wheel", (e) => { e.preventDefault(); vol++; zoomer(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY); }, { passive: false });
+scene.addEventListener("scroll", () => { scene.scrollTop = scene.scrollLeft = 0; });   // le navigateur ne doit pas défiler tout seul
+
+scene.addEventListener("click", (e) => {
+  if (bouge > 8 && e.detail) return;        // c'était un glissement, pas un appui
+  const c = e.target.closest("[data-id]");
+  if (c) fiche(c.dataset.id);
+  else if (e.target.closest("[data-code]")) demanderCode();
+});
+// Au clavier (touche Tab) : la caméra suit l'étiquette sélectionnée
+scene.addEventListener("focusin", (e) => {
+  if (e.target.matches("[data-id]:focus-visible")) cadrerGens([e.target.dataset.id], .8, 350);
+});
+
+/* ============================================================
+   4. LE PANNEAU : accueil, visite guidée, fiche d'une personne, code
+   ============================================================ */
+let etape = -1;
+function montrer(html, focus) {
+  panneau.hidden = false; panneau.innerHTML = html; panneau.scrollTop = 0;
+  if (focus) { const f = panneau.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
+}
+const CROIX = `<button id="fermer" data-act="fermer" aria-label="Fermer">×</button>`;
+function choisir(ids = []) {
+  monde.querySelectorAll(".choisie").forEach((e) => e.classList.remove("choisie"));
+  ids.forEach((id) => { const e = monde.querySelector(`[data-id="${id}"]`); if (e) e.classList.add("choisie"); });
+}
+function fermer() { panneau.hidden = true; etape = -1; choisir(); }
+
+function accueil() {
+  montrer(`${CROIX}<h1>Vaugoude &amp; Malherbaud</h1>
+    <p>${ouvert ? "Neuf générations, de 1794 à aujourd'hui." : "Six générations, de 1794 aux années 1930, et la suite pour la famille."} Touchez une étiquette pour lire une vie, ou laissez-vous guider.</p>
+    <div class="boutons"><button class="bouton plein" data-act="visite">Commencer la visite</button>${ouvert ? "" : `<button class="bouton" data-act="code">J'ai le code famille</button>`}</div>`);
+}
+
+function visite(n) {
+  regler(false); etape = n;
+  const v = A.visite[n], fin = n === A.visite.length - 1;
+  montrer(`${CROIX}<div class="an">${sur(v.an)}</div><h2>${sur(v.titre)}</h2><p>${sur(v.texte)}</p>
+    <div class="boutons"><button class="bouton" data-act="avant"${n ? "" : " disabled"}>Précédent</button>
+    <button class="bouton plein" data-act="${fin ? "fin" : "apres"}">${fin ? (ouvert ? "Voir tout l'arbre" : "Ouvrir la suite") : "Suivant"}</button>
+    ${v.fiche ? `<button class="bouton" data-act="gens" data-id="${v.fiche}">Le détail des achats</button>` : ""}</div>`);
+  choisir(v.qui); cadrerGens(v.qui, .1, 1300);
+}
+
+function liste(titre, ids) {
+  ids = ids.filter((id) => A.personnes[id]);
+  if (!ids.length) return "";
+  return `<h3>${titre}</h3><div class="parents">` + ids.map((id) => { const p = A.personnes[id];
+    return p.fantome ? `<span>Père inconnu</span>` : `<button data-act="gens" data-id="${id}">${sur(p.prenom)} ${sur(p.nom)}</button>`; }).join("") + `</div>`;
+}
+
+function fiche(id) {
+  etape = -1;
+  const p = A.personnes[id];
+  const origine = A.unions.find((u) => u.enfants.includes(id));
+  const unions = A.unions.filter((u) => u.parents.includes(id));
+  let dl = "";
+  if (p.n) dl += `<dt>Naissance</dt><dd>${dateLieu(p.n)}</dd>`;
+  if (p.d) dl += `<dt>Décès</dt><dd>${dateLieu(p.d)}</dd>`;
+  for (const u of unions) if (u.m) dl += `<dt>Mariage</dt><dd>${dateLieu(u.m)}</dd>`;
+  const phrases = [...(p.notes || []), ...unions.map((u) => u.m && u.m[2]).filter(Boolean)];
+  montrer(`${CROIX}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
+    ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
+    ${p.achats ? `<h3>Ses achats</h3><table>${p.achats.map((a) => `<tr>${a.map((c) => `<td>${sur(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
+    ${origine ? liste("Parents", origine.parents) : ""}
+    ${liste("Union", unions.flatMap((u) => u.parents.filter((q) => q !== id)))}
+    ${liste("Enfants", unions.flatMap((u) => u.enfants))}
+    ${origine ? liste("Frères et sœurs", origine.enfants.filter((q) => q !== id)) : ""}
+    ${p.doute ? `<p class="doute">À vérifier sur la feuille d'origine : ${sur(p.doute)}.</p>` : ""}`);
+  choisir([id]);
+  const q = A.personnes[id], k = Math.max(vue.k, .75), l = libre();
+  voler({ k, x: l.x + l.w / 2 - q.x * k, y: l.y + l.h / 2 - (Y(q.r) + H / 2) * k }, 700);
+}
+
+function demanderCode() {
+  etape = -1;
+  montrer(`${CROIX}<h2>La suite est en famille</h2>
+    <p>Les générations d'aujourd'hui sont chiffrées : sans le code, personne ne peut les lire.</p>
+    <form id="form-code"><input id="code" aria-label="Code famille" placeholder="Code famille" autocomplete="off" autocapitalize="none" spellcheck="false">
+    <p id="erreur" role="alert"></p><button class="bouton plein">Ouvrir</button></form>`, "#code");
+}
+
+panneau.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  ({ fermer, visite: () => visite(0), avant: () => visite(etape - 1), apres: () => visite(etape + 1),
+     code: demanderCode, gens: () => fiche(b.dataset.id),
+     fin: () => { if (ouvert) { fermer(); toutVoir(1300); } else demanderCode(); } })[b.dataset.act]();
+});
+panneau.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("erreur").textContent = "Ouverture…";
+  const r = await dechiffrer($("code").value);
+  if (r === "ok") { fermer(); dessiner(); toutVoir(1300); }
+  else if ($("erreur")) $("erreur").textContent = r;
+});
+
+/* ============================================================
+   5. LE CODE FAMILLE
+   PBKDF2 (600 000 tours) puis AES-GCM, comme outils/arbre-chiffrer.py.
+   Un mauvais code donne une mauvaise clé : decrypt() échoue, c'est tout.
+   ============================================================ */
+const octets = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+async function dechiffrer(code) {
+  if (ouvert) return "ok";
+  code = code.trim().toLowerCase().replace(/[\s–—]+/g, "-");
+  let c;
+  try { c = await (await fetch("vivants.json")).json(); }
+  catch (e) { return "Pas de connexion : réessayez dans un instant."; }
+  try {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
+    const cle = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: octets(c.sel), iterations: c.tours },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const clair = await crypto.subtle.decrypt({ name: "AES-GCM", iv: octets(c.iv) }, cle, octets(c.donnees));
+    fusionner(JSON.parse(new TextDecoder().decode(clair)));
+  } catch (e) { return "Ce n'est pas le bon code."; }
+  try { localStorage.setItem("arbre.code", code); } catch (e) { /* mémoire du navigateur bloquée : tant pis */ }
+  return "ok";
+}
+
+/* ============================================================
+   6. LES BOUTONS ET LE DÉMARRAGE
+   ============================================================ */
+function regler(oui) { monde.classList.toggle("lignee", oui); $("b-lignee").setAttribute("aria-pressed", oui); }
+$("b-tout").onclick = () => { fermer(); regler(false); toutVoir(); };
+$("b-lignee").onclick = () => {
+  const oui = !monde.classList.contains("lignee");
+  fermer(); regler(oui); if (oui) cadrerGens([...direct]);
+};
+$("b-visite").onclick = () => visite(0);
+$("b-code").onclick = demanderCode;
+$("b-plus").onclick = () => zoomer(1.3);
+$("b-moins").onclick = () => zoomer(1 / 1.3);
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fermer();
+  if (e.target.matches("input") || etape < 0) return;
+  if (e.key === "ArrowRight" && etape < A.visite.length - 1) visite(etape + 1);
+  if (e.key === "ArrowLeft" && etape > 0) visite(etape - 1);
+});
+addEventListener("resize", appliquer);
+
+(async function demarrer() {
+  // Lien partagé « …/arbre/#code=xxxx » : ce qui suit le # n'est jamais envoyé
+  // au serveur. On l'efface aussitôt de la barre d'adresse.
+  let code = "";
+  const m = location.hash.match(/code=([^&]+)/);
+  if (m) { try { code = decodeURIComponent(m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
+  if (!code) try { code = localStorage.getItem("arbre.code") || ""; } catch (e) {}
+  dessiner(); accueil(); 
+  // Départ : sur grand écran tout l'arbre, sur téléphone le mariage de 1921
+  if (innerWidth >= 760) toutVoir(0); else cadrer({ x0: 480, x1: 1520, y0: Y(3), y1: Y(5) + H }, .33, 1, 0);
+  if (code && await dechiffrer(code) === "ok") {
+    dessiner(); accueil(); if (innerWidth >= 760) toutVoir();
+  }
+})();
+
+// Service worker (PWA) : seulement en https (pas en test local)
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  </script>
+</body>
+</html>
