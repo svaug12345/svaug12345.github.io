@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.14.0
+  Version 1.14.1
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,10 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.14.1 (25/12/2026) : LA BRANCHE LE MIÈRE (données seulement). Actes lus : naissance de Jean Claude
+     Le Mière (Paris 17e, 1910), mariage Le Mière × Blot (1908), naissance d'Andrée Blot (Versailles, 1886),
+     de Jean Lequiller (Saint-Cyr-l'École, 1916) et de Barthélemy Ducoin (Creuse, 1855). Huit ancêtres de
+     plus en annexe. Yvelines et Creuse : référence seule, leurs sites contrôlent le visiteur avant l'image.
    • v1.14.0 (25/12/2026) : L'ARBRE DE QUELQU'UN. Trop de familles sur la même feuille : le bouton « Lignée »
      devient « Arbre de… » et ouvre toujours la même chose, « L'arbre de qui ? » (une case pour taper un
      prénom, les personnes déjà regardées, les générations d'aujourd'hui, les branches anciennes). On
@@ -535,13 +539,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.14.0"></script>
-  <script src="racines.js?v=1.14.0"></script>
-  <script src="recits.js?v=1.14.0"></script>
-  <script src="famille.js?v=1.14.0"></script>
+  <script src="ancetres.js?v=1.14.1"></script>
+  <script src="racines.js?v=1.14.1"></script>
+  <script src="recits.js?v=1.14.1"></script>
+  <script src="famille.js?v=1.14.1"></script>
   <script>
 "use strict";
-const VERSION = "1.14.0";
+const VERSION = "1.14.1";
 const DATE_VERSION = "25 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
