@@ -1,0 +1,104 @@
+# L'arbre de famille
+
+La page : <https://baiji.fr/arbre/> — version 1.9.0 (25 décembre 2026).
+
+Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
+trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
+discussion, le fichier de données complet, les scripts et les tests sont dans le dépôt **privé**
+`svaug12345/arbre` (commencer par son `RESUME-DISCUSSION.md`).
+
+Le détail technique, version par version, est dans `CLAUDE.md` à la racine (entrée `arbre/`) et dans le
+commentaire d'en-tête d'`index.html`.
+
+
+## D'où ça vient
+
+Tout part de la photo d'une feuille manuscrite : un arbre généalogique des familles Vaugoude, Malherbaud et
+Gaujal. La demande était de le mettre « de manière stylisée » sur le site. En une journée et neuf versions,
+c'est devenu un arbre des deux côtés de la famille et des familles alliées.
+
+| | Aujourd'hui |
+|---|---|
+| Personnes | 413 (un peu plus avec le code famille) |
+| Étiquettes sur la grande feuille | 287 ; les autres se voient en affichant une lignée |
+| Générations | 14, de 1618 à aujourd'hui |
+| Visite guidée | 25 étapes |
+| Figures (profils qui sortent de l'ordinaire) | 32 |
+| Noms de famille | 171 |
+
+
+## Les versions
+
+| Version | Ce qu'elle apporte |
+|---|---|
+| 1.0.0 | L'arbre plein écran qu'on déplace : toile bleue, étiquettes de papier « cousues », un fil de couleur par famille, fiches, visite guidée. |
+| 1.1.0 | Dates en grand, rubrique « Trouvé dans les archives », étiquette dorée du champion olympique. |
+| 1.2.0 | Les racines : 124 ancêtres d'avant 1794, jusque vers 1618. |
+| 1.3.0 | L'arbre raconte : figures, « Son époque », carte, chiffres, sources, recherche. Le côté maternel. |
+| 1.4.0 | Le téléphone d'abord : rubriques en bas, panneau qui suit le doigt, liste par génération. |
+| 1.4.1 | Deux familles alliées. |
+| 1.5.0 | Plus de code obligatoire, plus de personne centrale. N'afficher qu'une lignée. Lien de parenté, noms, éphéméride, photos. |
+| 1.6.0 | Toucher quelqu'un met sa lignée en lumière. Origine des noms. |
+| 1.7.0 | Dix ancêtres de plus du côté d'une famille alliée, jusqu'en 1731. |
+| 1.8.0 | Vues spéciales : roue des ancêtres, éventail, frise des vies, listes numérotées. Repères calculés dans chaque fiche. Rubrique « À retrouver ». |
+| 1.9.0 | Les papiers de famille : un abbé missionnaire, un soldat tué en août 1914, vingt ancêtres normands de plus, un portrait. |
+
+
+## Les fichiers
+
+| Fichier | Rôle | Comment il est écrit |
+|---|---|---|
+| `index.html` | Toute la page : style, dessin, panneaux, vues. | À la main |
+| `ancetres.js` | Le côté paternel, d'après la feuille manuscrite (personnes décédées). | À la main |
+| `racines.js` | Les ancêtres d'avant 1794, numérotés en sosa ; la page calcule leur place. | À la main |
+| `recits.js` | Sources, figures, visite, carte et « ce qui reste à prouver » du côté paternel. | À la main |
+| `famille.js` | Le côté maternel, les familles alliées, les générations d'aujourd'hui. | **Fabriqué** : ne pas le modifier ici |
+| `vivants.json` | Complément chiffré, facultatif (voir plus bas). | **Fabriqué** |
+| `photos/` | Quatre photos de l'album de famille. | À la main |
+| `sw.js`, `manifest.webmanifest`, `icones/`, `polices/` | L'appli installable et ses polices. | `outils/generer-pwa.py` |
+
+`famille.js` et `vivants.json` sortent du dépôt privé : on y écrit l'ajout dans `scripts/maj_mermet.py`,
+puis `scripts/publier.py --ecrire` fait le tri entre ce qui est public et ce qui est chiffré, avec ses
+contrôles. Une retouche à la main de `famille.js` serait effacée à la régénération suivante.
+
+À chaque changement : monter la version (en-tête, historique, `VERSION`, et le `?v=` des quatre `<script>`
+de données, sinon les navigateurs gardent les anciennes données), et mettre `CLAUDE.md` à jour.
+
+
+## Les règles, parce que ce dépôt est public
+
+1. **Une personne en vie** n'a ici que son nom, son prénom et sa place sur l'arbre. Jamais de date, de lieu,
+   de note ni de photo.
+2. Ses dates sont dans `vivants.json`, **chiffré** avec un « code famille » (PBKDF2, 600 000 tours, puis
+   AES-GCM ; outil : `outils/arbre-chiffrer.py`). La page se lit sans ce code ; avec, elle affiche en plus
+   les dates des vivants.
+3. **Le code famille n'est écrit nulle part**, dans aucun dépôt.
+4. Les morts récents des familles alliées sont nommés sans date.
+5. Des papiers de famille, on ne publie que ce qu'ils disent d'ancêtres décédés : ni image, ni adresse.
+6. Les photos viennent de l'album de famille, jamais du web, et ne montrent personne en vie.
+7. Les auteurs des arbres en ligne consultés ne sont pas nommés.
+8. Chaque phrase a sa source, citée dans la fiche. Ce qui n'est pas prouvé est dit : champ `doute` d'une
+   personne, et rubrique « Ce qui reste à prouver » de la page.
+
+
+## Les sources
+
+- La feuille manuscrite d'origine et un second arbre manuscrit d'une famille alliée.
+- Un tableau généalogique dressé dans la famille en 2018.
+- Des papiers gardés dans la famille : testament de 1871, contrat de mariage de 1874, actes de notoriété
+  de 1906 et 1907, avis d'un régiment et lettres du front de 1916, faire-part, coupures de journaux.
+- Des arbres en ligne d'amateurs, toujours donnés comme « à confirmer ».
+- Des archives en ligne et des ouvrages, cités un par un dans la rubrique « Les sources » de la page.
+
+
+## Ce qui reste à faire
+
+- Retrouver les parents qui manquent : la rubrique « À retrouver » de la page en liste 67, avec l'acte à
+  chercher pour chacun.
+- Compléter les prénoms coupés de la génération normande ajoutée en 1.9.0 (c'est dit dans chaque fiche).
+- Confirmer par des actes ce qui vient d'arbres en ligne.
+- Essayer la roue et la frise sur un vrai téléphone : elles n'ont été testées qu'en simulation.
+
+Les tests (Playwright) sont dans le dépôt privé : `tests/t6.py` vérifie qu'aucune étiquette n'en chevauche
+une autre, que les 412 fiches s'ouvrent sans déborder et qu'on revient exactement à la grande feuille après
+chaque lignée ; `tests/t7.py` dessine la roue, l'éventail et la frise pour chaque personne.
