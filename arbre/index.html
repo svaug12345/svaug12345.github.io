@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Vaugoude & Malherbaud — l'arbre de famille
-  Version 1.0.0
+  Version 1.1.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -19,6 +19,9 @@
   outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
 
   Historique :
+   • v1.1.0 (25/12/2026) : dates bien plus visibles (étiquettes, vue de loin, mariages, fiches) ;
+     rubrique « Trouvé dans les archives » avec ses sources ; cinq personnes ajoutées, dont un
+     champion olympique ; quelques dates corrigées.
    • v1.0.0 (25/12/2026) : première version.
 -->
 <html lang="fr">
@@ -85,7 +88,7 @@
     #fils text { font: 400 94px var(--main); fill: none; stroke: #fff; stroke-width: 3.500; stroke-dasharray: 11 5; stroke-linecap: round; }
 
     /* ---------- Les étiquettes cousues ---------- */
-    .etiquette { position: absolute; width: 156px; height: 116px; padding: 15px 8px 0; border: 0; border-radius: 4px; text-align: center;
+    .etiquette { position: absolute; width: 156px; height: 128px; padding: 14px 8px 0; border: 0; border-radius: 4px; text-align: center;
       background-color: var(--papier); background-image: linear-gradient(var(--carreau) 1px, transparent 1px), linear-gradient(90deg, var(--carreau) 1px, transparent 1px);
       background-size: 9px 9px; box-shadow: 0 3px 0 var(--toile-ombre), 0 8px 18px rgba(10, 20, 60, .35);
       display: block; transition: opacity .35s, transform .2s; }
@@ -94,16 +97,19 @@
     .etiquette b { display: block; font-size: 13.500px; line-height: 1.2; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--c); white-space: nowrap; }
     .etiquette i { display: flex; align-items: center; justify-content: center; height: 42px; font: 400 17px/1.25 var(--main); color: var(--encre); white-space: nowrap; }
     .etiquette i.long { font-size: 13px; }
-    .etiquette small { display: block; font-size: 14.500px; line-height: 1.2; color: var(--gris); font-variant-numeric: tabular-nums; }
+    .etiquette small { display: block; font-size: 21px; line-height: 1.25; font-weight: 800; color: var(--encre); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+    /* La médaille d'or du champion olympique */
+    .etiquette.or { box-shadow: 0 0 0 4px #ffd45c, 0 10px 22px rgba(10, 20, 60, .5); }
     .etiquette.fantome { background: transparent; box-shadow: none; cursor: inherit; }
     .etiquette.fantome::after { border-color: var(--motif); }
     .etiquette.fantome b, .etiquette.fantome i { color: #dce5ff; }
     .etiquette.choisie { box-shadow: 0 0 0 5px var(--v), 0 12px 28px rgba(10, 20, 60, .5); z-index: 2; }
     @media (hover: hover) { button.etiquette:hover { transform: translateY(-3px); } }
-    /* Vu de loin : on ne garde que le prénom, en grand */
-    .loin .etiquette { padding-top: 0; }
-    .loin .etiquette b, .loin .etiquette small { display: none; }
-    .loin .etiquette i { height: 100%; font-size: 27px; }
+    /* Vu de loin : on ne garde que le prénom et les années, en grand */
+    .loin .etiquette { padding: 14px 0 0; }
+    .loin .etiquette b { display: none; }
+    .loin .etiquette small { font-size: 29px; letter-spacing: -.02em; }
+    .loin .etiquette i { height: 56px; font-size: 27px; }
     .loin .etiquette i.moyen { font-size: 23px; }
     .loin .etiquette i.long { font-size: 16.500px; }
     /* … et le papier prend la couleur du fil : les branches se lisent d'un coup d'œil */
@@ -113,9 +119,11 @@
     .lignee .etiquette:not(.direct), .lignee .noeud:not(.direct) { opacity: .22; }
     .lignee #fils path:not(.direct) { opacity: .13; }
     /* Le nœud entre deux époux, avec l'année du mariage */
-    .noeud { position: absolute; transform: translate(-50%, -50%); z-index: 3; min-width: 14px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--encre); color: #fff; font: 700 12px/20px var(--sans); text-align: center; pointer-events: none; transition: opacity .35s; }
+    .noeud { position: absolute; transform: translate(-50%, -50%); z-index: 3; min-width: 14px; height: 25px; padding: 0 8px; border-radius: 13px; background: #fff; color: var(--encre); box-shadow: 0 0 0 3px var(--toile-ombre); font: 800 17px/25px var(--sans); font-variant-numeric: lining-nums; text-align: center; pointer-events: none; transition: opacity .35s; }
+    .noeud:empty { height: 14px; padding: 0; }
+    .loin .noeud:not(:empty) { height: 34px; font-size: 26px; line-height: 34px; border-radius: 17px; }
     /* La poche fermée : là où commencent les générations chiffrées */
-    .poche { position: absolute; width: 326px; height: 116px; border: 3px dashed var(--motif); border-radius: 6px; background: var(--toile-ombre); color: #fff; text-align: center; padding: 0 20px; line-height: 1.25; }
+    .poche { position: absolute; width: 326px; height: 128px; border: 3px dashed var(--motif); border-radius: 6px; background: var(--toile-ombre); color: #fff; text-align: center; padding: 0 20px; line-height: 1.25; }
     .poche strong { display: block; font-size: 20px; font-weight: 700; }
 
     /* ---------- Les commandes ---------- */
@@ -134,9 +142,14 @@
     #panneau h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 800; }
     #panneau p { margin: 8px 0 0; max-width: 60ch; }
     #panneau .nom { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
-    #panneau .an { font-weight: 800; font-size: 30px; line-height: 1; color: var(--toile); font-variant-numeric: tabular-nums; }
+    #panneau .an { font-weight: 800; font-size: 42px; line-height: 1; color: var(--toile); font-variant-numeric: lining-nums; }
+    #panneau .annees { font-weight: 800; font-size: 32px; line-height: 1.15; color: var(--toile); font-variant-numeric: lining-nums; }
+    #panneau .annees span { font-size: 17px; font-weight: 400; color: var(--gris); margin-left: 6px; }
+    #panneau .trouve { margin: 0; padding: 0; list-style: none; }
+    #panneau .trouve li { padding: 10px 0; border-top: 1px solid var(--carreau); }
+    #panneau .trouve a { display: inline-block; padding: 3px 0; font-size: 15px; color: #24499f; }
     #panneau dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0 0; }
-    #panneau dt { color: var(--gris); }  #panneau dd { margin: 0; font-weight: 700; }
+    #panneau dt { color: var(--gris); }  #panneau dd { margin: 0; font-weight: 800; font-size: 18px; font-variant-numeric: lining-nums; }
     #panneau .doute { color: var(--gris); font-size: 16px; }
     #panneau table { width: 100%; border-collapse: collapse; font-size: 16px; }
     #panneau td { padding: 6px 10px 6px 0; border-top: 1px solid var(--carreau); vertical-align: top; }
@@ -180,7 +193,7 @@
   <script src="ancetres.js"></script>
   <script>
 "use strict";
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
 
@@ -191,7 +204,7 @@ const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("pan
    ============================================================ */
 const A = window.ARBRE;
 let ouvert = false;                         // les générations récentes sont-elles déchiffrées ?
-const L = 156, H = 116;                     // taille d'une étiquette
+const L = 156, H = 128;                     // taille d'une étiquette
 const Y = (r) => 40 + r * 238;              // rangée → hauteur sur la toile
 const sur = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const annee = (d) => (d && d[0] ? d[0].slice(-4) : "");
@@ -250,9 +263,9 @@ function dessiner() {
     const cx = (a.x + b.x) / 2, y = Y(a.r);
     const dirCouple = u.parents.every((id) => direct.has(id));
     const an = annee(u.m);
-    html += `<span class="noeud${dirCouple ? " direct" : ""}" style="left:${cx}px;top:${y + H - 20}px">${an || ""}</span>`;
+    html += `<span class="noeud${dirCouple ? " direct" : ""}" style="left:${cx}px;top:${y + H}px">${an || ""}</span>`;
     for (const id of u.enfants) {
-      const e = P[id], y2 = Y(e.r), y1 = y + H - 20, milieu = (y + H + y2) / 2 + 6;
+      const e = P[id], y2 = Y(e.r), y1 = y + H, milieu = (y + H + y2) / 2 + 6;
       // Courbe douce : descend du nœud, passe à l'horizontale, retombe sur l'enfant
       const d = `M${cx} ${y1} C${cx} ${milieu + 34} ${e.x} ${milieu - 40} ${e.x} ${y2 + 4}`;
       svg += couture(d, u.parents.includes("inconnu") ? "m" : (a.fil === "x" ? b.fil : b.fil === "g" ? "g" : a.fil), u.deux, dirCouple && direct.has(id));
@@ -264,17 +277,17 @@ function dessiner() {
   for (const [id, p] of Object.entries(P)) {
     const t = p.prenom.length, long = t > 10 ? ' class="long"' : t > 7 ? ' class="moyen"' : "";
     const n = annee(p.n), d = annee(p.d);
-    const dates = n && d ? `${n} – ${d}` : n ? n : d ? `† ${d}` : "";
+    const dates = n && d ? (n === d ? n : `${n}–${d}`) : n ? n : d ? `† ${d}` : "";
     const style = `left:${p.x - L / 2}px;top:${Y(p.r)}px`;
     const dans = `<b>${sur(p.nom)}</b><i${long}>${sur(p.prenom)}</i><small>${dates}</small>`;
     html += p.fantome
       ? `<div class="etiquette fantome${direct.has(id) ? " direct" : ""}" style="${style}">${dans}</div>`
-      : `<button class="etiquette ${p.fil}${direct.has(id) ? " direct" : ""}" data-id="${id}" style="${style}">${dans}</button>`;
+      : `<button class="etiquette ${p.fil}${p.or ? " or" : ""}${direct.has(id) ? " direct" : ""}" data-id="${id}" style="${style}">${dans}</button>`;
   }
 
   // Tant que c'est verrouillé : deux « poches » cousues à la place des descendants
   if (!ouvert) for (const [x, x0, fil, deux] of [[1000, 1000, "v", 1], [2950, 2950, "g", 0]]) {
-    svg += couture(`M${x0} ${Y(5) + H - 20} V${Y(6) + 4}`, fil, deux, false);
+    svg += couture(`M${x0} ${Y(5) + H} V${Y(6) + 4}`, fil, deux, false);
     html += `<button class="poche" data-code style="left:${x - 163}px;top:${Y(6)}px"><strong>La suite est dans la poche</strong>Ouvrir avec le code famille</button>`;
   }
 
@@ -292,7 +305,7 @@ const K_MAX = 2;
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 let vol = 0;                                // numéro de l'animation en cours
 
-const boite = () => ({ x0: 40, y0: 20, x1: 3580, y1: ouvert ? Y(8) + H + 20 : Y(6) + H + 20 });
+const boite = () => ({ x0: -20, y0: 20, x1: 3580, y1: ouvert ? Y(8) + H + 20 : Y(6) + H + 20 });
 
 function appliquer() {
   // On garde toujours un morceau d'arbre à l'écran
@@ -413,7 +426,7 @@ function visite(n) {
   montrer(`${CROIX}<div class="an">${sur(v.an)}</div><h2>${sur(v.titre)}</h2><p>${sur(v.texte)}</p>
     <div class="boutons"><button class="bouton" data-act="avant"${n ? "" : " disabled"}>Précédent</button>
     <button class="bouton plein" data-act="${fin ? "fin" : "apres"}">${fin ? (ouvert ? "Voir tout l'arbre" : "Ouvrir la suite") : "Suivant"}</button>
-    ${v.fiche ? `<button class="bouton" data-act="gens" data-id="${v.fiche}">Le détail des achats</button>` : ""}</div>`);
+    ${v.fiche ? `<button class="bouton" data-act="gens" data-id="${v.fiche}">${v.bouton || "Voir sa fiche"}</button>` : ""}</div>`);
   choisir(v.qui); cadrerGens(v.qui, .1, 1300);
 }
 
@@ -430,12 +443,22 @@ function fiche(id) {
   const origine = A.unions.find((u) => u.enfants.includes(id));
   const unions = A.unions.filter((u) => u.parents.includes(id));
   let dl = "";
+  // Les années en grand, et l'âge si on connaît les deux dates au jour près
+  const an1 = annee(p.n), an2 = annee(p.d);
+  let grand = an1 && an2 && an1 !== an2 ? `${an1} – ${an2}` : an1 || (an2 ? `† ${an2}` : "");
+  if (p.n && p.d && p.n[0].length > 7 && p.d[0].length > 7) {
+    const [j1, m1, a1] = p.n[0].split("/").map(Number), [j2, m2, a2] = p.d[0].split("/").map(Number);
+    const age = a2 - a1 - (m2 < m1 || (m2 === m1 && j2 < j1) ? 1 : 0);
+    if (age > 0) grand += `<span>${age} an${age > 1 ? "s" : ""}</span>`;
+  }
   if (p.n) dl += `<dt>Naissance</dt><dd>${dateLieu(p.n)}</dd>`;
   if (p.d) dl += `<dt>Décès</dt><dd>${dateLieu(p.d)}</dd>`;
   for (const u of unions) if (u.m) dl += `<dt>Mariage</dt><dd>${dateLieu(u.m)}</dd>`;
   const phrases = [...(p.notes || []), ...unions.map((u) => u.m && u.m[2]).filter(Boolean)];
   montrer(`${CROIX}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
+    ${grand ? `<div class="annees">${grand}</div>` : ""}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
+    ${p.trouve ? `<h3>Trouvé dans les archives</h3><ul class="trouve">${p.trouve.map(([t, s, u]) => `<li>${sur(t)}<br><a href="${sur(u)}" target="_blank" rel="noopener">${sur(s)}</a></li>`).join("")}</ul>` : ""}
     ${p.achats ? `<h3>Ses achats</h3><table>${p.achats.map((a) => `<tr>${a.map((c) => `<td>${sur(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
     ${origine ? liste("Parents", origine.parents) : ""}
     ${liste("Union", unions.flatMap((u) => u.parents.filter((q) => q !== id)))}
