@@ -146,7 +146,7 @@ personnes: {
   "guedmond2": {"nom":"Guillemarre","prenom":"Edmond","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
   "gugenty": {"nom":"Genty","prenom":"Germaine","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
   "gumvmoulin": {"nom":"Moulin","prenom":"Marie Valentine","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
-  "gupiedalu": {"nom":"Piedalu","prenom":"André","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "gupiedalu": {"nom":"Piedallu","prenom":"André","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
   "guodette": {"nom":"Guillemarre","prenom":"Odette","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
   "gujeggli": {"nom":"Jeggli","prenom":"René","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
   "guchatelain": {"nom":"Chatelain","prenom":"Anne","fil":"l","r":6,"x":0,"annexe":1,"sansDate":1},
@@ -211,10 +211,10 @@ personnes: {
   "gulallemand": {"nom":"Lallemand","prenom":"Marie Valentine","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"]},
   "flaunay": {"nom":"Launay","prenom":"François","fil":"v","r":2,"x":0,"annexe":1,"notes":["Le père de Marceline, l'épouse de Victor Vaugoude."],"hors":1},
   "poirier": {"nom":"Poirier","prenom":"Marie","fil":"v","r":2,"x":0,"annexe":1,"notes":["La mère de Marceline, l'épouse de Victor Vaugoude."],"hors":1},
-  "jclemiere": {"nom":"Le Mière","prenom":"Jean Claude","complet":"Jean Claude Henri","fil":"l","r":5,"x":-1270,"src":["actes","geneaLM"],"n":["28/02/1910","Paris 17e"],"d":["16/03/1975","Versailles"],"notes":["Des arbres en ligne lui donnent huit enfants."],"doute":"ses dates, qui varient d'un arbre en ligne à l'autre : né le 28 février ou le 10 janvier 1910, mort le 16 ou le 10 mars 1975","trouve":[["L'acte de décès de son fils Pascal le nomme, avec sa femme Cécile Coste : c'est lui qui a permis de remonter.","actes"]]},
+  "jclemiere": {"nom":"Le Mière","prenom":"Jean Claude","complet":"Jean Claude Henri","fil":"l","r":5,"x":-1270,"src":["actes","paris","geneaLM"],"n":["28/02/1910","Paris 17e"],"d":["16/03/1975","Versailles"],"notes":["Des arbres en ligne lui donnent huit enfants."],"trouve":[["L'acte de décès de son fils Pascal le nomme, avec sa femme Cécile Coste : c'est lui qui a permis de remonter.","actes"],["Son acte de naissance : né le 28 février 1910 à sept heures du soir, 55 rue Cardinet, fils d'Auguste Pierre Alexis Le Mière, 38 ans, ingénieur, et d'Andrée Marie Renée Blot, 24 ans. Son grand-père Henri Blot est témoin. La marge donne son mariage à Lacenas et sa mort à Versailles le 16 mars 1975.","paris"]],"actes":[["Naissance de Jean Claude Henri Le Mière, 28 février 1910, Paris 17e","Archives de Paris, 17N 234, vue 2, acte n° 536","https://archives.paris.fr/_recherche-images/show/432998/image/310119/1/pct:0,0,52,100/1400,/0/default.jpg"]]},
   "coste": {"nom":"Coste","prenom":"Cécile","complet":"Cécile Marie Louise Stéphane","fil":"l","r":5,"x":-1100,"src":["actes","geneaCo"],"n":["6/10/1912","Lacenas (Rhône)"],"d":["15/10/2000",""],"doute":"le lieu de sa mort : New York ou Versailles, selon les arbres en ligne"},
-  "lmauguste": {"nom":"Le Mière","prenom":"Auguste","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaLM"],"complet":"Auguste Pierre Alexis"},
-  "blot": {"nom":"Blot","prenom":"Andrée","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaLM"],"complet":"Andrée Marie Renée"},
+  "lmauguste": {"nom":"Le Mière","prenom":"Auguste","fil":"l","r":4,"x":0,"annexe":1,"src":["paris","geneaLM"],"complet":"Auguste Pierre Alexis","n":["27/03/1871","La Haye-du-Puits (Manche)"],"notes":["Officier d'artillerie puis ingénieur."],"trouve":[["À son mariage, le 21 avril 1908, il est capitaine au 32e régiment d'artillerie, à Bourges ; il lui faut une permission militaire pour se marier. Deux ans plus tard, à la naissance de son fils, il est ingénieur et habite 55 rue Cardinet, à Paris.","paris"]],"doute":"on ne sait pas encore où ni quand il est mort","actes":[["Mariage Le Mière × Blot, 21 avril 1908, Paris 17e","Archives de Paris, 17M 303, vue 29, acte n° 768","https://archives.paris.fr/_recherche-images/show/445239/image/322360/28/pct:48,0,52,100/1400,/0/default.jpg"],["Naissance de Jean Claude Henri Le Mière, 28 février 1910, Paris 17e","Archives de Paris, 17N 234, vue 2, acte n° 536","https://archives.paris.fr/_recherche-images/show/432998/image/310119/1/pct:0,0,52,100/1400,/0/default.jpg"]]},
+  "blot": {"nom":"Blot","prenom":"Andrée","fil":"l","r":4,"x":0,"annexe":1,"src":["paris","yvelines","geneaLM"],"complet":"Andrée Marie Renée","n":["3/02/1886","Versailles"],"d":["7/05/1974","Versailles"],"trouve":[["Née 52 rue de la Paroisse, à Versailles, où son père est miroitier. En 1908, elle habite avec ses parents 9 rue Gounod, à Paris, et se marie à la mairie du 17e. Un contrat de mariage est signé chez Me Vingtain, notaire à Paris, le 16 avril 1908.","paris"],["Son acte de naissance porte en marge son mariage et sa mort, à Versailles, le 7 mai 1974.","yvelines"]],"actes":[["Naissance d'Andrée Marie Renée Blot, 3 février 1886, Versailles","Archives départementales des Yvelines, 4E 5193, vue 23, acte n° 128"],["Mariage Le Mière × Blot, 21 avril 1908, Paris 17e","Archives de Paris, 17M 303, vue 29, acte n° 768","https://archives.paris.fr/_recherche-images/show/445239/image/322360/28/pct:48,0,52,100/1400,/0/default.jpg"],["Naissance de Jean Claude Henri Le Mière, 28 février 1910, Paris 17e","Archives de Paris, 17N 234, vue 2, acte n° 536","https://archives.paris.fr/_recherche-images/show/432998/image/310119/1/pct:0,0,52,100/1400,/0/default.jpg"]]},
   "phennesen": {"nom":"Hennesen","prenom":"Pierre","fil":"b","r":-1,"x":0,"annexe":1,"racine":1,"src":["geneaH"]},
   "mrdomissy": {"nom":"Domissy","prenom":"Marie Reine","fil":"b","r":-1,"x":0,"annexe":1,"racine":1,"src":["geneaH"]},
   "fcoste": {"nom":"Coste","prenom":"François","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaCo","geneaMo"],"complet":"François Louis Marie Régis"},
@@ -267,14 +267,20 @@ personnes: {
   "mdets": {"nom":"Diot","prenom":"Marie","fil":"m","r":1,"x":0,"annexe":1,"src":["paris"],"d":["avant 1869","Biesles (Haute-Marne)"],"trouve":[["Mère de Joséphine, morte à Biesles avant le mariage de sa fille.","paris"],["Son nom est écrit nettement « Diot » dans l'acte de décès de sa fille, en 1909. L'acte de mariage de 1869, mal lisible, nous avait d'abord fait lire « Dets ».","paris"]]},
   "fleveque": {"nom":"Lévêque","prenom":"François","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"d":["avant 1868","Nantes"],"notes":["Marinier à Nantes."],"doute":"tout vient d'un arbre en ligne qui cite l'acte de mariage de sa fille, pas encore relu par nous","trouve":[["Père de Modeste, mort avant le mariage de sa fille.","geneaGa"]]},
   "pridel": {"nom":"Pridel","prenom":"Modeste","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"n":["vers 1817"],"d":["après 1868"],"notes":["Journalière à Nantes."],"doute":"tout vient d'un arbre en ligne qui cite l'acte de mariage de sa fille, pas encore relu par nous","trouve":[["Mère de Modeste, à qui elle donne son prénom. Elle a 51 ans et assiste au mariage de sa fille en 1868.","geneaGa"]]},
-  "jeanlq": {"nom":"Lequiller","prenom":"Jean","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee"],"notes":["La famille le disait né à Saint-Cyr-l'École : le fichier des décès le confirme."],"complet":"Jean Raymond","n":["13/08/1916","Saint-Cyr-l'École"],"d":["4/12/1973","Royaume-Uni"],"trouve":[["Né à Saint-Cyr-l'École le 13 août 1916, il meurt au Royaume-Uni le 4 décembre 1973. Son acte de naissance (archives des Yvelines) reste à lire : il donnera ses parents.","insee"]]},
-  "deniseblack": {"nom":"Black","prenom":"Denise","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee"],"doute":"son identité dans le fichier des décès : c'est la seule Denise Black née à Londres, mais rien d'autre ne la relie encore à Jean Lequiller","notes":["La famille la disait peut-être née à Londres."],"complet":"Denise Rose Mary","n":["16/01/1926","Londres"],"d":["1/12/2001","Louveciennes"],"trouve":[["Le fichier des décès connaît une Denise Rose Mary Black, née à Londres le 16 janvier 1926 et morte à Louveciennes le 1er décembre 2001.","insee"]]},
-  "jducoin": {"nom":"Ducoin","prenom":"Jean","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"n":["1830"],"d":["1900"],"notes":["Dit « le Jeune »."],"doute":"tout ce qu'on sait de lui vient d'un arbre en ligne tenu par un descendant : les actes de la Creuse restent à lire"},
-  "dubost": {"nom":"Dubost","prenom":"Anne","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"n":["1829"],"d":["1908"],"doute":"tout ce qu'on sait d'elle vient d'un arbre en ligne tenu par un descendant : les actes de la Creuse restent à lire"},
+  "jeanlq": {"nom":"Lequiller","prenom":"Jean","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee","yvelines"],"notes":["La famille le disait né à Saint-Cyr-l'École : son acte de naissance y est."],"complet":"Jean Raymond","n":["13/08/1916","Saint-Cyr-l'École"],"d":["4/12/1973","Oxford (Royaume-Uni)"],"trouve":[["Né le 13 août 1916 à quatre heures du soir, 2 rue Saint-Louis, à Saint-Cyr-l'École. Son père, capitaine, y est en garnison ; ses parents habitent d'ordinaire Paris, 12 rue Dupont-de-l'Eure. La marge dit qu'il est mort à Oxford le 4 décembre 1973 ; l'acte a été dressé au consulat de France à Londres.","yvelines"],["Le fichier des décès donne les mêmes dates.","insee"]],"actes":[["Naissance de Jean Raymond Lequiller, 13 août 1916, Saint-Cyr-l'École","Archives départementales des Yvelines, 4E 7297, vue 15, acte n° 34"]]},
+  "deniseblack": {"nom":"Black","prenom":"Denise","fil":"l","r":5,"x":0,"annexe":1,"src":["dit","insee"],"notes":["La famille la disait née à Londres : le fichier des décès le confirme, et la famille a reconnu la personne."],"complet":"Denise Rose Mary","n":["16/01/1926","Londres"],"d":["1/12/2001","Louveciennes"],"trouve":[["Le fichier des décès connaît une Denise Rose Mary Black, née à Londres le 16 janvier 1926 et morte à Louveciennes le 1er décembre 2001.","insee"]]},
+  "jducoin": {"nom":"Ducoin","prenom":"Jean","fil":"g","r":2,"x":0,"annexe":1,"src":["creuse","geneaGa"],"n":["vers 1832"],"d":["1900"],"notes":["Dit « le Jeune ». Maçon ; il ne sait pas signer."],"doute":"son année de naissance (23 ans en septembre 1855 ; un arbre en ligne écrit 1830) et celle de sa mort, reprise de cet arbre","trouve":[["En septembre 1855, il déclare la naissance de son fils Barthélemy, né au village de Bourdaleix.","creuse"]],"actes":[["Naissance de Barthélemy Ducoin, 11 septembre 1855, Saint-Dizier-Leyrenne","Archives départementales de la Creuse, 4E 210/22, vue 32, acte n° 25"]]},
+  "dubost": {"nom":"Dubost","prenom":"Anne","fil":"g","r":2,"x":0,"annexe":1,"src":["creuse","geneaGa"],"n":["vers 1831"],"d":["1908"],"doute":"son année de naissance (24 ans en septembre 1855 ; un arbre en ligne écrit 1829) et celle de sa mort, reprise de cet arbre","actes":[["Naissance de Barthélemy Ducoin, 11 septembre 1855, Saint-Dizier-Leyrenne","Archives départementales de la Creuse, 4E 210/22, vue 32, acte n° 25"]]},
   "ljumeau": {"nom":"Jumeau","prenom":"Louis Alcide","fil":"g","r":4,"x":0,"annexe":1,"src":["paris","geneaGa"],"n":["22/04/1870","Loreux (Loir-et-Cher)"],"d":["8/12/1940","La Baule"],"doute":"son décès, repris d'un arbre en ligne","notes":["Fils d'Honorine Jumeau, marchande de chaussures à Romorantin ; son père n'est pas nommé.","Veuf de Louise Laurent quand il se remarie, en 1906."],"trouve":[["Représentant de commerce à son mariage, il est marchand de vin, rue Saussure, à la naissance de sa fille, dix mois plus tard.","paris"]],"actes":[["Mariage Jumeau × Daigneau, 25 janvier 1906, Paris 17e","Archives de Paris, 17M 281, vue 14, acte n° 149","https://archives.paris.fr/_recherche-images/show/445133/image/322254/13/pct:0,0,52,100/1400,/0/default.jpg"],["Naissance de Suzanne Marguerite Jumeau, 24 novembre 1906, Paris 17e","Archives de Paris, 17N 221, vue 11, acte n° 2760","https://archives.paris.fr/_recherche-images/show/432940/image/310061/10/pct:48,0,52,100/1400,/0/default.jpg"]]},
   "daigneau": {"nom":"Daigneau","prenom":"Madeleine","fil":"g","r":4,"x":0,"annexe":1,"complet":"Madeleine Isabelle","src":["paris","geneaGa"],"n":["6/10/1883","Paris 14e"],"d":["3/05/1969","Paris 15e"],"trouve":[["Elle naît rue Mouton-Duvernet, dans le 14e. La marge de son acte de naissance porte son mariage de 1906 et son décès.","paris"],["Comptable, elle vit avec son père rue Saussure quand elle se marie, à vingt-deux ans. Sa mère est déjà morte.","paris"]],"actes":[["Naissance de Madeleine Isabelle Daigneau, 6 octobre 1883, Paris 14e","Archives de Paris, V4E 6955, vue 34, acte n° 4741","https://archives.paris.fr/_recherche-images/show/391983/image/269104/33/pct:0,0,52,100/1400,/0/default.jpg"],["Mariage Jumeau × Daigneau, 25 janvier 1906, Paris 17e","Archives de Paris, 17M 281, vue 14, acte n° 149","https://archives.paris.fr/_recherche-images/show/445133/image/322254/13/pct:0,0,52,100/1400,/0/default.jpg"],["Naissance de Suzanne Marguerite Jumeau, 24 novembre 1906, Paris 17e","Archives de Paris, 17N 221, vue 11, acte n° 2760","https://archives.paris.fr/_recherche-images/show/432940/image/310061/10/pct:48,0,52,100/1400,/0/default.jpg"]]},
   "adaigneau": {"nom":"Daigneau","prenom":"Anatole","fil":"g","r":3,"x":0,"annexe":1,"complet":"Anatole Henri","src":["paris","geneaGa"],"n":["vers 1855"],"d":["1934"],"doute":"son année de décès, reprise d'un arbre en ligne","trouve":[["Peintre en bâtiments de vingt-huit ans à la naissance de sa fille, en 1883.","paris"],["Commissionnaire, il est présent au mariage de sa fille en 1906. En 1929, il est témoin au mariage de sa petite-fille Suzanne.","paris"]],"actes":[["Naissance de Madeleine Isabelle Daigneau, 6 octobre 1883, Paris 14e","Archives de Paris, V4E 6955, vue 34, acte n° 4741","https://archives.paris.fr/_recherche-images/show/391983/image/269104/33/pct:0,0,52,100/1400,/0/default.jpg"],["Mariage Jumeau × Daigneau, 25 janvier 1906, Paris 17e","Archives de Paris, 17M 281, vue 14, acte n° 149","https://archives.paris.fr/_recherche-images/show/445133/image/322254/13/pct:0,0,52,100/1400,/0/default.jpg"]]},
-  "gardon": {"nom":"Gardon","prenom":"Juliette","fil":"g","r":3,"x":0,"annexe":1,"complet":"Juliette Marie","src":["paris","geneaGa"],"n":["vers 1854"],"d":["1885"],"doute":"son année de décès, reprise d'un arbre en ligne","trouve":[["Modiste de vingt-neuf ans à la naissance de sa fille, en 1883. Elle est morte avant le mariage de celle-ci, en 1906.","paris"]],"actes":[["Naissance de Madeleine Isabelle Daigneau, 6 octobre 1883, Paris 14e","Archives de Paris, V4E 6955, vue 34, acte n° 4741","https://archives.paris.fr/_recherche-images/show/391983/image/269104/33/pct:0,0,52,100/1400,/0/default.jpg"]]}
+  "gardon": {"nom":"Gardon","prenom":"Juliette","fil":"g","r":3,"x":0,"annexe":1,"complet":"Juliette Marie","src":["paris","geneaGa"],"n":["vers 1854"],"d":["1885"],"doute":"son année de décès, reprise d'un arbre en ligne","trouve":[["Modiste de vingt-neuf ans à la naissance de sa fille, en 1883. Elle est morte avant le mariage de celle-ci, en 1906.","paris"]],"actes":[["Naissance de Madeleine Isabelle Daigneau, 6 octobre 1883, Paris 14e","Archives de Paris, V4E 6955, vue 34, acte n° 4741","https://archives.paris.fr/_recherche-images/show/391983/image/269104/33/pct:0,0,52,100/1400,/0/default.jpg"]]},
+  "lmalfred": {"nom":"Le Mière","prenom":"Alfred","fil":"l","r":3,"x":0,"annexe":1,"complet":"Alfred Léon","src":["paris"],"doute":"on ne connaît de lui que son nom, écrit dans l'acte de mariage de son fils en 1908","trouve":[["Père d'Auguste, né à La Haye-du-Puits (Manche) en 1871 : c'est là qu'il faut chercher sa trace.","paris"]]},
+  "alevesque": {"nom":"Levesque","prenom":"Aimable","fil":"l","r":3,"x":0,"annexe":1,"complet":"Aimable Augustine","src":["paris"],"doute":"on ne connaît d'elle que son nom, écrit dans l'acte de mariage de son fils en 1908"},
+  "hblot": {"nom":"Blot","prenom":"Henri","fil":"l","r":3,"x":0,"annexe":1,"src":["yvelines","paris"],"n":["vers 1853"],"d":["après 1910"],"notes":["Miroitier à Versailles, rue de la Paroisse, puis rentier à Paris, 9 rue Gounod."],"doute":"son année de naissance, calculée d'après son âge : 33 ans en février 1886, 57 ans en mars 1910","trouve":[["En 1886, il déclare la naissance de sa fille Andrée. Le premier témoin est Charles Eugène Blot, 62 ans, propriétaire, adjoint au maire de Versailles : sans doute son père, mais l'acte ne le dit pas.","yvelines"],["En 1910, il est témoin à la naissance de son petit-fils Jean Claude.","paris"]],"actes":[["Naissance d'Andrée Marie Renée Blot, 3 février 1886, Versailles","Archives départementales des Yvelines, 4E 5193, vue 23, acte n° 128"],["Naissance de Jean Claude Henri Le Mière, 28 février 1910, Paris 17e","Archives de Paris, 17N 234, vue 2, acte n° 536","https://archives.paris.fr/_recherche-images/show/432998/image/310119/1/pct:0,0,52,100/1400,/0/default.jpg"]]},
+  "souchard": {"nom":"Souchard","prenom":"Marie","fil":"l","r":3,"x":0,"annexe":1,"complet":"Marie Virginie Berthe Yvonne","src":["yvelines","paris"],"n":["vers 1861"],"d":["après 1908"],"doute":"son année de naissance (25 ans en février 1886) et l'orthographe de son nom, lu Souchard dans deux actes","trouve":[["Son mariage avec Henri Blot n'est pas dans les tables de Versailles de 1884 ni de 1885 : il a pu être célébré ailleurs, dans la commune de la mariée.","yvelines"]],"actes":[["Naissance d'Andrée Marie Renée Blot, 3 février 1886, Versailles","Archives départementales des Yvelines, 4E 5193, vue 23, acte n° 128"]]},
+  "alequiller": {"nom":"Lequiller","prenom":"Alphonse","fil":"l","r":4,"x":0,"annexe":1,"complet":"Alphonse Henri Gaston","src":["yvelines"],"n":["vers 1869"],"notes":["Capitaine au 20e régiment territorial en 1916."],"doute":"son année de naissance (47 ans en août 1916) ; ni son acte de naissance ni son mariage ne sont encore retrouvés","trouve":[["Père de Jean Raymond. Son mariage a été cherché dans les tables du 20e arrondissement de Paris de 1903 à 1922 : il n'y est pas.","yvelines"]],"actes":[["Naissance de Jean Raymond Lequiller, 13 août 1916, Saint-Cyr-l'École","Archives départementales des Yvelines, 4E 7297, vue 15, acte n° 34"]]},
+  "courtillat": {"nom":"Courtillat","prenom":"Noémi","fil":"l","r":4,"x":0,"annexe":1,"complet":"Noémi Émilienne","src":["yvelines"],"n":["vers 1884"],"notes":["Employée des Postes en 1916."],"doute":"son année de naissance (32 ans en août 1916) et l'orthographe de son nom, lu Courtillat, peut-être Courtillot","actes":[["Naissance de Jean Raymond Lequiller, 13 août 1916, Saint-Cyr-l'École","Archives départementales des Yvelines, 4E 7297, vue 15, acte n° 34"]]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -363,8 +369,8 @@ unions: [
   {"parents":["gujpetit","gulaforce"],"enfants":["gupetit"]},
   {"parents":["guleduquesnoy","gulallemand"],"enfants":["guduquesnoy"]},
   {"parents":["flaunay","poirier"],"enfants":["launay"]},
-  {"parents":["jclemiere","coste"],"enfants":["pascallm"],"m":["29/09/1936","","D'autres arbres en ligne écrivent le 25 ou le 26 septembre."]},
-  {"parents":["lmauguste","blot"],"enfants":["jclemiere"]},
+  {"parents":["jclemiere","coste"],"enfants":["pascallm"],"m":["28/09/1936","Lacenas (Rhône)","C'est la date écrite en marge de son acte de naissance. La famille retenait le 29, des arbres en ligne le 25 ou le 26 : l'acte de Lacenas reste à lire."]},
+  {"parents":["lmauguste","blot"],"enfants":["jclemiere"],"m":["21/04/1908","Paris 17e"]},
   {"parents":["phennesen","mrdomissy"],"enfants":["hennesen"]},
   {"parents":["fcoste","montauzan"],"enfants":["coste"],"m":["1909","","Le 7 ou le 11 décembre 1909, selon les fiches."]},
   {"parents":["gmstephane","dugas"],"enfants":["montauzan"],"m":["23/10/1866","Aurec-sur-Loire (Haute-Loire)","Un arbre en ligne écrit le 22 octobre."]},
@@ -392,7 +398,10 @@ unions: [
   {"parents":["jeanlq","deniseblack"],"enfants":["mariannelq"]},
   {"parents":["jducoin","dubost"],"enfants":["barthelemy"]},
   {"parents":["ljumeau","daigneau"],"enfants":["jumeau"],"m":["25/01/1906","Paris 17e"]},
-  {"parents":["adaigneau","gardon"],"enfants":["daigneau"]}
+  {"parents":["adaigneau","gardon"],"enfants":["daigneau"]},
+  {"parents":["lmalfred","alevesque"],"enfants":["lmauguste"]},
+  {"parents":["hblot","souchard"],"enfants":["blot"]},
+  {"parents":["alequiller","courtillat"],"enfants":["jeanlq"]}
 ],
 visite: [
  {
@@ -728,7 +737,7 @@ sources: {
   ""
  ],
  "paris": [
-  "Archives de Paris, état civil en ligne (naissances, mariages, décès des 14e et 15e arrondissements, 1872-1949)",
+  "Archives de Paris, état civil en ligne (naissances, mariages, décès des 14e, 15e, 17e et 20e arrondissements, 1869-1949)",
   "https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil"
  ],
  "geneaGr": [
@@ -746,6 +755,14 @@ sources: {
  "mdh": [
   "Mémoire des hommes (ministère des Armées), base des Morts pour la France de la Première Guerre mondiale",
   "https://www.memoiredeshommes.defense.gouv.fr/"
+ ],
+ "yvelines": [
+  "Archives départementales des Yvelines, état civil en ligne",
+  "https://archives.yvelines.fr/"
+ ],
+ "creuse": [
+  "Archives départementales de la Creuse, état civil en ligne",
+  "https://archives.creuse.fr/"
  ]
 },
 branches: [
@@ -877,7 +894,9 @@ groupes: [
    "geneaGr",
    "geneaGa",
    "insee",
-   "mdh"
+   "mdh",
+   "yvelines",
+   "creuse"
   ]
  },
  {
@@ -903,7 +922,7 @@ limites: [
  "Chez les Guillemarre, les branches de Camille et de Marius sont placées d'après la disposition de l'arbre dressé par Philippe Guillemarre : aucun acte n'a encore été lu.",
  "Les personnes en vie n'ont ici ni date ni lieu : seulement leur nom et leur place dans l'arbre.",
  "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres.",
- "Côté Le Mière, tout vient d'arbres en ligne au-dessus de Pascal : les Le Mière jusqu'à Auguste et Andrée Blot, les Coste jusqu'à François, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731. Leurs actes restent à lire. Côté Lequiller, on a les parents de Marianne par la famille et par le fichier des décès : leurs actes de naissance restent à lire, et l'identité de Denise Black reste à confirmer.",
+ "Côté Le Mière, les actes sont lus jusqu'aux parents de Jean Claude (naissance de 1910, mariage de 1908, naissance d'Andrée Blot en 1886) ; ses quatre grands-parents ne sont encore que des noms. Les Coste, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731, viennent toujours d'arbres en ligne. Côté Lequiller, l'acte de naissance de Jean nomme ses parents : leur mariage et leurs naissances restent à trouver.",
  "La génération ajoutée au-dessus des Sanson, Fouré, Joutel et Massif (nés vers 1750-1790) vient de copies d'écran d'un arbre en ligne : plusieurs prénoms y sont coupés, et aucun acte n'a été relu."
 ],
 noms: {
