@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.13.1
+  Version 1.14.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,14 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.14.0 (25/12/2026) : L'ARBRE DE QUELQU'UN. Trop de familles sur la même feuille : le bouton « Lignée »
+     devient « Arbre de… » et ouvre toujours la même chose, « L'arbre de qui ? » (une case pour taper un
+     prénom, les personnes déjà regardées, les générations d'aujourd'hui, les branches anciennes). On
+     choisit quelqu'un : il ne reste que SES ANCÊTRES, sur 4 générations (3 sur téléphone) pour rester
+     lisible. La barre règle le nombre de générations (− / + / Toutes) ; une pastille « ▲ 12 » au-dessus
+     d'un ancêtre fait remonter sa branche à lui, sans élargir les autres. La page se rouvre sur le
+     dernier arbre regardé (gardé dans l'appareil). Dans une fiche : « N'afficher que ses ancêtres », ou
+     au contraire « Masquer sa branche » (lui et ses ancêtres disparaissent ; « n masquées × » les ramène).
    • v1.13.1 (25/12/2026) : la fiche « Mort pour la France » de Fernand Moulin (données seulement).
    • v1.13.0 (25/12/2026) : RECHERCHES DU SOIR. Trois actes de Paris de plus (mariage Jumeau × Daigneau et
      naissance de Suzanne Jumeau en 1906, décès de Joséphine Seignot en 1909), les fiches « Mort pour la
@@ -241,6 +249,18 @@
     #foyer .modes button { flex: 1; }
     #foyer button[aria-pressed="true"] { background: var(--v); color: var(--encre); }
     #foyer button:disabled { opacity: .4; }
+    /* Troisième ligne de la barre : le nombre de générations d'ancêtres affichées */
+    #foyer .niveaux { grid-column: 1 / -1; display: flex; align-items: center; gap: 1px; margin-left: -7px; border-radius: 6px; overflow: hidden; }
+    #foyer .niveaux[hidden] { display: none; }
+    #foyer .niveaux span { flex: 1; padding-left: 7px; font-size: 13px; color: #c9d6f7; }
+    #foyer .niveaux button { min-width: 40px; font-size: 13px; }
+    #foyer .niveaux button[data-niv="-1"], #foyer .niveaux button[data-niv="1"] { font-size: 20px; }
+    #foyer .niveaux b { min-width: 34px; text-align: center; font-size: 16px; font-variant-numeric: lining-nums; }
+    /* La pastille « ▲ 12 » posée au-dessus d'un ancêtre dont on n'a pas dessiné les parents : la toucher fait remonter CETTE branche */
+    .monter { position: absolute; z-index: 3; transform: translateX(-50%); height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: var(--v); color: var(--encre);
+      font: 800 19px/40px var(--sans); font-variant-numeric: lining-nums; white-space: nowrap; box-shadow: 0 0 0 3px var(--toile-ombre), 0 6px 14px rgba(10, 20, 60, .4); }
+    .loin .monter { height: 56px; padding: 0 20px; border-radius: 28px; font-size: 29px; line-height: 56px; }
+    @media (hover: hover) { .monter:hover { background: #fff; } }
     /* ---------- Les vues spéciales : roue, éventail, frise (dessinées dans la toile, à la place des étiquettes) ---------- */
     #special { position: absolute; overflow: visible; font-family: var(--sans); }
     #special text { pointer-events: none; fill: var(--encre); }
@@ -291,7 +311,7 @@
     .manques strong { font-weight: 800; }
     .manques small { color: var(--gris); font-size: 14px; white-space: nowrap; font-variant-numeric: lining-nums; }
     .manques span { grid-column: 1 / -1; color: var(--gris); font-size: 15px; }
-    body.foyer #b-ici { top: calc(160px + env(safe-area-inset-top)); }
+    body.foyer #b-ici { top: calc(206px + env(safe-area-inset-top)); }
     @media (min-width: 760px) { #foyer { left: 16px; top: 72px; transform: none; } }
     .seule { display: block; margin-top: 6px; }
     /* Les photos d'une fiche (champ « photos » : [fichier du dossier photos/, légende]) : on touche pour l'agrandir */
@@ -314,6 +334,9 @@
     .noms { display: flex; flex-wrap: wrap; gap: 6px; }
     .noms button { min-height: 44px; padding: 0 13px; border: 1px solid #b9c6e8; border-radius: 22px; background: #edf2fe; font-weight: 700; }
     .noms small { margin-left: 5px; font-weight: 400; color: var(--gris); }
+    /* « L'arbre de qui ? » : les personnes proposées sont des pastilles, avec le fil de leur branche à gauche */
+    .qui button { border-left: 5px solid var(--c, #b9c6e8); border-radius: 6px; }
+    #qui { width: 100%; min-height: 48px; margin-top: 12px; padding: 0 14px; border: 2px solid var(--toile); border-radius: 6px; background: #fff; font: inherit; color: var(--encre); }
     /* La poche fermée : ne sert plus depuis la v1.5.0 (plus de code obligatoire) */
     .poche { position: absolute; width: 326px; height: 128px; border: 3px dashed var(--motif); border-radius: 6px; background: var(--toile-ombre); color: #fff; text-align: center; padding: 0 20px; line-height: 1.25; }
     .poche strong { display: block; font-size: 20px; font-weight: 700; }
@@ -322,6 +345,10 @@
     #barre { position: fixed; z-index: 5; top: calc(10px + env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; gap: 6px; justify-content: center; pointer-events: none; }
     #barre button { pointer-events: auto; min-height: 44px; padding: 0 13px; border: 0; border-radius: 6px; background: var(--toile-ombre); color: #fff; font-weight: 700; font-size: 16px; white-space: nowrap; box-shadow: 0 2px 10px rgba(10, 20, 60, .4); }
     #barre button[aria-pressed="true"] { background: var(--v); color: var(--encre); }
+    #barre #b-exclus { background: #fff; color: var(--encre); }      /* « 2 masquées × » : là tant qu'une branche est masquée */
+    #barre #b-exclus[hidden] { display: none; }
+    #barre:has(#b-exclus:not([hidden])) #b-figures { width: 44px; padding: 0; }      /* on lui fait de la place : « Figures » redevient une étoile */
+    #barre:has(#b-exclus:not([hidden])) #b-figures span { display: none; }
     #barre .zoom { display: none; }
     #barre .rond { width: 44px; padding: 0; display: grid; place-items: center; }
     /* La frise des générations : sur le bord gauche, une année approchée devant chaque rangée */
@@ -477,7 +504,8 @@
   <nav id="barre" aria-label="Commandes">
     <button id="b-menu">Menu</button>
     <button id="b-tout">Tout voir</button>
-    <button id="b-lignee" aria-pressed="false">Lignée</button>
+    <button id="b-lignee" aria-pressed="false">Arbre de…</button>
+    <button id="b-exclus" hidden aria-label="Réafficher les branches masquées"></button>
     <button id="b-figures" aria-label="Les figures">★<span> Figures</span></button>
     <button id="b-cherche" class="rond" aria-label="Chercher une personne"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg></button>
     <button class="zoom" id="b-plus" aria-label="Agrandir">+</button>
@@ -489,6 +517,8 @@
     <button id="foyer-qui" aria-label="Recadrer sur cette lignée"></button>
     <button id="foyer-fin" aria-label="Revoir tout l'arbre">×</button>
     <span class="modes" role="group" aria-label="Ce qu'on affiche"><button data-mode="ici">Dans l'arbre</button><button data-mode="anc">Ancêtres</button><button data-mode="desc">Descendants</button><button data-mode="tout">Les deux</button><button data-mode="vues">Vues</button></span>
+    <!-- Combien de générations d'ancêtres on montre : 4 au départ, sinon l'arbre d'une personne d'aujourd'hui est illisible -->
+    <span class="niveaux" id="niveaux" role="group" aria-label="Combien de générations" hidden><span>Générations</span><button data-niv="-1" aria-label="Une génération de moins">−</button><b id="niv-n">4</b><button data-niv="1" aria-label="Une génération de plus">+</button><button data-niv="0">Toutes</button></span>
   </div>
 
   <!-- TÉLÉPHONE : les rubriques sont en bas de l'écran, à portée de pouce (cachées sur grand écran) -->
@@ -505,13 +535,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.13.1"></script>
-  <script src="racines.js?v=1.13.1"></script>
-  <script src="recits.js?v=1.13.1"></script>
-  <script src="famille.js?v=1.13.1"></script>
+  <script src="ancetres.js?v=1.14.0"></script>
+  <script src="racines.js?v=1.14.0"></script>
+  <script src="recits.js?v=1.14.0"></script>
+  <script src="famille.js?v=1.14.0"></script>
   <script>
 "use strict";
-const VERSION = "1.13.1";
+const VERSION = "1.14.0";
 const DATE_VERSION = "25 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -656,11 +686,18 @@ function planterRacines() {
 }
 const PAS = 184;                            // écart entre deux étiquettes voisines
 // Un bloc = { x: place de chacun, bords: rangée → [le plus à gauche, le plus à droite] }
-function bloc(id) {
-  const r = A.personnes[id].r, u = A.unions.find((k) => k.enfants.includes(id));
+// « reste » = combien de générations on monte encore (sans limite au départ : toutes).
+// « plus » = { id: n } : les branches ouvertes à la main, où l'on monte encore d'au moins n générations.
+// Là où l'on s'arrête alors qu'il y a des parents connus, l'ancêtre est noté dans « coupes » : le dessin lui pose une pastille ▲.
+let coupes = new Set();
+let exclus = new Set();                     // les personnes dont on a masqué la branche (elles et leurs ancêtres) : voir exclure()
+function bloc(id, reste = Infinity, plus) {
+  const P = A.personnes, r = P[id].r, u = A.unions.find((k) => k.enfants.includes(id));
   const tout = { x: { [id]: 0 }, bords: { [r]: [0, 0] } };
   if (!u) return tout;
-  const b = u.parents.map(bloc), e = b[1] ? ecartMini(b[0], b[1]) : 0;
+  if (plus && plus[id]) reste = Math.max(reste, plus[id]);
+  if (reste <= 0) { if (u.parents.some((q) => P[q] && !P[q].fantome)) coupes.add(id); return tout; }
+  const b = u.parents.filter((q) => !exclus.has(q)).map((q) => bloc(q, reste - 1, plus)), e = b[1] ? ecartMini(b[0], b[1]) : 0;      // une branche masquée ne prend pas de place
   b.forEach((k, i) => ajouter(tout, k, b[1] ? (i ? e / 2 : -e / 2) : 0));
   return tout;
 }
@@ -717,7 +754,12 @@ function dessiner() {
     // Parfois un seul parent connu ; et quand on n'affiche qu'une lignée, certains sont cachés
     const vus = u.parents.map((id) => P[id]).filter((p) => p && !p.cache), enfants = u.enfants.filter((id) => P[id] && !P[id].cache);
     if (!vus.length) {      // des parents connus, mais pas à l'écran : un bout de fil dépasse au-dessus de l'enfant, pour dire qu'on peut remonter
-      for (const id of enfants) svg += couture(`M${P[id].x} ${Y(P[id].r) - 30} V${Y(P[id].r) + 4}`, P[id].fil, 0, false);
+      for (const id of enfants) {
+        svg += couture(`M${P[id].x} ${Y(P[id].r) - 30} V${Y(P[id].r) + 4}`, P[id].fil, 0, false);
+        // Arrêté là par la limite de générations : une pastille dit combien d'ancêtres il reste plus haut, et les fait apparaître
+        if (coupes.has(id)) { const n = plusHaut(id);
+          html += `<button class="monter" data-monte="${id}" style="left:${P[id].x}px;top:${Y(P[id].r) - 54}px" aria-label="Remonter : ${n} ancêtre${n > 1 ? "s" : ""} ${deQui(sur(P[id].prenom))} plus haut">▲ ${n}</button>`; }
+      }
       continue;
     }
     if (vus.length < 2 && !enfants.length) continue;
@@ -752,7 +794,7 @@ function dessiner() {
 
 
   fils.innerHTML = svg;
-  monde.querySelectorAll(".etiquette, .noeud, .poche").forEach((e) => e.remove());
+  monde.querySelectorAll(".etiquette, .noeud, .poche, .monter").forEach((e) => e.remove());
   monde.insertAdjacentHTML("beforeend", html);
   // Une vue spéciale (roue, éventail, frise) : tout le monde est caché, un seul dessin prend la place
   const v = foyer && VUES[foyer.mode] ? (foyer.mode === "frise" ? dessinerFrise(foyer.id) : dessinerRoue(foyer.id, foyer.mode === "roue" ? 360 : 180)) : null;
@@ -937,8 +979,9 @@ scene.addEventListener("scroll", () => { scene.scrollTop = scene.scrollLeft = 0;
 
 scene.addEventListener("click", (e) => {
   if (bouge > 8 && e.detail) return;        // c'était un glissement, pas un appui
-  const c = e.target.closest("[data-id]");
-  if (c) { const id = c.dataset.id; if (navigator.vibrate) navigator.vibrate(8); ouvrir(() => fiche(id)); }
+  const m = e.target.closest("[data-monte]"), c = e.target.closest("[data-id]");
+  if (m) monter(m.dataset.monte);            // la pastille ▲ : on remonte cette branche
+  else if (c) { const id = c.dataset.id; if (navigator.vibrate) navigator.vibrate(8); ouvrir(() => fiche(id)); }
   else if (e.target.closest("[data-code]")) ouvrir(demanderCode);
   else {
     const t = performance.now(), deux = t - dernierAppui.t < 330 && Math.hypot(e.clientX - dernierAppui.x, e.clientY - dernierAppui.y) < 34;
@@ -1085,7 +1128,7 @@ function accueil() {
     <div class="menu">
       <button class="fort" data-act="visite"><strong>La visite guidée</strong>${A.visite.length} étapes, de 1618 à ${ouvert ? "nos jours" : "1929"}</button>
       <button data-act="figures"><strong>★ Les figures</strong>${P.filter((p) => p.figure).length} destins pas ordinaires</button>
-      <button data-act="lignees"><strong>Les lignées</strong>Une branche à la fois</button>
+      <button data-act="lignees"><strong>L'arbre de…</strong>Les ancêtres d'une seule personne</button>
       <button data-act="vues"><strong>Les vues</strong>Roue, éventail, frise…</button>
       <button data-act="carte"><strong>La carte</strong>D'où ils venaient</button>
       <button data-act="chiffres"><strong>En chiffres</strong>Records et curiosités</button>
@@ -1112,21 +1155,26 @@ function recherche() {
   const champ = $("cherche"); champ.value = demande; chercher(demande);
   if (!demande) champ.focus({ preventScroll: true });       // on n'ouvre le clavier que pour une nouvelle recherche
 }
-function chercher(texte) {
-  demande = texte;
+// « act » = ce que fait un résultat touché : "gens" ouvre sa fiche, "de" n'affiche plus que ses ancêtres (choix « L'arbre de qui ? »)
+function chercher(texte, act = "gens") {
+  if (act === "gens") demande = texte;
   const mots = simple(texte).split(/\s+/).filter(Boolean), liste = $("trouves");
-  if (!mots.length) { liste.innerHTML = `<li class="src">Essayez « Marie », « Fourgeau », « Puteaux » ou « meunier ».</li>`; return; }
+  if (!mots.length) { liste.innerHTML = act === "gens" ? `<li class="src">Essayez « Marie », « Fourgeau », « Puteaux » ou « meunier ».</li>` : ""; return; }
   const bons = gens().filter(([, p]) => {
     const t = simple([p.prenom, p.nom, p.complet, p.n && p.n[1], p.d && p.d[1], p.figure && p.figure[0], ...(p.notes || [])].filter(Boolean).join(" "));
     return mots.every((m) => t.includes(m));
   }).sort((a, b) => a[1].r - b[1].r || a[1].x - b[1].x);
   liste.innerHTML = !bons.length ? `<li class="src">Personne ne correspond. Essayez un prénom seul, ou un village.</li>`
     : bons.slice(0, 30).map(([id, p]) => { const lieu = (p.n && p.n[1]) || (p.d && p.d[1]);
-        return `<li><button data-act="gens" data-id="${id}"><b>${annees(p) || "?"}</b><span>${p.figure ? "★ " : ""}${sur(p.prenom)} ${sur(p.nom)}${lieu ? `<small> · ${sur(lieu)}</small>` : ""}</span></button></li>`; }).join("")
+        return `<li><button data-act="${act}" data-id="${id}"><b>${annees(p) || "?"}</b><span>${p.figure ? "★ " : ""}${sur(p.prenom)} ${sur(p.nom)}${lieu ? `<small> · ${sur(lieu)}</small>` : ""}</span></button></li>`; }).join("")
       + (bons.length > 30 ? `<li class="src">Et ${bons.length - 30} autres : précisez la recherche.</li>` : "");
 }
-panneau.addEventListener("input", (e) => { if (e.target.id === "cherche") chercher(e.target.value); });
-panneau.addEventListener("keydown", (e) => { if (e.target.id === "cherche" && e.key === "Enter") e.target.blur(); });   // « OK » du clavier : on le range
+panneau.addEventListener("input", (e) => {
+  if (e.target.id === "cherche") chercher(e.target.value);
+  // « L'arbre de qui ? » : dès qu'on tape, les propositions laissent la place aux résultats
+  if (e.target.id === "qui") { chercher(e.target.value, "de"); $("qui-idees").hidden = !!e.target.value.trim(); }
+});
+panneau.addEventListener("keydown", (e) => { if ((e.target.id === "cherche" || e.target.id === "qui") && e.key === "Enter") e.target.blur(); });   // « OK » du clavier : on le range
 
 /* ---------- La visite guidée et son sommaire ---------- */
 function visite(n) {
@@ -1174,6 +1222,8 @@ const BRANCHES = [
 let foyer = null;                           // { id, mode } tant qu'une lignée est seule à l'écran ; mode = "anc", "desc" ou "tout"
 let fichee = null;                          // la personne dont la fiche est ouverte
 let elu = null;                             // la personne choisie : sa lignée reste en lumière, même fiche fermée
+let niveaux = innerWidth < 760 ? 3 : 4;     // générations d'ancêtres affichées, la personne comprise (0 = toutes) ; une de moins sur téléphone, pour pouvoir lire
+let ouverts = {};                           // les branches remontées à la main par une pastille ▲ : { id: générations de plus }
 const chezSoi = {};                         // la place de chacun sur la grande feuille, pour y revenir
 
 /* Les descendants de quelqu'un, rangés comme un mobile : ses enfants côte à côte, le couple
@@ -1206,10 +1256,12 @@ function grappe(id, vus = new Set()) {
 const deQui = (qui) => (/^[aeiouyhéèêâîô]/i.test(qui) ? "d'" : "de ") + qui;      // « de Louise », « d'Edmond »
 function focaliser(id, mode, discret) {
   const P = A.personnes, p = P[id]; if (!p || p.fantome) return;
+  reveler(id);                                                   // on ne peut pas regarder l'arbre de quelqu'un qu'on a masqué
   const aParents = A.unions.some((u) => u.enfants.includes(id)), aSuite = A.unions.some((u) => u.parents.includes(id));
   if (VUES[mode] && (mode === "frise" || aParents)) {            // une vue spéciale : plus aucune étiquette, dessiner() fait le reste
     if (foyer) for (const q in chezSoi) P[q].x = chezSoi[q]; else for (const q in P) chezSoi[q] = P[q].x;
     for (const q in P) P[q].cache = true;
+    coupes = new Set(); ouverts = {};
     foyer = { id, mode }; elu = id;
     majBarre(); dessiner();
     if (!discret) cadrer(foyer.b0 || boite(), .05, 1, 900);
@@ -1220,9 +1272,13 @@ function focaliser(id, mode, discret) {
   if (!mode || (mode !== "desc" && !aParents) || (mode !== "anc" && !aSuite)) mode = aParents ? (aSuite ? "tout" : "anc") : "desc";
   if (foyer) for (const q in chezSoi) P[q].x = chezSoi[q];       // bloc() lit les rangées, pas les places : on repart quand même de la grande feuille
   else for (const q in P) chezSoi[q] = P[q].x;
-  const haut = mode !== "desc" ? bloc(id).x : {}, bas = mode !== "anc" ? grappe(id).x : {};
+  // Les ancêtres : « niveaux » générations seulement, plus les branches ouvertes à la main (oubliées quand on change de personne)
+  if (!foyer || foyer.id !== id) ouverts = {};
+  coupes = new Set();
+  const haut = mode !== "desc" ? bloc(id, niveaux ? niveaux - 1 : Infinity, ouverts).x : {}, bas = mode !== "anc" ? grappe(id).x : {};
   const dx = id in haut && id in bas ? haut[id] - bas[id] : 0, x = { ...haut };
   for (const q in bas) x[q] = bas[q] + dx;                       // les deux moitiés se rejoignent sur la personne choisie
+  for (const q of masques()) if (q !== id) delete x[q];          // les branches masquées (atteintes par un autre chemin, ou côté descendants)
   for (const q in P) { P[q].cache = !(q in x); if (q in x) P[q].x = Math.round(x[q] - x[id]) + 2000; }
   foyer = { id, mode }; elu = id;
   majBarre(); dessiner(); choisir([id]);
@@ -1231,8 +1287,9 @@ function focaliser(id, mode, discret) {
 function defocaliser() {
   if (!foyer) return;
   const P = A.personnes;
-  for (const q in P) { if (q in chezSoi) P[q].x = chezSoi[q]; P[q].cache = !!P[q].annexe; }
-  foyer = null;
+  const masq = masques();
+  for (const q in P) { if (q in chezSoi) P[q].x = chezSoi[q]; P[q].cache = !!P[q].annexe || masq.has(q); }
+  foyer = null; coupes = new Set(); ouverts = {};
   majBarre(); dessiner(); toutVoir(900);           // la personne choisie reste choisie : sa lignée est en lumière dans le grand arbre
 }
 // Plus personne de choisi : tout l'arbre, sans rien d'estompé
@@ -1244,10 +1301,15 @@ function relacher() {
 function majBarre() {
   const id = foyer ? foyer.id : elu, p = id && A.personnes[id];
   $("foyer").hidden = !p; document.body.classList.toggle("foyer", !!foyer); regler();
+  $("b-exclus").hidden = !exclus.size; $("b-exclus").textContent = `${exclus.size} masquée${exclus.size > 1 ? "s" : ""} ×`;
   if (!p) return;
   $("astuce").hidden = true;                                     // le mode d'emploi du départ gênerait la barre
   const sp = foyer && VUES[foyer.mode];                          // une vue spéciale est à l'écran ?
-  $("foyer-qui").textContent = `${sp ? sp[1] : "Lignée"} ${deQui(p.prenom + " " + p.nom)}`;
+  $("foyer-qui").textContent = `${sp ? sp[1] : foyer && foyer.mode === "anc" ? "Ancêtres" : foyer && foyer.mode === "desc" ? "Descendants" : "Lignée"} ${deQui(p.prenom + " " + p.nom)}`;
+  // Le nombre de générations : seulement quand des ancêtres sont dessinés en étiquettes
+  const lim = !!foyer && !sp && foyer.mode !== "desc"; $("niveaux").hidden = !lim;
+  if (lim) { const max = hauteur(id), n = niveaux ? Math.min(niveaux, max) : max, [, moins, , plus, toutes] = $("niveaux").children;
+    $("niv-n").textContent = n; moins.disabled = n <= 2; plus.disabled = n >= max; toutes.setAttribute("aria-pressed", n >= max); }
   const aParents = A.unions.some((u) => u.enfants.includes(id)), aSuite = A.unions.some((u) => u.parents.includes(id));
   for (const b of $("foyer").querySelectorAll("[data-mode]")) { const m = b.dataset.mode;
     if (m === "vues") { b.textContent = sp ? sp[0] : "Vues"; b.setAttribute("aria-pressed", !!sp); continue; }
@@ -1255,6 +1317,60 @@ function majBarre() {
     b.disabled = m !== "ici" && ((m !== "desc" && !aParents) || (m !== "anc" && !aSuite));
   }
 }
+// Combien de générations quelqu'un a au-dessus de lui, lui compris ; et combien d'ancêtres connus
+const hauteur = (id) => Math.max(...Object.values(montee(id))) + 1;
+const plusHaut = (id) => { const m = masques(); return Object.keys(montee(id)).filter((q) => q !== id && !A.personnes[q].fantome && !m.has(q)).length; };
+/* ---------- Masquer une branche ----------
+   L'inverse de « L'arbre de… » : on choisit quelqu'un et on l'ENLÈVE, lui et tous ses ancêtres (par exemple
+   tout un côté de la famille). Ça se cumule, dans l'arbre d'une personne comme sur la grande feuille, où les
+   places libérées restent vides. Le bouton « n masquées × » de la barre du haut réaffiche tout ; rien n'est gardé
+   d'une visite à l'autre. */
+const masques = () => { const m = new Set(); for (const e of exclus) for (const q in montee(e)) m.add(q); return m; };
+// Quelqu'un qu'on veut voir (sa fiche, son arbre) : on retire les masques qui le cachent
+function reveler(id) { let n = 0; for (const e of [...exclus]) if (id in montee(e)) { exclus.delete(e); n++; } return n; }
+// Redessiner après un changement de masques, sans bouger la caméra
+function remasquer() {
+  const P = A.personnes, masq = masques();
+  if (elu && masq.has(elu)) elu = foyer ? foyer.id : null;
+  if (foyer) return focaliser(foyer.id, foyer.mode, true);
+  for (const q in P) P[q].cache = !!P[q].annexe || masq.has(q);
+  dessiner(); majBarre();
+}
+// exclure(id, true) masque sa branche, exclure(id, false) la réaffiche, exclure() réaffiche tout
+function exclure(id, oui) {
+  if (oui) exclus.add(id); else if (id) exclus.delete(id); else exclus.clear();
+  remasquer();
+  if (foyer && !VUES[foyer.mode]) cadrer(boite(), .08, 1, 700);      // l'arbre d'une personne s'est resserré ou élargi : on le recadre
+}
+// La suite d'ancêtres qui mène d'une personne à l'un de ses ancêtres (rien s'ils ne sont pas parents en ligne directe)
+function chemin(de, vers) {
+  if (de === vers) return [de];
+  const u = A.unions.find((k) => k.enfants.includes(de));
+  for (const q of u ? u.parents : []) { const c = chemin(q, vers); if (c) return [de, ...c]; }
+  return null;
+}
+/* La pastille ▲ : on remonte de deux générations au-dessus de cet ancêtre, sans toucher au reste.
+   L'ancêtre touché ne bouge pas à l'écran (tout l'arbre se redessine, plus large) ; on glisse juste
+   vers le haut s'il le faut, pour voir les nouveaux venus. */
+function monter(id) {
+  if (!foyer) return;
+  const P = A.personnes, k = vue.k, sx = vue.x + P[id].x * k;
+  ouverts[id] = (ouverts[id] || 0) + 2;
+  focaliser(foyer.id, foyer.mode, true);
+  vue.x = sx - P[id].x * k; appliquer();
+  const l = libre(), y = vue.y + Y(Math.max(P[id].r - 2, Math.min(...visibles().map((p) => p.r)))) * k;
+  voler({ k, x: vue.x, y: vue.y + Math.max(0, l.y + 70 - y) }, 500);
+}
+/* « L'arbre de… » : la dernière personne choisie et les précédentes sont gardées dans CET appareil
+   (localStorage : des identifiants, rien d'autre), pour rouvrir la page sur « son » arbre. */
+const memoire = (cle) => { try { return localStorage.getItem(cle) || ""; } catch (e) { return ""; } };
+const recents = () => { try { return JSON.parse(memoire("arbre.recents") || "[]").filter((q) => A.personnes[q] && !A.personnes[q].fantome); } catch (e) { return []; } };
+function voirDe(id, mode = "anc") {
+  try { localStorage.setItem("arbre.recents", JSON.stringify([id, ...recents().filter((q) => q !== id)].slice(0, 6))); localStorage.setItem("arbre.de", id); } catch (e) { /* mémoire bloquée : tant pis */ }
+  focaliser(id, mode);
+}
+// Revoir toute la famille : on oublie aussi de qui on regardait l'arbre
+function toutLeMonde() { try { localStorage.removeItem("arbre.de"); } catch (e) { /* tant pis */ } relacher(); }
 // Les descendants de quelqu'un, avec leurs conjoints (et le sien)
 function descente(id, s = new Set()) {
   for (const u of A.unions) if (u.parents.includes(id)) {
@@ -1299,15 +1415,35 @@ function parente(a, b) {
   return "";
 }
 
-/* ---------- Le menu « Les lignées » ---------- */
+/* ---------- « L'arbre de qui ? » ----------
+   Trop de familles sur la même feuille : on choisit QUELQU'UN, et l'arbre ne montre plus que ses ancêtres.
+   Une case pour taper un prénom, et en dessous de quoi choisir sans taper : la personne qu'on regardait,
+   les dernières choisies, les générations d'aujourd'hui, les grandes branches anciennes.
+   (La fonction garde son vieux nom, lignees : les tests et le menu l'appellent ainsi.) */
 function lignees() {
   choisir(); etape = -1;
-  montrer(`${CROIX}${lienRetour()}<h2>Les lignées</h2><p>N'afficher qu'une branche : les autres étiquettes s'effacent, et la lignée se resserre à l'écran.</p>
-    <div class="branches">${BRANCHES.filter(([id]) => A.personnes[id]).map(([id, nom, quoi, mode]) => `<button data-act="branche" data-id="${id}" data-mode="${mode || "anc"}"><strong>${sur(nom)}</strong>${sur(quoi)}</button>`).join("")}</div>
-    <p>Pour quelqu'un d'autre : ouvrez sa fiche, puis touchez « N'afficher que sa lignée ». On choisit ensuite ses ancêtres, ses descendants, ou les deux.</p>
-    <button class="champ" data-act="cherche">${LOUPE} Chercher quelqu'un</button>
-    ${foyer ? `<div class="boutons"><button class="bouton plein" data-act="tout">Revoir tout l'arbre</button></div>` : ""}
-    <p class="src">${nbRacines} étiquettes d'avant 1794 viennent d'arbres en ligne ou de papiers de famille, à confirmer dans les registres. <button class="lien" data-act="sources">Voir les sources</button></p>`);
+  const P = A.personnes, entier = (id) => sur(P[id].prenom + " " + P[id].nom);
+  const aParents = (id) => A.unions.some((u) => u.enfants.includes(id));
+  const pastille = (id) => `<button data-act="de" data-id="${id}" style="--c:var(--${P[id].fil})">${sur(P[id].prenom)}<small>${sur(P[id].nom)}</small></button>`;
+  // Les deux générations les plus récentes de la grande feuille : c'est là que se trouvent ceux qui regardent la page
+  const bas = Math.max(...gens().filter(([, p]) => !p.annexe).map(([, p]) => p.r));
+  const jeunes = gens().filter(([id, p]) => !p.annexe && p.r >= bas - 1 && aParents(id)).sort((x, y) => y[1].r - x[1].r || x[1].x - y[1].x).map(([id]) => id);
+  const vus = recents(), ici = foyer ? foyer.id : "", sujet = elu && elu !== ici && P[elu] ? elu : "";
+  montrer(`${CROIX}${lienRetour()}<h2>L'arbre de qui ?</h2>
+    <p>Choisissez quelqu'un : l'arbre ne montre plus que <b>ses ancêtres</b>. Les autres familles s'effacent.</p>
+    <input id="qui" type="search" enterkeyhint="search" placeholder="Un prénom, un nom…" aria-label="Chercher la personne dont on veut l'arbre" autocomplete="off" spellcheck="false">
+    <ul id="trouves" class="etapes trouves" aria-live="polite"></ul>
+    <div id="qui-idees">
+      ${ici ? `<p class="src">En ce moment : ${entier(ici)}.</p><div class="boutons"><button class="bouton plein" data-act="tout">Revoir toute la famille</button></div>` : ""}
+      ${sujet ? `<div class="boutons"><button class="bouton plein" data-act="de" data-id="${sujet}">${aParents(sujet) ? "Les ancêtres" : "La descendance"} ${deQui(entier(sujet))}</button></div>` : ""}
+      ${exclus.size ? `<h3>Branches masquées</h3><div class="noms qui">${[...exclus].map((q) => `<button data-act="inclure" data-id="${q}" style="--c:var(--${P[q].fil})" aria-label="Réafficher la branche ${deQui(entier(q))}">× ${sur(P[q].prenom)}<small>${sur(P[q].nom)}</small></button>`).join("")}</div>` : ""}
+      ${vus.length ? `<h3>Déjà regardés</h3><div class="noms qui">${vus.map(pastille).join("")}</div>` : ""}
+      <h3>Partir d'aujourd'hui</h3><div class="noms qui">${jeunes.map(pastille).join("")}</div>
+      <h3>Les branches anciennes</h3>
+      <div class="branches">${BRANCHES.filter(([id]) => P[id]).map(([id, nom, quoi, mode]) => `<button data-act="branche" data-id="${id}" data-mode="${mode || "anc"}"><strong>${sur(nom)}</strong>${sur(quoi)}</button>`).join("")}</div>
+      <p class="src">Ensuite, la barre du haut règle le nombre de générations ; une pastille « ▲ » au-dessus d'un ancêtre fait remonter sa branche. Depuis une fiche : « N'afficher que ses ancêtres », ou au contraire « Masquer sa branche » pour l'enlever, lui et ses ancêtres.</p>
+      <p class="src">${nbRacines} étiquettes d'avant 1794 viennent d'arbres en ligne ou de papiers de famille, à confirmer dans les registres. <button class="lien" data-act="sources">Voir les sources</button></p>
+    </div>`, "", true);
 }
 
 /* ---------- Les noms de famille : combien de personnes les portent, et lesquelles ---------- */
@@ -1461,7 +1597,11 @@ function fiche(id) {
   const p = A.personnes[id];
   // Quelqu'un qui n'est pas à l'écran : hors de la lignée affichée, on revient à tout l'arbre ;
   // s'il n'a pas de place sur la grande feuille (« annexe »), on affiche sa lignée
+  if (reveler(id)) remasquer();                                // sa branche était masquée : la demander, c'est la réafficher
   const ici = foyer && foyer.ou && foyer.ou[id];               // déjà dessiné dans la roue, l'éventail ou la frise : on y reste
+  // Un ancêtre de la personne affichée, plus haut que les générations montrées : on remonte jusqu'à lui, sans quitter son arbre
+  if (!ici && p.cache && foyer && !VUES[foyer.mode] && foyer.mode !== "desc") { const c = chemin(foyer.id, id);
+    if (c) { for (const q of c.slice(0, -1)) ouverts[q] = Math.max(ouverts[q] || 0, 1); focaliser(foyer.id, foyer.mode, true); } }
   if (!ici && p.cache && foyer) defocaliser();
   if (!ici && p.cache) focaliser(id, "tout", true);
   fichee = id;
@@ -1494,7 +1634,7 @@ function fiche(id) {
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${proches(id, parents, unions)}
-    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir tout l'arbre" : "Isoler sa lignée"}</button><button class="lien" data-act="vues" data-id="${id}">Roue, frise, listes…</button>${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
+    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : parents ? "N'afficher que ses ancêtres" : "N'afficher que sa descendance"}</button><button class="lien" data-act="vues" data-id="${id}">Roue, frise, listes…</button>${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
     ${(p.photos || []).map(([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`).join("")}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
@@ -1841,7 +1981,10 @@ panneau.addEventListener("click", (e) => {
   const id = b.dataset.id, n = etape;
   ({ fermer, accueil, retour: () => reculer(),
      figures: () => ouvrir(figures), racines: () => ouvrir(lignees), lignees: () => ouvrir(lignees), noms: () => ouvrir(noms), nom: () => ouvrir(() => porteurs(id)),
-     foyer: () => { const fin = foyer && foyer.id === id; fermer(); if (fin) relacher(); else focaliser(id); }, tout: () => { fermer(); relacher(); },
+     foyer: () => { const fin = foyer && foyer.id === id; fermer(); if (fin) toutLeMonde(); else voirDe(id); }, tout: () => { fermer(); toutLeMonde(); },
+     exclure: () => { fermer(); exclure(id, true); },            // « Masquer sa branche » d'une fiche
+     inclure: () => { exclure(id, false); ouvrir(lignees, true); },
+     de: () => { fermer(); voirDe(id); },                        // choisi dans « L'arbre de qui ? » : plus que ses ancêtres
      chiffres: () => ouvrir(chiffres), sources: () => ouvrir(sources),
      manques: () => ouvrir(manques), vues: () => ouvrir(() => vues(id)), vue: () => { fermer(); focaliser(id, b.dataset.mode); },
      ascendance: () => ouvrir(() => ascendance(id)), descendance: () => ouvrir(() => descendance(id)),
@@ -1902,25 +2045,32 @@ async function dechiffrer(code) {
 /* ============================================================
    6. LES BOUTONS ET LE DÉMARRAGE
    ============================================================ */
-function regler() { $("b-lignee").setAttribute("aria-pressed", !!(foyer || elu)); }     // « Lignée » est allumé tant qu'une lignée est montrée
+function regler() { $("b-lignee").setAttribute("aria-pressed", !!foyer); }     // « Arbre de… » est allumé tant qu'on ne montre que l'arbre de quelqu'un
 $("b-tout").onclick = () => { fermer(); toutVoir(); };
-// « Lignée » : rien de choisi = le choix des branches ; quelqu'un de choisi = sa lignée seule ; déjà seule = retour à tout l'arbre
-$("b-lignee").onclick = () => { if (foyer) { fermer(); relacher(); } else if (elu) { fermer(); focaliser(elu); } else ouvrir(lignees); };
+// « Arbre de… » : toujours la même chose, le choix de la personne (avant la v1.14.0, le bouton « Lignée » faisait trois choses selon le moment)
+$("b-lignee").onclick = () => ouvrir(lignees);
 $("foyer").addEventListener("click", (e) => {
   const b = e.target.closest("button"), id = foyer ? foyer.id : elu; if (!b || !id) return;
   if (b.id === "foyer-qui") { if (foyer) cadrer(boite(), .08, 1, 700); else cadrerGens([...direct], .08, 700); }     // toucher le nom : on recadre sur la lignée
   else if (b.dataset.mode === "ici") { if (foyer) { defocaliser(); cadrerGens([...direct], .08, 900); } }              // retour dans le grand arbre
+  else if (b.dataset.niv) {                                                                                            // − / + / Toutes : le nombre de générations
+    if (!foyer) return;
+    const max = hauteur(id), n = niveaux ? Math.min(niveaux, max) : max;
+    niveaux = +b.dataset.niv ? Math.max(2, Math.min(max, n + +b.dataset.niv)) : 0;
+    ouverts = {}; focaliser(id, foyer.mode);
+  }
   else if (b.dataset.mode === "vues") ouvrir(() => vues(id));                                                          // roue, éventail, frise, listes
   else if (b.dataset.mode) focaliser(id, b.dataset.mode);
-  else { fermer(); relacher(); }                                                                                       // la croix
+  else { fermer(); toutLeMonde(); }                                                                                    // la croix
 });
+$("b-exclus").onclick = () => exclure();      // « n masquées × » : tout réafficher
 $("b-menu").onclick = accueil;
 $("b-figures").onclick = () => ouvrir(figures);
 $("b-cherche").onclick = () => ouvrir(recherche);
 $("b-plus").onclick = () => zoomer(1.3);
 $("b-moins").onclick = () => zoomer(1 / 1.3);
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && panneau.hidden && (foyer || elu)) relacher();            // Échap, panneau fermé = revoir tout l'arbre
+  if (e.key === "Escape" && panneau.hidden && (foyer || elu)) toutLeMonde();            // Échap, panneau fermé = revoir tout l'arbre
   if (e.key === "Escape" && !panneau.hidden) reculer();                       // Échap = « ‹ Retour »
   if (e.target.matches("input")) return;
   if (e.key === "/") { e.preventDefault(); ouvrir(recherche); }                // « / » = chercher, comme sur l'accueil du site
@@ -1949,6 +2099,9 @@ addEventListener("resize", appliquer);
     dessiner(); accueil(); if (innerWidth >= 760) toutVoir();
   }
   if (voulu && A.personnes[voulu] && !A.personnes[voulu].fantome) ouvrir(() => fiche(voulu));
+  // Sinon : la personne dont on regardait l'arbre la dernière fois sur cet appareil
+  // (sur téléphone on range le menu, sinon l'arbre n'aurait qu'une bande de quelques centimètres)
+  else { const de = memoire("arbre.de"); if (A.personnes[de] && !A.personnes[de].fantome) { if (etroit()) fermer(); focaliser(de, "anc"); } }
 })();
 
 // Service worker (PWA) : seulement en https (pas en test local)
