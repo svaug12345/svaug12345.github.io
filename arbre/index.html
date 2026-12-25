@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.14.1
+  Version 1.14.2
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.14.2 (25/12/2026) : sur la grande feuille, la lignée de la personne choisie montre une pastille « ▲ n »
+     au-dessus de quelqu'un dont les parents n'ont pas de place sur la feuille (ils semblaient manquer) :
+     la toucher ouvre l'arbre des ancêtres, où ils sont tous.
    • v1.14.1 (25/12/2026) : LA BRANCHE LE MIÈRE (données seulement). Actes lus : naissance de Jean Claude
      Le Mière (Paris 17e, 1910), mariage Le Mière × Blot (1908), naissance d'Andrée Blot (Versailles, 1886),
      de Jean Lequiller (Saint-Cyr-l'École, 1916) et de Barthélemy Ducoin (Creuse, 1855). Huit ancêtres de
@@ -539,13 +542,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.14.1"></script>
-  <script src="racines.js?v=1.14.1"></script>
-  <script src="recits.js?v=1.14.1"></script>
-  <script src="famille.js?v=1.14.1"></script>
+  <script src="ancetres.js?v=1.14.2"></script>
+  <script src="racines.js?v=1.14.2"></script>
+  <script src="recits.js?v=1.14.2"></script>
+  <script src="famille.js?v=1.14.2"></script>
   <script>
 "use strict";
-const VERSION = "1.14.1";
+const VERSION = "1.14.2";
 const DATE_VERSION = "25 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -761,7 +764,9 @@ function dessiner() {
       for (const id of enfants) {
         svg += couture(`M${P[id].x} ${Y(P[id].r) - 30} V${Y(P[id].r) + 4}`, P[id].fil, 0, false);
         // Arrêté là par la limite de générations : une pastille dit combien d'ancêtres il reste plus haut, et les fait apparaître
-        if (coupes.has(id)) { const n = plusHaut(id);
+        // Pareil sur la grande feuille, pour la lignée de la personne choisie : ses ancêtres sans place sur la feuille
+        // (« annexe ») n'y sont pas dessinés. La pastille le dit, et ouvre l'arbre de ses ancêtres, où ils sont tous.
+        if (coupes.has(id) || (!foyer && direct.has(id) && plusHaut(id))) { const n = plusHaut(id);
           html += `<button class="monter" data-monte="${id}" style="left:${P[id].x}px;top:${Y(P[id].r) - 54}px" aria-label="Remonter : ${n} ancêtre${n > 1 ? "s" : ""} ${deQui(sur(P[id].prenom))} plus haut">▲ ${n}</button>`; }
       }
       continue;
@@ -1357,7 +1362,12 @@ function chemin(de, vers) {
    L'ancêtre touché ne bouge pas à l'écran (tout l'arbre se redessine, plus large) ; on glisse juste
    vers le haut s'il le faut, pour voir les nouveaux venus. */
 function monter(id) {
-  if (!foyer) return;
+  if (!foyer) {                             // sur la grande feuille : on passe à l'arbre des ancêtres de la personne choisie, ouvert jusqu'à cette branche
+    const c = elu && chemin(elu, id), de = c ? elu : id;
+    fermer(); focaliser(de, "anc", true);
+    for (const q of c || [id]) ouverts[q] = Math.max(ouverts[q] || 0, 1);
+    return voirDe(de);
+  }
   const P = A.personnes, k = vue.k, sx = vue.x + P[id].x * k;
   ouverts[id] = (ouverts[id] || 0) + 2;
   focaliser(foyer.id, foyer.mode, true);
