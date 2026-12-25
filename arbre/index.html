@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Vaugoude & Malherbaud — l'arbre de famille
-  Version 1.2.0
+  Version 1.2.1
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -20,6 +20,7 @@
   outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
 
   Historique :
+   • v1.2.1 (25/12/2026) : numéro de version sur les fichiers de données (plus d'anciennes dates en cache).
    • v1.2.0 (25/12/2026) : LES RACINES. Plus de cent vingt ancêtres d'avant 1794, jusque vers 1618,
      dans racines.js ; la page calcule leur place toute seule (placerRacines) ; bouton « Racines »
      avec une entrée par branche ; quatre étapes de visite en plus ; dates corrigées.
@@ -202,11 +203,12 @@
 
   <section id="panneau" aria-live="polite"></section>
 
-  <script src="ancetres.js"></script>
-  <script src="racines.js"></script>
+  <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
+  <script src="ancetres.js?v=1.2.1"></script>
+  <script src="racines.js?v=1.2.1"></script>
   <script>
 "use strict";
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
 
@@ -604,7 +606,7 @@ async function dechiffrer(code) {
   if (ouvert) return "ok";
   code = code.trim().toLowerCase().replace(/[\s–—]+/g, "-");
   let c;
-  try { c = await (await fetch("vivants.json")).json(); }
+  try { c = await (await fetch("vivants.json?v=" + VERSION)).json(); }
   catch (e) { return "Pas de connexion : réessayez dans un instant."; }
   try {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
