@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.11.0 (25 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.12.0 (25 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -44,6 +44,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.9.0 | Les papiers de famille : un abbé missionnaire, un soldat tué en août 1914, vingt ancêtres normands de plus, un portrait. |
 | 1.10.0 | Les actes de Paris : douze actes d'état civil lus aux Archives de Paris, quatre parents retrouvés (Granger, Seignot, Gaujal, Lévêque), trois doutes levés. |
 | 1.11.0 | Une génération de plus : le mariage Granger × Seignot de 1869 (Paris 20e), Biesles en Haute-Marne, Albi et Nantes pour les Gaujal et les Lévêque. |
+| 1.12.0 | Voir les actes : dans les fiches, la référence de chaque acte lu, l'image du registre servie par les Archives de Paris et le lien vers la double page. |
 
 
 ## Les fichiers

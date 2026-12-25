@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.11.0
+  Version 1.12.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,12 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.12.0 (25/12/2026) : VOIR LES ACTES. Pour qu'on puisse vérifier chaque information : nouveau champ
+     « actes » d'une personne = [[titre, référence (cote, vue, numéro), adresse de l'image]], affiché dans
+     sa fiche sous « Les actes » (fonction acte()). Le bouton « Voir l'acte » (action « acte ») montre la
+     page du registre : l'image n'est pas recopiée ici, c'est le serveur des Archives de Paris qui la
+     sert, recadrée sur la bonne page ; un lien ouvre la double page entière chez elles. Sans adresse
+     d'image, on donne seulement la référence. Quatorze fiches en ont (treize actes de 1869 à 1949).
    • v1.11.0 (25/12/2026) : UNE GÉNÉRATION DE PLUS. Aucun changement de code : seulement famille.js.
      L'acte de mariage d'Ernest Benjamin Granger et de Joséphine Seignot (Paris 20e, 10 juillet 1869),
      lu aux Archives de Paris, donne leurs naissances (Paris 1831, Biesles en Haute-Marne 1838) et
@@ -282,6 +288,14 @@
     .photo { margin: 14px 0 6px; }
     .photo img { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 6px; background: var(--carreau); }
     .photo figcaption { margin-top: 5px; font-size: 14px; line-height: 1.35; color: var(--gris); }
+    /* Les actes d'une fiche (champ « actes ») : la référence, le bouton qui montre la page du registre, le lien vers l'archive */
+    #panneau .actes { margin: 0; padding: 0; list-style: none; }
+    #panneau .actes li { padding: 10px 0; border-top: 1px solid var(--carreau); }
+    #panneau .actes .cote { display: block; margin: 2px 0; font-size: 15px; color: var(--gris); font-variant-numeric: lining-nums; }
+    #panneau .actes a { display: inline-block; padding: 3px 0; font-size: 15px; color: #24499f; }
+    #panneau .actes .lien { margin-right: 16px; }
+    #panneau .actes img { display: block; width: 100%; margin-top: 8px; border: 1px solid var(--carreau); border-radius: 4px; background: var(--carreau); }
+    #panneau .actes figure { margin: 0; }  #panneau .actes figcaption { margin-top: 4px; font-size: 13px; color: var(--gris); }
     /* L'éphéméride du menu, et les noms de famille */
     .ephe { margin-top: 16px; padding: 10px 12px 6px; border: 1px solid #b9c6e8; border-radius: 6px; }
     .ephe h3 { margin: 0 0 2px !important; font-size: 14px !important; }
@@ -481,13 +495,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.11.0"></script>
-  <script src="racines.js?v=1.11.0"></script>
-  <script src="recits.js?v=1.11.0"></script>
-  <script src="famille.js?v=1.11.0"></script>
+  <script src="ancetres.js?v=1.12.0"></script>
+  <script src="racines.js?v=1.12.0"></script>
+  <script src="recits.js?v=1.12.0"></script>
+  <script src="famille.js?v=1.12.0"></script>
   <script>
 "use strict";
-const VERSION = "1.11.0";
+const VERSION = "1.12.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
 // Les vues spéciales dessinées dans la toile : [nom court (bouton de la barre), début du titre de la barre]
@@ -1459,6 +1473,11 @@ function fiche(id) {
   const phrases = [...(p.notes || []), ...unions.map((u) => u.m && u.m[2]).filter(Boolean)];
   // Une trouvaille = [phrase, clé de source] (recits.js) ou [phrase, nom de la source, adresse] (ancetres.js)
   const trouvaille = (t) => `<li>${sur(t[0])}<br>${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
+  // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
+  // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
+  const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${a[2]
+    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">Voir l'acte</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">La double page, aux Archives ↗</a>`
+    : `<a href="https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil" target="_blank" rel="noopener">Le chercher aux Archives de Paris ↗</a>`}</li>`;
   const temps = epoque(p), place = lignee(id);
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
@@ -1471,6 +1490,7 @@ function fiche(id) {
     ${reperes(id)}
     ${piste(id) ? `<p class="doute">Ses parents ne sont pas connus. Piste : ${sur(piste(id))}.</p>` : ""}
     ${p.trouve ? `<h3>Ce qu'on a retrouvé</h3><ul class="trouve">${p.trouve.map(trouvaille).join("")}</ul>` : ""}
+    ${p.actes && !p.vivant && !p.sansDate ? `<h3>Les actes</h3><ul class="actes">${p.actes.map(acte).join("")}</ul>` : ""}
     ${p.achats ? `<h3>Ses achats</h3><table>${p.achats.map((a) => `<tr>${a.map((c) => `<td>${sur(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
     ${parents && parents.parents.some((q) => (A.personnes[q] || {}).fantome) ? `<p class="doute">Père inconnu.</p>` : ""}
     ${parents ? liste("Frères et sœurs", parents.enfants.filter((q) => q !== id)) : ""}
@@ -1819,6 +1839,10 @@ panneau.addEventListener("click", (e) => {
      lieu: () => ouvrir(() => carte(id), true),
      "voir-lieu": () => { relacher(); const ids = gensDuLieu(R.lieux.find((l) => l.id === id)); fermer(); choisir(ids); cadrerGens(ids, .05, 1300); },
      gens: () => ouvrir(() => fiche(id)),
+     // « Voir l'acte » : on glisse l'image sous la ligne (un second appui la retire) ; toucher l'image l'ouvre en grand
+     acte: () => { const li = b.closest("li"), f = li.querySelector("figure"); if (f) { f.remove(); b.textContent = "Voir l'acte"; return; }
+       li.insertAdjacentHTML("beforeend", `<figure><a href="${sur(b.dataset.img.replace("/1400,/", "/full/"))}" target="_blank" rel="noopener"><img src="${sur(b.dataset.img)}" alt="Image de l'acte dans le registre"></a><figcaption>Image : Archives de Paris. Touchez-la pour l'agrandir.</figcaption></figure>`);
+       b.textContent = "Masquer l'acte"; },
      partager: () => {
        const p = A.personnes[id], qui = `${p.prenom} ${p.nom}`, url = location.origin + location.pathname + "#qui=" + id;
        if (navigator.share) navigator.share({ title: qui, text: p.figure ? `${qui} : ${p.figure[1]}` : `${qui}, dans l'arbre de la famille`, url }).catch(() => {});
