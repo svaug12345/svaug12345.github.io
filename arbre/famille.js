@@ -49,11 +49,11 @@ personnes: {
   "elouan": {"nom":"Vaugoude","prenom":"Elouan","fil":"v","r":8,"x":3,"deux":1,"vivant":1},
   "louisf": {"nom":"Mermet","prenom":"Louis","fil":"b","r":6,"x":-335,"vivant":1},
   "philippem": {"nom":"Mermet","prenom":"Philippe","fil":"b","r":5,"x":-845,"src":["papiers","captures"],"n":["10/02/1917","Romans (Drôme)"],"d":["31/07/2017","Dieppe"],"complet":"Philippe Alcide Amynthe","figure":["Le centenaire","Né pendant la Grande Guerre, il meurt à 100 ans passés. Dans les années 1950, il vit à Lomé, au Togo, où naissent deux de ses enfants."],"notes":["Il naît dix mois après la mort de son oncle Philippe Ceccaldi, tué à Douaumont : il porte son prénom.","Officier de la Légion d'honneur, d'après l'avis de décès publié par la famille.","Ses obsèques ont lieu le 3 août 2017 en l'église Saint-Jacques de Dieppe."],"trouve":[["Quand ses enfants naissent à Lomé, le Togo est un territoire sous tutelle, administré par la France. Il devient indépendant le 27 avril 1960.","togo"]],"photos":[["philippe-mermet-1936.jpg","Philippe Mermet vers 1936 : détail d'une photo de famille légendée."],["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
-  "jane": {"nom":"Domissy","prenom":"Jane","fil":"b","r":5,"x":-675,"src":["papiers","captures"],"n":["18/07/1922","Dieppe"],"d":["30/12/2010","Cannes"],"complet":"Jane Maxe Cécile","notes":["Fille d'Edgard, armateur à Dieppe, qui donnera à l'un de ses bateaux le prénom de sa petite-fille : Florence.","D'après deux arbres en ligne, un premier mariage, en janvier 1946, précède celui de 1949."]},
+  "jane": {"nom":"Domissy","prenom":"Jane","fil":"b","r":5,"x":-675,"src":["papiers","captures"],"n":["18/07/1922","Dieppe"],"d":["30/12/2010","Cannes"],"complet":"Jane Maxe Cécile","notes":["Fille d'Edgard, armateur à Dieppe, qui donnera à l'un de ses bateaux le prénom de sa petite-fille : Florence.","D'après deux arbres en ligne, un premier mariage, en janvier 1946, précède celui de 1949."],"trouve":[["Son acte de décès, dressé à la mairie de Cannes, la dit née à Dieppe le 18 juillet 1922, fille d'Edgard Adrien Charles Domissy et de Rose Marie Yvonne Sanson.","actes"]]},
   "felixm": {"nom":"Mermet","prenom":"Félix","fil":"b","r":4,"x":-1500,"src":["papiers"],"n":["28/06/1887","Romans (Drôme)"],"d":["5/12/1934","Romans (Drôme)"],"complet":"Félix Édouard Louis","notes":["Il meurt à 47 ans. Son fils Philippe en a 17."]},
   "livie": {"nom":"Ceccaldi","prenom":"Livie","fil":"b","r":4,"x":-1330,"src":["papiers","echo","livieG"],"n":["18/03/1885","Saint-Pierre-de-Macoris (Saint-Domingue)"],"d":["28/06/1966","Romans (Drôme)"],"complet":"Livie Rose","figure":["Née sous les tropiques","Fille d'un Corse installé à Saint-Domingue, elle naît en 1885 à Saint-Pierre-de-Macoris, se marie à Paris et finit sa vie à Romans, dans la Drôme."],"notes":["Saint-Pierre-de-Macoris est sans doute San Pedro de Macorís, en République dominicaine.","Sa famille est corse : en 1916, « L'Écho de la Corse » range son frère Philippe parmi « les fils de la Corse » morts au front.","Elle perd son mari en 1934 et vit encore 31 ans à Romans."],"doute":"son lieu de naissance exact et le jour de son mariage (9 ou 10 juillet 1913)","trouve":[["Deux arbres en ligne la connaissent, avec les mêmes parents. L'un date son mariage du 9 juillet 1913, l'autre du 10 ; l'un écrit « Saint-Domingue », l'autre « Haïti ».","livieG"]],"photos":[["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
   "edgard": {"nom":"Domissy","prenom":"Edgard","fil":"b","r":4,"x":-420,"src":["papiers","captures"],"n":["12/02/1892","Nesle (Somme)"],"d":["25/12/1971","Dieppe"],"complet":"Edgard Adrien Charles","figure":["L'armateur de Dieppe","Employé des contributions indirectes, il devient restaurateur, puis armateur de bateaux de pêche. L'un de ses bateaux s'appelle « La Florence », du prénom de sa petite-fille."],"notes":["Pendant la Grande Guerre, il sert au 161e régiment d'infanterie, puis comme infirmier militaire. Il habitait alors Saint-Quentin.","Il meurt le jour de Noël 1971, tombé dans un bassin du port de Dieppe. Yvonne, sa femme, était morte le 1er janvier de la même année.","Il repose au cimetière de Janval, à Dieppe, dans le caveau de la famille Sanson.","Le tableau de famille écrivait « 25/012/1971 » : deux arbres en ligne confirment le 25 décembre."]},
-  "yvonne": {"nom":"Sanson","prenom":"Yvonne","fil":"b","r":4,"x":-250,"src":["papiers","captures"],"n":["4/05/1886","Dieppe"],"d":["1/01/1971","Dieppe"],"complet":"Yvonne Rose Marie","notes":["Sixième de huit enfants. Deux sœurs meurent petites, un frère en 1902, vers vingt ans ; restent Henri, Lucien, Julien et Max.","Son père tient une épicerie à Dieppe."]},
+  "yvonne": {"nom":"Sanson","prenom":"Yvonne","fil":"b","r":4,"x":-250,"src":["papiers","captures"],"n":["4/05/1886","Dieppe"],"d":["1/01/1971","Dieppe"],"complet":"Rose Marie Yvonne","notes":["Sixième de huit enfants. Deux sœurs meurent petites, un frère en 1902, vers vingt ans ; restent Henri, Lucien, Julien et Max.","Son père tient une épicerie à Dieppe."]},
   "pfelix": {"nom":"Mermet","prenom":"Pierre Félix","fil":"b","r":3,"x":-2040,"src":["papiers"],"n":["16/04/1854","Romans (Drôme)"],"d":["1/07/1898","Romans (Drôme)"],"notes":["Le premier Mermet né à Romans. Il meurt à 44 ans."]},
   "hortense": {"nom":"Picat","prenom":"Hortense","fil":"b","r":3,"x":-1870,"src":["papiers"],"n":["13/11/1853","Vinay (Isère)"],"d":["15/04/1930","Romans (Drôme)"],"complet":"Hortense Thérèse","notes":["Veuve à 44 ans, elle vit encore 32 ans à Romans."]},
   "jthomas": {"nom":"Ceccaldi","prenom":"Jean Thomas","fil":"b","r":3,"x":-1700,"src":["papiers","ajaccio"],"n":["15/05/1839","Piana (Corse)"],"figure":["Un Corse aux Amériques","Né sans doute à Piana, en Corse, il vit dans les années 1880 sur l'île de Saint-Domingue, où naissent Livie et Philippe."],"notes":["Il se marie en novembre 1874, à 35 ans.","Cultivateur dans sa jeunesse, d'après le registre militaire."],"trouve":[["Un registre militaire d'Ajaccio cite un Jean Thomas Ceccaldi né le 15 mai 1839 à Piana, cultivateur, fils de Jean Baptiste Ceccaldi et de Livie Pietri : les mêmes parents que sur le tableau de famille.","ajaccio"]],"doute":"sa naissance à Piana : les parents correspondent, mais l'acte reste à lire"},
@@ -86,7 +86,7 @@ personnes: {
   "pfdomissy": {"nom":"Domissy","prenom":"Pierre François","fil":"b","r":1,"x":-1780,"src":["captures"],"n":["15/11/1812","Vermand (Aisne)"],"d":["24/02/1886","Vermand (Aisne)"],"notes":["Tisseur en coton.","Il a trois ans à la mort de son père."]},
   "morant": {"nom":"Morant","prenom":"Éléonore","fil":"b","r":1,"x":-1610,"src":["captures"],"complet":"Marie Anne Éléonore","n":["1812"],"d":["1882"]},
   "caadomissy": {"nom":"Domissy","prenom":"Charles","fil":"b","r":0,"x":-1780,"src":["captures"],"complet":"Charles Antoine Augustin","n":["27/08/1780","Vermand (Aisne)"],"d":["5/12/1815","Vermand (Aisne)"],"notes":["Manouvrier, puis boucher. Il meurt à 35 ans."]},
-  "hennesen": {"nom":"Hennesen","prenom":"Pélagie","fil":"b","r":0,"x":-1610,"src":["captures"],"complet":"Marie Agnès Pélagie","n":["1777"],"d":["1854"],"notes":["Veuve à 38 ans avec un fils de trois ans, elle vit encore 39 ans."]},
+  "hennesen": {"nom":"Hennesen","prenom":"Pélagie","fil":"b","r":0,"x":-1610,"src":["captures"],"complet":"Marie Agnès Pélagie","n":["15/07/1777","Vermand"],"d":["30/06/1854","Vermand"],"notes":["Veuve à 38 ans avec un fils de trois ans, elle vit encore 39 ans."],"trouve":[["Deux arbres en ligne la disent fille de Pierre Hennesen et de Marie Reine Domissy : sa mère portait déjà le nom de son futur mari. Ils datent son mariage du 7 janvier 1807.","geneaH"]],"doute":"la date de son mariage : le 31 juillet 1807 dans les papiers de famille, le 7 janvier 1807 dans deux arbres en ligne"},
   "ladomissy": {"nom":"Domissy","prenom":"Louis Auguste","fil":"b","r":-1,"x":-1780,"src":["captures"],"racine":1,"n":["1729"],"d":["1806"]},
   "clerot": {"nom":"Clérot","prenom":"Marguerite","fil":"b","r":-1,"x":-1610,"src":["captures"],"racine":1,"n":["1737"],"d":["1785"]},
   "jeandomissy": {"nom":"Domissy","prenom":"Jean","fil":"b","r":-2,"x":-1780,"src":["captures"],"racine":1,"d":["6/11/1745","Vermand (Aisne)"],"notes":["Berger, comme son père."],"doute":"ses parents : l'arbre en ligne le dit fils d'un Pierre né en 1709, ce qui est impossible puisque son propre fils naît en 1729. On le rattache ici au couple marié en 1698 ; à vérifier dans les registres de Vermand"},
@@ -101,7 +101,7 @@ personnes: {
   "varin": {"nom":"Varin","prenom":"Victoire","fil":"b","r":1,"x":-590,"src":["captures"],"n":["1805"]},
   "umassif": {"nom":"Massif","prenom":"Ursin","fil":"b","r":1,"x":-420,"src":["captures"],"complet":"Ursin Jean","n":["1808"],"d":["1849"]},
   "fremont": {"nom":"Fremont","prenom":"Catherine","fil":"b","r":1,"x":-250,"src":["captures"],"n":["1810"],"d":["1854"]},
-  "pascallm": {"nom":"Le Mière","prenom":"Pascal","fil":"l","r":6,"x":-1085,"vivant":1},
+  "pascallm": {"nom":"Le Mière","prenom":"Pascal","complet":"Pascal Marie Denis François","fil":"l","r":6,"x":-1085,"src":["actes"],"n":["22/08/1947","Versailles"],"d":["10/05/2019","Saint-Sever-Calvados (Calvados)"]},
   "mariannelq": {"nom":"Lequiller","prenom":"Marianne","fil":"l","r":6,"x":-915,"vivant":1},
   "gulouis": {"nom":"Guillemarre","prenom":"Louis","fil":"l","r":5,"x":1600,"src":["guillemarre"],"n":["25/09/1912","Aumale"],"d":["9/07/1978","Aumale"],"notes":["Son frère Edmond, né en 1914, vit jusqu'en 2011."]},
   "gufournot": {"nom":"Fournot","prenom":"Lucienne","fil":"l","r":5,"x":1770,"src":["guillemarre"],"complet":"Lucienne Henriette","n":["20/10/1917","Illois"],"d":["22/06/2008","Aumale"]},
@@ -135,12 +135,68 @@ personnes: {
   "guamedee": {"nom":"Daboval","prenom":"Amédée","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"n":["1846",""]},
   "gumamelie": {"nom":"Guillemarre","prenom":"Marie Amélie","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"n":["8/03/1852","Richemont"],"d":["20/02/1944","Richemont"]},
   "gucamille": {"nom":"Guillemarre","prenom":"Camille","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Camille Brutus","doute":"le lieu de sa mort, mal lisible sur l'arbre de la famille","n":["30/07/1853","Richemont"],"d":["14/07/1926",""]},
-  "gudingreville": {"nom":"Dingreville","prenom":"Aurore","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Aurore Sylvaine","n":["25/10/1850","Richemont"],"d":["20/10/1927",""]},
+  "gudingreville": {"nom":"Dingreville","prenom":"Aurore","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Aurore Sylvaine","n":["25/10/1850","Richemont"],"d":["20/10/1927",""],"trouve":[["Un relevé la marie le 30 janvier 1883 à Campneuseville, où une fiche de cimetière garde son nom ; l'arbre de la famille écrit le 31 janvier, à Richemont.","geneaD"]]},
   "gumarius": {"nom":"Guillemarre","prenom":"Marius","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Marius Frédéric","n":["20/04/1865","Richemont"],"d":["19/11/1948","Aumale"]},
   "guduquesnoy": {"nom":"Duquesnoy","prenom":"Marie Pauline","fil":"l","r":3,"x":0,"annexe":1,"src":["guillemarre"],"notes":[],"n":["26/09/1876","Paris 3e"],"d":["28/09/1962","Aumale"]},
   "gusuzanne": {"nom":"Guillemarre","prenom":"Suzanne","fil":"l","r":4,"x":0,"annexe":1,"src":["guillemarre"],"n":["25/09/1885","Aumale"],"d":["10/12/1960","Grugny"]},
   "gumadeleine": {"nom":"Guillemarre","prenom":"Madeleine","fil":"l","r":4,"x":0,"annexe":1,"src":["guillemarre"],"complet":"Madeleine Marie Rose","doute":"ses parents : Camille et Aurore, d'après la disposition de l'arbre de la famille","n":["2/05/1885","Campneuseville"],"d":["1952","Châteaudun"]},
   "gumoulin": {"nom":"Moulin","prenom":"Fernand","fil":"l","r":4,"x":0,"annexe":1,"src":["guillemarre"],"figure":["Tombé à la Vaux-Marie","Le 7 septembre 1914, à 30 ans, il meurt à Rembercourt-aux-Pots, le jour où commencent les combats de la Vaux-Marie."],"notes":["Il laisse une petite fille, née en 1912."],"trouve":[["Les combats de la Vaux-Marie se déroulent du 7 au 10 septembre 1914, pendant la première bataille de la Marne. Les Allemands veulent prendre Rembercourt-aux-Pots : ils n'atteignent jamais le village.","vauxmarie"],["La nécropole nationale de Rembercourt-aux-Pots réunit 5 510 soldats français, tombés à la Vaux-Marie ou à l'arrière du front de Verdun.","rembercourt"]],"doute":"sa mort au combat est déduite du lieu et de la date : sa fiche de soldat reste à lire sur Mémoire des hommes","n":["20/04/1884","Saint-Évroult-Notre-Dame-du-Bois"],"d":["7/09/1914","Rembercourt-aux-Pots (Meuse)"]},
+  "gumaurice": {"nom":"Guillemarre","prenom":"Maurice","fil":"l","r":4,"x":0,"annexe":1,"sansDate":1},
+  "gulapointe": {"nom":"Lapointe","prenom":"Renée","fil":"l","r":4,"x":0,"annexe":1,"sansDate":1},
+  "guedmond2": {"nom":"Guillemarre","prenom":"Edmond","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "gugenty": {"nom":"Genty","prenom":"Germaine","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "gumvmoulin": {"nom":"Moulin","prenom":"Marie Valentine","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "gupiedalu": {"nom":"Piedalu","prenom":"André","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "guodette": {"nom":"Guillemarre","prenom":"Odette","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "gujeggli": {"nom":"Jeggli","prenom":"René","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
+  "guchatelain": {"nom":"Chatelain","prenom":"Anne","fil":"l","r":6,"x":0,"annexe":1,"sansDate":1},
+  "gulegendre": {"nom":"Legendre","prenom":"Pierre","fil":"l","r":6,"x":0,"annexe":1,"sansDate":1},
+  "gumichel": {"nom":"Jeggli","prenom":"Michel","fil":"l","r":6,"x":0,"annexe":1,"sansDate":1},
+  "gupiniau": {"nom":"Piniau","prenom":"Brigitte","fil":"l","r":6,"x":0,"annexe":1,"sansDate":1},
+  "gujeanpierre": {"nom":"Guillemarre","prenom":"Jean-Pierre","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "guclaude": {"nom":"Guillemarre","prenom":"Claude","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gualzieu": {"nom":"Alzieu","prenom":"Dominique","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gudelage": {"nom":"Delage","prenom":"Anne","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gumichele": {"nom":"Piedalu","prenom":"Michèle","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gugenevieve": {"nom":"Jeggli","prenom":"Geneviève","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gudesportes": {"nom":"Desportes","prenom":"Bernard","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gumandel": {"nom":"Mandel","prenom":"Henri","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "guguinot": {"nom":"Guinot","prenom":"Lucien","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gumalledant": {"nom":"Malledant","prenom":"Claude","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gufrancis": {"nom":"Jeggli","prenom":"Francis","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "guwengue": {"nom":"Wengue","prenom":"Françoise","fil":"l","r":6,"x":0,"annexe":1,"vivant":1},
+  "gustephane": {"nom":"Guillemarre","prenom":"Stéphane","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gugranier": {"nom":"Granier","prenom":"Marijke","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gudorothee": {"nom":"Guillemarre","prenom":"Dorothée","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guacet": {"nom":"Acet","prenom":"Octay","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gumathilde": {"nom":"Guillemarre","prenom":"Mathilde","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guregnault": {"nom":"Regnault","prenom":"Vincent","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guromain": {"nom":"Guillemarre","prenom":"Romain","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gulaure": {"nom":"Guillemarre","prenom":"Laure","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gubonnot": {"nom":"Bonnot","prenom":"Alexandre","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gualdrick": {"nom":"Guillemarre","prenom":"Aldrick","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guloic": {"nom":"Guillemarre","prenom":"Loïc","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guletorch": {"nom":"Le Torch","prenom":"Caroline","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gujplegendre": {"nom":"Legendre","prenom":"Jean Pierre","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gudlegendre": {"nom":"Legendre","prenom":"Dominique","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gulavaine": {"nom":"Lavaine","prenom":"Hubert","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guolivier": {"nom":"Desportes","prenom":"Olivier","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gulehurt": {"nom":"Lehurt","prenom":"Isabelle","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "guchristine": {"nom":"Scinacori","prenom":"Christine","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gulisa": {"nom":"Mandel","prenom":"Lisa","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gufelicie": {"nom":"Guinot","prenom":"Félicie","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gubarbara": {"nom":"Jeggli","prenom":"Barbara","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gucharpentier": {"nom":"Charpentier","prenom":"Sylvain","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "gueleonore": {"nom":"Guillemarre","prenom":"Eléonore","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "gunathan": {"nom":"Guillemarre","prenom":"Nathan","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "guleni": {"nom":"Acet","prenom":"Leni","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "guleonard": {"nom":"Regnault","prenom":"Léonard","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "gumaxime": {"nom":"Lavaine","prenom":"Maxime","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "guclement": {"nom":"Lavaine","prenom":"Clément","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "gujuliette": {"nom":"Lavaine","prenom":"Juliette","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "guantoine": {"nom":"Desportes","prenom":"Antoine","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "gumanon": {"nom":"?","prenom":"Manon","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
+  "gutony": {"nom":"Scinacori","prenom":"Tony","fil":"l","r":8,"x":0,"annexe":1,"vivant":1},
   "gujean": {"nom":"Guillemarre","prenom":"Jean","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
   "gulorette": {"nom":"Lorette","prenom":"Jacqueline","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
   "gufgirard": {"nom":"Girard","prenom":"François","fil":"l","r":-2,"x":0,"annexe":1,"src":["guillemarre"],"racine":1},
@@ -154,7 +210,17 @@ personnes: {
   "guleduquesnoy": {"nom":"Duquesnoy","prenom":"Louis Eugène","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"]},
   "gulallemand": {"nom":"Lallemand","prenom":"Marie Valentine","fil":"l","r":2,"x":0,"annexe":1,"src":["guillemarre"]},
   "flaunay": {"nom":"Launay","prenom":"François","fil":"v","r":2,"x":0,"annexe":1,"notes":["Le père de Marceline, l'épouse de Victor Vaugoude."],"hors":1},
-  "poirier": {"nom":"Poirier","prenom":"Marie","fil":"v","r":2,"x":0,"annexe":1,"notes":["La mère de Marceline, l'épouse de Victor Vaugoude."],"hors":1}
+  "poirier": {"nom":"Poirier","prenom":"Marie","fil":"v","r":2,"x":0,"annexe":1,"notes":["La mère de Marceline, l'épouse de Victor Vaugoude."],"hors":1},
+  "jclemiere": {"nom":"Le Mière","prenom":"Jean Claude","complet":"Jean Claude Henri","fil":"l","r":5,"x":-1270,"src":["actes","geneaLM"],"n":["28/02/1910","Paris 17e"],"d":["16/03/1975","Versailles"],"notes":["Des arbres en ligne lui donnent huit enfants."],"doute":"ses dates, qui varient d'un arbre en ligne à l'autre : né le 28 février ou le 10 janvier 1910, mort le 16 ou le 10 mars 1975","trouve":[["L'acte de décès de son fils Pascal le nomme, avec sa femme Cécile Coste : c'est lui qui a permis de remonter.","actes"]]},
+  "coste": {"nom":"Coste","prenom":"Cécile","complet":"Cécile Marie Louise Stéphane","fil":"l","r":5,"x":-1100,"src":["actes","geneaCo"],"n":["6/10/1912","Lacenas (Rhône)"],"d":["15/10/2000",""],"doute":"le lieu de sa mort : New York ou Versailles, selon les arbres en ligne"},
+  "lmauguste": {"nom":"Le Mière","prenom":"Auguste","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaLM"],"complet":"Auguste Pierre Alexis"},
+  "blot": {"nom":"Blot","prenom":"Andrée","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaLM"],"complet":"Andrée Marie Renée"},
+  "phennesen": {"nom":"Hennesen","prenom":"Pierre","fil":"b","r":-1,"x":0,"annexe":1,"racine":1,"src":["geneaH"]},
+  "mrdomissy": {"nom":"Domissy","prenom":"Marie Reine","fil":"b","r":-1,"x":0,"annexe":1,"racine":1,"src":["geneaH"]},
+  "fcoste": {"nom":"Coste","prenom":"François","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaCo","geneaMo"],"complet":"François Louis Marie Régis"},
+  "montauzan": {"nom":"Germain de Montauzan","prenom":"Raymonde","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaMo"],"complet":"Marie Raymonde","n":["8/04/1881","Lacenas (Rhône)"],"d":["4/06/1970","Versailles"]},
+  "gmstephane": {"nom":"Germain de Montauzan","prenom":"Stéphane","fil":"l","r":3,"x":0,"annexe":1,"src":["geneaMo"],"complet":"Claude Étienne Eugène Philippe Stéphane"},
+  "dugas": {"nom":"Dugas du Villard","prenom":"Marie Antoinette","fil":"l","r":3,"x":0,"annexe":1,"src":["geneaMo"]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -196,7 +262,7 @@ unions: [
   {"parents":["umassif","fremont"],"enfants":["massif"]},
   {"parents":["pascallm","mariannelq"],"enfants":["louise"]},
   {"parents":["gulouis","gufournot"],"enfants":["philippeg"],"m":["25/08/1947","Illois"]},
-  {"parents":["guemile","guboulongne"],"enfants":["gulouis"],"m":["9/10/1911","","Date relevée dans un arbre en ligne."]},
+  {"parents":["guemile","guboulongne"],"enfants":["gulouis","guedmond2"],"m":["9/10/1911","","Date relevée dans un arbre en ligne."]},
   {"parents":["guedmond","gudumenil"],"enfants":["gusuzanne","guemile"],"m":["29/08/1884","Paris","Le jour vient d'un arbre en ligne. Les relevés de mariages citent aussi Pantin."]},
   {"parents":["gualphonse","gunoblet"],"enfants":["guedmond","gumamelie","gucamille","gumarius"],"m":["7/01/1850","Richemont"]},
   {"parents":["guljdumenil","gusiroy"],"enfants":["gudumenil"],"m":["24/03/1844","Paris 9e"]},
@@ -210,15 +276,44 @@ unions: [
   {"parents":["gudhoullier","gucroise"],"enfants":["gumfhoullier"],"m":["26/04/1740","Aubermesnil-aux-Érables"]},
   {"parents":["gudaboval","gupelagie"],"enfants":["guamedee"],"m":["25/06/1844","Montmarquet"]},
   {"parents":["gucamille","gudingreville"],"enfants":["gumadeleine"],"m":["31/01/1883","Richemont"]},
-  {"parents":["gumarius","guduquesnoy"],"enfants":[],"m":["22/06/1896","Paris"]},
-  {"parents":["gumoulin","gumadeleine"],"enfants":[]},
+  {"parents":["gumarius","guduquesnoy"],"enfants":["gumaurice"],"m":["22/06/1896","Paris"]},
+  {"parents":["gumoulin","gumadeleine"],"enfants":["gumvmoulin"]},
+  {"parents":["gumaurice","gulapointe"],"enfants":["guodette"]},
+  {"parents":["guedmond2","gugenty"],"enfants":["gujeanpierre","guclaude"]},
+  {"parents":["gupiedalu","gumvmoulin"],"enfants":["gumichele"]},
+  {"parents":["gujeggli","guodette"],"enfants":["gugenevieve","gumichel","gufrancis"]},
+  {"parents":["gujeanpierre","guchatelain"],"enfants":["gustephane","gudorothee"]},
+  {"parents":["guclaude","gualzieu"],"enfants":["gumathilde","guromain","gulaure"]},
+  {"parents":["philippeg","gudelage"],"enfants":["gualdrick","guloic"]},
+  {"parents":["gulegendre","gumichele"],"enfants":["gujplegendre","gudlegendre"]},
+  {"parents":["gudesportes","gugenevieve"],"enfants":["guolivier"]},
+  {"parents":["gumandel","gugenevieve"],"enfants":["gulisa"]},
+  {"parents":["guguinot","gugenevieve"],"enfants":["gufelicie"]},
+  {"parents":["gumichel","gumalledant"],"enfants":[]},
+  {"parents":["gufrancis","gupiniau"],"enfants":[]},
+  {"parents":["gufrancis","guwengue"],"enfants":["gubarbara"]},
+  {"parents":["gustephane","gugranier"],"enfants":["gueleonore","gunathan"]},
+  {"parents":["guacet","gudorothee"],"enfants":["guleni"]},
+  {"parents":["guregnault","gumathilde"],"enfants":["guleonard"]},
+  {"parents":["gubonnot","gulaure"],"enfants":[]},
+  {"parents":["guloic","guletorch"],"enfants":[]},
+  {"parents":["gulavaine","gudlegendre"],"enfants":["gumaxime","guclement","gujuliette"]},
+  {"parents":["guolivier","gulehurt"],"enfants":["guantoine"]},
+  {"parents":["guolivier","guchristine"],"enfants":["gutony"]},
+  {"parents":["gucharpentier","gubarbara"],"enfants":[]},
+  {"parents":["guantoine","gumanon"],"enfants":[]},
   {"parents":["gujean","gulorette"],"enfants":["gunicolas1"]},
   {"parents":["gufgirard","gulef"],"enfants":["gugirard"]},
   {"parents":["gudenis","guyvon"],"enfants":["gudhoullier"]},
   {"parents":["gupcroise","guboutin"],"enfants":["gucroise"]},
   {"parents":["gujpetit","gulaforce"],"enfants":["gupetit"]},
   {"parents":["guleduquesnoy","gulallemand"],"enfants":["guduquesnoy"]},
-  {"parents":["flaunay","poirier"],"enfants":["launay"]}
+  {"parents":["flaunay","poirier"],"enfants":["launay"]},
+  {"parents":["jclemiere","coste"],"enfants":["pascallm"],"m":["29/09/1936","","D'autres arbres en ligne écrivent le 25 ou le 26 septembre."]},
+  {"parents":["lmauguste","blot"],"enfants":["jclemiere"]},
+  {"parents":["phennesen","mrdomissy"],"enfants":["hennesen"]},
+  {"parents":["fcoste","montauzan"],"enfants":["coste"],"m":["1909","","Le 7 ou le 11 décembre 1909, selon les fiches."]},
+  {"parents":["gmstephane","dugas"],"enfants":["montauzan"]}
 ],
 visite: [
  {
@@ -442,6 +537,62 @@ sources: {
  "geneaC": [
   "Geneanet, relevés de mariages de l'Aisne",
   "https://www.geneanet.org/fonds/individus/?go=1&nom=croquet&prenom=zephora"
+ ],
+ "actes": [
+  "Actes d'état civil gardés dans la famille",
+  ""
+ ],
+ "geneaLM": [
+  "Geneanet, arbres en ligne et avis de décès où figurent les Le Mière",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=le+miere&prenom=jean+claude"
+ ],
+ "geneaH": [
+  "Geneanet, arbres en ligne où figure Pélagie Hennesen",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=hennesen&prenom=pelagie"
+ ],
+ "geneaD": [
+  "Geneanet, relevés de Campneuseville (mariage, cimetière)",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=dingreville&prenom=aurore"
+ ],
+ "filaeMe": [
+  "Filae, le nom Mermet",
+  "https://www.filae.com/nom-de-famille/MERMET.html"
+ ],
+ "filaeDo": [
+  "Filae, le nom Domissy",
+  "https://www.filae.com/nom-de-famille/DOMISSY.html"
+ ],
+ "filaeCe": [
+  "Filae, le nom Ceccaldi",
+  "https://www.filae.com/nom-de-famille/CECCALDI.html"
+ ],
+ "filaeGa": [
+  "Filae, le nom Gaujal",
+  "https://www.filae.com/nom-de-famille/GAUJAL.html"
+ ],
+ "filaeFo": [
+  "Filae, le nom Fourgeau",
+  "https://www.filae.com/nom-de-famille/FOURGEAU.html"
+ ],
+ "filaeHo": [
+  "Filae, le nom Houllier",
+  "https://www.filae.com/nom-de-famille/HOULLIER.html"
+ ],
+ "filaeLe": [
+  "Filae, le nom Lequiller",
+  "https://www.filae.com/nom-de-famille/LEQUILLER.html"
+ ],
+ "filaeSc": [
+  "Filae, le nom Schilles",
+  "https://www.filae.com/nom-de-famille/SCHILLES.html"
+ ],
+ "geneaCo": [
+  "Geneanet, arbres en ligne où figure Cécile Coste",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=coste&prenom=cecile+marie+louise+stephane"
+ ],
+ "geneaMo": [
+  "Geneanet, arbres en ligne et registre de mariage du Rhône où figurent les Germain de Montauzan",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=germain+de+montauzan&prenom=raymonde"
  ]
 },
 branches: [
@@ -460,6 +611,11 @@ branches: [
   "Les Guillemarre",
   "De Chandai à Aumale depuis 1703, ancêtres et descendants",
   "tout"
+ ],
+ [
+  "pascallm",
+  "Les Le Mière et les Coste",
+  "De Versailles à Lacenas, dans le Rhône"
  ]
 ],
 lieux: [
@@ -546,7 +702,28 @@ groupes: [
    "filaeG",
    "vauxmarie",
    "rembercourt",
-   "geneaC"
+   "geneaC",
+   "actes",
+   "geneaLM",
+   "geneaH",
+   "geneaD",
+   "geneaCo",
+   "geneaMo"
+  ]
+ },
+ {
+  "titre": "D'où viennent les noms",
+  "intro": "Le sens des noms de famille et le nombre de naissances en France de 1891 à 1990.",
+  "cles": [
+   "filaeMe",
+   "filaeDo",
+   "filaeCe",
+   "filaeGa",
+   "filaeFo",
+   "filaeHo",
+   "filaeLe",
+   "filaeSc",
+   "filaeG"
   ]
  }
 ],
@@ -554,9 +731,55 @@ limites: [
  "Côté maternel, la lignée Domissy vient d'arbres en ligne de cousins : les registres de Vermand restent à lire, surtout pour Jean, mort en 1745, dont le lien avec ses parents est déduit.",
  "La naissance de Jean Thomas Ceccaldi à Piana est probable, pas prouvée.",
  "Les frères et sœurs de Philippe Mermet, de Livie Ceccaldi et de Félix Mermet, cités sur le tableau de famille, ne sont pas encore placés sur l'arbre.",
- "Côté Le Mière et Lequiller, on ne connaît encore que les parents de Louise. Avec les noms, les dates et les lieux de ses quatre grands-parents, on pourra remonter dans les registres.",
  "Chez les Guillemarre, les branches de Camille et de Marius sont placées d'après la disposition de l'arbre dressé par Philippe Guillemarre : aucun acte n'a encore été lu.",
  "Les personnes en vie n'ont ici ni date ni lieu : seulement leur nom et leur place dans l'arbre.",
- "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres."
-]
+ "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres.",
+ "Côté Le Mière, tout vient d'arbres en ligne au-dessus de Pascal : les Le Mière jusqu'à Auguste et Andrée Blot, les Coste et les Germain de Montauzan jusqu'à Lacenas, dans le Rhône. Leurs actes restent à lire. Côté Lequiller, on ne connaît encore personne au-dessus de Marianne."
+],
+noms: {
+ "Vaugoude": [
+  "Un nom rarissime : 21 naissances en France de 1891 à 1990.",
+  "filaeV"
+ ],
+ "Malherbaud": [
+  "Il viendrait de « mâlesherbe », les mauvais pâturages. 24 naissances en France de 1891 à 1990, dont 13 dans la Creuse.",
+  "filaeM"
+ ],
+ "Mermet": [
+  "Un diminutif de « merme », vieux mot pour « le plus petit » : le surnom du dernier-né. 2 924 naissances en France de 1891 à 1990.",
+  "filaeMe"
+ ],
+ "Domissy": [
+  "Un nom très rare : 50 naissances en France de 1891 à 1990, dont 36 dans l'Aisne.",
+  "filaeDo"
+ ],
+ "Ceccaldi": [
+  "Un nom corse et italien, tiré de « Cecco », la forme courte de Francesco. 1 761 naissances en France de 1891 à 1990, dont 615 en Corse-du-Sud.",
+  "filaeCe"
+ ],
+ "Gaujal": [
+  "Il viendrait d'un ancien nom de personne d'origine franque. 180 naissances en France de 1891 à 1990, surtout dans l'Hérault (62) et le Tarn (55).",
+  "filaeGa"
+ ],
+ "Fourgeau": [
+  "Une forme régionale de Fargeau, du latin Ferreolus : le nom d'un évêque de Limoges au VIe siècle. 133 naissances de 1891 à 1990, dont 21 dans la Creuse.",
+  "filaeFo"
+ ],
+ "Houllier": [
+  "Un nom d'origine médiévale. 1 485 naissances en France de 1891 à 1990, d'abord en Seine-Maritime (235).",
+  "filaeHo"
+ ],
+ "Lequiller": [
+  "Un nom rare : 29 naissances en France de 1891 à 1990, dont 21 en Mayenne.",
+  "filaeLe"
+ ],
+ "Schilles": [
+  "48 naissances en France de 1891 à 1990, surtout dans le Bas-Rhin (21) et en Moselle (17).",
+  "filaeSc"
+ ],
+ "Guillemarre": [
+  "Il serait une forme de Guillemard, tiré du prénom Guillaume. 60 naissances en France de 1891 à 1990, surtout en Seine-Maritime (19) et dans l'Eure (15).",
+  "filaeG"
+ ]
+}
 };
