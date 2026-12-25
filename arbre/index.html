@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.13.0
+  Version 1.13.1
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.13.1 (25/12/2026) : la fiche « Mort pour la France » de Fernand Moulin (données seulement).
    • v1.13.0 (25/12/2026) : RECHERCHES DU SOIR. Trois actes de Paris de plus (mariage Jumeau × Daigneau et
      naissance de Suzanne Jumeau en 1906, décès de Joséphine Seignot en 1909), les fiches « Mort pour la
      France » de Charles Mermet et de Philippe Antoine Ceccaldi (Mémoire des hommes), le fichier des décès
@@ -504,13 +505,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.13.0"></script>
-  <script src="racines.js?v=1.13.0"></script>
-  <script src="recits.js?v=1.13.0"></script>
-  <script src="famille.js?v=1.13.0"></script>
+  <script src="ancetres.js?v=1.13.1"></script>
+  <script src="racines.js?v=1.13.1"></script>
+  <script src="recits.js?v=1.13.1"></script>
+  <script src="famille.js?v=1.13.1"></script>
   <script>
 "use strict";
-const VERSION = "1.13.0";
+const VERSION = "1.13.1";
 const DATE_VERSION = "25 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
