@@ -50,22 +50,22 @@ personnes: {
   "louisf": {"nom":"Mermet","prenom":"Louis","fil":"b","r":6,"x":-335,"vivant":1},
   "philippem": {"nom":"Mermet","prenom":"Philippe","fil":"b","r":5,"x":-845,"src":["papiers","captures"],"n":["10/02/1917","Romans (Drôme)"],"d":["31/07/2017","Dieppe"],"complet":"Philippe Alcide Amynthe","figure":["Le centenaire","Né pendant la Grande Guerre, il meurt à 100 ans passés. Dans les années 1950, il vit à Lomé, au Togo, où naissent deux de ses enfants."],"notes":["Il naît dix mois après la mort de son oncle Philippe Ceccaldi, tué à Douaumont : il porte son prénom.","Officier de la Légion d'honneur, d'après l'avis de décès publié par la famille.","Ses obsèques ont lieu le 3 août 2017 en l'église Saint-Jacques de Dieppe."],"trouve":[["Quand ses enfants naissent à Lomé, le Togo est un territoire sous tutelle, administré par la France. Il devient indépendant le 27 avril 1960.","togo"]],"photos":[["philippe-mermet-1936.jpg","Philippe Mermet vers 1936 : détail d'une photo de famille légendée."],["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
   "jane": {"nom":"Domissy","prenom":"Jane","fil":"b","r":5,"x":-675,"src":["papiers","captures"],"n":["18/07/1922","Dieppe"],"d":["30/12/2010","Cannes"],"complet":"Jane Maxe Cécile","notes":["Fille d'Edgard, armateur à Dieppe, qui donnera à l'un de ses bateaux le prénom de sa petite-fille : Florence.","D'après deux arbres en ligne, un premier mariage, en janvier 1946, précède celui de 1949."],"trouve":[["Son acte de décès, dressé à la mairie de Cannes, la dit née à Dieppe le 18 juillet 1922, fille d'Edgard Adrien Charles Domissy et de Rose Marie Yvonne Sanson.","actes"]]},
-  "felixm": {"nom":"Mermet","prenom":"Félix","fil":"b","r":4,"x":-1500,"src":["papiers"],"n":["28/06/1887","Romans (Drôme)"],"d":["5/12/1934","Romans (Drôme)"],"complet":"Félix Édouard Louis","notes":["Il meurt à 47 ans. Son fils Philippe en a 17."]},
-  "livie": {"nom":"Ceccaldi","prenom":"Livie","fil":"b","r":4,"x":-1330,"src":["papiers","echo","livieG"],"n":["18/03/1885","Saint-Pierre-de-Macoris (Saint-Domingue)"],"d":["28/06/1966","Romans (Drôme)"],"complet":"Livie Rose","figure":["Née sous les tropiques","Fille d'un Corse installé à Saint-Domingue, elle naît en 1885 à Saint-Pierre-de-Macoris, se marie à Paris et finit sa vie à Romans, dans la Drôme."],"notes":["Saint-Pierre-de-Macoris est sans doute San Pedro de Macorís, en République dominicaine.","Sa famille est corse : en 1916, « L'Écho de la Corse » range son frère Philippe parmi « les fils de la Corse » morts au front.","Elle perd son mari en 1934 et vit encore 31 ans à Romans."],"doute":"son lieu de naissance exact et le jour de son mariage (9 ou 10 juillet 1913)","trouve":[["Deux arbres en ligne la connaissent, avec les mêmes parents. L'un date son mariage du 9 juillet 1913, l'autre du 10 ; l'un écrit « Saint-Domingue », l'autre « Haïti ».","livieG"]],"photos":[["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
+  "felixm": {"nom":"Mermet","prenom":"Félix","fil":"b","r":4,"x":-1500,"src":["papiers","papiersC","renaissance"],"n":["28/06/1887","Romans (Drôme)"],"d":["5/12/1934","Romans (Drôme)"],"complet":"Félix Édouard Louis","notes":["Il meurt à 47 ans. Son fils Philippe en a 17.","D'une « famille d'industriels de Romans », écrit le journal qui annonce son mariage.","Fin 1915, il est de retour à Romans : son beau-frère Philippe, au front, s'en réjouit dans sa lettre du 1er janvier 1916."],"photos":[["felix-mermet.jpg","Portrait légendé « Félix Mermet » dans l'album de famille."]]},
+  "livie": {"nom":"Ceccaldi","prenom":"Livie","fil":"b","r":4,"x":-1330,"src":["papiers","echo","livieG","papiersC","renaissance"],"n":["18/03/1885","San Pedro de Macorís (République dominicaine)"],"d":["28/06/1966","Romans (Drôme)"],"complet":"Livie Rose","figure":["Née sous les tropiques","Fille de Corses partis aux Antilles, elle naît en 1885 à San Pedro de Macorís, en République dominicaine, grandit en Corse, se marie à Paris et finit sa vie à Romans, dans la Drôme."],"notes":["Les registres de sa ville natale ont brûlé. Le 29 janvier 1907, à Stazzona, en Corse, sept témoins attestent devant le juge de paix qu'elle est née à « Saint-Pierre-de-Macoris » le 18 mars 1885 : cet acte de notoriété lui tient lieu d'acte de naissance.","Orpheline, elle est élevée en Corse par son oncle, l'abbé Eugène Ceccaldi, avec ses frères Eugène et Philippe.","En janvier 1916, elle a déjà un enfant : son frère Philippe, au front, fait embrasser « le petit neveu ».","Sa famille est corse : en 1916, « L'Écho de la Corse » range son frère Philippe parmi « les fils de la Corse » morts au front.","Elle perd son mari en 1934 et vit encore 31 ans à Romans."],"trouve":[["Deux arbres en ligne la connaissent, avec les mêmes parents. L'un date son mariage du 9 juillet 1913, l'autre du 10 ; l'un écrit « Saint-Domingue », l'autre « Haïti ».","livieG"],["« La jeune mariée est originaire de Piana, où sa famille jouit d'une notoriété méritée », écrit « La Renaissance de la Corse » en juillet 1913. Après le banquet, « les jeunes époux sont partis pour le Midi ».","renaissance"]],"photos":[["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
   "edgard": {"nom":"Domissy","prenom":"Edgard","fil":"b","r":4,"x":-420,"src":["papiers","captures"],"n":["12/02/1892","Nesle (Somme)"],"d":["25/12/1971","Dieppe"],"complet":"Edgard Adrien Charles","figure":["L'armateur de Dieppe","Employé des contributions indirectes, il devient restaurateur, puis armateur de bateaux de pêche. L'un de ses bateaux s'appelle « La Florence », du prénom de sa petite-fille."],"notes":["Pendant la Grande Guerre, il sert au 161e régiment d'infanterie, puis comme infirmier militaire. Il habitait alors Saint-Quentin.","Il meurt le jour de Noël 1971, tombé dans un bassin du port de Dieppe. Yvonne, sa femme, était morte le 1er janvier de la même année.","Il repose au cimetière de Janval, à Dieppe, dans le caveau de la famille Sanson.","Le tableau de famille écrivait « 25/012/1971 » : deux arbres en ligne confirment le 25 décembre."]},
   "yvonne": {"nom":"Sanson","prenom":"Yvonne","fil":"b","r":4,"x":-250,"src":["papiers","captures"],"n":["4/05/1886","Dieppe"],"d":["1/01/1971","Dieppe"],"complet":"Rose Marie Yvonne","notes":["Sixième de huit enfants. Deux sœurs meurent petites, un frère en 1902, vers vingt ans ; restent Henri, Lucien, Julien et Max.","Son père tient une épicerie à Dieppe."]},
   "pfelix": {"nom":"Mermet","prenom":"Pierre Félix","fil":"b","r":3,"x":-2040,"src":["papiers"],"n":["16/04/1854","Romans (Drôme)"],"d":["1/07/1898","Romans (Drôme)"],"notes":["Le premier Mermet né à Romans. Il meurt à 44 ans."]},
-  "hortense": {"nom":"Picat","prenom":"Hortense","fil":"b","r":3,"x":-1870,"src":["papiers"],"n":["13/11/1853","Vinay (Isère)"],"d":["15/04/1930","Romans (Drôme)"],"complet":"Hortense Thérèse","notes":["Veuve à 44 ans, elle vit encore 32 ans à Romans."]},
-  "jthomas": {"nom":"Ceccaldi","prenom":"Jean Thomas","fil":"b","r":3,"x":-1700,"src":["papiers","ajaccio"],"n":["15/05/1839","Piana (Corse)"],"figure":["Un Corse aux Amériques","Né sans doute à Piana, en Corse, il vit dans les années 1880 sur l'île de Saint-Domingue, où naissent Livie et Philippe."],"notes":["Il se marie en novembre 1874, à 35 ans.","Cultivateur dans sa jeunesse, d'après le registre militaire."],"trouve":[["Un registre militaire d'Ajaccio cite un Jean Thomas Ceccaldi né le 15 mai 1839 à Piana, cultivateur, fils de Jean Baptiste Ceccaldi et de Livie Pietri : les mêmes parents que sur le tableau de famille.","ajaccio"]],"doute":"sa naissance à Piana : les parents correspondent, mais l'acte reste à lire"},
-  "jmassimi": {"nom":"Massimi","prenom":"Jeanne Marie","fil":"b","r":3,"x":-1530,"src":["papiers"]},
+  "hortense": {"nom":"Picat","prenom":"Hortense","fil":"b","r":3,"x":-1870,"src":["papiers","papiersC"],"n":["13/11/1853","Vinay (Isère)"],"d":["15/04/1930","Romans (Drôme)"],"complet":"Hortense Thérèse","notes":["Veuve à 44 ans, elle vit encore 32 ans à Romans.","Le faire-part de 1914 la nomme « Madame Veuve Mermet aîné » et cite ses enfants : Madame A. Goguet, Théodore, Félix et Charles.","Sa mère vit encore en 1914 : c'est « Madame Veuve Théodore Picat »."]},
+  "jthomas": {"nom":"Ceccaldi","prenom":"Jean Thomas","fil":"b","r":3,"x":-1700,"src":["papiers","ajaccio","papiersC"],"n":["15/05/1839","Piana (Corse)"],"figure":["Un Corse aux Amériques","Propriétaire à Piana, en Corse, il part pour les Antilles : Livie et Philippe naissent en République dominicaine. Sa femme et lui meurent en Colombie, laissant trois orphelins."],"notes":["Il se marie en novembre 1874, à 35 ans.","Cultivateur dans sa jeunesse, d'après le registre militaire.","En 1874, il est propriétaire à Piana. Son oncle et homonyme, l'abbé Jean-Thomas Ceccaldi, meurt le 20 juillet et lui laisse tous ses biens.","Quatre mois plus tard, le 25 novembre 1874, il signe son contrat de mariage devant le notaire d'Evisa, sous le régime dotal.","Les actes de 1906 et 1907 le disent mort « à la Colombie », comme sa femme, et domicilié de son vivant à Piana."],"trouve":[["Un registre militaire d'Ajaccio cite un Jean Thomas Ceccaldi né le 15 mai 1839 à Piana, cultivateur, fils de Jean Baptiste Ceccaldi et de Livie Pietri : les mêmes parents que sur le tableau de famille.","ajaccio"],["Le testament de son oncle, écrit le 23 mars 1871 : « Je laisse et lègue comme mon héritier universel tout ce qui m'appartiendra au moment de ma mort […] à mon neveu Jean-Thomas Ceccaldi, fils de feu mon frère Jean-Baptiste et Marie-Levie née Pietri. »","papiersC"]],"doute":"sa naissance à Piana : les parents correspondent, mais l'acte reste à lire","d":["avant 1906","Colombie"]},
+  "jmassimi": {"nom":"Massimi","prenom":"Jeanne Marie","fil":"b","r":3,"x":-1530,"src":["papiers","papiersC"],"d":["avant 1906","Colombie"],"notes":["Sans profession, elle vit à Ota, en Corse, chez ses parents, quand elle signe son contrat de mariage, le 25 novembre 1874. Elle est alors majeure.","Sa dot : des parcelles d'oliviers, d'amandiers et de vigne sur le territoire d'Ota, estimées 6 000 francs.","Elle meurt en Colombie, comme son mari, avant 1906."]},
   "lnsanson": {"nom":"Sanson","prenom":"Louis","fil":"b","r":3,"x":-420,"src":["papiers","captures"],"n":["1851"],"d":["1916"],"complet":"Louis Nicolas","notes":["Épicier à Dieppe, marchand d'eau minérale et gazeuse.","Il a huit enfants, nés entre 1877 et 1896."]},
   "hjoutel": {"nom":"Joutel","prenom":"Henriette","fil":"b","r":3,"x":-250,"src":["papiers","captures"],"n":["1853"],"d":["1906"],"complet":"Henriette Marie Aglaé"},
   "jpierre": {"nom":"Mermet","prenom":"Jean Pierre","fil":"b","r":2,"x":-2630,"src":["papiers"],"n":["3/01/1832","Biol (Isère)"],"d":["22/09/1894","Romans (Drôme)"],"figure":["Celui qui quitte le village","Il se marie à Biol en juin 1853. Dix mois plus tard, son fils naît à Romans : le couple a quitté le village pour la ville."]},
   "beranger": {"nom":"Béranger","prenom":"Félicie","fil":"b","r":2,"x":-2460,"src":["papiers"],"n":["19/09/1834"],"d":["1881"],"complet":"Félicie Joséphine","doute":"l'année de son décès"},
-  "jbceccaldi": {"nom":"Ceccaldi","prenom":"Jean Baptiste","fil":"b","r":2,"x":-2290,"src":["papiers"]},
-  "pietri": {"nom":"Pietri","prenom":"Livie","fil":"b","r":2,"x":-2120,"src":["papiers"],"notes":["Sa petite-fille Livie Ceccaldi porte son prénom."]},
-  "amassimi": {"nom":"Massimi","prenom":"Antoine","fil":"b","r":2,"x":-1950,"src":["papiers"]},
-  "benedetti": {"nom":"de Benedetti","prenom":"Pauline","fil":"b","r":2,"x":-1780,"src":["papiers"],"complet":"Pauline Antoinette"},
+  "jbceccaldi": {"nom":"Ceccaldi","prenom":"Jean Baptiste","fil":"b","r":2,"x":-2290,"src":["papiers","papiersC"],"d":["avant 1871"],"notes":["Propriétaire à Piana, en Corse.","Il meurt avant mars 1871 : le testament de son frère l'appelle « feu mon frère Jean-Baptiste ».","Ce frère, l'abbé Jean-Thomas Ceccaldi, curé en retraite à Piana, meurt le 20 juillet 1874 et laisse tous ses biens à son neveu Jean Thomas.","Le même testament lui connaît un autre fils, Barthélemy, encore mineur en 1871."]},
+  "pietri": {"nom":"Pietri","prenom":"Livie","fil":"b","r":2,"x":-2120,"src":["papiers","papiersC"],"notes":["Sa petite-fille Livie Ceccaldi porte son prénom.","Ménagère à Piana. Le testament de 1871 l'appelle « Marie-Levie née Pietri » ; elle est morte avant août 1874."],"complet":"Marie Livie","d":["avant 1874"]},
+  "amassimi": {"nom":"Massimi","prenom":"Philippe Antoine","fil":"b","r":2,"x":-1950,"src":["papiers","papiersC"],"notes":["Propriétaire à Ota, en Corse.","Le tableau de famille l'appelait Antoine ; le contrat de mariage de sa fille écrit Philippe Antoine.","Son petit-fils Philippe Antoine Ceccaldi porte ses deux prénoms."]},
+  "benedetti": {"nom":"de Benedetti","prenom":"Pauline","fil":"b","r":2,"x":-1780,"src":["papiers","papiersC"],"complet":"Pauline Antoinette","notes":["Ménagère à Ota. Au contrat de mariage de sa fille, en 1874, elle déclare ne pas savoir signer."]},
   "lesanson": {"nom":"Sanson","prenom":"Louis","fil":"b","r":2,"x":-760,"src":["papiers"],"n":["1826"],"d":["1871"],"complet":"Louis Eustache"},
   "foure": {"nom":"Fouré","prenom":"Émilie","fil":"b","r":2,"x":-590,"src":["papiers"],"n":["1830"],"d":["1873"],"complet":"Émilie Désirée"},
   "hajoutel": {"nom":"Joutel","prenom":"Henri","fil":"b","r":2,"x":-420,"src":["papiers","captures"],"n":["1828"],"d":["avant 1906"],"complet":"Henri Arcade","notes":["Le tableau de famille le faisait mourir en 1906, comme sa femme et sa fille. Les arbres en ligne disent autre chose : lui meurt avant 1906, sa femme après."]},
@@ -74,14 +74,14 @@ personnes: {
   "gandit": {"nom":"Gandit","prenom":"Marguerite","fil":"b","r":1,"x":-2460,"src":["papiers"],"n":["1/10/1792"],"d":["5/03/1843","Biol (Isère)"],"complet":"Marguerite Dorothée"},
   "pierre1": {"nom":"Mermet","prenom":"Pierre","fil":"b","r":0,"x":-2630,"src":["papiers"],"n":["vers 1760"],"d":["1832"],"figure":["Le plus ancien Mermet","Né vers 1760, sous Louis XV. Il se marie en février 1789, cinq mois avant la prise de la Bastille."],"notes":["Il meurt en juin 1832."],"trouve":[["Les familles de Biol ont été reconstituées par le Club de généalogie du Nord-Isère, d'après l'état civil de 1793 à 1906. On y trouve les Gandit et les Dechenaux : de quoi vérifier cette branche.","biol"]]},
   "dechenaux": {"nom":"Dechenaux","prenom":"Anne","fil":"b","r":0,"x":-2460,"src":["papiers"],"n":["1766"],"d":["1826"],"complet":"Anne Marguerite","notes":["Née en mars 1766, morte en février 1826."]},
-  "philippecec": {"nom":"Ceccaldi","prenom":"Philippe","fil":"b","r":4,"x":-1160,"src":["papiers","echo","lettre1916"],"n":["21/06/1889","Saint-Domingue"],"d":["12/04/1916","près de Douaumont (Meuse)"],"figure":["Tombé à Verdun","Adjudant, deux fois blessé depuis 1914, il est tué d'une balle au front le 12 avril 1916, près de Douaumont. Il a 26 ans."],"doute":"l'auteur de la lettre de janvier 1916, et sa fiche de « mort pour la France », à retrouver sur le site Mémoire des hommes","notes":["Blessé au bras à la bataille de la Marne, puis à la poitrine à Neuville-Saint-Vaast, le 25 septembre 1915, il retourne chaque fois au front.","Le journal n'écrit que « V… » et « D… » : on reconnaît Verdun et Douaumont. Il repose, dit l'article, « dans les Carrières ».","Dix mois après sa mort, sa sœur Livie a un fils : elle l'appelle Philippe."],"trouve":[["« L'Écho de la Corse » du 28 mai 1916 publie sa photo en uniforme et le récit de sa mort, dans sa 35e liste des « morts au champ d'honneur ».","echo"],["Début janvier 1916, une lettre du front arrive chez Félix et Livie : « Enfin, j'ai pu avoir une lettre de Livie après deux mois et demi d'absence. » Elle est sans doute de lui ; les pages suivantes, dans le dossier de famille, le diront.","lettre1916"]]},
-  "eugenecec": {"nom":"Ceccaldi","prenom":"Eugène","fil":"b","r":4,"x":-990,"src":["echo","papiers"],"figure":["Le frère qui voulut le remplacer","Payeur aux armées et journaliste, il demande au général de prendre la place de son frère, tué à la tête de sa section."],"notes":["Frère aîné de Philippe. Il écrit dans « L'Écho de la Corse ».","Il était à Verdun le jour où son frère est tombé : il l'avait embrassé la veille, au moment où Philippe rejoignait sa tranchée.","Le général accepte le jour même. Mais le ministre de la Guerre l'envoie d'abord suivre un cours, pour devenir sous-lieutenant."],"photos":[["eugene-ceccaldi-1936.jpg","Eugène Ceccaldi vers 1936 : détail d'une photo de famille légendée."],["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]]},
+  "philippecec": {"nom":"Ceccaldi","prenom":"Philippe","fil":"b","r":4,"x":-1160,"src":["papiers","echo","lettre1916","papiersC"],"n":["21/06/1889","Saint-Domingue (République dominicaine)"],"d":["12/04/1916","près de Douaumont (Meuse)"],"figure":["Tombé à Verdun","Adjudant, deux fois blessé depuis 1914, il est tué d'une balle au front le 12 avril 1916, près de Douaumont. Il a 26 ans."],"doute":"le jour de sa mort : le 12 avril d'après l'avis du régiment, le 13 d'après la lettre de son frère","notes":["Adjudant à la 1re compagnie du 5e régiment d'infanterie, dont le dépôt est à Falaise. Recruté dans la Seine (1er bureau), matricule 2611 : de quoi retrouver son registre matricule aux Archives de Paris.","Blessé au bras à la bataille de la Marne, puis à la poitrine à Neuville-Saint-Vaast, le 25 septembre 1915, il retourne chaque fois au front. Après sa seconde blessure, il est soigné à l'hôpital auxiliaire n° 10, à Nantes.","En 1906, il vit à Campana, en Corse, chez son oncle l'abbé. Les registres de Saint-Domingue ayant brûlé, un acte de notoriété lui tient lieu d'acte de naissance.","Il était fiancé. Proposé deux fois pour la médaille militaire, il avait été ajourné deux fois, écrit son frère.","Par un billet signé à Paris, il laisse à sa sœur Livie sa part de la propriété du Diamante, à Piana et Ota.","Le journal n'écrit que « V… » et « D… » : on reconnaît Verdun et Douaumont. Il repose, dit l'article, « dans les Carrières ».","Dix mois après sa mort, sa sœur Livie a un fils : elle l'appelle Philippe."],"trouve":[["« L'Écho de la Corse » du 28 mai 1916 publie sa photo en uniforme et le récit de sa mort, dans sa 35e liste des « morts au champ d'honneur ».","echo"],["Le 1er janvier 1916, il écrit du front à Félix et Livie : « Enfin, j'ai pu avoir une lettre de Livie après deux mois et demi d'absence. » Il signe « Ceccaldi P., adjudant au 5e de ligne ».","lettre1916"],["Son frère Eugène écrit à Livie le 15 avril 1916 : « Il a été tué avant-hier, 13 avril, dans l'après-midi, au bas de Douaumont, au moment où il visait un ennemi. Frappé au front par une balle, il est mort subitement, sans douleur. »","papiersC"],["L'avis de décès du 5e régiment d'infanterie, daté de Falaise le 3 mai 1916, le dit « tombé au Champ d'Honneur le 12 avril 1916 à Douaumont (Meuse) ». Dans le coin, à l'encre rouge : « Mort pour la France ».","papiersC"]],"complet":"Philippe Antoine"},
+  "eugenecec": {"nom":"Ceccaldi","prenom":"Eugène","fil":"b","r":4,"x":-990,"src":["echo","papiers","papiersC","renaissance"],"figure":["Le frère qui voulut le remplacer","Payeur aux armées et journaliste, il demande au général de prendre la place de son frère, tué à la tête de sa section."],"notes":["Frère aîné de Philippe. Il écrit dans « L'Écho de la Corse ».","Il était à Verdun le jour où son frère est tombé : il l'avait embrassé la veille, au moment où Philippe rejoignait sa tranchée.","Le général accepte le jour même. Mais le ministre de la Guerre l'envoie d'abord suivre un cours, pour devenir sous-lieutenant.","En 1906, il est agent des Postes et vit à Campana, en Corse, chez son oncle l'abbé.","En 1912, il est rédacteur à la direction des Postes d'Évreux, et déjà marié ; en 1913, le journal le dit officier d'Académie.","En 1917, il est toujours payeur aux armées."],"photos":[["eugene-ceccaldi-1936.jpg","Eugène Ceccaldi vers 1936 : détail d'une photo de famille légendée."],["mermet-romans.jpg","À Romans, dans les années 1930. La légende de l'album nomme Philippe M., Eugène C., Georges M., Lyvie M., Théodore M. et Lyvia C."]],"trouve":[["Dans sa lettre au général, qu'il recopie pour Livie le 15 avril 1916, il écrit que le dernier mot de son frère a été « Venge-moi ! » et demande à le remplacer.","papiersC"]]},
   "louisd": {"nom":"Domissy","prenom":"Louis","fil":"b","r":5,"x":-505,"src":["captures"],"n":["2/01/1920","Dieppe"],"d":["17/04/2004","Cannes"],"complet":"Louis Charles Julien","notes":["Le frère de Jane. Administrateur aux colonies.","Il se marie en 1950 à Grand-Lahou, en Côte d'Ivoire, avec sa cousine Edith Sanson.","Il repose à Dieppe, dans le caveau de la famille Sanson."]},
   "julesd": {"nom":"Domissy","prenom":"Jules","fil":"b","r":3,"x":-760,"src":["papiers","captures"],"complet":"Jules Léopold","n":["1861"],"d":["avant 1919"],"notes":["Il meurt avant le mariage de son fils, en 1919.","Le tableau de famille ne donnait pas son prénom : il vient des arbres en ligne."]},
-  "mmassot": {"nom":"Massot","prenom":"Marie","fil":"b","r":3,"x":-590,"src":["papiers","captures"],"complet":"Marie Pauline Blanche","n":["2/10/1868","Gricourt (Aisne)"],"d":["8/02/1947","Saint-Quentin (Aisne)"],"figure":["L'institutrice","Née à Gricourt, dans l'Aisne, en 1868, elle est institutrice. Son fils Edgard deviendra armateur à Dieppe."],"notes":["Ses deux parents portent le même nom : Charles Massot et Pauline Alexandrine Massot."],"doute":"son nom : « Mansard » sur le tableau de famille, « Massot » dans les arbres en ligne (parfois Massat ou Rassot)"},
+  "mmassot": {"nom":"Massot","prenom":"Marie","fil":"b","r":3,"x":-590,"src":["papiers","captures"],"complet":"Marie Pauline Blanche","n":["2/10/1868","Gricourt (Aisne)"],"d":["8/02/1947","Saint-Quentin (Aisne)"],"figure":["L'institutrice","Née à Gricourt, dans l'Aisne, en 1868, elle est institutrice. Son fils Edgard deviendra armateur à Dieppe."],"notes":["Ses deux parents portent le même nom : Charles Massot et Pauline Alexandrine Massot.","Institutrice."],"doute":"son nom : « Mansard » sur le tableau de famille, « Massot » dans les arbres en ligne (parfois Massat ou Rassot)"},
   "emiled": {"nom":"Domissy","prenom":"Émile","fil":"b","r":2,"x":-1440,"src":["captures"],"complet":"Émile Adrien Jétude","n":["18/06/1837","Vermand (Aisne)"],"notes":["Tisseur, puis marchand.","Il a un frère, Cyrille Léopold, né en 1847."]},
   "croquet": {"nom":"Croquet","prenom":"Zéphora","fil":"b","r":2,"x":-1270,"src":["captures"],"complet":"Marie Angèle Zéphora","n":["1841"],"d":["1909"],"trouve":[["Les relevés de mariages de l'Aisne la nomment Marie Angèle Zéphora Croquet, mariée à Maissemy avec Émile Adrien Domissy.","geneaC"]]},
-  "cmassot": {"nom":"Massot","prenom":"Charles","fil":"b","r":2,"x":-1100,"src":["captures"]},
+  "cmassot": {"nom":"Massot","prenom":"Charles","fil":"b","r":2,"x":-1100,"src":["captures"],"notes":["Tisseur, puis débitant."]},
   "pamassot": {"nom":"Massot","prenom":"Pauline","fil":"b","r":2,"x":-930,"src":["captures"],"complet":"Pauline Alexandrine"},
   "pfdomissy": {"nom":"Domissy","prenom":"Pierre François","fil":"b","r":1,"x":-1780,"src":["captures"],"n":["15/11/1812","Vermand (Aisne)"],"d":["24/02/1886","Vermand (Aisne)"],"notes":["Tisseur en coton.","Il a trois ans à la mort de son père."]},
   "morant": {"nom":"Morant","prenom":"Éléonore","fil":"b","r":1,"x":-1610,"src":["captures"],"complet":"Marie Anne Éléonore","n":["1812"],"d":["1882"]},
@@ -93,14 +93,14 @@ personnes: {
   "devraine": {"nom":"Devraine","prenom":"Marie","fil":"b","r":-2,"x":-1610,"src":["captures"],"racine":1,"n":["vers 1695"],"d":["1771"]},
   "pierredomissy": {"nom":"Domissy","prenom":"Pierre","fil":"b","r":-3,"x":-1780,"src":["captures"],"racine":1,"figure":["Le berger de Vermand","Le plus ancien Domissy connu. Berger, il se marie à Vermand, en Picardie, le 29 juillet 1698."]},
   "boinet": {"nom":"Boinet","prenom":"Barbe","fil":"b","r":-3,"x":-1610,"src":["captures"],"racine":1,"n":["1672"],"d":["1742"],"notes":["Un autre fils, Pierre, naît le 8 novembre 1709."]},
-  "asanson": {"nom":"Sanson","prenom":"Antoine","fil":"b","r":1,"x":-1440,"src":["captures"],"n":["1777"],"d":["1841"],"doute":"son deuxième prénom, coupé sur la copie d'écran (Louis ?)"},
+  "asanson": {"nom":"Sanson","prenom":"Antoine","fil":"b","r":1,"x":-1440,"src":["captures"],"n":["1777"],"d":["1841"],"doute":"son deuxième prénom, coupé sur la copie d'écran (Louis ?)","complet":"Antoine Louis"},
   "voisin": {"nom":"Voisin","prenom":"Catherine","fil":"b","r":1,"x":-1270,"src":["captures"],"n":["1795"],"d":["1839"]},
   "jlfoure": {"nom":"Fouré","prenom":"Jean Louis","fil":"b","r":1,"x":-1100,"src":["captures"],"n":["1798"],"d":["1878"]},
   "greboval": {"nom":"Gréboval","prenom":"Rose","fil":"b","r":1,"x":-930,"src":["captures"],"complet":"Rose Elyse","n":["1807"],"d":["1869"]},
   "jbjoutel": {"nom":"Joutel","prenom":"Jean Baptiste","fil":"b","r":1,"x":-760,"src":["captures"],"n":["1803"]},
-  "varin": {"nom":"Varin","prenom":"Victoire","fil":"b","r":1,"x":-590,"src":["captures"],"n":["1805"]},
+  "varin": {"nom":"Varin","prenom":"Victoire","fil":"b","r":1,"x":-590,"src":["captures"],"n":["1805"],"complet":"Victoire Françoise"},
   "umassif": {"nom":"Massif","prenom":"Ursin","fil":"b","r":1,"x":-420,"src":["captures"],"complet":"Ursin Jean","n":["1808"],"d":["1849"]},
-  "fremont": {"nom":"Fremont","prenom":"Catherine","fil":"b","r":1,"x":-250,"src":["captures"],"n":["1810"],"d":["1854"]},
+  "fremont": {"nom":"Fremont","prenom":"Catherine","fil":"b","r":1,"x":-250,"src":["captures"],"n":["1810"],"d":["1854"],"complet":"Catherine Aglaé"},
   "pascallm": {"nom":"Le Mière","prenom":"Pascal","complet":"Pascal Marie Denis François","fil":"l","r":6,"x":-1085,"src":["actes"],"n":["22/08/1947","Versailles"],"d":["10/05/2019","Saint-Sever-Calvados (Calvados)"]},
   "mariannelq": {"nom":"Lequiller","prenom":"Marianne","fil":"l","r":6,"x":-915,"vivant":1},
   "gulouis": {"nom":"Guillemarre","prenom":"Louis","fil":"l","r":5,"x":1600,"src":["guillemarre"],"n":["25/09/1912","Aumale"],"d":["9/07/1978","Aumale"],"notes":["Son frère Edmond, né en 1914, vit jusqu'en 2011."]},
@@ -230,7 +230,33 @@ personnes: {
   "ducamille": {"nom":"Dugas du Villard","prenom":"Camille","fil":"l","r":1,"x":0,"annexe":1,"src":["geneaDu"],"complet":"Camille Catherin","n":["1774"],"d":["1860"],"notes":["Baron du Villard."]},
   "jacquet": {"nom":"Jacquet du Chaillou","prenom":"Jacqueline","fil":"l","r":1,"x":0,"annexe":1,"src":["geneaDu"],"complet":"Jacqueline Émilande","n":["1777"],"doute":"son année de naissance : 1777 ou vers 1780, selon les arbres en ligne"},
   "dujacques": {"nom":"Dugas du Villard","prenom":"Jacques","fil":"l","r":0,"x":0,"annexe":1,"src":["geneaDu"],"n":["1731"],"d":["1817"],"notes":["Seigneur du Villard."]},
-  "regnault": {"nom":"Regnault","prenom":"Élisabeth","fil":"l","r":0,"x":0,"annexe":1,"src":["geneaDu"]}
+  "regnault": {"nom":"Regnault","prenom":"Élisabeth","fil":"l","r":0,"x":0,"annexe":1,"src":["geneaDu"]},
+  "abbeeugene": {"nom":"Ceccaldi","prenom":"Eugène Séraphin","fil":"b","r":3,"x":0,"annexe":1,"complet":"Eugène Séraphin, abbé","src":["papiersC","renaissance"],"n":["vers 1832"],"d":["26/10/1912","Paris 17e"],"figure":["Le missionnaire des Amériques","Prêtre corse, il part jeune prêcher aux Antilles et en Colombie. Revenu au pays, il élève ses deux neveux et sa nièce, orphelins."],"notes":["Frère de Jean Thomas. En mars 1871, le testament de leur oncle le dit « actuellement en Amérique ».","En 1906 et 1907, il est desservant de Campana, en Corse. Il y fait dresser les actes de notoriété qui tiennent lieu d'acte de naissance à Philippe et à Livie.","Il meurt à 80 ans à Paris, dans le 17e arrondissement. Il appartenait au clergé de Saint-Augustin : ses obsèques y sont célébrées le 29 octobre 1912, et il est inhumé au cimetière de Saint-Ouen.","Sa carte de visite porte : « Eugène S. Ceccaldi, curé »."],"trouve":[["« Il quitta, jeune encore, le clergé corse pour aller semer la parole divine dans les deux Amériques, et particulièrement dans les Antilles et en Colombie », écrit « La Renaissance de la Corse » le 31 octobre 1912. Revenu en Corse, il consacre sa vie « à l'éducation de ses deux neveux et de sa nièce ».","renaissance"],["En avril 1916, Eugène écrit à Livie que Philippe était « le plus aimé de l'oncle ».","papiersC"]],"doute":"son année de naissance, déduite de son âge au décès"},
+  "tpicat": {"nom":"Picat","prenom":"Théodore","fil":"b","r":2,"x":0,"annexe":1,"src":["papiersC"],"d":["avant 1914"],"notes":["Père d'Hortense. On ne le connaît que par sa veuve, nommée au faire-part de 1914."],"doute":"son nom, en partie déchiré sur le faire-part : on lit « Madame Veuve Théodore P…AT »"},
+  "mmepicat": {"nom":"Picat","prenom":"Madame","fil":"b","r":2,"x":0,"annexe":1,"src":["papiersC"],"notes":["Mère d'Hortense. Elle vit encore en août 1914 : le faire-part de son petit-fils Charles la nomme « Madame Veuve Théodore Picat »."],"doute":"son prénom et son nom de naissance, que le faire-part ne donne pas : Picat est le nom de son mari"},
+  "charlesm": {"nom":"Mermet","prenom":"Charles","fil":"b","r":4,"x":0,"annexe":1,"src":["papiersC"],"n":["vers 1895"],"d":["13/08/1914","col de Sainte-Marie (Alsace)"],"figure":["Tué à 19 ans","Soldat au 75e de ligne, il tombe au col de Sainte-Marie, en Alsace, le 13 août 1914. La guerre a dix jours."],"notes":["Frère cadet de Félix.","Le faire-part, imprimé à Romans, est envoyé par sa mère, sa grand-mère Picat, sa sœur Félicie et son beau-frère Goguet, ses frères Théodore et Félix."],"doute":"son année de naissance, déduite de son âge ; sa fiche de « mort pour la France » reste à retrouver sur le site Mémoire des hommes"},
+  "lcsanson": {"nom":"Sanson","prenom":"Louis","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1747"],"d":["1809"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Louis Char… »"},
+  "losme": {"nom":"Losme","prenom":"Marie","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"d":["1795"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Marie Cath… »"},
+  "nvoisin": {"nom":"Voisin","prenom":"Nicolas","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"]},
+  "folenfant": {"nom":"Folenfant","prenom":"Catherine","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Catherine … »"},
+  "jffoure": {"nom":"Fouré","prenom":"Jean François","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"d":["avant 1829"]},
+  "benet": {"nom":"Benet","prenom":"Marie Madeleine","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"d":["avant 1829"]},
+  "lagreboval": {"nom":"Gréboval","prenom":"Louis","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Louis Aug… »"},
+  "binet": {"nom":"Binet","prenom":"Marie","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Marie Fran… »"},
+  "pejoutel": {"nom":"Joutel","prenom":"Pierre","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1757"],"d":["1830"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Pierre Etie… »"},
+  "auvray": {"nom":"Auvray","prenom":"Marie Anne","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1763"]},
+  "npvarin": {"nom":"Varin","prenom":"Nicolas","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1754"],"d":["avant 1827"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Nicolas Pi… »"},
+  "quesnel": {"nom":"Quesnel","prenom":"Madeleine","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1770"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Madeleine … »"},
+  "jnmassif": {"nom":"Massif","prenom":"Jacques","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1775"],"d":["avant 1855"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Jacques N… »"},
+  "tocqueville": {"nom":"Tocqueville","prenom":"Marie","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1786"],"d":["après 1855"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Marie Mad… » ; son nom lui-même, coupé lui aussi : « TOCQUEV… », sans doute Tocqueville"},
+  "nwfremont": {"nom":"Fremont","prenom":"Nicolas","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1772"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Nicolas W… »"},
+  "osmont": {"nom":"Osmont","prenom":"Catherine","fil":"b","r":0,"x":0,"annexe":1,"src":["captures"],"n":["1783"],"d":["avant 1832"],"doute":"la suite de son prénom, coupée sur la copie d'écran de l'arbre : « Catherine … »"},
+  "jfoure": {"nom":"Fouré","prenom":"Jean","fil":"b","r":-1,"x":0,"annexe":1,"src":["captures"],"d":["avant 1789"]},
+  "jolly": {"nom":"Jolly","prenom":"Marguerite","fil":"b","r":-1,"x":0,"annexe":1,"src":["captures"]},
+  "jbenet": {"nom":"Benet","prenom":"Jacques","fil":"b","r":-1,"x":0,"annexe":1,"src":["captures"],"d":["avant 1789"]},
+  "sadee": {"nom":"Sadee","prenom":"Marie Madeleine","fil":"b","r":-1,"x":0,"annexe":1,"src":["captures"]},
+  "feliciem": {"nom":"Mermet","prenom":"Félicie","fil":"b","r":4,"x":0,"annexe":1,"src":["papiers","papiersC"],"notes":["Sœur de Félix. Mariée à un Goguet : le faire-part de 1914 la nomme « Madame A. Goguet ».","Elle porte le prénom de sa grand-mère, Félicie Béranger."]},
+  "theodorem": {"nom":"Mermet","prenom":"Théodore","fil":"b","r":4,"x":0,"annexe":1,"complet":"Théodore Pierre","src":["papiersC","captures"],"n":["1885"],"d":["1948"],"notes":["Frère aîné de Félix, cité au faire-part de 1914.","Il se marie en 1920 avec Marthe Marie Pauline Ogier (1895-1951)."],"doute":"ses dates et son mariage : ils viennent de deux arbres en ligne relevés à Romans en 2018, pas d'un acte"}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -248,11 +274,11 @@ unions: [
   {"parents":["pierre1","dechenaux"],"enfants":["pierre2"],"m":["1789","","Mariés en février 1789."]},
   {"parents":["pierre2","gandit"],"enfants":["jpierre"],"m":["27/01/1816","Biol (Isère)"]},
   {"parents":["jpierre","beranger"],"enfants":["pfelix"],"m":["11/06/1853","Biol (Isère)"]},
-  {"parents":["pfelix","hortense"],"enfants":["felixm"]},
-  {"parents":["jbceccaldi","pietri"],"enfants":["jthomas"]},
+  {"parents":["pfelix","hortense"],"enfants":["feliciem","theodorem","felixm","charlesm"]},
+  {"parents":["jbceccaldi","pietri"],"enfants":["abbeeugene","jthomas"]},
   {"parents":["amassimi","benedetti"],"enfants":["jmassimi"]},
-  {"parents":["jthomas","jmassimi"],"enfants":["livie","philippecec","eugenecec"],"m":["1874","","Mariés en novembre 1874."]},
-  {"parents":["felixm","livie"],"enfants":["philippem"],"m":["9/07/1913","Paris"]},
+  {"parents":["jthomas","jmassimi"],"enfants":["livie","philippecec","eugenecec"],"m":["1874","","Contrat de mariage signé le 25 novembre 1874 devant le notaire d'Evisa ; le mariage suit."]},
+  {"parents":["felixm","livie"],"enfants":["philippem"],"m":["10/07/1913","Paris 17e","Bénédiction nuptiale à Sainte-Marie des Batignolles, d'après le faire-part. Un arbre en ligne retient le 9 juillet : peut-être le mariage civil."]},
   {"parents":["lesanson","foure"],"enfants":["lnsanson"]},
   {"parents":["hajoutel","massif"],"enfants":["hjoutel"]},
   {"parents":["lnsanson","hjoutel"],"enfants":["yvonne"]},
@@ -323,12 +349,23 @@ unions: [
   {"parents":["lmauguste","blot"],"enfants":["jclemiere"]},
   {"parents":["phennesen","mrdomissy"],"enfants":["hennesen"]},
   {"parents":["fcoste","montauzan"],"enfants":["coste"],"m":["1909","","Le 7 ou le 11 décembre 1909, selon les fiches."]},
-  {"parents":["gmstephane","dugas"],"m":["23/10/1866","Aurec-sur-Loire (Haute-Loire)","Un arbre en ligne écrit le 22 octobre."],"enfants":["montauzan"]},
-  {"parents":["gmphilippe2","poidebard"],"m":["1822"],"enfants":["gmstephane"]},
+  {"parents":["gmstephane","dugas"],"enfants":["montauzan"],"m":["23/10/1866","Aurec-sur-Loire (Haute-Loire)","Un arbre en ligne écrit le 22 octobre."]},
+  {"parents":["gmphilippe2","poidebard"],"enfants":["gmstephane"],"m":["1822"]},
   {"parents":["gmphilippe1","gourd"],"enfants":["gmphilippe2"]},
-  {"parents":["duzenon","layvillere"],"m":["21/11/1835"],"enfants":["dugas"]},
-  {"parents":["ducamille","jacquet"],"m":["1798"],"enfants":["duzenon"]},
-  {"parents":["dujacques","regnault"],"enfants":["ducamille"]}
+  {"parents":["duzenon","layvillere"],"enfants":["dugas"],"m":["21/11/1835"]},
+  {"parents":["ducamille","jacquet"],"enfants":["duzenon"],"m":["1798"]},
+  {"parents":["dujacques","regnault"],"enfants":["ducamille"]},
+  {"parents":["tpicat","mmepicat"],"enfants":["hortense"]},
+  {"parents":["lcsanson","losme"],"enfants":["asanson"]},
+  {"parents":["nvoisin","folenfant"],"enfants":["voisin"]},
+  {"parents":["jffoure","benet"],"enfants":["jlfoure"]},
+  {"parents":["lagreboval","binet"],"enfants":["greboval"]},
+  {"parents":["pejoutel","auvray"],"enfants":["jbjoutel"]},
+  {"parents":["npvarin","quesnel"],"enfants":["varin"]},
+  {"parents":["jnmassif","tocqueville"],"enfants":["umassif"]},
+  {"parents":["nwfremont","osmont"],"enfants":["fremont"]},
+  {"parents":["jfoure","jolly"],"enfants":["jffoure"]},
+  {"parents":["jbenet","sadee"],"enfants":["benet"]}
 ],
 visite: [
  {
@@ -392,9 +429,27 @@ visite: [
   ]
  },
  {
+  "an": "1906",
+  "titre": "L'abbé et les trois orphelins",
+  "texte": "Jean Thomas Ceccaldi et Jeanne Marie Massimi, propriétaires à Piana, sont partis pour les Antilles ; ils meurent en Colombie. Leurs trois enfants, Eugène, Livie et Philippe, sont élevés en Corse par leur oncle, l'abbé Eugène Ceccaldi, ancien missionnaire aux Amériques. Les registres de Saint-Domingue ont brûlé : en 1906 et 1907, dans le canton de Piedicroce, des témoins attestent devant le juge de paix de la naissance de Philippe, puis de Livie.",
+  "qui": [
+   "jthomas",
+   "jmassimi",
+   "abbeeugene",
+   "eugenecec",
+   "livie",
+   "philippecec"
+  ],
+  "fiche": "abbeeugene",
+  "src": [
+   "papiersC",
+   "renaissance"
+  ]
+ },
+ {
   "an": "1913",
   "titre": "Romans, la Corse, Saint-Domingue",
-  "texte": "Le 9 juillet 1913, à Paris, Félix Mermet, de Romans, épouse Livie Ceccaldi. Elle est née à Saint-Pierre-de-Macoris, sur l'île de Saint-Domingue, d'un père sans doute venu de Piana, en Corse. Leur premier fils naîtra en 1917 : il s'appellera Philippe, comme l'oncle qu'il n'a pas connu.",
+  "texte": "Le 10 juillet 1913, à Paris, en l'église Sainte-Marie des Batignolles, Félix Mermet, fils d'industriels de Romans, épouse Livie Ceccaldi. Elle est née à San Pedro de Macorís, en République dominicaine, de parents corses ; orpheline, elle a grandi en Corse chez son oncle l'abbé. Leur fils Philippe naîtra en 1917 : il portera le prénom de l'oncle qu'il n'a pas connu.",
   "qui": [
    "felixm",
    "livie",
@@ -405,7 +460,23 @@ visite: [
   "fiche": "livie",
   "src": [
    "papiers",
-   "ajaccio"
+   "papiersC",
+   "renaissance"
+  ]
+ },
+ {
+  "an": "1914",
+  "titre": "Dix jours après la déclaration de guerre",
+  "texte": "Le 13 août 1914, Charles Mermet, soldat au 75e de ligne, est tué au col de Sainte-Marie, en Alsace. Il a 19 ans ; c'est le frère cadet de Félix. À Romans, sa mère Hortense, veuve depuis seize ans, fait imprimer le faire-part.",
+  "qui": [
+   "charlesm",
+   "hortense",
+   "felixm",
+   "pfelix"
+  ],
+  "fiche": "charlesm",
+  "src": [
+   "papiersC"
   ]
  },
  {
@@ -620,6 +691,14 @@ sources: {
  "wikiGm": [
   "Wikipédia, Camille Germain de Montauzan",
   "https://fr.wikipedia.org/wiki/Camille_Germain_de_Montauzan"
+ ],
+ "papiersC": [
+  "Papiers Ceccaldi et Mermet gardés dans la famille : testament de 1871, acte de notoriété et contrat de mariage de 1874, actes de notoriété de 1906 et 1907, avis du 5e régiment d'infanterie, lettres du front de 1916, faire-part",
+  ""
+ ],
+ "renaissance": [
+  "« La Renaissance de la Corse », 31 octobre 1912 et juillet 1913, coupures gardées dans la famille",
+  ""
  ]
 },
 branches: [
@@ -744,7 +823,9 @@ groupes: [
    "geneaMo",
    "geneaGm",
    "geneaDu",
-   "wikiGm"
+   "wikiGm",
+   "papiersC",
+   "renaissance"
   ]
  },
  {
@@ -765,12 +846,13 @@ groupes: [
 ],
 limites: [
  "Côté maternel, la lignée Domissy vient d'arbres en ligne de cousins : les registres de Vermand restent à lire, surtout pour Jean, mort en 1745, dont le lien avec ses parents est déduit.",
- "La naissance de Jean Thomas Ceccaldi à Piana est probable, pas prouvée.",
- "Les frères et sœurs de Philippe Mermet, de Livie Ceccaldi et de Félix Mermet, cités sur le tableau de famille, ne sont pas encore placés sur l'arbre.",
+ "La naissance de Jean Thomas Ceccaldi à Piana est probable, pas prouvée : les actes de famille le disent propriétaire à Piana, son acte de naissance reste à lire.",
+ "Les frères et sœurs de Philippe Mermet, cités sur le tableau de famille, ne sont pas placés sur l'arbre.",
  "Chez les Guillemarre, les branches de Camille et de Marius sont placées d'après la disposition de l'arbre dressé par Philippe Guillemarre : aucun acte n'a encore été lu.",
  "Les personnes en vie n'ont ici ni date ni lieu : seulement leur nom et leur place dans l'arbre.",
  "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres.",
- "Côté Le Mière, tout vient d'arbres en ligne au-dessus de Pascal : les Le Mière jusqu'à Auguste et Andrée Blot, les Coste jusqu'à François, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731. Leurs actes restent à lire. Côté Lequiller, on ne connaît encore personne au-dessus de Marianne."
+ "Côté Le Mière, tout vient d'arbres en ligne au-dessus de Pascal : les Le Mière jusqu'à Auguste et Andrée Blot, les Coste jusqu'à François, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731. Leurs actes restent à lire. Côté Lequiller, on ne connaît encore personne au-dessus de Marianne.",
+ "La génération ajoutée au-dessus des Sanson, Fouré, Joutel et Massif (nés vers 1750-1790) vient de copies d'écran d'un arbre en ligne : plusieurs prénoms y sont coupés, et aucun acte n'a été relu."
 ],
 noms: {
  "Germain de Montauzan": [

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.8.0
+  Version 1.9.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,17 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.9.0 (25/12/2026) : LES PAPIERS DE FAMILLE. Aucun changement de code : seulement des données
+     (famille.js) et une photo. Lus dans les papiers gardés par la famille : un testament de 1871, un
+     acte de notoriété et un contrat de mariage de 1874, des actes de notoriété de 1906 et 1907, l'avis
+     de décès d'un régiment, des lettres du front de 1916, des faire-part. Côté Ceccaldi : l'abbé
+     Eugène Séraphin, missionnaire aux Amériques, qui élève les trois orphelins ; les parents morts en
+     Colombie ; le mariage de 1913 daté du 10 juillet. Côté Mermet : Charles, tué le 13 août 1914,
+     Théodore et Félicie, et les parents d'Hortense Picat. Côté Sanson : vingt ancêtres de plus
+     (Sanson, Voisin, Fouré, Gréboval, Joutel, Varin, Massif, Fremont), relevés sur des copies d'écran
+     d'un arbre en ligne où plusieurs prénoms sont coupés (c'est dit dans chaque fiche). Deux étapes
+     de plus dans la visite (1906, 1914). Les dix ancêtres de la v1.7.0 sont maintenant aussi dans le
+     fichier complet gardé hors dépôt : famille.js peut de nouveau être régénéré sans les perdre.
    • v1.8.0 (25/12/2026) : LES VUES SPÉCIALES. Cinq présentations classiques partent de la personne
      choisie (bouton « Vues » de la barre, tuile « Les vues » du menu, lien dans chaque fiche) :
      la ROUE des ancêtres (360°) et l'ÉVENTAIL (180°), dessinés par dessinerRoue() à partir de la
@@ -454,13 +465,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.8.0"></script>
-  <script src="racines.js?v=1.8.0"></script>
-  <script src="recits.js?v=1.8.0"></script>
-  <script src="famille.js?v=1.8.0"></script>
+  <script src="ancetres.js?v=1.9.0"></script>
+  <script src="racines.js?v=1.9.0"></script>
+  <script src="recits.js?v=1.9.0"></script>
+  <script src="famille.js?v=1.9.0"></script>
   <script>
 "use strict";
-const VERSION = "1.8.0";
+const VERSION = "1.9.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
 // Les vues spéciales dessinées dans la toile : [nom court (bouton de la barre), début du titre de la barre]
