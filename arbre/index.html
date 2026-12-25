@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.14.3
+  Version 1.14.4
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.14.4 (26/12/2026) : DEUX MARIAGES (données seulement). Lequiller × Courtillat (Paris 2e, 30 mai 1914) et
+     Blot × Souchard (Versailles, 5 novembre 1881) : dates et lieux de naissance des quatre mariés, et leurs
+     huit parents en annexe (Lequiller, Herbet, Courtillat, Depêche, Blot, Tisanne, Souchard, Boucher).
    • v1.14.3 (26/12/2026) : LACENAS (données seulement). Aux archives du Rhône : mariage Coste × Germain de
      Montauzan (7 décembre 1909) et naissance de Marie Raymonde (1881). Deux ancêtres de plus (parents de
      François Coste). Référence seule : le site interdit de diffuser ses images.
@@ -545,13 +548,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.14.3"></script>
-  <script src="racines.js?v=1.14.3"></script>
-  <script src="recits.js?v=1.14.3"></script>
-  <script src="famille.js?v=1.14.3"></script>
+  <script src="ancetres.js?v=1.14.4"></script>
+  <script src="racines.js?v=1.14.4"></script>
+  <script src="recits.js?v=1.14.4"></script>
+  <script src="famille.js?v=1.14.4"></script>
   <script>
 "use strict";
-const VERSION = "1.14.3";
+const VERSION = "1.14.4";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
