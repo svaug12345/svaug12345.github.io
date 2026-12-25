@@ -267,8 +267,8 @@ personnes: {
   "mdets": {"nom":"Dets","prenom":"Marie","fil":"m","r":1,"x":0,"annexe":1,"src":["paris"],"d":["avant 1869","Biesles (Haute-Marne)"],"doute":"son nom, mal lisible sur l'acte de 1869 (Dets ?)","trouve":[["Mère de Joséphine, morte à Biesles avant le mariage de sa fille.","paris"]]},
   "fleveque": {"nom":"Lévêque","prenom":"François","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"d":["avant 1868","Nantes"],"notes":["Marinier à Nantes."],"doute":"tout vient d'un arbre en ligne qui cite l'acte de mariage de sa fille, pas encore relu par nous","trouve":[["Père de Modeste, mort avant le mariage de sa fille.","geneaGa"]]},
   "pridel": {"nom":"Pridel","prenom":"Modeste","fil":"g","r":2,"x":0,"annexe":1,"src":["geneaGa"],"n":["vers 1817"],"d":["après 1868"],"notes":["Journalière à Nantes."],"doute":"tout vient d'un arbre en ligne qui cite l'acte de mariage de sa fille, pas encore relu par nous","trouve":[["Mère de Modeste, à qui elle donne son prénom. Elle a 51 ans et assiste au mariage de sa fille en 1868.","geneaGa"]]},
-  "jeanlq": {"nom":"Lequiller","prenom":"Jean","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1},
-  "deniseblack": {"nom":"Black","prenom":"Denise","fil":"l","r":5,"x":0,"annexe":1,"sansDate":1}
+  "jeanlq": {"nom":"Lequiller","prenom":"Jean","fil":"l","r":5,"x":0,"annexe":1,"src":["dit"],"doute":"ses dates et ses lieux, pas encore retrouvés dans les archives","notes":["Selon la famille, il serait né à Saint-Cyr-l'École : à vérifier dans l'état civil des Yvelines."]},
+  "deniseblack": {"nom":"Black","prenom":"Denise","fil":"l","r":5,"x":0,"annexe":1,"src":["dit"],"doute":"ses dates et ses lieux, pas encore retrouvés dans les archives","notes":["Selon la famille, elle serait peut-être née à Londres : à vérifier."]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
