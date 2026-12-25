@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Vaugoude & Malherbaud — l'arbre de famille
-  Version 1.6.0
+  Version 1.7.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -21,6 +21,8 @@
   outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
 
   Historique :
+   • v1.7.0 (25/12/2026) : données — les Germain de Montauzan et les Dugas du Villard remontés jusqu'en 1731
+     (dix personnes, famille.js), une entrée de plus dans « Les lignées ».
    • v1.6.0 (25/12/2026) : TOUCHER QUELQU'UN MET SA LIGNÉE EN LUMIÈRE. La personne choisie (elu)
      garde ses ancêtres et ses descendants bien visibles, le reste de l'arbre s'estompe
      (calculerLignee, descente) ; la barre du haut propose alors « Dans l'arbre », « Ancêtres »,
@@ -388,13 +390,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.6.0"></script>
-  <script src="racines.js?v=1.6.0"></script>
-  <script src="recits.js?v=1.6.0"></script>
-  <script src="famille.js?v=1.6.0"></script>
+  <script src="ancetres.js?v=1.7.0"></script>
+  <script src="racines.js?v=1.7.0"></script>
+  <script src="recits.js?v=1.7.0"></script>
+  <script src="famille.js?v=1.7.0"></script>
   <script>
 "use strict";
-const VERSION = "1.6.0";
+const VERSION = "1.7.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
 

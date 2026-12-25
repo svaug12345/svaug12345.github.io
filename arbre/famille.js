@@ -219,8 +219,18 @@ personnes: {
   "mrdomissy": {"nom":"Domissy","prenom":"Marie Reine","fil":"b","r":-1,"x":0,"annexe":1,"racine":1,"src":["geneaH"]},
   "fcoste": {"nom":"Coste","prenom":"François","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaCo","geneaMo"],"complet":"François Louis Marie Régis"},
   "montauzan": {"nom":"Germain de Montauzan","prenom":"Raymonde","fil":"l","r":4,"x":0,"annexe":1,"src":["geneaMo"],"complet":"Marie Raymonde","n":["8/04/1881","Lacenas (Rhône)"],"d":["4/06/1970","Versailles"]},
-  "gmstephane": {"nom":"Germain de Montauzan","prenom":"Stéphane","fil":"l","r":3,"x":0,"annexe":1,"src":["geneaMo"],"complet":"Claude Étienne Eugène Philippe Stéphane"},
-  "dugas": {"nom":"Dugas du Villard","prenom":"Marie Antoinette","fil":"l","r":3,"x":0,"annexe":1,"src":["geneaMo"]}
+  "gmstephane": {"nom":"Germain de Montauzan","prenom":"Stéphane","fil":"l","r":3,"x":0,"annexe":1,"src":["geneaMo","geneaGm"],"complet":"Claude Étienne Eugène Philippe Stéphane","n":["15/07/1824","Lacenas (Rhône)"],"d":["23/03/1911","Lacenas (Rhône)"],"trouve":[["Plusieurs arbres en ligne concordent : il est le fils de Philippe Germain de Montauzan et d'Amélie Poidebard. Son frère aîné, Philippe, est notaire à Saint-Étienne.","geneaGm"],["Sa fille Marie Amélie épouse son cousin germain Camille Germain de Montauzan, ingénieur des mines et archéologue.","wikiGm"]]},
+  "dugas": {"nom":"Dugas du Villard","prenom":"Antonie","fil":"l","r":3,"x":0,"annexe":1,"src":["geneaMo","geneaDu"],"complet":"Marie Antoinette, dite Antonie","n":["10/02/1841","Sainte-Sigolène (Haute-Loire)"],"d":["13/02/1896","Lacenas (Rhône)"],"doute":"les jours : née le 10 ou le 12 février 1841, morte le 13 ou le 14 février 1896, selon les arbres en ligne","trouve":[["Un arbre en ligne la fait naître au château du Villard. Elle se marie à 25 ans, avec un homme de 42 ans.","geneaDu"]]},
+  "gmphilippe2": {"nom":"Germain de Montauzan","prenom":"Philippe","fil":"l","r":2,"x":0,"annexe":1,"src":["geneaGm","wikiGm"],"complet":"Jean-Baptiste Philippe","n":["1787"],"d":["1862"],"notes":["Maire de Lacenas, négociant et propriétaire."],"trouve":[["Sa sœur épouse le frère de Pauline Jaricot.","wikiGm"],["Il se marie deux fois : Amélie Poidebard est sa seconde femme.","geneaGm"]]},
+  "poidebard": {"nom":"Poidebard","prenom":"Amélie","fil":"l","r":2,"x":0,"annexe":1,"src":["geneaGm"],"complet":"Jeanne Marie Joséphine Amélie","n":["28/01/1806"],"d":["1867","Lacenas (Rhône)"],"notes":["D'après ces dates, elle se marie à 16 ans."]},
+  "gmphilippe1": {"nom":"Germain de Montauzan","prenom":"Philippe","fil":"l","r":1,"x":0,"annexe":1,"src":["geneaGm"],"n":["1746"],"d":["1811"],"trouve":[["Avant lui, un autre Philippe (1707-1781), bourgeois de Lyon, achète le fief de Montauzan, qui donne son nom à la famille. La famille se rattache à Jean Germain (1560-1632), bourgeois de Lacenas. Aucune des pages lues ne dit le lien exact avec eux.","wikiGm"]]},
+  "gourd": {"nom":"Gourd","prenom":"Étiennette","fil":"l","r":1,"x":0,"annexe":1,"src":["geneaGm"]},
+  "duzenon": {"nom":"Dugas du Villard","prenom":"Zénon","fil":"l","r":2,"x":0,"annexe":1,"src":["geneaDu"],"complet":"Polyeucte Zénon","n":["15/05/1804","Sainte-Sigolène (Haute-Loire)"],"d":["8/10/1855","Sainte-Sigolène (Haute-Loire)"],"notes":["Baron du Villard."]},
+  "layvillere": {"nom":"Humbert de Layvillère","prenom":"Alexandrine","fil":"l","r":2,"x":0,"annexe":1,"src":["geneaDu"],"complet":"Marie Antoinette Alexandrine","n":["1806"],"d":["1887"],"doute":"son année de naissance : 1806 dans la plupart des arbres en ligne, vers 1815 dans un autre"},
+  "ducamille": {"nom":"Dugas du Villard","prenom":"Camille","fil":"l","r":1,"x":0,"annexe":1,"src":["geneaDu"],"complet":"Camille Catherin","n":["1774"],"d":["1860"],"notes":["Baron du Villard."]},
+  "jacquet": {"nom":"Jacquet du Chaillou","prenom":"Jacqueline","fil":"l","r":1,"x":0,"annexe":1,"src":["geneaDu"],"complet":"Jacqueline Émilande","n":["1777"],"doute":"son année de naissance : 1777 ou vers 1780, selon les arbres en ligne"},
+  "dujacques": {"nom":"Dugas du Villard","prenom":"Jacques","fil":"l","r":0,"x":0,"annexe":1,"src":["geneaDu"],"n":["1731"],"d":["1817"],"notes":["Seigneur du Villard."]},
+  "regnault": {"nom":"Regnault","prenom":"Élisabeth","fil":"l","r":0,"x":0,"annexe":1,"src":["geneaDu"]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -313,7 +323,12 @@ unions: [
   {"parents":["lmauguste","blot"],"enfants":["jclemiere"]},
   {"parents":["phennesen","mrdomissy"],"enfants":["hennesen"]},
   {"parents":["fcoste","montauzan"],"enfants":["coste"],"m":["1909","","Le 7 ou le 11 décembre 1909, selon les fiches."]},
-  {"parents":["gmstephane","dugas"],"enfants":["montauzan"]}
+  {"parents":["gmstephane","dugas"],"m":["23/10/1866","Aurec-sur-Loire (Haute-Loire)","Un arbre en ligne écrit le 22 octobre."],"enfants":["montauzan"]},
+  {"parents":["gmphilippe2","poidebard"],"m":["1822"],"enfants":["gmstephane"]},
+  {"parents":["gmphilippe1","gourd"],"enfants":["gmphilippe2"]},
+  {"parents":["duzenon","layvillere"],"m":["21/11/1835"],"enfants":["dugas"]},
+  {"parents":["ducamille","jacquet"],"m":["1798"],"enfants":["duzenon"]},
+  {"parents":["dujacques","regnault"],"enfants":["ducamille"]}
 ],
 visite: [
  {
@@ -593,6 +608,18 @@ sources: {
  "geneaMo": [
   "Geneanet, arbres en ligne et registre de mariage du Rhône où figurent les Germain de Montauzan",
   "https://www.geneanet.org/fonds/individus/?go=1&nom=germain+de+montauzan&prenom=raymonde"
+ ],
+ "geneaGm": [
+  "Geneanet, arbres en ligne où figure Stéphane Germain de Montauzan",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=germain+de+montauzan&prenom=stephane"
+ ],
+ "geneaDu": [
+  "Geneanet, arbres en ligne où figurent les Dugas du Villard",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=dugas+du+villard"
+ ],
+ "wikiGm": [
+  "Wikipédia, Camille Germain de Montauzan",
+  "https://fr.wikipedia.org/wiki/Camille_Germain_de_Montauzan"
  ]
 },
 branches: [
@@ -616,6 +643,12 @@ branches: [
   "pascallm",
   "Les Le Mière et les Coste",
   "De Versailles à Lacenas, dans le Rhône"
+ ],
+ [
+  "montauzan",
+  "Les Germain de Montauzan et les Dugas du Villard",
+  "Du Beaujolais au Velay, jusqu'en 1731",
+  "anc"
  ]
 ],
 lieux: [
@@ -708,7 +741,10 @@ groupes: [
    "geneaH",
    "geneaD",
    "geneaCo",
-   "geneaMo"
+   "geneaMo",
+   "geneaGm",
+   "geneaDu",
+   "wikiGm"
   ]
  },
  {
@@ -734,9 +770,13 @@ limites: [
  "Chez les Guillemarre, les branches de Camille et de Marius sont placées d'après la disposition de l'arbre dressé par Philippe Guillemarre : aucun acte n'a encore été lu.",
  "Les personnes en vie n'ont ici ni date ni lieu : seulement leur nom et leur place dans l'arbre.",
  "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres.",
- "Côté Le Mière, tout vient d'arbres en ligne au-dessus de Pascal : les Le Mière jusqu'à Auguste et Andrée Blot, les Coste et les Germain de Montauzan jusqu'à Lacenas, dans le Rhône. Leurs actes restent à lire. Côté Lequiller, on ne connaît encore personne au-dessus de Marianne."
+ "Côté Le Mière, tout vient d'arbres en ligne au-dessus de Pascal : les Le Mière jusqu'à Auguste et Andrée Blot, les Coste jusqu'à François, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731. Leurs actes restent à lire. Côté Lequiller, on ne connaît encore personne au-dessus de Marianne."
 ],
 noms: {
+ "Germain de Montauzan": [
+  "Les Germain ajoutent à leur nom celui du château de Montauzan, à Lacenas, dans le Rhône.",
+  "wikiGm"
+ ],
  "Vaugoude": [
   "Un nom rarissime : 21 naissances en France de 1891 à 1990.",
   "filaeV"
