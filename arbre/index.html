@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.9.0
+  Version 1.10.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -22,6 +22,15 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.10.0 (25/12/2026) : LES ACTES DE PARIS. Aucun changement de code : seulement des données
+     (ancetres.js et famille.js). Douze actes d'état civil lus sur les registres en ligne des Archives de Paris
+     (naissances, mariages et décès de 1872 à 1949, 14e et 15e arrondissements). Quatre parents
+     retrouvés : Benjamin Ernest Granger et Joséphine Seignot (parents de Maria Céleste), Camille
+     Louis Gaujal et Modeste Lévêque (parents d'Henri Louis), sans place sur la grande feuille
+     (annexe: 1). Trois doutes levés : Jean Baptiste Malherbaud meurt bien le 2 août 1949 et se
+     marie à la mairie du 14e ; le mariage Vaugoude-Malherbaud est du 19 avril 1921. Prénoms
+     corrigés d'après les actes : Maria Céleste Granger, Henri Louis Gaujal (né le 14 mai 1881).
+     Les images des actes et leurs transcriptions sont gardées dans le dépôt privé (dossier actes/).
    • v1.9.0 (25/12/2026) : LES PAPIERS DE FAMILLE. Aucun changement de code : seulement des données
      (famille.js) et une photo. Lus dans les papiers gardés par la famille : un testament de 1871, un
      acte de notoriété et un contrat de mariage de 1874, des actes de notoriété de 1906 et 1907, l'avis
@@ -465,13 +474,13 @@
   <section id="panneau" aria-live="polite"></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.9.0"></script>
-  <script src="racines.js?v=1.9.0"></script>
-  <script src="recits.js?v=1.9.0"></script>
-  <script src="famille.js?v=1.9.0"></script>
+  <script src="ancetres.js?v=1.10.0"></script>
+  <script src="racines.js?v=1.10.0"></script>
+  <script src="recits.js?v=1.10.0"></script>
+  <script src="famille.js?v=1.10.0"></script>
   <script>
 "use strict";
-const VERSION = "1.9.0";
+const VERSION = "1.10.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
 // Les vues spéciales dessinées dans la toile : [nom court (bouton de la barre), début du titre de la barre]

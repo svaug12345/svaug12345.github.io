@@ -256,7 +256,11 @@ personnes: {
   "jbenet": {"nom":"Benet","prenom":"Jacques","fil":"b","r":-1,"x":0,"annexe":1,"src":["captures"],"d":["avant 1789"]},
   "sadee": {"nom":"Sadee","prenom":"Marie Madeleine","fil":"b","r":-1,"x":0,"annexe":1,"src":["captures"]},
   "feliciem": {"nom":"Mermet","prenom":"Félicie","fil":"b","r":4,"x":0,"annexe":1,"src":["papiers","papiersC"],"notes":["Sœur de Félix. Mariée à un Goguet : le faire-part de 1914 la nomme « Madame A. Goguet ».","Elle porte le prénom de sa grand-mère, Félicie Béranger."]},
-  "theodorem": {"nom":"Mermet","prenom":"Théodore","fil":"b","r":4,"x":0,"annexe":1,"complet":"Théodore Pierre","src":["papiersC","captures"],"n":["1885"],"d":["1948"],"notes":["Frère aîné de Félix, cité au faire-part de 1914.","Il se marie en 1920 avec Marthe Marie Pauline Ogier (1895-1951)."],"doute":"ses dates et son mariage : ils viennent de deux arbres en ligne relevés à Romans en 2018, pas d'un acte"}
+  "theodorem": {"nom":"Mermet","prenom":"Théodore","fil":"b","r":4,"x":0,"annexe":1,"complet":"Théodore Pierre","src":["papiersC","captures"],"n":["1885"],"d":["1948"],"notes":["Frère aîné de Félix, cité au faire-part de 1914.","Il se marie en 1920 avec Marthe Marie Pauline Ogier (1895-1951)."],"doute":"ses dates et son mariage : ils viennent de deux arbres en ligne relevés à Romans en 2018, pas d'un acte"},
+  "bgranger": {"nom":"Granger","prenom":"Benjamin Ernest","fil":"m","r":2,"x":0,"annexe":1,"src":["paris","geneaGr"],"n":["vers 1832"],"d":["avant 1898"],"notes":["Appareilleur de gaz à Paris. Il signe « E. Granger »."],"doute":"son année de naissance (40 ans en avril 1872) ; on ne sait pas encore où il est né, ni où il est mort","trouve":[["Père de Maria Céleste. En avril 1872, il habite 21 rue Vandamme, dans le 14e, et vient lui-même déclarer sa fille à la mairie. En 1898, au mariage de celle-ci, il est mort.","paris"],["Un relevé de mariages parisiens le marie à Joséphine Seignot avant 1872 : l'acte reste à retrouver.","geneaGr"]]},
+  "seignot": {"nom":"Seignot","prenom":"Joséphine","fil":"m","r":2,"x":0,"annexe":1,"src":["paris"],"n":["vers 1838"],"d":["après 1905"],"doute":"son année de naissance (34 ans en avril 1872)","trouve":[["Mère de Maria Céleste. Veuve et rentière, elle habite 88 rue Vercingétorix en 1898 ; elle consent au mariage de sa fille et signe « Seignot ».","paris"],["Elle vit encore quand sa fille meurt, en mars 1905. Trois témoins du mariage de 1898 viennent de Tours : la famille a sans doute des attaches en Touraine.","paris"]]},
+  "cgaujal": {"nom":"Gaujal","prenom":"Camille","fil":"g","r":3,"x":0,"annexe":1,"complet":"Camille Louis","src":["paris","geneaGa"],"n":["1845","Albi (Tarn)"],"d":["1919"],"doute":"sa naissance à Albi et l'année de sa mort, données par des arbres en ligne : ses actes disent seulement qu'il a 36 ans en mai 1881","trouve":[["Père d'Henri Louis. Tailleur rue Mathurin-Régnier en 1881, il est dit « propriétaire » en 1905. En 1907, il est témoin à la naissance de son petit-fils Maurice.","paris"],["Des arbres en ligne le font naître à Albi en 1845 et se marier à Nantes en 1868. Il reposerait au cimetière du Montparnasse.","geneaGa"]]},
+  "leveque": {"nom":"Lévêque","prenom":"Modeste","fil":"g","r":3,"x":0,"annexe":1,"complet":"Modeste Jeanne Françoise","src":["paris"],"n":["vers 1848"],"doute":"son année de naissance (33 ans en mai 1881)","trouve":[["Mère d'Henri Louis. Tailleuse comme son mari en 1881, elle signe « M. Lévêque » au mariage de son fils en 1905.","paris"]]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -365,7 +369,9 @@ unions: [
   {"parents":["jnmassif","tocqueville"],"enfants":["umassif"]},
   {"parents":["nwfremont","osmont"],"enfants":["fremont"]},
   {"parents":["jfoure","jolly"],"enfants":["jffoure"]},
-  {"parents":["jbenet","sadee"],"enfants":["benet"]}
+  {"parents":["jbenet","sadee"],"enfants":["benet"]},
+  {"parents":["bgranger","seignot"],"enfants":["granger"]},
+  {"parents":["cgaujal","leveque"],"enfants":["henrylouis"],"m":["1868","Nantes","Selon des arbres en ligne : acte à retrouver."]}
 ],
 visite: [
  {
@@ -699,6 +705,18 @@ sources: {
  "renaissance": [
   "« La Renaissance de la Corse », 31 octobre 1912 et juillet 1913, coupures gardées dans la famille",
   ""
+ ],
+ "paris": [
+  "Archives de Paris, état civil en ligne (naissances, mariages, décès des 14e et 15e arrondissements, 1872-1949)",
+  "https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil"
+ ],
+ "geneaGr": [
+  "Geneanet, relevés de mariages de Paris",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=granger&prenom=benjamin"
+ ],
+ "geneaGa": [
+  "Geneanet, arbres en ligne et relevés pour le nom Gaujal",
+  "https://www.geneanet.org/fonds/individus/?go=1&nom=gaujal&prenom=camille"
  ]
 },
 branches: [
@@ -825,7 +843,10 @@ groupes: [
    "geneaDu",
    "wikiGm",
    "papiersC",
-   "renaissance"
+   "renaissance",
+   "paris",
+   "geneaGr",
+   "geneaGa"
   ]
  },
  {
