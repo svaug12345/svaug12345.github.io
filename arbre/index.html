@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   Vaugoude & Malherbaud — l'arbre de famille
-  Version 1.1.0
+  Version 1.2.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -10,6 +10,7 @@
   rouge = Malherbaud, vert = Gaujal, jaune ET rouge après 1921).
 
   Les fichiers :
+   • racines.js    : les ancêtres d'avant 1794, retrouvés en ligne ;
    • ancetres.js   : les générations anciennes, en clair (données + visite) ;
    • vivants.json  : les générations d'aujourd'hui, CHIFFRÉES ;
    • index.html    : l'affichage (ce fichier).
@@ -19,6 +20,9 @@
   outils/arbre-chiffrer.py. Le code famille n'est écrit nulle part ici.
 
   Historique :
+   • v1.2.0 (25/12/2026) : LES RACINES. Plus de cent vingt ancêtres d'avant 1794, jusque vers 1618,
+     dans racines.js ; la page calcule leur place toute seule (placerRacines) ; bouton « Racines »
+     avec une entrée par branche ; quatre étapes de visite en plus ; dates corrigées.
    • v1.1.0 (25/12/2026) : dates bien plus visibles (étiquettes, vue de loin, mariages, fiches) ;
      rubrique « Trouvé dans les archives » avec ses sources ; cinq personnes ajoutées, dont un
      champion olympique ; quelques dates corrigées.
@@ -29,7 +33,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vaugoude &amp; Malherbaud · L'arbre de famille</title>
-  <meta name="description" content="L'arbre de famille, cousu fil à fil depuis 1794.">
+  <meta name="description" content="L'arbre de famille, cousu fil à fil depuis 1618.">
   <!-- Page perso : on demande aux moteurs de recherche de ne pas la référencer -->
   <meta name="robots" content="noindex">
 
@@ -85,6 +89,8 @@
     /* Deux fils sur le même chemin : chacun fait un point sur deux */
     #fils .deux { stroke-width: 5; stroke-dasharray: 13 33; }
     #fils .deux.m { stroke-dashoffset: -23; }
+    .etiquette small.flou { font-size: 19px; }
+    .loin .etiquette small.flou { font-size: 23px; }
     #fils text { font: 400 94px var(--main); fill: none; stroke: #fff; stroke-width: 3.500; stroke-dasharray: 11 5; stroke-linecap: round; }
 
     /* ---------- Les étiquettes cousues ---------- */
@@ -161,6 +167,10 @@
     .bouton:disabled { opacity: .4; cursor: default; }
     .parents { display: flex; flex-wrap: wrap; gap: 6px; }
     .parents button { min-height: 44px; padding: 0 13px; border: 1px solid #b9c6e8; border-radius: 6px; background: #edf2fe; font-weight: 700; }
+    .branches { display: grid; gap: 6px; margin-top: 14px; }
+    .branches button { min-height: 52px; padding: 7px 13px; border: 1px solid #b9c6e8; border-radius: 6px; background: #edf2fe; text-align: left; line-height: 1.25; }
+    .branches strong { display: block; font-size: 18px; font-weight: 800; }
+    #panneau .doute a { color: #24499f; }
     #fermer { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; }
     #panneau input { width: 100%; min-height: 48px; margin-top: 12px; padding: 0 14px; border: 2px solid var(--toile); border-radius: 6px; background: #fff; font-size: 18px; }
     #erreur { color: var(--m-encre); font-weight: 700; min-height: 1.4em; }
@@ -170,7 +180,8 @@
       #barre { justify-content: flex-start; left: 16px; top: 16px; right: 400px; flex-wrap: wrap; }
       #barre .zoom { display: block; width: 44px; padding: 0; font-size: 22px; }
     }
-    @media (max-width: 370px) { #barre button { padding: 0 9px; font-size: 15px; } }
+    @media (max-width: 420px) { #barre button { padding: 0 9px; font-size: 15px; } }
+    @media (max-width: 350px) { #barre { gap: 4px; } #barre button { padding: 0 6px; font-size: 14px; } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -181,7 +192,8 @@
 
   <nav id="barre" aria-label="Commandes">
     <button id="b-tout">Tout voir</button>
-    <button id="b-lignee" aria-pressed="false">Lignée directe</button>
+    <button id="b-lignee" aria-pressed="false">Lignée</button>
+    <button id="b-racines">Racines</button>
     <button id="b-visite">Visite</button>
     <button id="b-code">Code</button>
     <button class="zoom" id="b-plus" aria-label="Agrandir">+</button>
@@ -191,9 +203,10 @@
   <section id="panneau" aria-live="polite"></section>
 
   <script src="ancetres.js"></script>
+  <script src="racines.js"></script>
   <script>
 "use strict";
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau");
 
@@ -207,7 +220,9 @@ let ouvert = false;                         // les générations récentes sont-
 const L = 156, H = 128;                     // taille d'une étiquette
 const Y = (r) => 40 + r * 238;              // rangée → hauteur sur la toile
 const sur = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const annee = (d) => (d && d[0] ? d[0].slice(-4) : "");
+// L'année à afficher : « 21/10/1756 » → 1756, « vers 1725 » → ~1725 ; « avant » et « après » ne donnent rien
+const annee = (d) => (!d || !d[0] || /^(avant|après|entre)/.test(d[0]) ? "" : (/^vers/.test(d[0]) ? "~" : "") + d[0].slice(-4));
+const auJour = (d) => !!d && /^\d+\/\d+\/\d{4}$/.test(d[0]);      // date connue au jour près ?
 
 // « 23/11/1794 » → « 23 novembre 1794 » ; « 1899 » reste « 1899 »
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -227,6 +242,59 @@ function fusionner(v) {
   A.visite.push(...v.visite);
   A.cible = v.cible;
   ouvert = true;
+}
+
+/* ---------- Les racines (racines.js) ----------
+   1. Les numéros sosa deviennent des personnes et des unions, comme les autres.
+   2. Chacun reçoit sa place. Le principe : on construit le « bloc » du père et
+      celui de la mère, on les rapproche jusqu'à ce qu'ils se touchent presque,
+      et l'enfant se met au milieu, une rangée plus bas. Et ainsi de suite. */
+let nbRacines = 0;
+const RANG0 = { c: 2, a: 2, v: 1 };         // rangée de la personne n° 1 de chaque branche
+function planterRacines() {
+  for (const [lettre, b] of Object.entries(window.RACINES)) {
+    const id = (n) => b.deja[n] || lettre + n, connus = new Set(b.gens.map((g) => g[0]));
+    for (const [n, nom, prenom, ne, ou, mort, oum, note] of b.gens) {
+      A.personnes[id(n)] = { nom, prenom, fil: b.fil, r: RANG0[lettre] - Math.floor(Math.log2(n)), x: 0, racine: 1,
+        n: ne || ou ? [ne || "", ou || ""] : undefined, d: mort || oum ? [mort || "", oum || ""] : undefined, notes: note ? [note] : [] };
+      nbRacines++;
+      // Le père (n° pair) crée l'union ; la mère s'y ajoute si on la connaît
+      if (n % 2 === 0) A.unions.push({ parents: connus.has(n + 1) ? [id(n), id(n + 1)] : [id(n)], m: b.mariages[n], enfants: [id(n / 2)] });
+    }
+  }
+}
+const PAS = 184;                            // écart entre deux étiquettes voisines
+// Un bloc = { x: place de chacun, bords: rangée → [le plus à gauche, le plus à droite] }
+function bloc(id) {
+  const r = A.personnes[id].r, u = A.unions.find((k) => k.enfants.includes(id));
+  const tout = { x: { [id]: 0 }, bords: { [r]: [0, 0] } };
+  if (!u) return tout;
+  const b = u.parents.map(bloc), e = b[1] ? ecartMini(b[0], b[1]) : 0;
+  b.forEach((k, i) => ajouter(tout, k, b[1] ? (i ? e / 2 : -e / 2) : 0));
+  return tout;
+}
+// De combien décaler q vers la droite pour qu'il ne touche plus p, à aucune rangée
+const ecartMini = (p, q) => Math.max(PAS, ...Object.keys(p.bords).filter((r) => q.bords[r]).map((r) => p.bords[r][1] - q.bords[r][0] + PAS));
+function ajouter(tout, k, dx) {
+  for (const i in k.x) tout.x[i] = k.x[i] + dx;
+  for (const r in k.bords) {
+    const [g, d] = k.bords[r], t = tout.bords[r] || (tout.bords[r] = [Infinity, -Infinity]);
+    t[0] = Math.min(t[0], g + dx); t[1] = Math.max(t[1], d + dx);
+  }
+}
+function placerRacines() {
+  const P = A.personnes;
+  // Les ancêtres d'une personne déjà placée, sans elle
+  const dessus = (id) => { const b = bloc(id); delete b.x[id]; delete b.bords[P[id].r]; return b; };
+  // Au centre : les parents de Christophe et de Léonarde, côte à côte
+  const foret = { x: {}, bords: {} }, c = dessus("christophe1"), f = dessus("fourgeau");
+  const e = ecartMini(c, f), milieu = (P.christophe1.x + P.fourgeau.x) / 2;
+  ajouter(foret, c, milieu - e / 2); ajouter(foret, f, milieu + e / 2);
+  foret.bords[0] = [P.christophe1.x, P.fourgeau.x];                 // eux-mêmes prennent de la place
+  // À droite, les Lascour-Giraud puis les Roussy ; à gauche, les Vaugoude : au plus près de leur enfant
+  for (const id of ["pierrel", "roussy"]) { const b = dessus(id); ajouter(foret, b, Math.max(P[id].x, ecartMini(foret, b))); }
+  const v = dessus("jbv"); ajouter(foret, v, Math.min(P.jbv.x, -ecartMini(v, foret)));
+  for (const id in foret.x) P[id].x = Math.round(foret.x[id]);
 }
 
 /* ============================================================
@@ -255,23 +323,26 @@ function couture(d, fil, deux, dir) {
 function dessiner() {
   calculerLignee();
   const P = A.personnes;
-  let svg = `<text x="60" y="92">Vaugoude</text><text x="60" y="214">&amp; Malherbaud</text>`;
+  let svg = `<text x="2420" y="470">Vaugoude</text><text x="2420" y="592">&amp; Malherbaud</text>`;
   let html = "";
 
   for (const u of A.unions) {
-    const [a, b] = u.parents.map((id) => P[id]);
+    const [a, b = a] = u.parents.map((id) => P[id]);   // parfois un seul parent connu
     const cx = (a.x + b.x) / 2, y = Y(a.r);
     const dirCouple = u.parents.every((id) => direct.has(id));
     const an = annee(u.m);
-    html += `<span class="noeud${dirCouple ? " direct" : ""}" style="left:${cx}px;top:${y + H}px">${an || ""}</span>`;
+    // Époux côte à côte : le nœud est entre les étiquettes. Éloignés (les racines) : il est sur le fil qui les relie.
+    const loin = b.x - a.x > 260, yn = loin ? y + H / 2 : y + H;
+    html += `<span class="noeud${dirCouple ? " direct" : ""}" style="left:${cx}px;top:${yn}px">${an || ""}</span>`;
+    if (loin) svg += couture(`M${a.x} ${yn} H${b.x}`, a.fil, 0, dirCouple);
     for (const id of u.enfants) {
-      const e = P[id], y2 = Y(e.r), y1 = y + H, milieu = (y + H + y2) / 2 + 6;
+      const e = P[id], y2 = Y(e.r), y1 = yn, milieu = (y + H + y2) / 2 + 6;
       // Courbe douce : descend du nœud, passe à l'horizontale, retombe sur l'enfant
       const d = `M${cx} ${y1} C${cx} ${milieu + 34} ${e.x} ${milieu - 40} ${e.x} ${y2 + 4}`;
       svg += couture(d, u.parents.includes("inconnu") ? "m" : (a.fil === "x" ? b.fil : b.fil === "g" ? "g" : a.fil), u.deux, dirCouple && direct.has(id));
     }
     // Le petit bout de fil qui relie les deux époux
-    svg = `<path class="ombre${dirCouple ? " direct" : ""}" d="M${a.x} ${y + H / 2} H${b.x}"/>` + svg;
+    if (!loin) svg = `<path class="ombre${dirCouple ? " direct" : ""}" d="M${a.x} ${y + H / 2} H${b.x}"/>` + svg;
   }
 
   for (const [id, p] of Object.entries(P)) {
@@ -279,7 +350,7 @@ function dessiner() {
     const n = annee(p.n), d = annee(p.d);
     const dates = n && d ? (n === d ? n : `${n}–${d}`) : n ? n : d ? `† ${d}` : "";
     const style = `left:${p.x - L / 2}px;top:${Y(p.r)}px`;
-    const dans = `<b>${sur(p.nom)}</b><i${long}>${sur(p.prenom)}</i><small>${dates}</small>`;
+    const dans = `<b>${sur(p.nom)}</b><i${long}>${sur(p.prenom)}</i><small${dates.includes("~") ? ' class="flou"' : ""}>${dates}</small>`;
     html += p.fantome
       ? `<div class="etiquette fantome${direct.has(id) ? " direct" : ""}" style="${style}">${dans}</div>`
       : `<button class="etiquette ${p.fil}${p.or ? " or" : ""}${direct.has(id) ? " direct" : ""}" data-id="${id}" style="${style}">${dans}</button>`;
@@ -295,6 +366,7 @@ function dessiner() {
   monde.querySelectorAll(".etiquette, .noeud, .poche").forEach((e) => e.remove());
   monde.insertAdjacentHTML("beforeend", html);
   $("b-code").hidden = ouvert;
+  bord = null;
 }
 
 /* ============================================================
@@ -305,11 +377,16 @@ const K_MAX = 2;
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 let vol = 0;                                // numéro de l'animation en cours
 
+// Le cadre de tout ce qui existe, racines comprises : la caméra ne peut pas en sortir
+const limites = () => { const g = Object.values(A.personnes); return {
+  x0: Math.min(...g.map((p) => p.x)) - L, x1: Math.max(...g.map((p) => p.x)) + L, y0: Y(Math.min(...g.map((p) => p.r))) - 20, y1: boite().y1 }; };
+let bord = null;                            // limites(), calculé à chaque dessin et non à chaque image
+// La feuille de la famille : ce que montre « Tout voir »
 const boite = () => ({ x0: -20, y0: 20, x1: 3580, y1: ouvert ? Y(8) + H + 20 : Y(6) + H + 20 });
 
 function appliquer() {
   // On garde toujours un morceau d'arbre à l'écran
-  const b = boite(), w = innerWidth, h = innerHeight, m = 120;
+  const b = bord || (bord = limites()), w = innerWidth, h = innerHeight, m = 120;
   vue.x = Math.min(w - m - b.x0 * vue.k, Math.max(m - b.x1 * vue.k, vue.x));
   vue.y = Math.min(h - m - b.y0 * vue.k, Math.max(m - b.y1 * vue.k, vue.y));
   monde.style.transform = `translate(${vue.x}px, ${vue.y}px) scale(${vue.k})`;
@@ -356,7 +433,7 @@ function cadrerGens(ids, kmin = .1, duree) {
            y0: Math.min(...g.map((p) => Y(p.r))), y1: Math.max(...g.map((p) => Y(p.r))) + H }, kmin, 1.15, duree);
 }
 function zoomer(f, cx = innerWidth / 2, cy = innerHeight / 2) {
-  const k = Math.min(K_MAX, Math.max(.08, vue.k * f)), q = k / vue.k;
+  const k = Math.min(K_MAX, Math.max(.05, vue.k * f)), q = k / vue.k;
   vue.x = cx - (cx - vue.x) * q; vue.y = cy - (cy - vue.y) * q; vue.k = k; appliquer();
 }
 
@@ -416,8 +493,30 @@ function fermer() { panneau.hidden = true; etape = -1; choisir(); }
 
 function accueil() {
   montrer(`${CROIX}<h1>Vaugoude &amp; Malherbaud</h1>
-    <p>${ouvert ? "Neuf générations, de 1794 à aujourd'hui." : "Six générations, de 1794 aux années 1930, et la suite pour la famille."} Touchez une étiquette pour lire une vie, ou laissez-vous guider.</p>
+    <p>${ouvert ? "Quatorze générations, de 1618 à aujourd'hui." : "Onze générations, de 1618 aux années 1930, et la suite pour la famille."} Touchez une étiquette pour lire une vie, ou laissez-vous guider.</p>
     <div class="boutons"><button class="bouton plein" data-act="visite">Commencer la visite</button>${ouvert ? "" : `<button class="bouton" data-act="code">J'ai le code famille</button>`}</div>`);
+}
+
+/* Le panneau « Racines » : une entrée par branche, sinon on s'y perd sur un téléphone */
+const BRANCHES = [
+  ["christophe1", "Les Malherbaud de La Faye", "Laboureurs, maréchal, puis maçons"],
+  ["fourgeau", "Les Fourgeau et les Létang", "Meuniers, et le village de Larpent"],
+  ["pierrel", "Les Lascour-Giraud", "Autour du Grand-Bourg"],
+  ["roussy", "Les Roussy et les Biard", "Jusque vers 1645"],
+  ["jbv", "Les Vaugoude de l'Eure", "Un jardinier et son fils maître d'école"]
+];
+// Tous les ancêtres de quelqu'un, lui compris
+function ascendants(id) {
+  const u = A.unions.find((k) => k.enfants.includes(id));
+  return [id, ...(u ? u.parents.flatMap(ascendants) : [])];
+}
+function racines() {
+  regler(false); choisir(); etape = -1;
+  montrer(`${CROIX}<h2>Les racines</h2><p>${nbRacines} étiquettes d'avant 1794, qui ne sont pas sur la feuille de la famille. Quelle branche voulez-vous remonter ?</p>
+    <div class="branches">${BRANCHES.map(([id, nom, quoi]) => `<button data-act="branche" data-id="${id}"><strong>${sur(nom)}</strong>${sur(quoi)}</button>`).join("")}</div>
+    <p class="doute">Relevées dans des arbres en ligne, à confirmer avec les registres paroissiaux.</p>`);
+  const g = Object.values(A.personnes).filter((p) => p.racine);
+  cadrer({ x0: Math.min(...g.map((p) => p.x)) - L, x1: Math.max(...g.map((p) => p.x)) + L, y0: Math.min(...g.map((p) => Y(p.r))), y1: Y(1) + H }, .05, 1, 1300);
 }
 
 function visite(n) {
@@ -445,8 +544,9 @@ function fiche(id) {
   let dl = "";
   // Les années en grand, et l'âge si on connaît les deux dates au jour près
   const an1 = annee(p.n), an2 = annee(p.d);
+  // « ~1725 » sur l'étiquette devient « vers 1725 » dans la fiche
   let grand = an1 && an2 && an1 !== an2 ? `${an1} – ${an2}` : an1 || (an2 ? `† ${an2}` : "");
-  if (p.n && p.d && p.n[0].length > 7 && p.d[0].length > 7) {
+  if (auJour(p.n) && auJour(p.d)) {
     const [j1, m1, a1] = p.n[0].split("/").map(Number), [j2, m2, a2] = p.d[0].split("/").map(Number);
     const age = a2 - a1 - (m2 < m1 || (m2 === m1 && j2 < j1) ? 1 : 0);
     if (age > 0) grand += `<span>${age} an${age > 1 ? "s" : ""}</span>`;
@@ -456,7 +556,7 @@ function fiche(id) {
   for (const u of unions) if (u.m) dl += `<dt>Mariage</dt><dd>${dateLieu(u.m)}</dd>`;
   const phrases = [...(p.notes || []), ...unions.map((u) => u.m && u.m[2]).filter(Boolean)];
   montrer(`${CROIX}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
-    ${grand ? `<div class="annees">${grand}</div>` : ""}
+    ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
     ${p.trouve ? `<h3>Trouvé dans les archives</h3><ul class="trouve">${p.trouve.map(([t, s, u]) => `<li>${sur(t)}<br><a href="${sur(u)}" target="_blank" rel="noopener">${sur(s)}</a></li>`).join("")}</ul>` : ""}
     ${p.achats ? `<h3>Ses achats</h3><table>${p.achats.map((a) => `<tr>${a.map((c) => `<td>${sur(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
@@ -464,6 +564,7 @@ function fiche(id) {
     ${liste("Union", unions.flatMap((u) => u.parents.filter((q) => q !== id)))}
     ${liste("Enfants", unions.flatMap((u) => u.enfants))}
     ${origine ? liste("Frères et sœurs", origine.enfants.filter((q) => q !== id)) : ""}
+    ${p.racine ? `<p class="doute">Relevé dans des arbres en ligne, à confirmer avec les registres paroissiaux. <a href="https://www.geneanet.org/fonds/individus/?go=1&nom=${encodeURIComponent(p.nom)}&prenom=${encodeURIComponent(p.prenom)}" target="_blank" rel="noopener">Chercher sur Geneanet</a></p>` : ""}
     ${p.doute ? `<p class="doute">À vérifier sur la feuille d'origine : ${sur(p.doute)}.</p>` : ""}`);
   choisir([id]);
   const q = A.personnes[id], k = Math.max(vue.k, .75), l = libre();
@@ -482,6 +583,7 @@ panneau.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   ({ fermer, visite: () => visite(0), avant: () => visite(etape - 1), apres: () => visite(etape + 1),
      code: demanderCode, gens: () => fiche(b.dataset.id),
+     branche: () => { fermer(); cadrerGens(ascendants(b.dataset.id), .05, 1300); },
      fin: () => { if (ouvert) { fermer(); toutVoir(1300); } else demanderCode(); } })[b.dataset.act]();
 });
 panneau.addEventListener("submit", async (e) => {
@@ -522,8 +624,9 @@ function regler(oui) { monde.classList.toggle("lignee", oui); $("b-lignee").setA
 $("b-tout").onclick = () => { fermer(); regler(false); toutVoir(); };
 $("b-lignee").onclick = () => {
   const oui = !monde.classList.contains("lignee");
-  fermer(); regler(oui); if (oui) cadrerGens([...direct]);
+  fermer(); regler(oui); if (oui) cadrerGens([...direct].filter((id) => !A.personnes[id].racine));
 };
+$("b-racines").onclick = racines;
 $("b-visite").onclick = () => visite(0);
 $("b-code").onclick = demanderCode;
 $("b-plus").onclick = () => zoomer(1.3);
@@ -543,7 +646,8 @@ addEventListener("resize", appliquer);
   const m = location.hash.match(/code=([^&]+)/);
   if (m) { try { code = decodeURIComponent(m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
   if (!code) try { code = localStorage.getItem("arbre.code") || ""; } catch (e) {}
-  dessiner(); accueil(); 
+  planterRacines(); placerRacines();
+  dessiner(); accueil();
   // Départ : sur grand écran tout l'arbre, sur téléphone le mariage de 1921
   if (innerWidth >= 760) toutVoir(0); else cadrer({ x0: 480, x1: 1520, y0: Y(3), y1: Y(5) + H }, .33, 1, 0);
   if (code && await dechiffrer(code) === "ok") {
