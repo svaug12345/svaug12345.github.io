@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-25T12:22+00:00",
+ "maj": "2026-12-25T19:22+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,18 @@
  ],
  "articles": [
   {
+   "id": "b67f6a463f58",
+   "titre": "Fruits et légumes: Lunor étend à la patate douce son savoir-faire dans les frites fraîches",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/frais-froid/fruits-et-legumes-lunor-etend-a-la-patate-douce-son-savoir-faire-dans-les-frites-fraiches.E5MP7W2FANL3RC7MHMGGOIDKC4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-25T13:02+00:00",
+   "vu_le": "2026-12-25T19:22+00:00",
+   "resume": "",
+   "enrichi": "2026-12-25"
+  },
+  {
    "id": "ce3b01518e96",
    "titre": "Lessive : Carrefour a encore grillé la concurrence",
    "lien": "https://www.olivierdauvers.fr/2026/12/25/lessive-carrefour-a-encore-grille-la-concurrence/",
@@ -76,6 +88,19 @@
    "image": "https://sf.maison-travaux.fr/wp-content/uploads/2026/12/shutterstock_2701265227-1-1200x660.jpg"
   },
   {
+   "id": "438b670f038d",
+   "titre": "Bonnes idées / Bonnes pratiques (123) : comment Ikea veut redonner de la valeur au prix en magasin...",
+   "lien": "https://www.olivierdauvers.fr/2026/12/25/bonnes-idees-bonnes-pratiques-123-comment-ikea-veut-redonner-de-la-valeur-au-prix-en-magasin/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-25T08:14+00:00",
+   "vu_le": "2026-12-25T19:22+00:00",
+   "resume": "Suite de ma série d’inspirations “bonnes idées / bonnes pratiques” dans le prolongement de mes ouvrages sur l’IMAGE-PRIX, le PENSER-CLIENT et la PRÉFÉRENCE (disponibles ici). Dans l’esprit d’un consommateur ordinaire, les prix web sont plus attractifs que les prix magasins. A tort ou à raison, le sentiment est là. Ce qui est, de facto, une …",
+   "enrichi": "2026-12-25",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/1000096041-scaled.jpg"
+  },
+  {
    "id": "2f841557544b",
    "titre": "[Le chiffre du jour] Grande distribution : la folle croissance du e-commerce alimentaire, portée par le succès du drive",
    "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/le-chiffre-du-jour-grande-distribution-la-folle-croissance-du-e-commerce-alimentaire-portee-par-le-succes-du-drive.LYOIY6AQWNE3BGD3T4JXAT6Z24.html",
@@ -86,6 +111,19 @@
    "vu_le": "2026-12-25T12:22+00:00",
    "resume": "",
    "enrichi": "2026-12-25"
+  },
+  {
+   "id": "c80b09d5f2dc",
+   "titre": "Metz : quels commerces seront ouverts ce samedi 26 décembre, malgré le jour férié ?",
+   "lien": "https://actu.fr/grand-est/metz_57463/metz-quels-commerces-seront-ouverts-ce-samedi-26-decembre-malgre-le-jour-ferie_65221743.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-24T15:30+00:00",
+   "vu_le": "2026-12-25T19:22+00:00",
+   "resume": "Malgré le jour férié du 26 décembre en Moselle, quelques magasins seront tout de même ouverts à Metz. Voici une liste non exhaustive pour faire ses courses de dernière minute.",
+   "enrichi": "2026-12-25",
+   "image": "https://static.actu.fr/uploads/2026/11/9aeb27b2700b6beeb27b2700b92fb2v.jpeg"
   },
   {
    "id": "46c60b44bc52",
