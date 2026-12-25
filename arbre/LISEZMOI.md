@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.10.0 (25 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.11.0 (25 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -43,6 +43,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.8.0 | Vues spéciales : roue des ancêtres, éventail, frise des vies, listes numérotées. Repères calculés dans chaque fiche. Rubrique « À retrouver ». |
 | 1.9.0 | Les papiers de famille : un abbé missionnaire, un soldat tué en août 1914, vingt ancêtres normands de plus, un portrait. |
 | 1.10.0 | Les actes de Paris : douze actes d'état civil lus aux Archives de Paris, quatre parents retrouvés (Granger, Seignot, Gaujal, Lévêque), trois doutes levés. |
+| 1.11.0 | Une génération de plus : le mariage Granger × Seignot de 1869 (Paris 20e), Biesles en Haute-Marne, Albi et Nantes pour les Gaujal et les Lévêque. |
 
 
 ## Les fichiers
@@ -97,7 +98,8 @@ de données, sinon les navigateurs gardent les anciennes données), et mettre `C
 - Retrouver les parents qui manquent : la rubrique « À retrouver » de la page en liste 67, avec l'acte à
   chercher pour chacun.
 - Compléter les prénoms coupés de la génération normande ajoutée en 1.9.0 (c'est dit dans chaque fiche).
-- Retrouver le mariage Granger × Seignot (Paris, avant 1872), le mariage Gaujal × Lévêque (Nantes, 1868 selon des arbres en ligne) et la naissance de Camille Louis Gaujal (Albi, 1845 ?).
+- Relire aux archives les actes cités par un arbre en ligne : naissance de Camille Louis Gaujal (Albi, 21 février 1845), mariage Gaujal × Lévêque (Nantes, 27 juillet 1868).
+- Chercher à Biesles (Haute-Marne) la naissance de Joséphine Seignot (8 mars 1838, nom écrit Seignof) et le mariage de ses parents ; à Paris, le mariage Granger × Lenoble (1820 ?).
 - Confirmer par des actes ce qui vient d'arbres en ligne.
 - Essayer la roue et la frise sur un vrai téléphone : elles n'ont été testées qu'en simulation.
 
