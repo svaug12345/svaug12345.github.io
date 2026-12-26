@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr/journal/ — Journal du site (charte SV)
-  Version 1.1.1 – 09/12/2026
+  Version 1.2.0 – 26/12/2026
   ------------------------------------------------------------
   Deux tableaux de bord sur une page :
    • SERVICES : est-ce que baiji.fr et les sous-domaines du NAS
@@ -30,6 +30,7 @@
    • v1.1.0 : affichage TABLETTE (page élargie, graphique et services
               côte à côte en paysage, listes en 2 ou 3 colonnes)
    • v1.1.1 : nom lisible pour /accueil/ (la liste des projets y a déménagé)
+   • v1.2.0 : « L'arbre de famille, qui l'ouvre » (suffixe du code famille ; script Google v1.3.0)
   ============================================================
 -->
 <html lang="fr">
@@ -404,6 +405,11 @@
         <div class="classement" id="sources"></div>
       </section>
 
+      <section class="card" id="bloc-famille" hidden>
+        <h2><span>L'arbre : qui l'ouvre</span><span class="aide">30 jours</span></h2>
+        <div id="famille"></div>
+      </section>
+
       <section class="card">
         <h2><span>Dernières visites</span></h2>
         <div id="dernieres"></div>
@@ -426,7 +432,7 @@
     /* ============================================================
        RÉGLAGES
        ============================================================ */
-    const VERSION = '1.1.1';
+    const VERSION = '1.2.0';
     // Adresse du script Google : lue dans /journal.js (un seul endroit à régler)
     const URL_JOURNAL = window.BAIJI_JOURNAL_URL || '';
     const DEMO = new URLSearchParams(location.search).has('demo');
@@ -551,6 +557,7 @@
       classement('navigateurs', v.navigateurs);
       classement('sources', v.sources);
       dernieres(v.dernieres);
+      famille(v.famille || []);
     }
 
     function afficherServices(services) {
@@ -624,12 +631,26 @@
         </div>`).join('') || '<p class="note">Rien pour l\'instant.</p>';
     }
 
+    // Le suffixe du code famille : « marie-jeanne » s'affiche « Marie-Jeanne »
+    const prenom = (q) => String(q).replace(/(^|-)[a-z]/g, (c) => c.toUpperCase());
+
+    // Qui a ouvert l'arbre en 30 jours (bloc caché tant que personne n'a de prénom dans son code)
+    function famille(liste) {
+      $('bloc-famille').hidden = !liste.length;
+      $('famille').innerHTML = liste.map(f => `
+        <div class="visite">
+          <div class="quand mono">${esc(quand(f.derniere))}</div>
+          <div><div class="page">${esc(prenom(f.nom))}</div>
+            <div class="infos">${nombre(f.vues)} visite${f.vues > 1 ? 's' : ''} · ${esc(f.appareil)}</div></div>
+        </div>`).join('');
+    }
+
     function dernieres(liste) {
       $('dernieres').innerHTML = liste.map(v => `
         <div class="visite">
           <div class="quand mono">${esc(quand(v.date))}</div>
           <div>
-            <div class="page">${esc(nomPage(v.page))}${v.app ? '<span class="badge">appli</span>' : ''}${v.moi ? '<span class="badge">moi</span>' : ''}</div>
+            <div class="page">${esc(nomPage(v.page))}${v.qui ? `<span class="badge">${esc(prenom(v.qui))}</span>` : ''}${v.app ? '<span class="badge">appli</span>' : ''}${v.moi ? '<span class="badge">moi</span>' : ''}</div>
             <div class="infos">${esc(v.appareil)} · ${esc(v.navigateur)}${v.source ? ' · depuis ' + esc(v.source) : ''}</div>
           </div>
         </div>`).join('') || '<p class="note">Aucune visite enregistrée pour l\'instant.</p>';
@@ -666,7 +687,9 @@
           appareils: [{ nom: 'Téléphone', vues: 402 }, { nom: 'TV', vues: 141 }, { nom: 'Ordinateur', vues: 101 }],
           navigateurs: [{ nom: 'Chrome', vues: 471 }, { nom: 'Samsung', vues: 88 }, { nom: 'Safari', vues: 61 }, { nom: 'Firefox', vues: 24 }],
           sources: [{ nom: 'Accès direct', vues: 560 }, { nom: 'web.whatsapp.com', vues: 42 }, { nom: 'www.google.com', vues: 18 }],
+          famille: [{ nom: 'prenom-a', vues: 4, derniere: h(2), appareil: 'Téléphone' }, { nom: 'prenom-b', vues: 1, derniere: h(50), appareil: 'Tablette' }],
           dernieres: [
+            { date: h(2), page: '/arbre/', appareil: 'Téléphone', navigateur: 'Safari', qui: 'prenom-a' },
             { date: h(0.05), page: '/famille/', appareil: 'TV', navigateur: 'Chrome', app: false, moi: false },
             { date: h(0.4), page: '/julien/', appareil: 'Téléphone', navigateur: 'Samsung', source: 'web.whatsapp.com' },
             { date: h(1.2), page: '/voitures/', appareil: 'Téléphone', navigateur: 'Chrome', app: true, moi: true },

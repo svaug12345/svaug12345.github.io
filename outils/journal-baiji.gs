@@ -1,6 +1,6 @@
 /*
   ============================================================
-  Google Apps Script « Journal baiji » — version 1.2.0 (20/12/2026)
+  Google Apps Script « Journal baiji » — version 1.3.0 (26/12/2026)
   ------------------------------------------------------------
   Trois rôles :
    1. VISITES : chaque page de baiji.fr (via /journal.js) envoie ici
@@ -15,7 +15,9 @@
   d'appareil et le navigateur (déduits du « user agent »), le site
   d'où l'on vient, et un identifiant ANONYME tiré au hasard dans le
   navigateur (pour compter les visiteurs différents). Jamais d'adresse
-  IP (Apps Script ne la voit pas), ni de nom, ni de cookie tiers.
+  IP (Apps Script ne la voit pas), ni de cookie tiers. Un prénom
+  seulement sur /arbre/ : le suffixe du code famille (« racine.prenom »),
+  colonne « Qui ». Le code lui-même n'est jamais envoyé.
   Les visites sont effacées au bout de 13 mois, les vérifications
   de services au bout de 30 jours.
 
@@ -42,6 +44,7 @@
   Historique :
    • 1.0.0 : visites, surveillance des services avec alertes e-mail, stats
    • 1.1.0 : clés réglables directement dans le code (CLES), sinon propriétés du script
+   • 1.3.0 : colonne « Qui » (suffixe du code famille de l'arbre), liste « famille » dans les stats
   ============================================================
 */
 
@@ -103,7 +106,7 @@ const FUSEAU = 'Europe/Paris';
 
 const ONGLET_VISITES = 'Visites';
 const ONGLET_SERVICES = 'Services';
-const ENTETES_VISITES = ['Date', 'Site', 'Page', 'Événement', 'Appareil', 'Navigateur', 'Installée', 'Source', 'Visiteur', 'Moi'];
+const ENTETES_VISITES = ['Date', 'Site', 'Page', 'Événement', 'Appareil', 'Navigateur', 'Installée', 'Source', 'Visiteur', 'Moi', 'Qui'];
 const ENTETES_SERVICES = ['Date', 'Service', 'Code', 'Durée (ms)', 'OK'];
 
 
@@ -215,6 +218,11 @@ function enregistrerVisite(p) {
 
   const onglet = SpreadsheetApp.getActive().getSheetByName(ONGLET_VISITES)
               || preparerOnglet(ONGLET_VISITES, ENTETES_VISITES);
+  // v1.3.0 : le Sheet d'avant n'a pas la colonne « Qui » : on écrit son titre la première fois
+  const colQui = ENTETES_VISITES.length;
+  if (onglet.getMaxColumns() < colQui) onglet.insertColumnsAfter(onglet.getMaxColumns(), colQui - onglet.getMaxColumns());
+  const qui = page.startsWith('/arbre/') ? String(p.qui || '').toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+/, '').slice(0, 20) : '';
+  if (qui && !onglet.getRange(1, colQui).getValue()) onglet.getRange(1, colQui).setValue('Qui').setFontWeight('bold');
   onglet.appendRow([
     new Date(),
     nettoyer(p.site, 20) || 'baiji',
@@ -225,7 +233,8 @@ function enregistrerVisite(p) {
     p.app === '1' ? 'oui' : '',             // page ouverte comme appli installée (PWA)
     nettoyer(p.src, 60),                     // site d'où l'on vient (vide = direct)
     nettoyer(p.vid, 12),                     // identifiant anonyme du navigateur
-    p.moi === '1' ? 'oui' : ''               // navigateur marqué « c'est moi »
+    p.moi === '1' ? 'oui' : '',              // navigateur marqué « c'est moi »
+    qui                                      // suffixe du code famille (arbre), sinon vide
   ]);
   return json({ ok: true });
 }
@@ -362,8 +371,18 @@ const jourDe = d => Utilities.formatDate(new Date(d), FUSEAU, 'yyyy-MM-dd');
 function statsVisites(sansMoi) {
   const limite = Date.now() - 30 * 864e5;
   // Colonnes : 0 Date, 1 Site, 2 Page, 3 Événement, 4 Appareil, 5 Navigateur,
-  //            6 Installée, 7 Source, 8 Visiteur, 9 Moi
-  const lignes = lireOnglet(ONGLET_VISITES)
+  //            6 Installée, 7 Source, 8 Visiteur, 9 Moi, 10 Qui
+  const toutes = lireOnglet(ONGLET_VISITES);
+  // Première ouverture avec un prénom : la visite part sans lui, puis un signal « ok » arrive avec.
+  // On donne donc ce prénom à la visite de l'arbre du même navigateur faite dans les 10 minutes d'avant.
+  toutes.forEach((l, i) => {
+    if (l[3] !== 'ok' || !l[10]) return;
+    for (let j = i - 1; j >= 0 && new Date(l[0]) - new Date(toutes[j][0]) < 6e5; j--) {
+      const v = toutes[j];
+      if (v[3] === 'visite' && v[8] === l[8] && String(v[2]).startsWith('/arbre/')) { v[10] = l[10]; break; }
+    }
+  });
+  const lignes = toutes
     .filter(l => l[3] === 'visite' && new Date(l[0]).getTime() >= limite)
     .filter(l => !(sansMoi && l[9] === 'oui'));
 
@@ -389,6 +408,15 @@ function statsVisites(sansMoi) {
     jours.push({ date: j, vues: parJour[j] ? parJour[j].vues : 0, visiteurs: parJour[j] ? parJour[j].visiteurs : 0 });
   }
 
+  // Qui a ouvert l'arbre : un prénom, son nombre de visites et la date de la dernière
+  const parQui = {};
+  lignes.forEach(l => {
+    if (!l[10]) return;
+    const f = parQui[l[10]] = parQui[l[10]] || { nom: String(l[10]), vues: 0 };
+    f.vues++; f.derniere = new Date(l[0]).toISOString(); f.appareil = l[4];
+  });
+  const famille = Object.keys(parQui).map(k => parQui[k]).sort((a, b) => a.derniere < b.derniere ? 1 : -1);
+
   const ids = {};
   lignes.forEach(l => ids[l[8] || ('?' + l[0])] = 1);
   const ajd = jourDe(new Date());
@@ -402,9 +430,10 @@ function statsVisites(sansMoi) {
     appareils: compter(l => l[4]),
     navigateurs: compter(l => l[5]),
     sources: compter(l => l[7] || 'Accès direct').slice(0, 10),
+    famille,
     dernieres: lignes.slice(-40).reverse().map(l => ({
       date: new Date(l[0]).toISOString(), page: l[2], appareil: l[4],
-      navigateur: l[5], app: l[6] === 'oui', source: l[7], moi: l[9] === 'oui'
+      navigateur: l[5], app: l[6] === 'oui', source: l[7], moi: l[9] === 'oui', qui: l[10] ? String(l[10]) : ''
     }))
   };
 }

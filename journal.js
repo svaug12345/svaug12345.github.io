@@ -1,6 +1,6 @@
 /* ============================================================
    journal.js — compteur de visites de baiji.fr
-   Version 1.1.1 (05/11/2026)
+   Version 1.2.0 (26/12/2026)
    ------------------------------------------------------------
    À inclure dans le <head> de chaque page suivie :
        <script src="/journal.js" defer></script>
@@ -15,8 +15,9 @@
    Ce qui part : la page, le site d'où l'on vient, le navigateur
    (user agent), si la page est ouverte comme appli installée, et
    un identifiant ANONYME tiré au hasard et gardé dans ce navigateur
-   (pour compter les visiteurs différents). Rien d'autre : pas de
-   nom, pas de cookie publicitaire, pas d'outil d'une autre société.
+   (pour compter les visiteurs différents). Une exception : sur
+   /arbre/, le prénom mis en suffixe du code famille, s'il y en a un
+   (jamais le code lui-même). Rien d'autre : pas de pas de cookie publicitaire, pas d'outil d'une autre société.
 
    ⚠️ Ne PAS l'ajouter à Paraphe : sa politique de confidentialité
    (Play Store) promet « aucun outil de statistiques ou de suivi ».
@@ -26,6 +27,7 @@
     • 1.1.0 : envoi par fetch « keepalive » (survit à un changement de page,
               utile pour la page de passage /photos/), image en secours
     • 1.1.1 : branchement sur le script Google « Journal baiji » (URL /exec)
+    • 1.2.0 : « qui » = suffixe du code famille, seulement sur /arbre/
    ============================================================ */
 
 (function () {
@@ -86,6 +88,9 @@
         vid: identifiant(),
         moi: lire("baiji-moi") === "1" ? "1" : "0"   // réglé depuis la page /journal/
       });
+      // L'arbre de famille : le prénom qui suit le code (« racine.prenom »), posé par arbre/index.html
+      const qui = /^\/arbre\//.test(location.pathname) ? lire("arbre.qui") : "";
+      if (qui) params.set("qui", qui);
       const adresse = URL_JOURNAL + "?" + params.toString();
       if (window.fetch) fetch(adresse, { mode: "no-cors", keepalive: true }).catch(function () {});
       else new Image().src = adresse;

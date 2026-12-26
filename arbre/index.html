@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.23.0
+  Version 1.24.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,10 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.24.0 (26/12/2026) : CODE FAMILLE + SUFFIXE. « racine.prenom » : la racine seule ouvre vivants.json, le
+     suffixe (localStorage « arbre.qui ») dit au Journal du site qui ouvre l'arbre. La racine ne part jamais.
+     Le code est demandé à l'arrivée (boîte « dlg-code »), une seule fois par appareil, et il est OBLIGATOIRE
+     (demande de Seb). C'est une porte, pas un coffre : famille.js reste lisible dans le dépôt public.
    • v1.23.0 (26/12/2026) : LES ACTES EN ENTIER. Sous un acte, « Voir l'acte et ce qu'il dit » (actes-lus.js et actes/,
      fabriqués par scripts/actes_lus.py) : Paris, Aisne, Creuse, Seine-Maritime, archives sous licence ouverte.
    • v1.22.0 (26/12/2026) : LES PHOTOS DE L'ONCLE. Vingt et une images de famille (photos/), sur douze fiches ;
@@ -621,6 +625,9 @@
     .boite :focus-visible { outline-color: var(--toile); }
     .boite h2 { margin: 0; font: 400 23px/1.5 var(--main); text-wrap: balance; }
     .boite p { margin: 8px 0 0; }  .boite .src { font-size: 15px; color: var(--gris); }
+    #dlg-code::backdrop { background: rgb(20, 42, 104); }             /* opaque : on ne voit pas l'arbre derrière */
+    #entree-code { width: 100%; min-height: 48px; margin-top: 16px; padding: 0 14px; border: 2px solid var(--toile); border-radius: 6px; background: #fff; color: #1b2330; font: inherit; font-size: 18px; }
+    #entree-erreur { color: var(--m-encre); font-weight: 700; min-height: 1.4em; }
     .boite fieldset { margin: 16px 0 0; padding: 0; border: 0; display: grid; gap: 8px; }
     .boite legend { padding: 0 0 6px; font-weight: 800; }
     .choix { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px; border: 1px solid #b9c6e8; border-left: 7px solid var(--c, #b9c6e8); border-radius: 6px; background: #edf2fe; cursor: pointer; line-height: 1.25; }
@@ -757,6 +764,8 @@
 
   <!-- « Quelles familles vous intéressent ? » : à la première visite, puis par le bouton « Familles » -->
   <dialog id="dlg-familles" class="boite" aria-labelledby="df-titre"><form method="dialog"></form></dialog>
+  <!-- Le code famille, demandé à la première visite : rempli par demanderEntree() -->
+  <dialog id="dlg-code" class="boite" aria-labelledby="dc-titre"></dialog>
   <!-- « Exporter » : rempli par export.js -->
   <dialog id="dlg-export" class="boite" aria-labelledby="de-titre"></dialog>
   <!-- Le film : rempli par film.js -->
@@ -765,16 +774,16 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.23.0&d=20261226-2135"></script>
-  <script src="racines.js?v=1.23.0"></script>
-  <script src="recits.js?v=1.23.0&d=20261226-2135"></script>
-  <script src="famille.js?v=1.23.0&d=20261226-2135"></script>
-  <script src="extraits.js?v=1.23.0&d=20261226-2135"></script>
-  <script src="actes-lus.js?v=1.23.0&d=20261226-2135"></script>
-  <script src="lieux.js?v=1.23.0"></script>
+  <script src="ancetres.js?v=1.24.0&d=20261226-2135"></script>
+  <script src="racines.js?v=1.24.0"></script>
+  <script src="recits.js?v=1.24.0&d=20261226-2135"></script>
+  <script src="famille.js?v=1.24.0&d=20261226-2135"></script>
+  <script src="extraits.js?v=1.24.0&d=20261226-2135"></script>
+  <script src="actes-lus.js?v=1.24.0&d=20261226-2135"></script>
+  <script src="lieux.js?v=1.24.0"></script>
   <script>
 "use strict";
-const VERSION = "1.23.0";
+const VERSION = "1.24.0";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1158,6 +1167,29 @@ function demanderFamilles() {
     ouvrirArbre(700);
   };
   d.showModal();
+}
+/* Le code famille, demandé en arrivant. Il n'est tapé qu'une fois : dechiffrer() le garde sur l'appareil.
+   Il est obligatoire : la boîte ne se ferme qu'avec le bon code (Échap et le bouton retour n'y font rien).
+   perime = le code gardé n'ouvre plus l'arbre (il a changé). Rend une promesse, tenue quand la boîte est fermée. */
+function demanderEntree(perime) {
+  const d = $("dlg-code");
+  d.innerHTML = `<form><h2 id="dc-titre">Le code famille</h2>
+    <p>${perime ? "Le code a changé : tapez le nouveau." : "Tapez le code que vous avez reçu. Cet appareil s'en souviendra."}</p>
+    <input id="entree-code" aria-label="Code famille" placeholder="Code famille" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+    <p id="entree-erreur" role="alert"></p>
+    <div class="boutons"><button class="bouton plein">Ouvrir l'arbre</button></div></form>`;
+  return new Promise((fini) => {
+    d.oncancel = (e) => e.preventDefault();
+    d.onclose = () => { if (complet) fini(true); else d.showModal(); };      // le navigateur l'a fermée quand même (deux fois Échap) : on la rouvre
+    d.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault();
+      const b = e.target.querySelector(".plein"); b.disabled = true; $("entree-erreur").textContent = "Ouverture…";
+      const r = await dechiffrer($("entree-code").value);
+      b.disabled = false;
+      if (r === "ok") d.close(); else { $("entree-erreur").textContent = r; $("entree-code").focus(); }
+    };
+    d.showModal();
+  });
 }
 // Ce qu'on voit en arrivant. Un choix de familles : leur feuille entière, sauf si l'appareil a son propre point de départ.
 function ouvrirArbre(duree = 0) {
@@ -2562,7 +2594,7 @@ function manques() {
 function demanderCode() {
   etape = -1;
   montrer(`${CROIX}${lienRetour()}<h2>Le code famille</h2>
-    <p>Tout l'arbre se lit sans code. Le code ajoute seulement les dates des personnes en vie et les cousins d'aujourd'hui, qui ne sont pas publiés.</p>
+    <p>Il ajoute les dates des personnes en vie et les cousins d'aujourd'hui.</p>
     <form id="form-code"><input id="code" aria-label="Code famille" placeholder="Code famille" autocomplete="off" autocapitalize="none" spellcheck="false">
     <p id="erreur" role="alert"></p><button class="bouton plein">Ouvrir</button></form>`, "#code");
 }
@@ -2613,11 +2645,17 @@ panneau.addEventListener("submit", async (e) => {
    Un mauvais code donne une mauvaise clé : decrypt() échoue, c'est tout.
    ============================================================ */
 const octets = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const MAUVAIS_CODE = "Ce n'est pas le bon code.";
 async function dechiffrer(code) {
   if (complet) return "ok";
-  code = code.trim().toLowerCase().replace(/[\s–—]+/g, "-");
+  // « racine.prenom » : la racine ouvre l'arbre, le suffixe (facultatif) dit seulement qui l'ouvre.
+  // Il n'ouvre rien et ne protège rien : c'est une étiquette pour le journal des visites.
+  const [avant, ...apres] = code.trim().split(".");
+  code = avant.trim().toLowerCase().replace(/[\s–—]+/g, "-");
+  const qui = apres.join("").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 20);
   let c;
-  try { c = await (await fetch("vivants.json?v=" + VERSION)).json(); }
+  // « no-cache » : on demande toujours au site si le fichier a changé (utile le jour où l'on change de code)
+  try { c = await (await fetch("vivants.json?v=" + VERSION, { cache: "no-cache" })).json(); }
   catch (e) { return "Pas de connexion : réessayez dans un instant."; }
   try {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
@@ -2627,8 +2665,15 @@ async function dechiffrer(code) {
     if (foyer) defocaliser();                                    // une lignée seule ou une vue spéciale : on revient d'abord à l'arbre
     fusionner(JSON.parse(new TextDecoder().decode(clair)), true); complet = true;
     relever(); poserFamilles();
-  } catch (e) { return "Ce n'est pas le bon code."; }
-  try { localStorage.setItem("arbre.code", code); } catch (e) { /* mémoire du navigateur bloquée : tant pis */ }
+  } catch (e) { return MAUVAIS_CODE; }
+  try {
+    const neuf = qui && localStorage.getItem("arbre.qui") !== qui;
+    localStorage.setItem("arbre.code", qui ? code + "." + qui : code);
+    if (qui) localStorage.setItem("arbre.qui", qui); else localStorage.removeItem("arbre.qui");
+    // Première ouverture avec ce prénom : la visite est déjà partie sans lui, on envoie donc un second signal.
+    // Les fois suivantes, journal.js lit « arbre.qui » tout seul.
+    if (neuf && window.baijiJournal) window.baijiJournal("ok");
+  } catch (e) { /* mémoire du navigateur bloquée : tant pis */ }
   return "ok";
 }
 
@@ -2716,7 +2761,11 @@ addEventListener("resize", appliquer);
   // v1.16.0 : on arrive sur la famille proche du point de départ (toute la famille reste à un bouton)
   // v1.17.0 : avec un choix de familles, on arrive sur leur feuille (voir ouvrirArbre)
   if (voulu) toutVoir(0); else ouvrirArbre();
-  if (code && await dechiffrer(code) === "ok") {
+  let r = code ? await dechiffrer(code) : "";
+  // Pas de code gardé, ou un code qui n'est plus le bon : on le demande (même en arrivant par le lien d'une fiche).
+  // Sans réseau, on ne demande rien : le code gardé est peut-être bon.
+  if ((r === MAUVAIS_CODE || !code) && await demanderEntree(r === MAUVAIS_CODE)) r = "ok";
+  if (r === "ok") {
     dessiner(); if (!etroit()) accueil(); if (!voulu) ouvrirArbre();
   }
   if (voulu && A.personnes[voulu] && !A.personnes[voulu].fantome) ouvrir(() => fiche(voulu));
@@ -2727,8 +2776,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.23.0"></script>
-  <script src="export.js?v=1.23.0"></script>
-  <script src="film.js?v=1.23.0"></script>
+  <script src="carte.js?v=1.24.0"></script>
+  <script src="export.js?v=1.24.0"></script>
+  <script src="film.js?v=1.24.0"></script>
 </body>
 </html>

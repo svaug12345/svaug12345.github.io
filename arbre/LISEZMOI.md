@@ -78,7 +78,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `racines.js` | Les ancêtres d'avant 1794, numérotés en sosa ; la page calcule leur place. | À la main |
 | `recits.js` | Sources, figures, visite, carte et « ce qui reste à prouver » du côté paternel. | À la main |
 | `famille.js` | Le côté maternel, les familles alliées, les générations d'aujourd'hui. | **Fabriqué** : ne pas le modifier ici |
-| `vivants.json` | Complément chiffré, facultatif (voir plus bas). | **Fabriqué** |
+| `vivants.json` | Complément chiffré ; le code qui l'ouvre est demandé à l'entrée (voir plus bas). | **Fabriqué** |
 | `photos/` | Photos et papiers de famille, réduits et sans métadonnées. Jamais une personne en vie. | À la main |
 | `extraits.js`, `extraits/` | Les morceaux de documents surlignés, sous les sources. Papiers de famille et archives sous Licence Ouverte. | **Fabriqué** (`scripts/extraits.py`) |
 | `actes-lus.js`, `actes/` | Les actes en entier : ce qu'ils disent et leurs images. Archives sous licence ouverte seulement (Paris, Aisne, Creuse, Seine-Maritime). | **Fabriqué** (`scripts/actes_lus.py`) |
