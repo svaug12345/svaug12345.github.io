@@ -30,12 +30,19 @@ function fiche(k, bouger) {
   const preuve = q.c === "acte" ? `Lu dans : ${q.d.map(d => `<a href="#doc-${d}">${DOCUMENTS[d].t.replace(/^[A-Z]/, c => c.toLowerCase())}</a>`).join(", ")}.` : q.c === "arbre" ? "D'après un arbre publié en ligne. À vérifier dans les registres." : "";
   $("fiche").innerHTML = parents + `<div class="lien"></div><div class="personne"><h3 tabindex="-1">${nomDe(k)}</h3><p class="role">${role(k)}</p>
     <dl>${li(q.f ? "Née" : "Né", q.ne)}${li(q.f ? "Morte" : "Mort", q.mort)}${li("Métier", q.m)}</dl>
-    ${q.t ? `<p>${q.t}</p>` : ""}${q.doute ? `<p class="doute"><b>Pas certain.</b> ${q.doute}</p>` : ""}${preuve ? `<p class="preuve">${preuve}</p>` : ""}</div>`
+    ${q.t ? `<p>${q.t}</p>` : ""}${q.doute ? `<p class="doute"><b>Pas certain.</b> ${q.doute}</p>` : ""}${preuve ? `<p class="preuve">${preuve}</p>` : ""}
+    ${PERSONNES[P] || PERSONNES[M] ? `<div class="pied"><button type="button" class="ecouter" data-de="${k}" data-en="arbre">Ses ancêtres en arbre</button><button type="button" class="ecouter" data-de="${k}" data-en="cercle">En cercle</button></div>` : ""}</div>`
     + (k > 1 ? `<div class="lien"></div><div class="enfant">${cle(Math.floor(k / 2))}</div>` : "");
   if (bouger) { $("arbre").scrollIntoView(); $("fiche").querySelector("h3").focus({ preventScroll: true }); }
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { if (location.hash === "#p" + b.dataset.p) fiche(+b.dataset.p, true); else location.hash = "p" + b.dataset.p; } });
-function suivreAdresse() { const m = location.hash.match(/^#p(\d+)$/); if (m && PERSONNES[m[1]]) fiche(+m[1], true); }
+// Trois adresses possibles : #p7 (une fiche), #arbre-7 et #cercle-7 (les dessins de vues.js)
+function suivreAdresse() {
+  const m = location.hash.match(/^#(p|arbre-|cercle-)(\d+)$/); if (!m || !PERSONNES[m[2]]) return;
+  if (m[1] === "p") { montrerVue(null); fiche(+m[2], true); return; }
+  montrerVue(m[1].slice(0, -1), +m[2]);
+  const c = document.querySelector(".choix-vue"), r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .2) c.scrollIntoView();
+}
 addEventListener("hashchange", suivreAdresse);
 
 // ---------- L'histoire, avec lecture à voix haute par l'appareil ----------

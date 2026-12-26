@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <!--
-  La famille de Monique — version 1.0.0 (26/12/2026)
+  La famille de Monique — version 1.1.0 (26/12/2026)
+   • v1.1.0 : deux dessins de la famille, l'arbre et le cercle (vues.js), avec zoom et plein écran
+   • v1.0.0 : première version
   À quoi sert la page : raconter et montrer la famille de Monique Sirotenko, en gros caractères et sans rien à apprendre.
   C'est une AUTRE famille que celle de arbre/ : les deux sites ne partagent aucune donnée.
    • donnees.js  : les faits (personnes, histoire, lieux, documents, questions). C'est là qu'on corrige.
    • contours.js : le dessin de la France pour la carte.
+   • vues.js     : l'arbre et le cercle.
    • site.js     : l'affichage.   • style.css : l'habillage (une plaque de rue parisienne et des porte-clés d'hôtel).
   Une personne en vie n'a que son nom.
+  À chaque version, changer aussi le « ?v= » des fichiers : les navigateurs les gardent 4 heures.
 -->
 <html lang="fr">
 <head>
@@ -16,7 +20,7 @@
 <title>La famille de Monique</title>
 <meta name="description" content="Des Poignant, des Paris et des Sirotenko : l'histoire de la famille de Monique, documents à l'appui.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23216043'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%231b3f7a'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.1.0">
 <!-- PWA : la page est installable sur téléphone (voir outils/generer-pwa.py) -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -38,13 +42,25 @@
   </div>
   <p class="intro">Un homme venu de Koursk loue une chambre dans un hôtel de Paris. Il épouse la fille de la patronne. Voici leur histoire, et celle des familles d'où ils viennent.</p>
   <nav aria-label="Les parties du site">
-    <a href="#histoire">L'histoire</a><a href="#arbre">Les personnes</a><a href="#lieux">Les lieux</a><a href="#documents">Les documents</a><a href="#questions">Les questions</a>
+    <a href="#histoire">L'histoire</a><a href="#arbre-1">L'arbre</a><a href="#cercle-1">Le cercle</a><a href="#lieux">Les lieux</a><a href="#documents">Les documents</a><a href="#questions">Les questions</a>
   </nav>
 </header>
 <main>
   <section id="histoire"><h2>L'histoire</h2><div id="chapitres"></div></section>
   <section id="arbre"><h2>Les personnes</h2>
-    <p class="aide">Touchez un nom pour ouvrir sa fiche. Les parents sont au-dessus, l'enfant est en dessous.</p>
+    <div class="choix-vue" role="group" aria-label="Façon de montrer la famille"><button type="button" data-vue="fiche" aria-pressed="true">Une fiche</button><button type="button" data-vue="arbre" aria-pressed="false">L'arbre</button><button type="button" data-vue="cercle" aria-pressed="false">Le cercle</button></div>
+    <p class="aide" id="aide-fiche">Touchez un nom pour ouvrir sa fiche. Les parents sont au-dessus, l'enfant est en dessous.</p>
+    <div id="bloc-dessin" hidden>
+      <h3 id="titre-dessin"></h3>
+      <p class="aide" id="aide-dessin"></p>
+      <button type="button" class="ecouter" id="retour-monique" data-de="1" hidden>Revenir à Monique</button>
+      <div id="dessin">
+        <svg id="dessin-svg" role="group" aria-labelledby="titre-dessin"><g></g></svg>
+        <div class="manettes"><button type="button" data-zoom="+" aria-label="Grossir">+</button><button type="button" data-zoom="-" aria-label="Réduire">−</button><button type="button" data-zoom="tout">Tout voir</button><button type="button" id="plein">Plein écran</button></div>
+        <div id="choix" aria-live="polite" hidden></div>
+      </div>
+      <ul class="cles-couleurs"><li class="si">Côté Sirotenko</li><li class="po">Côté Poignant</li><li class="pa">Côté Paris</li><li class="doux">Case pâle : d'après un arbre en ligne, à vérifier</li></ul>
+    </div>
     <div id="fiche" aria-live="polite"></div>
     <details id="toutes"><summary>Voir tout le monde, génération par génération</summary><div id="generations"></div></details>
   </section>
@@ -55,6 +71,6 @@
   <section id="questions"><h2>Ce qu'on aimerait savoir</h2><p class="aide">Monique a peut-être la réponse.</p><div id="liste-questions"></div></section>
 </main>
 <footer>Recherches faites en décembre 2026 dans les archives de Paris, du Jura et de la Côte-d'Or.</footer>
-<script src="donnees.js"></script><script src="contours.js"></script><script src="site.js"></script>
+<script src="donnees.js?v=1.1.0"></script><script src="contours.js?v=1.1.0"></script><script src="vues.js?v=1.1.0"></script><script src="site.js?v=1.1.0"></script>
 </body>
 </html>
