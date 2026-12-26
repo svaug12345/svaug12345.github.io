@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.24.0
+  Version 1.25.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.25.0 (27/12/2026) : UN ACTE, UNE PREUVE SUR CHAQUE FICHE (demande de Seb). Tous les actes cités ont leur image, ou à
+     défaut ce que dit l'acte et une phrase qui explique pourquoi l'image manque (champ « pq » d'actes-lus.js). Images en plus :
+     Loir-et-Cher, Eure-et-Loir, Drôme et Mémoire des hommes.
    • v1.24.0 (26/12/2026) : CODE FAMILLE + SUFFIXE. « racine.prenom » : la racine seule ouvre vivants.json, le
      suffixe (localStorage « arbre.qui ») dit au Journal du site qui ouvre l'arbre. La racine ne part jamais.
      Le code est demandé à l'arrivée (boîte « dlg-code »), une seule fois par appareil, et il est OBLIGATOIRE
@@ -774,17 +777,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.24.0&d=20261226-2233"></script>
-  <script src="racines.js?v=1.24.0"></script>
-  <script src="recits.js?v=1.24.0&d=20261226-2233"></script>
-  <script src="famille.js?v=1.24.0&d=20261226-2233"></script>
-  <script src="extraits.js?v=1.24.0&d=20261226-2233"></script>
-  <script src="actes-lus.js?v=1.24.0&d=20261226-2233"></script>
-  <script src="lieux.js?v=1.24.0"></script>
+  <script src="ancetres.js?v=1.25.0&d=20261226-2245"></script>
+  <script src="racines.js?v=1.25.0"></script>
+  <script src="recits.js?v=1.25.0&d=20261226-2245"></script>
+  <script src="famille.js?v=1.25.0&d=20261226-2245"></script>
+  <script src="extraits.js?v=1.25.0&d=20261226-2245"></script>
+  <script src="actes-lus.js?v=1.25.0&d=20261226-2245"></script>
+  <script src="lieux.js?v=1.25.0"></script>
   <script>
 "use strict";
-const VERSION = "1.24.0";
-const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
+const VERSION = "1.25.0";
+const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
 // Les vues spéciales dessinées dans la toile : [nom court (bouton de la barre), début du titre de la barre]
@@ -2231,7 +2234,7 @@ function fiche(id) {
   const enEntier = (a) => { const x = (window.ACTES_LUS || {})[a[0] + "|" + a[1]]; if (!x) return "";
     const n = x.im.length;
     return `<details class="acte-lu"><summary>${n ? "Voir l'acte" + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit l'acte"}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
-      x.im.map(([f, l, h], i) => `<a href="actes/${f}" target="_blank" rel="noopener"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy"></a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. Touchez une image pour l'agrandir.</small>` : ""}</details>`; };
+      x.im.map(([f, l, h], i) => `<a href="actes/${f}" target="_blank" rel="noopener"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy"></a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
   const trouvaille = (t) => `<li>${sur(t[0])}${extrait(t[0])}${extrait(t[0]) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
@@ -2776,8 +2779,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.24.0"></script>
-  <script src="export.js?v=1.24.0"></script>
-  <script src="film.js?v=1.24.0"></script>
+  <script src="carte.js?v=1.25.0"></script>
+  <script src="export.js?v=1.25.0"></script>
+  <script src="film.js?v=1.25.0"></script>
 </body>
 </html>
