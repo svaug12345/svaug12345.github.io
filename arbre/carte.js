@@ -1,5 +1,5 @@
 /* ============================================================
-   carte.js — LA CARTE plein écran de l'arbre (v1.17.0, 26/12/2026)
+   carte.js — LA CARTE plein écran de l'arbre (v1.18.0, 26/12/2026)
    Chargé après index.html : il se sert de A (l'arbre), R (les récits), foyer, elu, famSet, montee(), lire(), sur()…
 
    • Les points viennent des fiches elles-mêmes : naissance, mariage, naissance des enfants, décès.
@@ -76,13 +76,14 @@ const enX = (lon) => lon * 68.2, enY = (lat) => -lat * 100;           // un degr
 const s1 = (n) => (n > 1 ? "s" : "");
 const quiEst = (id) => { const p = A.personnes[id]; return `${p.prenom} ${p.nom}`; };
 
+const placeDe = (l) => ({ x: enX((l.loin || [l.lon])[0]), y: enY(l.loin ? l.loin[1] : l.lat) });
 function chargerCarte(id) {
   const P = A.personnes, ids = groupeCarte(id), lieux = {};
   let sans = 0;
   for (const q of ids) for (const e of etapes(q)) {
     if (!e.lieu) { sans++; continue; }
     if (e.type === "enfant" && ids.includes(e.avec)) continue;        // déjà compté comme naissance de l'enfant
-    const l = lieux[e.lieu.cle] = lieux[e.lieu.cle] || { ...e.lieu, x: enX((e.lieu.loin || [e.lieu.lon])[0]), y: enY(e.lieu.loin ? e.lieu.loin[1] : e.lieu.lat), evs: [], ids: new Set() };
+    const l = lieux[e.lieu.cle] = lieux[e.lieu.cle] || { ...e.lieu, ...placeDe(e.lieu), evs: [], ids: new Set() };
     l.evs.push(e); l.ids.add(q);
   }
   const vies = ids.map((q) => { const e = etapes(q), p = P[q], fin = anneeDe(p.d);
@@ -90,7 +91,7 @@ function chargerCarte(id) {
   const moves = deplacements(ids), ans = vies.flatMap((v) => v.e.map((e) => e.an));
   Object.assign(CA, { id, ids, lieux: Object.values(lieux).sort((a, b) => b.ids.size - a.ids.size), vies, moves, sans, choix: null, grappes: null,
     a0: ans.length ? Math.min(...ans) : 1700, a1: ans.length ? Math.max(...ans) : 1950 });
-  CA.an = CA.a0; CA.vu = null;
+  CA.an = CA.a0; CA.vu = null; CA.voy = null;
 }
 
 function ouvrirCarte(id) {
@@ -102,9 +103,9 @@ function ouvrirCarte(id) {
   chargerCarte(id);
   atlas.innerHTML = `<header><h2 id="atlas-titre"></h2><button data-c="qui" class="pousse" aria-label="Choisir une personne">Chercher</button><button data-c="tous">Toute la carte</button><button data-c="export">Exporter</button><button data-c="fermer" aria-label="Fermer la carte">✕</button></header>
     <div class="cadre"><svg id="carte-svg" role="group" aria-label="Carte des lieux de la famille"></svg><ul class="legende-fils"></ul>
-      <div class="zooms"><button data-c="plus" aria-label="Rapprocher">+</button><button data-c="moins" aria-label="Éloigner">−</button><button data-c="cadrer" aria-label="Voir toute la carte" title="Tout voir">⤢</button></div></div>
+      <div class="zooms"><button data-c="plus" aria-label="Rapprocher">+</button><button data-c="moins" aria-label="Éloigner">−</button><button data-c="grand" aria-pressed="false" aria-label="Voir la carte en grand" title="En grand">⛶</button><button data-c="cadrer" aria-label="Voir toute la carte" title="Tout voir">Tout</button></div></div>
     <aside id="atlas-infos" tabindex="-1"></aside>
-    <footer><div class="bascule" role="group" aria-label="Ce que montre la carte"><button data-c="lieux">Les lieux</button><button data-c="temps">Dans le temps</button></div><div class="temps" hidden></div></footer>`;
+    <footer><div class="bascule" role="group" aria-label="Ce que montre la carte"><button data-c="lieux">Les lieux</button><button data-c="temps">Dans le temps</button><button data-c="voyage">Voyage</button></div><div class="temps" hidden></div></footer>`;
   atlas.hidden = false;
   for (const e of document.body.children) if (e !== atlas && e.tagName !== "DIALOG" && e.tagName !== "SCRIPT" && !e.inert) { e.inert = true; e.dataset.carte = 1; }
   garder();                                  // le bouton retour du téléphone fermera la carte
@@ -125,7 +126,8 @@ function posercarte() {
 function fermerCarte(parLeTelephone) {
   if (!CA) return;
   const r = CA.retour; cancelAnimationFrame(CA.lecture); CA = null;
-  atlas.hidden = true; atlas.innerHTML = "";
+  if (atlas.classList.contains("plein")) { atlas.classList.remove("plein", "panneau"); pleinEcran(false); }
+  atlas.classList.remove("voyage"); atlas.hidden = true; atlas.innerHTML = "";
   for (const e of document.querySelectorAll("[data-carte]")) { e.inert = false; delete e.dataset.carte; }
   if (r && r.isConnected) r.focus({ preventScroll: true });
   if (sentinelle && parLeTelephone !== true && panneau.hidden && !gardeArbre()) { onRetire = true; history.back(); }
@@ -135,6 +137,7 @@ function fermerCarte(parLeTelephone) {
 const tailleCarte = () => { const s = $("carte-svg"); return [s.clientWidth || 600, s.clientHeight || 400]; };
 function cadrerCarte() {
   const [w, h] = tailleCarte();
+  if (CA.mode === "voyage" && CA.voy && placees().length) { viserVoyage(true, 1); CA.kmin = CA.k * .6; return; }
   let g = CA.lieux; if (!g.length) g = [{ x: enX(-4.5), y: enY(51) }, { x: enX(8), y: enY(42.5) }];
   const x = g.map((l) => l.x), y = g.map((l) => l.y), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y);
   const m = Math.min(90, w * .16);
@@ -150,8 +153,8 @@ let aRefaire = 0;
 const redessiner = () => { if (!aRefaire) aRefaire = requestAnimationFrame(() => { aRefaire = 0; if (CA) dessinerCarte(); }); };
 function brancherSvg() {
   const s = $("carte-svg"), doigts = new Map(); let bouge = 0;
-  s.addEventListener("wheel", (e) => { e.preventDefault(); const r = s.getBoundingClientRect(); zoomerCarte(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-  s.addEventListener("pointerdown", (e) => { s.setPointerCapture(e.pointerId); if (!doigts.size) bouge = 0; doigts.set(e.pointerId, [e.clientX, e.clientY]); });
+  s.addEventListener("wheel", (e) => { e.preventDefault(); if (CA.mode === "voyage") pauser(); const r = s.getBoundingClientRect(); zoomerCarte(Math.exp(-e.deltaY * (e.deltaMode ? .05 : .0016)), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  s.addEventListener("pointerdown", (e) => { if (CA.mode === "voyage") pauser(); s.setPointerCapture(e.pointerId); if (!doigts.size) bouge = 0; doigts.set(e.pointerId, [e.clientX, e.clientY]); });
   s.addEventListener("pointermove", (e) => {
     const av = doigts.get(e.pointerId); if (!av || !CA) return;
     const autre = [...doigts].find(([k]) => k !== e.pointerId), ici = [e.clientX, e.clientY], dx = ici[0] - av[0], dy = ici[1] - av[1];
@@ -182,7 +185,8 @@ function grappes() {
 }
 const filDe = (ids) => { const n = {}; for (const q of ids) { const f = A.personnes[q].fil; n[f] = (n[f] || 0) + 1; } return Object.keys(n).sort((a, b) => n[b] - n[a])[0] || "x"; };
 function dessinerCarte() {
-  const s = $("carte-svg"), [w, h] = tailleCarte(), G = grappes(), temps = CA.mode === "temps", an = CA.an;
+  atlas.classList.toggle("panneau", (!!CA.choix || (CA.mode === "voyage" && !CA.voy)) && atlas.classList.contains("plein"));
+  const s = $("carte-svg"), [w, h] = tailleCarte(), voyage = CA.mode === "voyage", G = voyage ? [] : grappes(), temps = CA.mode === "temps", an = CA.an;
   const px = (x) => (x - CA.cx) * CA.k + w / 2, py = (y) => (y - CA.cy) * CA.k + h / 2, r1 = (v) => Math.round(v * 10) / 10;
   const trace = (l) => l.map(([lon, lat], i) => `${i ? "L" : "M"}${r1(px(enX(lon)))} ${r1(py(enY(lat)))}`).join("");
   let o = `<path class="terre voisine" d="${trace(CONTOURS.angleterre)}Z"/><path class="terre" d="${trace(CONTOURS.france)}Z"/><path class="terre" d="${trace(CONTOURS.corse)}Z"/>`;
@@ -194,7 +198,7 @@ function dessinerCarte() {
       d: (t = 1) => { const [ex, ey] = t === 1 ? [x2, y2] : [(1 - t) ** 2 * x1 + 2 * t * (1 - t) * mx + t * t * x2, (1 - t) ** 2 * y1 + 2 * t * (1 - t) * my + t * t * y2]; return `M${r1(x1)} ${r1(y1)}Q${r1(x1 + (mx - x1) * t)} ${r1(y1 + (my - y1) * t)} ${r1(ex)} ${r1(ey)}`; } }; };
   const fleche = (c, f, t, taille, op) => { const [x, y] = c.en(t), [u, v] = c.en(t - .03), a = Math.atan2(y - v, x - u) * 180 / Math.PI; return `<path class="fleche ${f}" opacity="${op}" transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(a)})" d="M${taille} 0L${-taille} ${-taille}L${-taille} ${taille}Z"/>`; };
   const paires = {}, passants = [];
-  for (const m of CA.moves) {
+  for (const m of voyage ? [] : CA.moves) {
     const a = G.de[m.de.lieu.cle], b = G.de[m.vers.lieu.cle];
     if (a === b || (temps && depart(m) > an)) continue;
     const f = A.personnes[m.qui].fil, c = paires[a.cle + ">" + b.cle + f] = paires[a.cle + ">" + b.cle + f] || { a, b, f, n: 0, der: 0 };
@@ -232,6 +236,7 @@ function dessinerCarte() {
     pts += `<g data-lieu="${sur(g.cle)}" role="button" tabindex="0" aria-label="${sur(dit)}"><title>${sur(dit)}</title><circle cx="${r1(x)}" cy="${r1(y)}" r="${Math.max(18, r + 4)}" fill="transparent"/><circle class="pt ${ids.length ? filDe(ids) : "vide"}${g === choisi ? " choisi" : ""}" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"/>${r > 10 ? `<text class="nb" x="${r1(x)}" y="${r1(y + 4.5)}" text-anchor="middle">${ids.length}</text>` : ""}</g>`;
     if (p) { pris.push([p[3], p[1] - 13, p[3] + l, p[1] + 4]); noms += `<text class="ville${ids.length ? "" : " pale"}" x="${r1(p[0])}" y="${r1(p[1])}" text-anchor="${p[2]}" pointer-events="none">${sur(t)}</text>`; }
   }
+  if (voyage && CA.voy) { const [f, p, n] = dessinerVoyage(px, py, courbe, libre, pris, r1); o += f; pts += p; noms += n; }
   let fond = "";
   for (const [n, lon, lat] of REGIONS) { const x = px(enX(lon)), y = py(enY(lat)), l = n.length * 9.5; if (libre([x - l / 2, y - 12, x + l / 2, y + 4])) { pris.push([x - l / 2, y - 12, x + l / 2, y + 4]); fond += `<text class="dep" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${n}</text>`; } }
   for (const [n, c] of FLEUVES) { const [lon, lat] = c[Math.floor(c.length / 2)], x = px(enX(lon)) + 7, y = py(enY(lat)) - 5, l = n.length * 6.5; if (libre([x, y - 11, x + l, y + 3])) fond += `<text class="nom-fleuve" x="${r1(x)}" y="${r1(y)}">${n}</text>`; }
@@ -262,6 +267,7 @@ function infos() {
       <ul>${l.map((e) => ligneQui(e.qui, e.an, e.env, `${sur(raconter1(e))}${noms.length > 1 || e.texte !== e.ou.nom ? ` · ${sur(e.texte)}` : ""}`)).join("")}</ul>`;
     return;
   }
+  if (CA.mode === "voyage") { infosVoyage(); return; }
   const p = CA.id && P[CA.id];
   if (CA.mode === "temps") {
     const an = Math.floor(CA.an), l = CA.moves.filter((m) => m.b <= an && m.b > an - 15).reverse(), suite = CA.moves.find((m) => m.b > an);
@@ -276,24 +282,26 @@ function infos() {
   z.innerHTML = `<h3>${p ? sur(quiEst(CA.id)) + " et ses ancêtres" : "Où ils ont vécu"}</h3>
     <p>${CA.lieux.length} lieu${CA.lieux.length > 1 ? "x" : ""}, ${new Set(CA.lieux.flatMap((l) => [...l.ids])).size} personnes, ${CA.moves.length} déplacement${s1(CA.moves.length)}${CA.lieux.length ? `, de ${CA.a0} à ${CA.a1}` : ""}.</p>
     ${CA.lieux.length ? `<p class="src">Touchez un point pour savoir qui y a vécu. Le trait va d'un lieu au suivant dans la vie d'une même personne.</p>` : `<p>Aucun lieu connu pour ce choix.</p>`}
-    ${p ? `<p><button class="lien" data-c="fiche" data-id="${CA.id}">Voir sa fiche ›</button></p>` : ""}
+    ${p ? `<p><button class="lien" data-c="fiche" data-id="${CA.id}">Voir sa fiche ›</button></p><p><button class="lien" data-c="voyage">▶ Remonter sa lignée en voyage</button></p>` : ""}
     <ul>${CA.lieux.slice(0, 40).map((l) => `<li><button data-c="lieu" data-cle="${sur(l.cle)}" style="--c:var(--${filDe(l.ids)})"><b>${l.ids.size}</b><span><strong>${sur(l.nom)}</strong><small>${sur(l.region)}</small></span></button></li>`).join("")}</ul>
     ${CA.sans ? `<p class="src">${CA.sans} mention${s1(CA.sans)} de lieu ne ${CA.sans > 1 ? "sont" : "est"} pas sur la carte : l'endroit n'est pas identifié avec certitude.</p>` : ""}
     <p class="src">Position des communes : API Géo (geo.api.gouv.fr). Contours et fleuves dessinés à la main.</p>`;
 }
 function choisirLieu(cle) { CA.choix = cle; if (cle) pauser(); infos(); $("atlas-infos").scrollTop = 0; dessinerCarte(); }
-function chercherQui() {
+function chercherQui(titre = "La carte de qui ?", aide = "La carte ne montrera que cette personne et ses ancêtres.") {
   const z = $("atlas-infos"); pauser(); CA.choix = null; CA.vu = null;
-  z.innerHTML = `<h3>La carte de qui ?</h3><p>La carte ne montrera que cette personne et ses ancêtres.</p><p><input type="search" id="carte-qui" placeholder="Un prénom, un nom…" aria-label="Chercher une personne" autocomplete="off" spellcheck="false"></p><ul id="carte-trouves" aria-live="polite"></ul>`;
+  z.innerHTML = `<h3>${titre}</h3><p>${aide}</p><p><input type="search" id="carte-qui" placeholder="Un prénom, un nom…" aria-label="Chercher une personne" autocomplete="off" spellcheck="false"></p><ul id="carte-trouves" aria-live="polite"></ul>`;
   $("carte-qui").focus();
   $("carte-qui").oninput = (e) => { const t = e.target.value.trim(); $("carte-trouves").innerHTML = !t ? "" : trouver(t).slice(0, 20).map(([id, p]) => ligneQui(id, annee(p.n) || "?", 0, sur((p.n && p.n[1]) || ""))).join("") || `<li class="src">Personne ne correspond.</li>`; };
 }
 
 /* ---------- Le temps ---------- */
 function reglerMode(mode) {
-  CA.mode = mode; CA.choix = null; pauser();
-  for (const m of ["lieux", "temps"]) atlas.querySelector(`[data-c="${m}"]`).setAttribute("aria-pressed", m === mode);
-  const z = atlas.querySelector(".temps"); z.hidden = mode !== "temps";
+  const avant = CA.mode; CA.mode = mode; CA.choix = null; pauser();
+  for (const m of ["lieux", "temps", "voyage"]) atlas.querySelector(`.bascule [data-c="${m}"]`).setAttribute("aria-pressed", m === mode);
+  const z = atlas.querySelector(".temps"); z.hidden = mode === "lieux" || (mode === "voyage" && !CA.id); atlas.classList.toggle("voyage", mode === "voyage");
+  if (mode === "voyage") { if (CA.id && !CA.voy) preparerVoyage([CA.id]); reglerVoyage(); return; }
+  if (avant === "voyage") cadrerCarte();
   if (mode === "temps") {
     const nb = {}; let max = 1; for (const m of CA.moves) { const d = Math.floor(m.b / 10); max = Math.max(max, nb[d] = (nb[d] || 0) + 1); }
     const et = Math.max(1, CA.a1 - CA.a0);
@@ -312,6 +320,7 @@ function allerA(an) {
 function pauser() { if (!CA) return; cancelAnimationFrame(CA.lecture); CA.lecture = 0; const b = atlas.querySelector('[data-c="jouer"]'); if (b) b.textContent = "▶ Lecture"; }
 function jouer() {
   if (CA.lecture) { pauser(); return; }
+  if (CA.mode === "voyage") { jouerVoyage(); return; }
   CA.choix = null; CA.vu = null; if (CA.an >= CA.a1) CA.an = CA.a0;
   atlas.querySelector('[data-c="jouer"]').textContent = "❚❚ Pause";
   let t0 = performance.now();
@@ -319,14 +328,124 @@ function jouer() {
   CA.lecture = requestAnimationFrame(pas);
 }
 
+/* ---------- Le voyage d'une lignée (v1.18.0) ----------
+   On part de quelqu'un et on remonte de parent en parent. Chaque étape est le premier lieu connu de la personne (sa naissance,
+   presque toujours). Sans autre choix, on prend la lignée qui parcourt le plus de chemin ; le panneau permet de passer par l'autre parent.
+   CA.voy = {pas: [{q, e, x, y, km}], t} : t = 2,4 veut dire « parti de l'étape 2, à 40 % du chemin vers la 3 ». */
+const parentsCarte = (q) => { const u = A.unions.find((k) => k.enfants.includes(q)); return u ? u.parents.filter((p) => CA.ids.includes(p)) : []; };
+const kmEntre = (a, l) => { const r = Math.PI / 180, h = Math.sin((l.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(l.lat * r) * Math.sin((l.lon - a.lon) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+function ligneeVoyage(debut) {
+  const lieu = {}, ou = (q) => (q in lieu ? lieu[q] : (lieu[q] = (etapes(q).find((e) => e.lieu) || {}).lieu || null));
+  let der = null; for (const q of debut) der = ou(q) || der;
+  const suite = (q, d) => { let m = { n: 0, l: [] };
+    for (const p of parentsCarte(q)) { const o = ou(p), r = suite(p, o || d), n = r.n + (o && d ? kmEntre(d, o) : 0), l = [p, ...r.l]; if (n > m.n || (n === m.n && l.length > m.l.length)) m = { n, l }; }
+    return m; };
+  // On s'arrête au dernier ancêtre dont on connaît un lieu
+  const l = [...debut, ...suite(debut[debut.length - 1], der).l]; while (l.length > debut.length && !ou(l[l.length - 1])) l.pop();
+  return l;
+}
+function preparerVoyage(debut) {
+  let av = null;
+  const pas = ligneeVoyage(debut).map((q) => { const e = etapes(q).find((x) => x.lieu), l = e && e.lieu; if (!l) return { q };
+    const p = { q, e, ...placeDe(l), km: 0 };
+    if (av) p.km = kmEntre(av.e.lieu, l);
+    return (av = p); });
+  CA.voy = { pas, t: debut.length - 1 };
+}
+const placees = () => CA.voy.pas.filter((p) => p.e);
+// Entre deux étapes placées : d'où, vers où (null si on ne bouge pas)
+function troncon(n) {
+  const p = CA.voy.pas, b = p[n]; if (!b || !b.e) return null;
+  const a = p.slice(0, n).filter((x) => x.e).pop(); return a && a.e.lieu.cle !== b.e.lieu.cle ? { a, b } : null;
+}
+// Où la caméra doit être : le trajet en cours, ou tout le voyage
+function viserVoyage(tout, doux) {
+  const v = CA.voy, n = Math.ceil(v.t), tr = troncon(n), ici = v.pas.slice(0, n + 1).filter((p) => p.e).pop() || placees()[0]; if (!ici) return;
+  const g = tout ? placees() : tr ? [tr.a, tr.b] : [ici], [w, h] = tailleCarte(), x = g.map((p) => p.x), y = g.map((p) => p.y), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y);
+  const k = Math.max(.15, Math.min(3, w * .6 / Math.max(1, x1 - x0), h * .5 / Math.max(1, y1 - y0)));
+  CA.cx += ((x0 + x1) / 2 - CA.cx) * doux; CA.cy += ((y0 + y1) / 2 - CA.cy) * doux; CA.k *= (k / CA.k) ** doux;
+}
+function dessinerVoyage(px, py, courbe, libre, pris, r1) {
+  const v = CA.voy, P = A.personnes, n = Math.floor(v.t), f = v.t - n, vus = new Map(); let fils = "", pts = "", noms = "", bout = null;
+  v.pas.forEach((p, i) => {
+    if (i > Math.ceil(v.t)) return;
+    const tr = troncon(i), part = i > n ? f : 1;
+    if (tr) { const c = courbe(tr.a, tr.b); fils += `<path class="fil ${P[p.q].fil}" stroke-width="4" opacity="${i >= n ? 1 : .7}" d="${c.d(part)}"/>`; if (part < 1) bout = c.en(part); }
+    if (p.e && part === 1) { vus.delete(p.e.lieu.cle); vus.set(p.e.lieu.cle, p); if (!(i < n && bout)) bout = [px(p.x), py(p.y)]; }
+  });
+  const l = [...vus.values()].reverse();
+  for (const p of l) { const x = px(p.x), y = py(p.y); pts += `<circle class="pt ${P[p.q].fil}" cx="${r1(x)}" cy="${r1(y)}" r="7"/>`; pris.push([x - 9, y - 9, x + 9, y + 9]); }
+  for (const p of l) {
+    const x = px(p.x), y = py(p.y), t = `${p.e.lieu.loin ? p.e.lieu.region : p.e.lieu.nom}, ${p.e.env ? "~" : ""}${p.e.an}`, w = t.length * 7.6 + 4;
+    const o = [[x + 13, y + 5, "start", x + 12], [x - 13, y + 5, "end", x - 12 - w], [x, y - 15, "middle", x - w / 2], [x, y + 25, "middle", x - w / 2]].find(([, b, , a]) => libre([a, b - 13, a + w, b + 4]));
+    if (o) { pris.push([o[3], o[1] - 13, o[3] + w, o[1] + 4]); noms += `<text class="ville" x="${r1(o[0])}" y="${r1(o[1])}" text-anchor="${o[2]}" pointer-events="none">${sur(t)}</text>`; }
+  }
+  if (bout) pts += `<circle class="voyageur" cx="${r1(bout[0])}" cy="${r1(bout[1])}" r="8"/>`;
+  return [fils, pts, noms];
+}
+const generation = (n) => (n ? `${n} génération${s1(n)} plus haut` : "Le départ");
+const direEtape = (p) => (p.e ? `${sur(raconter1(p.e))} · ${sur(p.e.texte)}` : "lieu inconnu ou non publié");
+function infosVoyage() {
+  const z = $("atlas-infos"), P = A.personnes, v = CA.voy;
+  if (!v) { chercherQui("Le voyage de qui ?", "On partira de cette personne pour remonter de parent en parent, d'un lieu à l'autre."); return; }
+  const n = Math.round(v.t), l = placees(), km = Math.round(l.reduce((s, p) => s + p.km, 0) / 10) * 10, ans = l.map((p) => p.e.an);
+  z.innerHTML = `<h3>Le voyage de ${sur(quiEst(v.pas[0].q))}</h3>
+    ${l.length ? `<p>${v.pas.length - 1} génération${s1(v.pas.length - 1)}, environ ${km.toLocaleString("fr-FR")} km à vol d'oiseau, de ${Math.max(...ans)} à ${Math.min(...ans)}.</p>` : `<p>Aucun lieu connu dans cette lignée.</p>`}
+    <ul>${v.pas.map((p, i) => { const autre = i ? parentsCarte(v.pas[i - 1].q).find((q) => q !== p.q) : null;
+      return `<li${i === n ? ` class="ici"` : ""}><button data-c="etape" data-n="${i}"${i === n ? ` aria-current="step"` : ""} style="--c:var(--${P[p.q].fil})"><b>${p.e ? (p.e.env ? "~" : "") + p.e.an : "?"}</b><span><strong>${sur(quiEst(p.q))}</strong><small>${direEtape(p)}</small></span></button>${autre ? `<button class="lien" data-c="passer" data-n="${i}" data-id="${autre}">Passer plutôt par ${sur(quiEst(autre))} ›</button>` : ""}</li>`; }).join("")}</ul>
+    <p class="src">Chaque étape est le premier lieu connu de la personne. Le trait relie deux générations : ce n'est pas la route suivie.</p>`;
+  const ici = z.querySelector(".ici"); if (ici && n) z.scrollTop += ici.getBoundingClientRect().top - z.getBoundingClientRect().top - z.clientHeight * .3;
+}
+function allerEtape(t) {
+  const v = CA.voy, av = v.vu; v.t = Math.max(0, Math.min(v.pas.length - 1, t)); const n = v.vu = Math.round(v.t); dessinerCarte();
+  if (av === n) return;
+  const p = v.pas[n], z = atlas.querySelector(".temps");
+  z.querySelector("input").value = n; z.querySelector("p").innerHTML = `<strong>${sur(quiEst(p.q))}</strong><small>${generation(n)}${p.e ? ` · ${sur(p.e.lieu.loin ? p.e.lieu.region : p.e.lieu.nom)}, ${p.e.env ? "~" : ""}${p.e.an}` : ""}</small>`;
+  infosVoyage();
+}
+function poserEtape(n) { pauser(); CA.voy.t = Math.max(0, Math.min(CA.voy.pas.length - 1, n)); viserVoyage(false, 1); allerEtape(CA.voy.t); }
+function jouerVoyage() {
+  const v = CA.voy, fin = v.pas.length - 1; if (!fin) return;
+  if (v.t >= fin) { v.t = 0; viserVoyage(false, 1); allerEtape(0); }
+  atlas.querySelector('[data-c="jouer"]').textContent = "❚❚ Pause";
+  let t0 = performance.now(), pause = .9, bilan = 0;
+  const image = (t) => { if (!CA || !CA.lecture) return; const dt = Math.min(.1, (t - t0) / 1000); t0 = t;
+    if (v.t >= fin) { bilan += dt; if (bilan > 1.2) viserVoyage(true, calme.matches ? 1 : Math.min(1, dt * 3)); if (bilan > 3.2) { pauser(); return; } dessinerCarte(); }
+    else {
+      if (pause > 0) pause -= dt * CA.vitesse;
+      else { const n = Math.floor(v.t) + 1; v.t = Math.min(n, v.t + dt * CA.vitesse / (troncon(n) ? 1.8 : .25)); if (calme.matches) v.t = n; if (n - v.t < .0001) { v.t = n; pause = 1.1; } }
+      viserVoyage(false, calme.matches ? 1 : Math.min(1, dt * 3)); allerEtape(v.t);
+    }
+    CA.lecture = requestAnimationFrame(image); };
+  CA.lecture = requestAnimationFrame(image);
+}
+function lancerVoyage(debut) { pauser(); preparerVoyage(debut); reglerVoyage(); }
+function reglerVoyage() {
+  const z = atlas.querySelector(".temps"), v = CA.voy;
+  z.innerHTML = v ? `<button data-c="jouer">▶ Lecture</button><button data-c="vitesse" aria-label="Vitesse de lecture">×${CA.vitesse}</button><p></p><input type="range" min="0" max="${v.pas.length - 1}" step="1" value="0" aria-label="Génération">` : "";
+  if (!v) { dessinerCarte(); infosVoyage(); return; }
+  z.querySelector("input").oninput = (e) => poserEtape(+e.target.value);
+  viserVoyage(false, 1); allerEtape(v.t); if (placees().length) jouerVoyage();
+}
+
+/* En grand : la carte seule, avec ses boutons ; toucher un point fait passer le panneau par-dessus */
+function carteEnGrand(oui) {
+  atlas.classList.toggle("plein", oui);
+  const b = atlas.querySelector('[data-c="grand"]'); b.setAttribute("aria-pressed", oui); b.setAttribute("aria-label", oui ? "Quitter le plein écran" : "Voir la carte en grand"); b.textContent = oui ? "✕" : "⛶";
+  pleinEcran(oui); cadrerCarte(); dessinerCarte();
+  // Le plein écran arrive un instant plus tard : on recadre une fois la bonne taille connue
+  setTimeout(() => { if (CA && atlas.classList.contains("plein") === oui) { cadrerCarte(); dessinerCarte(); } }, 450);
+}
 /* ---------- Les boutons ---------- */
 function changerQui(id) { chargerCarte(id); posercarte(); $("atlas-infos").scrollTop = 0; }
 atlas.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-c]"); if (!b || !CA) return;
   const d = b.dataset;
-  ({ fermer: () => fermerCarte(), qui: chercherQui, tous: () => changerQui(null), export: () => { pauser(); ouvrirExport(); },
+  ({ fermer: () => fermerCarte(), qui: () => chercherQui(), tous: () => changerQui(null), export: () => { pauser(); ouvrirExport(); },
      plus: () => zoomerCarte(1.5), moins: () => zoomerCarte(1 / 1.5), cadrer: () => { cadrerCarte(); redessiner(); },
-     lieux: () => reglerMode("lieux"), temps: () => reglerMode("temps"), jouer, vitesse: () => { CA.vitesse = CA.vitesse >= 4 ? 1 : CA.vitesse * 2; b.textContent = "×" + CA.vitesse; },
+     grand: () => carteEnGrand(!atlas.classList.contains("plein")),
+     lieux: () => reglerMode("lieux"), temps: () => reglerMode("temps"), voyage: () => reglerMode("voyage"), etape: () => poserEtape(+d.n),
+     passer: () => { const n = +d.n; lancerVoyage([...CA.voy.pas.slice(0, n).map((p) => p.q), d.id]); }, jouer, vitesse: () => { CA.vitesse = CA.vitesse >= 4 ? 1 : CA.vitesse * 2; b.textContent = "×" + CA.vitesse; },
      sauter: () => { pauser(); allerA(+d.an); }, retour: () => { CA.vu = null; choisirLieu(null); },
      lieu: () => { const l = CA.lieux.find((x) => x.cle === d.cle); CA.cx = l.x; CA.cy = l.y; CA.k = Math.max(CA.k, 1.6); choisirLieu(l.cle); },
      voir: () => changerQui(d.id),
@@ -334,5 +453,5 @@ atlas.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (!CA || document.querySelector("dialog[open]") || e.key !== "Escape") return;
-  e.preventDefault(); if (CA.choix) { CA.vu = null; choisirLieu(null); } else fermerCarte();
+  e.preventDefault(); if (CA.choix) { CA.vu = null; choisirLieu(null); } else if (atlas.classList.contains("plein")) carteEnGrand(false); else fermerCarte();
 });

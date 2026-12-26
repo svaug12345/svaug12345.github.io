@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.17.0 (26 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.18.0 (26 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -52,6 +52,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.3 | Lacenas, aux archives du Rhône : mariage Coste × Germain de Montauzan (1909), naissance de Marie Raymonde (1881), parents de François Coste. Données seulement. |
 | 1.14.4 | Deux mariages lus : Lequiller × Courtillat (Paris 2e, 1914) et Blot × Souchard (Versailles, 1881) ; huit ancêtres de plus du côté de Louise. Données seulement. |
 | 1.14.5 | Naissance d'Henri Blot (Paris, 1852, état civil reconstitué) mariage de ses parents, Blot × Fisanne (Versailles, 1848), naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne. Données seulement. |
+| 1.18.0 | Les fils ne se croisent presque plus (l'ordre des étiquettes est calculé) ; bouton « en grand » sur l'arbre et sur la carte ; « Le film » : l'arbre pousse année après année ; « Le voyage » : remonter une lignée de lieu en lieu sur la carte. |
 | 1.17.0 | On choisit ses familles à la première visite (l'appareil s'en souvient) ; la carte prend tout l'écran, part des vrais lieux des fiches, se limite aux ancêtres de la personne choisie et rejoue les déplacements dans le temps ; export de la vue en image (PNG, SVG) ou en code (JSON). |
 | 1.16.1 | On ne « décroche » plus : dans l'arbre de quelqu'un, toucher une autre personne ouvre sa fiche sans changer le centre ; « Le mettre au centre » est dans la fiche. |
 | 1.16.0 | La navigation repensée : la page s'ouvre sur la « famille proche » d'une personne (parents, grands-parents, conjoint, enfants), toucher quelqu'un le met au centre, bouton maison, recherche toujours visible, un seul endroit pour changer de vue ; la grande feuille reste à un bouton. |
@@ -73,6 +74,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `photos/` | Quatre photos de l'album de famille. | À la main |
 | `lieux.js` | La commune et les coordonnées de chaque lieu cité dans une fiche. Un nouveau lieu s'ajoute ici, écrit exactement pareil. | À la main |
 | `carte.js` | La carte plein écran et la vue dans le temps. | À la main |
+| `film.js` | Le film de l'arbre. | À la main |
 | `export.js` | L'export en image et en code. | À la main |
 | `sw.js`, `manifest.webmanifest`, `icones/`, `polices/` | L'appli installable et ses polices. | `outils/generer-pwa.py` |
 

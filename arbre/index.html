@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.17.0
+  Version 1.18.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -16,6 +16,7 @@
    • vivants.json  : les générations d'aujourd'hui, CHIFFRÉES ;
    • lieux.js      : où se trouve chaque lieu cité (pour la carte et l'export) ;
    • carte.js      : la carte plein écran, avec les déplacements dans le temps ;
+   • film.js       : « Le film », l'arbre qui pousse au fil des années ;
    • export.js     : « Exporter » une vue en image (PNG, SVG) ou en code (JSON) ;
    • index.html    : l'affichage (ce fichier).
 
@@ -25,6 +26,12 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.18.0 (26/12/2026) : MOINS DE FILS CROISÉS, EN GRAND, LE FILM (demandes de Seb).
+     1. ordonner() cherche l'ordre des étiquettes où les fils se croisent le moins, pour tous les choix de familles et pour
+        la grande feuille (avant : l'ordre écrit à la main ; Vaugoude + Mermet + Le Mière passe de 140 croisements à aucun).
+     2. Bouton « en grand » (⛶) sur l'arbre et sur la carte : plein écran, sans les barres ni le panneau.
+     4. LE VOYAGE D'UNE LIGNÉE (3e mode de la carte) : on remonte de parent en parent, d'un lieu à l'autre, en choisissant sa branche.
+     3. LE FILM (film.js) : l'arbre pousse année après année, chacun apparaît à sa naissance et pâlit à son décès.
    • v1.17.0 (26/12/2026) : MES FAMILLES, LA CARTE REFAITE, L'EXPORT (demandes de Seb).
      1. À la première visite, la page demande quelles familles intéressent (FAMILLES, dans cet ordre : Guillemarre, Vaugoude,
         Mermet, Le Mière, Gaujal / Cossard). Elle ne montre plus qu'elles : ceux qui portent le nom, leurs descendants, et
@@ -611,7 +618,7 @@
     #carte-svg .an-carte { fill: #fff; font-size: 46px; font-weight: 800; }
     #carte-svg [data-lieu] { cursor: pointer; }
     #atlas .zooms { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; }
-    #atlas .zooms button { width: 44px; padding: 0; background: var(--toile-ombre); font-size: 21px; }
+    #atlas .zooms button { width: 44px; padding: 0; background: var(--toile-ombre); font-size: 21px; }  #atlas .zooms button[aria-pressed="true"] { background: var(--v); }  #atlas .zooms [data-c="cadrer"] { font-size: 14px; }
     #atlas .legende-fils { position: absolute; left: 14px; top: 12px; margin: 0; padding: 8px 12px; border-radius: 6px; background: rgba(20, 42, 104, .88); list-style: none; font-size: 14px; line-height: 1.55; pointer-events: none; }
     #atlas .legende-fils i { display: inline-block; width: 18px; height: 4px; margin-right: 8px; border-radius: 2px; vertical-align: middle; background: var(--c); }
     #atlas-infos { grid-row: 2 / 4; grid-column: 2; overflow: auto; overscroll-behavior: contain; padding: 18px 20px; background: var(--papier); color: var(--encre); }
@@ -638,6 +645,38 @@
       #atlas footer { padding: 8px 10px; }  #atlas .legende-fils { font-size: 12.5px; padding: 5px 9px; }
       #carte-svg .an-carte { font-size: 32px; }
     }
+    /* Le voyage d'une lignée (carte.js) */
+    #atlas.voyage .temps { flex-wrap: wrap; gap: 6px 12px; }
+    #atlas.voyage .temps p { flex: 1 1 150px; min-width: 0; margin: 0; line-height: 1.25; }  #atlas.voyage .temps p > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }  #atlas.voyage .temps small { font-size: 14px; color: #d5dffb; }
+    #atlas.voyage .temps input { flex: 1 1 100%; }
+    #atlas-infos .ici > [data-c="etape"] { background: #ffe9ae; border-color: #c98f00; }
+    #atlas-infos li .lien { display: block; width: auto; min-height: 44px; padding: 0 0 0 10px; border: 0; background: none; color: #24499f; font-weight: 700; }
+    @media (max-width: 759px) { #atlas .bascule { flex: 1 1 100%; }  #atlas .bascule button { flex: 1 1 auto; padding: 0 8px; }  #atlas .temps { flex-basis: 100%; }  #atlas.voyage .legende-fils { display: none; } }
+    @media (max-width: 370px) { #atlas header { gap: 5px; }  #atlas header button { padding: 0 8px; font-size: 14px; }  #atlas.voyage [data-c="vitesse"] { display: none; } }
+    /* La carte en grand : plus de panneau, sauf quand on touche un point ou qu'on cherche quelqu'un (il passe alors par-dessus) */
+    #atlas.plein { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }      /* deux rangées : la carte, le temps */
+    #atlas.plein header { display: none; }
+    #atlas.plein #atlas-infos { display: none; }
+    #atlas.plein.panneau #atlas-infos { display: block; grid-area: 1 / 1 / -1 / -1; position: absolute; z-index: 2; right: 12px; bottom: 80px; top: 12px; width: 340px; border-radius: 10px; box-shadow: 0 10px 40px rgba(10, 20, 60, .6); }
+    #atlas.plein .zooms { top: calc(12px + env(safe-area-inset-top)); }
+    @media (max-width: 759px) { #atlas.plein.panneau #atlas-infos { left: 8px; right: 8px; width: auto; top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 42dvh; } }
+    /* L'arbre en grand : il ne reste que l'arbre et le bouton pour revenir */
+    #b-grand { font-size: 21px; }
+    body.grand #barre > :not(#b-grand), body.grand #onglets, body.grand #foyer, body.grand #qui-carte, body.grand #astuce { display: none !important; }
+    body.grand #barre { justify-content: flex-end; right: 10px; }
+    /* ---------- Le film (film.js) ---------- */
+    body.filme #barre, body.filme #onglets, body.filme #foyer, body.filme #qui-carte, body.filme #astuce, body.filme #b-ici, body.filme #frise, body.filme .monter { display: none !important; }
+    #film { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--toile-ombre); color: #fff; }
+    #film button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .16); color: #fff; font-weight: 700; }
+    #film .joue { background: var(--v); color: var(--encre); }
+    #film output { font-size: 34px; line-height: 1; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+    #film p { flex: 1 1 200px; min-width: 0; margin: 0; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; }
+    #film input { flex: 1 1 100%; height: 26px; margin: 0; accent-color: var(--v); cursor: pointer; }
+    .film .etiquette, .film .noeud, .film #fils path { opacity: 0; transition: opacity .7s, transform .7s; }
+    .film .etiquette { transform: translateY(26px) scale(.7); pointer-events: none; }
+    .film .etiquette.ne { opacity: 1; transform: none; pointer-events: auto; }
+    .film .etiquette.ne.mort { opacity: .5; }
+    .film .noeud.ne, .film #fils path.ne { opacity: 1; }  .film #fils path.ombre.ne { opacity: .55; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
@@ -657,6 +696,7 @@
     <button id="b-exclus" hidden aria-label="Réafficher les branches masquées"></button>
     <button id="b-figures" aria-label="Les figures">★<span> Figures</span></button>
     <input id="q-haut" type="search" enterkeyhint="search" placeholder="Chercher quelqu'un…" aria-label="Chercher une personne" autocomplete="off" spellcheck="false">
+    <button class="rond" id="b-grand" aria-pressed="false" aria-label="Voir l'arbre en grand" title="En grand">⛶</button>
     <button class="zoom" id="b-plus" aria-label="Agrandir">+</button>
     <button class="zoom" id="b-moins" aria-label="Réduire">−</button>
   </nav>
@@ -687,18 +727,20 @@
   <dialog id="dlg-familles" class="boite" aria-labelledby="df-titre"><form method="dialog"></form></dialog>
   <!-- « Exporter » : rempli par export.js -->
   <dialog id="dlg-export" class="boite" aria-labelledby="de-titre"></dialog>
+  <!-- Le film : rempli par film.js -->
+  <div id="film" role="group" aria-label="Le film de l'arbre" hidden></div>
   <!-- La carte plein écran : remplie par carte.js -->
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.17.0"></script>
-  <script src="racines.js?v=1.17.0"></script>
-  <script src="recits.js?v=1.17.0"></script>
-  <script src="famille.js?v=1.17.0"></script>
-  <script src="lieux.js?v=1.17.0"></script>
+  <script src="ancetres.js?v=1.18.0"></script>
+  <script src="racines.js?v=1.18.0"></script>
+  <script src="recits.js?v=1.18.0"></script>
+  <script src="famille.js?v=1.18.0"></script>
+  <script src="lieux.js?v=1.18.0"></script>
   <script>
 "use strict";
-const VERSION = "1.17.0";
+const VERSION = "1.18.0";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -914,6 +956,54 @@ function calculerFamilles(choix) {
   for (const q of bas) { remonter(q); for (const x of descente(q)) if (P[x]) s.add(x); }
   return s;
 }
+/* Le meilleur ordre de gauche à droite. On part d'un couple et on s'en éloigne des deux côtés : ses ancêtres, puis ceux des
+   conjoints de ses enfants, toujours vers l'extérieur. On essaie chaque couple comme centre, on garde l'essai où les fils
+   se croisent le moins, puis on l'améliore en échangeant des voisins. */
+function ordonner(ids, unions, depart) {
+  const P = A.personnes, haut = {}, bas = {};
+  unions.forEach((u) => { u.enfants.forEach((q) => { haut[q] = haut[q] || u; }); u.parents.forEach((q) => (bas[q] = bas[q] || []).push(u)); });
+  const essai = (racine, variante) => {
+    const rangs = {}, vu = new Set(), fait = new Set();
+    const met = (q, dir) => { if (vu.has(q)) return; vu.add(q); const l = rangs[P[q].r] = rangs[P[q].r] || []; if (dir > 0) l.push(q); else l.unshift(q); };
+    // Un enfant dont le conjoint a lui-même des ancêtres : il va au bord, pour que ces ancêtres ne passent pas par-dessus ses frères
+    const lourd = (q) => (bas[q] || []).some((u) => u.parents.some((s) => s !== q && haut[s]) || u.enfants.some(lourd));
+    const range = (l) => l.filter((q) => !lourd(q)).concat(l.filter(lourd));
+    const mariages = (q, dir) => { for (const u of bas[q] || []) if (!fait.has(u)) { fait.add(u); const e = range(u.enfants);
+      const s = u.parents.filter((x) => x !== q && !vu.has(x)); s.forEach((x) => met(x, dir)); e.filter((x) => !lourd(x)).forEach((x) => descend(x, dir)); s.forEach((x) => monte(x, dir)); e.filter(lourd).forEach((x) => descend(x, dir)); } };
+    const descend = (q, dir) => { if (vu.has(q)) return; met(q, dir); mariages(q, dir); };
+    const parents = (u, dir) => { fait.add(u); const l = dir > 0 ? u.parents : u.parents.slice().reverse(); if (l[1]) { pres(l[0], dir); loin(l[1], dir); } else if (l[0]) loin(l[0], dir); };
+    const monte = (q, dir) => { const u = haut[q]; if (u && !fait.has(u)) { parents(u, dir); range(u.enfants).forEach((x) => descend(x, dir)); } mariages(q, dir); };
+    const loin = (q, dir) => { met(q, dir); monte(q, dir); };
+    const pres = (q, dir) => { const u = haut[q]; if (u && !fait.has(u)) { range(u.enfants).reverse().forEach((x) => { if (x !== q) descend(x, dir); }); parents(u, dir); } met(q, dir); mariages(q, dir); };
+    fait.add(racine); const e = range(racine.enfants), [a, b] = racine.parents;
+    const legers = e.filter((x) => !lourd(x)), lourds = e.filter(lourd);
+    if (a) met(a, -1); if (b) met(b, 1);
+    legers.forEach((x) => descend(x, 1)); if (variante & 1) lourds.forEach((x, i) => met(x, (i + (variante >> 1)) % 2 ? -1 : 1));
+    if (a) monte(a, -1); if (b) monte(b, 1);
+    lourds.forEach((x, i) => { const d = (i + (variante >> 1)) % 2 ? -1 : 1; met(x, d); mariages(x, d); });
+    for (const q of ids) if (!vu.has(q)) loin(q, 1);
+    return rangs;
+  };
+  // Combien de fils se croisent ? Un fil va du milieu d'un couple à un enfant ; deux époux séparés comptent aussi.
+  const etages = {}; unions.forEach((u) => { if (u.parents.length) (etages[P[u.parents[0]].r] = etages[P[u.parents[0]].r] || []).push(u); });
+  const cout = (rangs, r, max = Infinity) => {
+    const i = {}; for (const k of r === undefined ? Object.keys(rangs) : [r - 1, r, r + 1]) (rangs[k] || []).forEach((q, n) => { i[q] = n; });
+    let c = 0;
+    for (const k of r === undefined ? Object.keys(etages) : [r - 1, r]) { const f = [];
+      for (const u of etages[k] || []) { const p = u.parents.map((q) => i[q]), m = p.reduce((a, b) => a + b, 0) / p.length; if (p.length > 1) c += (Math.abs(p[0] - p[1]) - 1) * 1.5; for (const e of u.enfants) f.push(m, i[e]); }
+      for (let a = 0; a < f.length; a += 2) { if (c >= max) return c; for (let b = a + 2; b < f.length; b += 2) if ((f[a] - f[b]) * (f[a + 1] - f[b + 1]) < 0) c++; } }
+    return c;
+  };
+  let mieux = depart, note = cout(depart);
+  for (const u of unions) if (u.parents.length) for (let v = 0; v < 4; v++) { const o = essai(u, v), c = cout(o, undefined, note); if (c < note) { mieux = o; note = c; } }
+  // Retouches : échanger deux voisins, retourner un petit groupe, déplacer quelqu'un un peu plus loin
+  const rs = Object.keys(mieux).map(Number);
+  for (let t = 0, bouge = true; t < 12 && bouge; t++) { bouge = false;
+    for (const r of rs) { const l = mieux[r]; let c = cout(mieux, r); if (!c) continue;
+      for (let n = 2; n <= 6; n++) for (let i = 0; i + n <= l.length; i++) for (const f of [(m) => m.reverse(), (m) => m.slice(1).concat(m[0]), (m) => m.slice(-1).concat(m.slice(0, -1)), (m) => m.slice(2).concat(m.slice(0, 2))]) {
+        const av = l.slice(i, i + n); l.splice(i, n, ...f(av.slice())); const d = cout(mieux, r); if (d < c - 1e-9) { c = d; bouge = true; } else l.splice(i, n, ...av); } } }
+  return mieux;
+}
 /* La feuille d'un choix de familles : il ne suffit pas de cacher les autres, il resterait des trous, et les personnes
    « annexe » n'ont pas de place. Chacun garde sa rangée et l'ordre de la grande feuille ; une annexe se glisse à côté
    de ses proches. Puis on répète : chacun tire vers le milieu de ses parents et de ses enfants, sans jamais s'approcher
@@ -936,6 +1026,9 @@ function disposer(ids) {
   }
   const rangs = {}; for (const q of ids) (rangs[P[q].r] = rangs[P[q].r] || []).push(q);
   for (const r in rangs) rangs[r].sort((a, b) => (cle[a] || 0) - (cle[b] || 0));
+  const place = {}; Object.assign(rangs, ordonner(ids, unions, rangs));
+  for (const r in rangs) rangs[r].forEach((q, i) => { place[q] = i; });
+  for (const u of unions) u.enfants.sort((a, b) => place[a] - place[b]);      // copies : les données ne changent pas
   const x = {}, voulu = (q) => {
     const v = [];
     for (const u of unions) {
@@ -969,7 +1062,8 @@ function poserFamilles() {
   if (foyer) defocaliser();
   suspendu = false; elu = null; pointe = null;
   famSet = mesFamilles.length && mesFamilles.length < FAMILLES.length ? calculerFamilles(mesFamilles) : null;
-  const x = famSet ? disposer(famSet) : feuille;
+  // Toutes les familles : les « annexe » n'ont pas de place sur la grande feuille, qui reste celle des données, mais mieux rangée
+  const x = disposer(famSet || new Set(Object.keys(P).filter((q) => !P[q].annexe)));
   for (const q in P) { P[q].x = Math.round(q in x ? x[q] : feuille[q] || 0); }
   const masq = masques();
   for (const q in P) P[q].cache = horsFeuille(q, masq);
@@ -1019,8 +1113,9 @@ function calculerLignee() {
   monde.classList.toggle("lignee", direct.size > 0);
 }
 
-function couture(d, fil, deux, dir) {
-  const c = dir ? " direct" : "";
+// « qui » : l'enfant au bout du fil, ou les deux époux ; le film (film.js) s'en sert pour savoir quand le montrer
+function couture(d, fil, deux, dir, qui = "") {
+  const c = (dir ? " direct" : "") + `" data-q="${qui}`;
   return `<path class="ombre${c}" d="${d}"/>` + (deux
     ? `<path class="deux v${c}" d="${d}"/><path class="deux m${c}" d="${d}"/>`
     : `<path class="point ${fil}${c}" d="${d}"/>`);
@@ -1037,7 +1132,7 @@ function dessiner() {
     const vus = u.parents.map((id) => P[id]).filter((p) => p && !p.cache), enfants = u.enfants.filter((id) => P[id] && !P[id].cache);
     if (!vus.length) {      // des parents connus, mais pas à l'écran : un bout de fil dépasse au-dessus de l'enfant, pour dire qu'on peut remonter
       for (const id of enfants) {
-        svg += couture(`M${P[id].x} ${Y(P[id].r) - 30} V${Y(P[id].r) + 4}`, P[id].fil, 0, false);
+        svg += couture(`M${P[id].x} ${Y(P[id].r) - 30} V${Y(P[id].r) + 4}`, P[id].fil, 0, false, id);
         // Arrêté là par la limite de générations : une pastille dit combien d'ancêtres il reste plus haut, et les fait apparaître
         // Pareil sur la grande feuille, pour la lignée de la personne choisie : ses ancêtres sans place sur la feuille
         // (« annexe ») n'y sont pas dessinés. La pastille le dit, et ouvre l'arbre de ses ancêtres, où ils sont tous.
@@ -1052,17 +1147,17 @@ function dessiner() {
     const dirCouple = u.parents.every((id) => direct.has(id));
     const an = annee(u.m);
     // Époux côte à côte : le nœud est entre les étiquettes. Éloignés (les racines) : il est sur le fil qui les relie.
-    const loin = b.x - a.x > 260, yn = loin ? y + H / 2 : y + H;
-    html += `<span class="noeud${dirCouple ? " direct" : ""}" style="left:${cx}px;top:${yn}px">${an || ""}</span>`;
-    if (loin) svg += couture(`M${a.x} ${yn} H${b.x}`, a.fil, 0, dirCouple);
+    const loin = Math.abs(b.x - a.x) > 260, yn = loin ? y + H / 2 : y + H;
+    html += `<span class="noeud${dirCouple ? " direct" : ""}" data-q="${u.parents.join(" ")}" data-an="${an}" style="left:${cx}px;top:${yn}px">${an || ""}</span>`;
+    if (loin) svg += couture(`M${a.x} ${yn} H${b.x}`, a.fil, 0, dirCouple, u.parents.join(" "));
     for (const id of enfants) {
       const e = P[id], y2 = Y(e.r), y1 = yn, milieu = (y + H + y2) / 2 + 6;
       // Courbe douce : descend du nœud, passe à l'horizontale, retombe sur l'enfant
       const d = `M${cx} ${y1} C${cx} ${milieu + 34} ${e.x} ${milieu - 40} ${e.x} ${y2 + 4}`;
-      svg += couture(d, u.parents.includes("inconnu") ? "m" : (a.fil === "x" ? b.fil : b.fil === "g" ? "g" : a.fil), u.deux, dirCouple && direct.has(id));
+      svg += couture(d, u.parents.includes("inconnu") ? "m" : (a.fil === "x" ? b.fil : b.fil === "g" ? "g" : a.fil), u.deux, dirCouple && direct.has(id), id);
     }
     // Le petit bout de fil qui relie les deux époux
-    if (!loin) svg = `<path class="ombre${dirCouple ? " direct" : ""}" d="M${a.x} ${y + H / 2} H${b.x}"/>` + svg;
+    if (!loin) svg = `<path class="ombre${dirCouple ? " direct" : ""}" data-q="${u.parents.join(" ")}" d="M${a.x} ${y + H / 2} H${b.x}"/>` + svg;
   }
 
   for (const [id, p] of Object.entries(P)) {
@@ -1319,6 +1414,7 @@ function garder() { if (!sentinelle) { history.pushState({ arbre: 1 }, ""); sent
 addEventListener("popstate", () => {
   sentinelle = false;
   if (onRetire) { onRetire = false; if (!panneau.hidden || gardeArbre() || !$("atlas").hidden) garder(); return; }   // c'est nous qui avons retiré la sentinelle
+  if (FI) { fermerFilm(true); if (gardeArbre()) garder(); return; }
   if (!$("atlas").hidden) { fermerCarte(true); if (!panneau.hidden || gardeArbre()) garder(); return; }      // la carte plein écran d'abord
   if (!panneau.hidden) { reculer(true); if (panneau.hidden && gardeArbre()) garder(); }
   else if (gardeArbre()) arriere();           // panneau fermé, sur téléphone, dans l'arbre de quelqu'un : la personne d'avant
@@ -1333,6 +1429,8 @@ function arriere() {
 }
 // Toucher une étiquette sur téléphone : son arbre. La personne dont c'est déjà l'arbre (ou une case de la roue, de la frise) : sa fiche.
 function toucher(id) {
+  if (FI) { fermerFilm(true); return ouvrir(() => fiche(id)); }                    // pendant le film : on s'arrête sur cette personne
+  if (document.body.classList.contains("grand")) return ouvrir(() => fiche(id));      // en grand, la carte du bas est cachée : la fiche tout de suite
   // v1.16.0, sur tous les écrans. Une roue, une frise, la personne du centre, ou un second appui : sa fiche.
   if ((foyer && (foyer.id === id || foyer.ou)) || pointe === id) return ouvrir(() => fiche(id));
   if (!etroit() && fichee) return ouvrir(() => fiche(id));        // grand écran, une fiche est déjà ouverte : on feuillette
@@ -1447,6 +1545,8 @@ function accueil() {
       <button data-act="vues"><strong>Les vues</strong>Roue, éventail, frise…</button>
       <button data-act="carte"><strong>La carte</strong>Leurs lieux, leurs déplacements</button>
       <button data-act="familles"><strong>Les familles</strong>Choisir celles qu'on affiche</button>
+      <button data-act="voyage"><strong>▶ Le voyage</strong>Remonter une lignée sur la carte</button>
+      <button data-act="film"><strong>▶ Le film</strong>L'arbre qui pousse, année après année</button>
       <button data-act="exporter"><strong>Exporter</strong>Cette vue en image ou en code</button>
       <button data-act="chiffres"><strong>En chiffres</strong>Records et curiosités</button>
       <button data-act="liste"><strong>La liste</strong>Tout le monde, par génération</button>
@@ -2346,7 +2446,7 @@ panneau.addEventListener("click", (e) => {
      chiffres: () => ouvrir(chiffres), sources: () => ouvrir(sources),
      manques: () => ouvrir(manques), vues: () => ouvrir(() => vues(id)), vue: () => { fermer(); focaliser(id, b.dataset.mode); },
      ascendance: () => ouvrir(() => ascendance(id)), descendance: () => ouvrir(() => descendance(id)),
-     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrirCarte(id), familles: demanderFamilles, exporter: () => ouvrirExport(), liste: () => ouvrir(generations),
+     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrirCarte(id), familles: demanderFamilles, film: () => ouvrirFilm(), voyage: () => { ouvrirCarte(id); reglerMode("voyage"); }, exporter: () => ouvrirExport(), liste: () => ouvrir(generations),
      visite: () => ouvrir(() => visite(0)), avant: () => ouvrir(() => visite(n - 1), true), apres: () => ouvrir(() => visite(n + 1), true),
      sommaire: () => ouvrir(sommaire, true), etape: () => { const k = +b.dataset.n; ouvrir(() => visite(k), true); },
      gens: () => ouvrir(() => fiche(id)),
@@ -2423,6 +2523,19 @@ $("qc-fiche").onclick = () => { const id = pointe || (foyer ? foyer.id : elu); i
 $("qc-arbre").onclick = () => { const id = pointe || elu; if (id) { fermer(); voirDe(id); } };
 $("b-exclus").onclick = () => exclure();      // « n masquées × » : tout réafficher
 $("b-menu").onclick = accueil;
+/* En grand : l'écran entier quand le navigateur le permet (pas sur iPhone), et dans tous les cas sans nos barres */
+function pleinEcran(oui) {
+  try { if (oui && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    else if (!oui && document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) { /* refusé : on garde la page sans barres */ }
+}
+function enGrand(oui) {
+  document.body.classList.toggle("grand", oui); $("b-grand").setAttribute("aria-pressed", oui); $("b-grand").setAttribute("aria-label", oui ? "Quitter le plein écran" : "Voir l'arbre en grand"); $("b-grand").textContent = oui ? "✕" : "⛶";
+  if (oui && !panneau.hidden) fermer();
+  pleinEcran(oui); appliquer();
+}
+$("b-grand").onclick = () => enGrand(!document.body.classList.contains("grand"));
+// Sorti par Échap ou par le bouton retour du téléphone
+document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) return; if (document.body.classList.contains("grand")) enGrand(false); if (CA && atlas.classList.contains("plein")) carteEnGrand(false); });
 $("b-familles").onclick = demanderFamilles;
 $("b-figures").onclick = () => ouvrir(figures);
 $("b-maison").onclick = () => { const q = maison(); if (q) { fermer(); voirDe(q); } };
@@ -2433,7 +2546,7 @@ $("q-haut").addEventListener("focus", (e) => { if (e.target.value && !$("cherche
 $("b-plus").onclick = () => zoomer(1.3);
 $("b-moins").onclick = () => zoomer(1 / 1.3);
 addEventListener("keydown", (e) => {
-  if (document.querySelector("dialog[open]") || !$("atlas").hidden) return;             // une boîte ou la carte est ouverte : elle a ses propres touches
+  if (document.querySelector("dialog[open]") || !$("atlas").hidden || FI) return;       // une boîte, le film ou la carte est ouverte : elle a ses propres touches
   if (e.key === "Escape" && panneau.hidden && (foyer || elu)) toutLeMonde();            // Échap, panneau fermé = revoir tout l'arbre
   if (e.key === "Escape" && !panneau.hidden) reculer();                       // Échap = « ‹ Retour »
   if (e.target.matches("input")) return;
@@ -2474,7 +2587,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.17.0"></script>
-  <script src="export.js?v=1.17.0"></script>
+  <script src="carte.js?v=1.18.0"></script>
+  <script src="export.js?v=1.18.0"></script>
+  <script src="film.js?v=1.18.0"></script>
 </body>
 </html>
