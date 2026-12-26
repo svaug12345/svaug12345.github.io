@@ -113,6 +113,8 @@ window.LIEUX = {
   "Pacy (Eure)": ["Pacy-sur-Eure", "Eure", 49.019, 1.376],
   "Pantin": ["Pantin", "Seine-Saint-Denis", 48.901, 2.409],
   "Parcé (Sarthe)": ["Parcé-sur-Sarthe", "Sarthe", 47.827, -0.193],
+  "Orto (Corse)": ["Orto", "Corse-du-Sud", 42.185, 8.931],
+  "Ota (Corse)": ["Ota", "Corse-du-Sud", 42.258, 8.746],
   "Paris": ["Paris", "Paris", 48.857, 2.352],
   "Paris (ancien 11e)": ["Paris", "Paris", 48.857, 2.352],
   "Paris 12e": ["Paris", "Paris", 48.857, 2.352],
