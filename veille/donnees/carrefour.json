@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-26T18:12+00:00",
+ "maj": "2026-12-26T22:51+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,45 @@
   }
  ],
  "articles": [
+  {
+   "id": "90aae3e3d7bf",
+   "titre": "Alexandre Bompard, patron de Carrefour : \"Ce qui va continuer à augmenter, c’est l’eau, c’est les sodas, c’est les produits d’hygiène, d’entretien\"",
+   "lien": "https://www.marmiton.org/actus-supermarches/carrefour-l-eau-les-sodas-et-les-produits-d-entretien-vont-subir-de-nouvelles-hausses-des-avril-s4142204.html",
+   "source": "autres",
+   "media": "Marmiton",
+   "site": "marmiton.org",
+   "date": "2026-12-26T19:15+00:00",
+   "vu_le": "2026-12-26T22:51+00:00",
+   "resume": "Invité sur CNews, Alexandre Bompard alerte sur une nouvelle hausse des prix en supermarché dès le 1er avril 2027. Eau, sodas, produits d’hygiène : certains rayons risquent de peser bien plus lourd sur le ticket de caisse.",
+   "enrichi": "2026-12-26",
+   "image": "https://assets.afcdn.com/story/20261215/2336245_w1500h844c1cx640cy400cxt0cyt0cxb1280cyb800.webp"
+  },
+  {
+   "id": "429b83ad8756",
+   "titre": "Après Noël, Pâques…",
+   "lien": "https://www.olivierdauvers.fr/2026/12/26/apres-noel-paques/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-26T17:34+00:00",
+   "vu_le": "2026-12-26T22:51+00:00",
+   "resume": "Après Noël, Pâques… C’est implacable ! En revanche, on est bien sûr que les lapins et les œufs soient vraiment “de saison” ? #LŒILGRANDECONSO chez Action à Vannes (56).",
+   "enrichi": "2026-12-26",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-10-1-scaled.jpg"
+  },
+  {
+   "id": "2b32235f75ff",
+   "titre": "De la relation entre le calendrier et la valeur : l’exemple du sapin de Noël (chez Noz)",
+   "lien": "https://www.olivierdauvers.fr/2026/12/26/de-la-relation-entre-le-temps-et-la-valeur-lexemple-du-sapin-de-noel-chez-noz/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-26T17:34+00:00",
+   "vu_le": "2026-12-26T22:51+00:00",
+   "resume": "Lendemain de Noël, et encore un p’tit cadeau de la maison. Cette fois-ci pour les profs de commerce/marketing. Ou comment montrer la relation entre un produit, son prix (donc sa valeur) et le temps. Un prix qui peut même tomber à… zéro sous le seul effet du calendrier. Exemple avec ces sapins de Noël qui …",
+   "enrichi": "2026-12-26",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/oeil-sapin-Noz-1024x724.png"
+  },
   {
    "id": "27ffc1cd7439",
    "titre": "Publicité TV : la marque alsacienne Stoeffler choisit l’humour pour sa première campagne nationale vantant le spaetzle",
