@@ -15,8 +15,8 @@ function role(k) {
   if (g === 3) return (h ? "Un arrière-grand-père" : "Une arrière-grand-mère") + " de Monique";
   return `Ancêtre de Monique, ${g} générations avant elle`;
 }
-// « avant » et « vers » restent écrits : « avant 1931 » ne doit pas devenir un décès en 1931
-const an = t => { const a = t && t.match(/\d{4}/); return a ? (/avant/.test(t) ? "avant " : /vers/.test(t) ? "vers " : "") + a[0] : ""; };
+// « avant », « après » et « vers » restent écrits : « avant 1931 » ne doit pas devenir un décès en 1931 (« entre 1750 et 1760 » donne « après 1750 »)
+const an = t => { const a = t && t.match(/\d{4}/); return a ? (/avant/.test(t) ? "avant " : /après|entre/.test(t) ? "après " : /vers/.test(t) ? "vers " : "") + a[0] : ""; };
 const annees = q => { const n = an(q.ne), m = an(q.mort), e = q.f ? "e" : ""; return n && m ? (/^\d+$/.test(n + m) ? `${n} – ${m}` : `né${e} ${/^\d/.test(n) ? "en " : ""}${n}, mort${e} ${/^\d/.test(m) ? "en " : ""}${m}`) : n ? `né${e} ${/^\d/.test(n) ? "en " : ""}${n}` : m ? `mort${e} ${/^\d/.test(m) ? "en " : ""}${m}` : ""; };
 for (const k in PERSONNES) PERSONNES[k].f = +k % 2 === 1;          // numéro impair = une femme (Monique, 1, aussi)
 
