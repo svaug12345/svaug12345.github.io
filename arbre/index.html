@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.18.3
+  Version 1.19.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.19.0 (26/12/2026) : LES FRÈRES ET SŒURS À LA DEMANDE (demande de Seb). L'arbre reste compact ; une pastille au coin
+     d'une étiquette dit combien de frères et sœurs manquent à l'écran, la toucher les déplie à côté sans changer d'arbre.
+     Un bouton « Frères et sœurs » (barre du haut, menu, « Vues ») les montre partout. Voir fratries, aPoser(), ranger().
    • v1.18.3 (26/12/2026) : LES BLACK VIENNENT D'ÉCOSSE. Huit ancêtres de plus, et l'Écosse dessinée sur la carte.
    • v1.18.2 (26/12/2026) : LES DONNÉES ARRIVENT TOUT DE SUITE. Le navigateur gardait quatre heures les fichiers de données
      (même adresse tant que la version ne change pas) : une branche ajoutée ne se voyait pas sur le téléphone. ancetres.js,
@@ -332,6 +335,15 @@
     .monter.bas { box-shadow: 0 -2px 0 rgba(0, 0, 0, .12) inset; }      /* ▼ : les descendants pas encore montrés */
     .loin .monter { height: 56px; padding: 0 20px; border-radius: 28px; font-size: 29px; line-height: 56px; }
     @media (hover: hover) { .monter:hover { background: #fff; } }
+    /* La pastille des frères et sœurs, au coin de l'étiquette (l'étoile des figures tient l'autre coin) : « 6 » les déplie, « − » les replie */
+    .fratrie { position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 40px; height: 34px; padding: 0 9px; border: 0; border-radius: 17px; background: #fff; color: var(--encre);
+      font: 800 17px/34px var(--sans); font-variant-numeric: lining-nums; white-space: nowrap; box-shadow: 0 0 0 3px var(--toile-ombre), 0 4px 10px rgba(10, 20, 60, .4); }
+    .fratrie::after { content: ""; position: absolute; inset: -8px; }      /* la zone à toucher déborde un peu du dessin */
+    .fratrie svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+    .fratrie[aria-expanded="true"] { background: var(--v); }
+    .loin .fratrie { height: 46px; min-width: 52px; border-radius: 23px; font-size: 26px; line-height: 46px; }  .loin .fratrie svg { width: 26px; height: 26px; }
+    .loin.feuille .fratrie, .lignee .fratrie:not(.direct) { display: none; }      /* toute la famille vue de loin : trop petites pour servir, et bien trop nombreuses */
+    @media (hover: hover) { .fratrie:hover { background: var(--v); } }
     /* ---------- Les vues spéciales : roue, éventail, frise (dessinées dans la toile, à la place des étiquettes) ---------- */
     #special { position: absolute; overflow: visible; font-family: var(--sans); }
     #special text { pointer-events: none; fill: var(--encre); }
@@ -659,10 +671,11 @@
     @media (max-width: 759px) { #atlas.plein.panneau #atlas-infos { left: 8px; right: 8px; width: auto; top: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 42dvh; } }
     /* L'arbre en grand : il ne reste que l'arbre et le bouton pour revenir */
     #b-grand { font-size: 21px; }
+    @media (max-width: 1199px) { #barre #b-fratries { display: none; } }      /* pas la place : le même réglage est dans le menu et dans « Vues » */
     body.grand #barre > :not(#b-grand), body.grand #onglets, body.grand #foyer, body.grand #qui-carte, body.grand #astuce { display: none !important; }
     body.grand #barre { justify-content: flex-end; right: 10px; }
     /* ---------- Le film (film.js) ---------- */
-    body.filme #barre, body.filme #onglets, body.filme #foyer, body.filme #qui-carte, body.filme #astuce, body.filme #b-ici, body.filme #frise, body.filme .monter { display: none !important; }
+    body.filme #barre, body.filme #onglets, body.filme #foyer, body.filme #qui-carte, body.filme #astuce, body.filme #b-ici, body.filme #frise, body.filme .monter, body.filme .fratrie { display: none !important; }
     #film { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--toile-ombre); color: #fff; }
     #film button { min-height: 44px; min-width: 44px; padding: 0 14px; border: 0; border-radius: 6px; background: rgba(255, 255, 255, .16); color: #fff; font-weight: 700; }
     #film .joue { background: var(--v); color: var(--encre); }
@@ -690,6 +703,7 @@
     <button id="b-tout">Tout voir</button>
     <button id="b-lignee" aria-pressed="false">Arbre de…</button>
     <button id="b-familles" aria-label="Choisir les familles affichées">Familles</button>
+    <button id="b-fratries" aria-pressed="false" title="Montrer partout les frères et sœurs">Frères et sœurs</button>
     <button id="b-exclus" hidden aria-label="Réafficher les branches masquées"></button>
     <button id="b-figures" aria-label="Les figures">★<span> Figures</span></button>
     <input id="q-haut" type="search" enterkeyhint="search" placeholder="Chercher quelqu'un…" aria-label="Chercher une personne" autocomplete="off" spellcheck="false">
@@ -730,14 +744,14 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.18.3&d=20261226-1051"></script>
-  <script src="racines.js?v=1.18.3"></script>
-  <script src="recits.js?v=1.18.3&d=20261226-1051"></script>
-  <script src="famille.js?v=1.18.3&d=20261226-1051"></script>
-  <script src="lieux.js?v=1.18.3"></script>
+  <script src="ancetres.js?v=1.19.0&d=20261226-1104"></script>
+  <script src="racines.js?v=1.19.0"></script>
+  <script src="recits.js?v=1.19.0&d=20261226-1104"></script>
+  <script src="famille.js?v=1.19.0&d=20261226-1104"></script>
+  <script src="lieux.js?v=1.19.0"></script>
   <script>
 "use strict";
-const VERSION = "1.18.3";
+const VERSION = "1.19.0";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -888,13 +902,35 @@ const PAS = 184;                            // écart entre deux étiquettes voi
 // Là où l'on s'arrête alors qu'il y a des parents connus, l'ancêtre est noté dans « coupes » : le dessin lui pose une pastille ▲.
 let coupes = new Set();
 let exclus = new Set();                     // les personnes dont on a masqué la branche (elles et leurs ancêtres) : voir exclure()
-function bloc(id, reste = Infinity, plus) {
+/* ---------- Les frères et sœurs, à la demande (v1.19.0) ----------
+   L'arbre reste compact : il ne montre que la lignée. Une pastille au coin d'une étiquette dit combien de frères et sœurs
+   ne sont pas à l'écran ; la toucher les déplie à côté, sur la même rangée, sans changer d'arbre. « Frères et sœurs »
+   (barre du haut, menu, « Vues ») les montre partout ; ce choix-là est gardé dans l'appareil (« arbre.fratries »).
+   Dans l'arbre de quelqu'un, bloc(), grappe() et focaliser() leur font de la place ; sur la grande feuille, ranger()
+   les ajoute à la liste des personnes et disposer() refait la feuille. */
+const fratries = new Set();                 // les personnes dont on a déplié les frères et sœurs
+let partout = false;                        // tout le monde à la fois
+let venus = new Map();                      // les frères et sœurs dépliés de l'arbre à l'écran : { lui : celui dont il est le frère }
+let ligne = {};                             // les ancêtres de la personne du centre : ils ont déjà leur place, on ne les pose pas deux fois
+let perimee = false;                        // on a déplié quelqu'un dans un arbre : la grande feuille sera à refaire en y revenant
+const fratrie = (id) => { const u = A.unions.find((k) => k.enfants.includes(id)); return u ? u.enfants.filter((q) => q !== id && A.personnes[q] && !A.personnes[q].fantome) : []; };
+const deplie = (id) => partout || fratries.has(id);
+// Ceux qu'il faut encore poser à côté de lui (« la » = ceux qui ont déjà une place) ; ils sont notés dans « venus »
+function aPoser(id, la) {
+  const l = deplie(id) ? fratrie(id).filter((q) => !(q in la) && !(q in ligne) && !venus.has(q)) : [];
+  for (const q of l) venus.set(q, id);
+  return l;
+}
+function bloc(id, reste = Infinity, plus, cote = 0) {
   const P = A.personnes, r = P[id].r, u = A.unions.find((k) => k.enfants.includes(id));
   const tout = { x: { [id]: 0 }, bords: { [r]: [0, 0] } };
   if (!u) return tout;
+  // Ses frères et sœurs, vers l'extérieur du couple : à gauche pour le premier parent, à droite pour le second
+  if (cote) { const l = aPoser(id, {}); (cote < 0 ? l.reverse() : l).forEach((q, i) => { tout.x[q] = cote * (i + 1) * PAS; });
+    if (l.length) tout.bords[r] = cote < 0 ? [-l.length * PAS, 0] : [0, l.length * PAS]; }
   if (plus && plus[id]) reste = Math.max(reste, plus[id]);
   if (reste <= 0) { if (u.parents.some((q) => P[q] && !P[q].fantome && !horsFamilles(q))) coupes.add(id); return tout; }
-  const b = u.parents.filter((q) => !exclus.has(q) && !horsFamilles(q)).map((q) => bloc(q, reste - 1, plus)), e = b[1] ? ecartMini(b[0], b[1]) : 0;      // une branche masquée ne prend pas de place
+  const b = u.parents.filter((q) => !exclus.has(q) && !horsFamilles(q)).map((q, i) => bloc(q, reste - 1, plus, plus ? (i ? 1 : -1) : 0)), e = b[1] ? ecartMini(b[0], b[1]) : 0;      // une branche masquée ne prend pas de place
   b.forEach((k, i) => ajouter(tout, k, b[1] ? (i ? e / 2 : -e / 2) : 0));
   return tout;
 }
@@ -1054,22 +1090,30 @@ function disposer(ids) {
 // On retient la place d'origine de chacun, une fois ; les nouveaux venus du complément s'y ajoutent
 const relever = () => { for (const q in A.personnes) if (!(q in feuille)) feuille[q] = A.personnes[q].x || 0; };
 // Poser le choix sur l'arbre : qui est visible, et où
-function poserFamilles() {
+// Qui est sur la grande feuille, et où : les familles choisies, plus les frères et sœurs qu'on a dépliés
+function ranger() {
   const P = A.personnes;
-  if (foyer) defocaliser();
-  suspendu = false; elu = null; pointe = null;
+  perimee = false; enPlus = new Set();
   famSet = mesFamilles.length && mesFamilles.length < FAMILLES.length ? calculerFamilles(mesFamilles) : null;
   // Toutes les familles : les « annexe » n'ont pas de place sur la grande feuille, qui reste celle des données, mais mieux rangée
-  const x = disposer(famSet || new Set(Object.keys(P).filter((q) => !P[q].annexe)));
+  const qui = famSet || new Set(Object.keys(P).filter((q) => !P[q].annexe));
+  for (const q of [...qui]) if (deplie(q)) for (const s of fratrie(q)) if (!qui.has(s)) { qui.add(s); enPlus.add(s); }
+  const x = disposer(qui);
   for (const q in P) { P[q].x = Math.round(q in x ? x[q] : feuille[q] || 0); }
   const masq = masques();
   for (const q in P) P[q].cache = horsFeuille(q, masq);
+}
+let enPlus = new Set();                     // les frères et sœurs dépliés qui n'auraient pas eu de place sur la feuille
+function poserFamilles() {
+  if (foyer) defocaliser();
+  suspendu = false; elu = null; pointe = null;
+  ranger();
   A.visite = famSet ? visiteEntiere.filter((v) => (v.qui || []).some((q) => famSet.has(q))) : visiteEntiere; dernier = 0;
   $("b-familles").textContent = famSet ? (mesFamilles.length === 1 ? FAMILLES.find((f) => f.id === mesFamilles[0]).nom : `${mesFamilles.length} familles`) : "Familles";
   dessiner(); majBarre();
 }
 // Caché sur la grande feuille : hors du choix, ou sans place quand il n'y a pas de choix, ou dans une branche masquée
-const horsFeuille = (q, masq) => masq.has(q) || (!famSet && !!A.personnes[q].annexe);
+const horsFeuille = (q, masq) => masq.has(q) || (!famSet && !!A.personnes[q].annexe && !enPlus.has(q));
 const lireFamilles = () => { try { const v = JSON.parse(localStorage.getItem("arbre.familles")); return Array.isArray(v) ? v.filter((id) => FAMILLES.some((f) => f.id === id)) : null; } catch (e) { return null; } };   // null = jamais demandé
 function demanderFamilles() {
   const d = $("dlg-familles"), choisies = lireFamilles(), tout = choisies && !choisies.length;
@@ -1106,10 +1150,14 @@ let direct = new Set();                     // la lignée de la personne choisie
 // La lignée de la personne choisie : ses ancêtres, ses descendants et leurs conjoints. Le dessin estompe tous les autres.
 function calculerLignee() {
   direct = new Set();
-  if (elu && !foyer && A.personnes[elu]) { for (const q in montee(elu)) direct.add(q); descente(elu, direct); }
+  if (elu && !foyer && A.personnes[elu]) { for (const q in montee(elu)) direct.add(q); descente(elu, direct);
+    if (fratries.size) for (const q of [...direct]) if (fratries.has(q)) for (const s of fratrie(q)) direct.add(s); }      // dépliés exprès : en lumière aussi
+  monde.classList.toggle("feuille", !foyer);
   monde.classList.toggle("lignee", direct.size > 0);
 }
 
+// Le petit dessin de la pastille : deux enfants sous le même toit
+const DEUX = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M5 13V7h14v6"/><circle cx="5" cy="17.5" r="3.5"/><circle cx="19" cy="17.5" r="3.5"/></svg>`;
 // « qui » : l'enfant au bout du fil, ou les deux époux ; le film (film.js) s'en sert pour savoir quand le montrer
 function couture(d, fil, deux, dir, qui = "") {
   const c = (dir ? " direct" : "") + `" data-q="${qui}`;
@@ -1127,13 +1175,17 @@ function dessiner() {
   for (const u of A.unions) {
     // Parfois un seul parent connu ; et quand on n'affiche qu'une lignée, certains sont cachés
     const vus = u.parents.map((id) => P[id]).filter((p) => p && !p.cache), enfants = u.enfants.filter((id) => P[id] && !P[id].cache);
+    if (!vus.length && enfants.length > 1) {      // frères et sœurs sans leurs parents à l'écran : un fil les relie par-dessus
+      const l = enfants.slice().sort((x, y) => P[x].x - P[y].x);
+      l.slice(1).forEach((q, i) => { svg += couture(`M${P[l[i]].x} ${Y(P[q].r) - 22} H${P[q].x}`, P[q].fil, 0, direct.has(q) && direct.has(l[i]), q); });
+    }
     if (!vus.length) {      // des parents connus, mais pas à l'écran : un bout de fil dépasse au-dessus de l'enfant, pour dire qu'on peut remonter
       for (const id of enfants) {
         svg += couture(`M${P[id].x} ${Y(P[id].r) - 30} V${Y(P[id].r) + 4}`, P[id].fil, 0, false, id);
         // Arrêté là par la limite de générations : une pastille dit combien d'ancêtres il reste plus haut, et les fait apparaître
         // Pareil sur la grande feuille, pour la lignée de la personne choisie : ses ancêtres sans place sur la feuille
         // (« annexe ») n'y sont pas dessinés. La pastille le dit, et ouvre l'arbre de ses ancêtres, où ils sont tous.
-        if (coupes.has(id) || (!foyer && direct.has(id) && plusHaut(id))) { const n = plusHaut(id);
+        if (coupes.has(id) || (!foyer && direct.has(id) && !enPlus.has(id) && plusHaut(id))) { const n = plusHaut(id);
           html += `<button class="monter" data-monte="${id}" style="left:${P[id].x}px;top:${Y(P[id].r) - 54}px" aria-label="Remonter : ${n} ancêtre${n > 1 ? "s" : ""} ${deQui(sur(P[id].prenom))} plus haut">▲ ${n}</button>`; }
       }
       continue;
@@ -1175,8 +1227,15 @@ function dessiner() {
     const n = Object.keys(suite(id)).filter((q) => P[q].cache && !P[q].fantome).length; if (!n) continue;
     html += `<button class="monter bas" data-descend="${id}" style="left:${P[id].x}px;top:${Y(P[id].r) + H + 14}px" aria-label="Descendre : ${n} descendant${n > 1 ? "s" : ""} ${deQui(sur(P[id].prenom))} plus bas">▼ ${n}</button>`;
   }
-  monde.querySelectorAll(".etiquette, .noeud, .poche, .monter").forEach((e) => e.remove());
+  monde.querySelectorAll(".etiquette, .noeud, .poche, .monter, .fratrie").forEach((e) => e.remove());
   monde.insertAdjacentHTML("beforeend", html);
+  // Au coin de chaque étiquette : combien de frères et sœurs ne sont pas à l'écran, ou de quoi replier ceux qu'on a dépliés
+  if (!partout) for (const [id, p] of Object.entries(P)) {
+    if (p.cache || p.fantome) continue;
+    const ouvert = fratries.has(id), l = fratrie(id), n = ouvert ? l.length : l.filter((q) => P[q].cache).length; if (!n) continue;
+    const quoi = `${n > 1 ? "les" : "le"} ${n > 1 ? n + " " : ""}frère${n > 1 ? "s" : ""} et sœur${n > 1 ? "s" : ""}`.replace("le frère et sœur", "le frère ou la sœur");
+    monde.insertAdjacentHTML("beforeend", `<button class="fratrie${direct.has(id) ? " direct" : ""}" data-fratrie="${id}" aria-expanded="${ouvert}" style="left:${p.x - L / 2 - 14}px;top:${Y(p.r) - 16}px" title="${ouvert ? "Replier" : "Montrer"} ${quoi}" aria-label="${ouvert ? "Replier" : "Montrer"} ${quoi} ${deQui(sur(p.prenom))}">${DEUX}${ouvert ? "−" : n}</button>`);
+  }
   // Une vue spéciale (roue, éventail, frise) : tout le monde est caché, un seul dessin prend la place
   const v = foyer && VUES[foyer.mode] ? (foyer.mode === "frise" ? dessinerFrise(foyer.id) : dessinerRoue(foyer.id, foyer.mode === "roue" ? 360 : 180)) : null;
   special.innerHTML = v ? v.svg : ""; special.style.display = v ? "" : "none";
@@ -1363,7 +1422,9 @@ scene.addEventListener("click", (e) => {
   if (bouge > 8 && e.detail) return;        // c'était un glissement, pas un appui
   const m = e.target.closest("[data-monte]"), c = e.target.closest("[data-id]");
   const d = e.target.closest("[data-descend]");
-  if (m) monter(m.dataset.monte);            // la pastille ▲ : on remonte cette branche
+  const f = e.target.closest("[data-fratrie]");
+  if (f) basculerFratrie(f.dataset.fratrie);   // la pastille des frères et sœurs
+  else if (m) monter(m.dataset.monte);            // la pastille ▲ : on remonte cette branche
   else if (d) descendre(d.dataset.descend);  // la pastille ▼ : on descend celle-là
   // Une étiquette : sur grand écran sa fiche ; sur téléphone son arbre (voir toucher())
   else if (c) { const id = c.dataset.id; if (navigator.vibrate) navigator.vibrate(8); toucher(id); }
@@ -1542,6 +1603,7 @@ function accueil() {
       <button data-act="vues"><strong>Les vues</strong>Roue, éventail, frise…</button>
       <button data-act="carte"><strong>La carte</strong>Leurs lieux, leurs déplacements</button>
       <button data-act="familles"><strong>Les familles</strong>Choisir celles qu'on affiche</button>
+      <button data-act="fratries" aria-pressed="${partout}"><strong>Frères et sœurs</strong>${partout ? "Affichés partout. Revenir à l'arbre compact" : "Les montrer partout dans l'arbre"}</button>
       <button data-act="film"><strong>▶ Le film</strong>L'arbre qui pousse, année après année</button>
       <button data-act="exporter"><strong>Exporter</strong>Cette vue en image ou en code</button>
       <button data-act="chiffres"><strong>En chiffres</strong>Records et curiosités</button>
@@ -1656,6 +1718,11 @@ function grappe(id, vus = new Set(), reste = Infinity, plus) {
   const unions = A.unions.filter((u) => u.parents.includes(id));
   for (const u of unions) for (const q of u.parents)
     if (q !== id && P[q] && !P[q].fantome && !vus.has(q)) { n++; couple[q] = (n % 2 ? 1 : -1) * Math.ceil(n / 2) * PAS; cote.set(u, couple[q]); vus.add(q); }
+  // Les frères et sœurs dépliés d'un conjoint : au bout, de son côté
+  const beaux = {};
+  if (plus) for (const q of Object.keys(couple)) if (q !== id) for (const s of aPoser(q, Object.fromEntries([...vus].map((k) => [k, 1])))) {
+    const l = Object.values(couple).concat(Object.values(beaux)); vus.add(s);
+    beaux[s] = couple[q] > 0 ? Math.max(...l) + PAS : Math.min(...l) - PAS; }
   // Les enfants : ceux du conjoint de gauche à gauche. Chacun arrive avec sa propre grappe ; on les serre.
   const rang = { x: {}, bords: {} }, enfants = [];
   for (const u of unions.slice().sort((a, b) => (cote.get(a) || 0) - (cote.get(b) || 0))) for (const e of u.enfants) if (P[e] && !vus.has(e)) {
@@ -1668,8 +1735,8 @@ function grappe(id, vus = new Set(), reste = Infinity, plus) {
   const decal = (enfants.length ? (Math.min(...xe) + Math.max(...xe)) / 2 : 0) - (Math.min(...xc) + Math.max(...xc)) / 2;
   const tout = { x: {}, bords: {} };
   ajouter(tout, rang, 0);
-  for (const q in couple) {
-    const x = couple[q] + decal, t = tout.bords[P[q].r] || (tout.bords[P[q].r] = [Infinity, -Infinity]);
+  for (const [q, x0] of [...Object.entries(couple), ...Object.entries(beaux)]) {
+    const x = x0 + decal, t = tout.bords[P[q].r] || (tout.bords[P[q].r] = [Infinity, -Infinity]);
     tout.x[q] = x; t[0] = Math.min(t[0], x); t[1] = Math.max(t[1], x);
   }
   return tout;
@@ -1702,11 +1769,17 @@ function focaliser(id, mode, discret) {
   if (!foyer || foyer.id !== id) { ouverts = {}; ouvertsBas = {}; }
   coupes = new Set(); coupesBas = new Set();
   // Les descendants : tous sur grand écran ; deux générations sur téléphone, le reste derrière les pastilles ▼
+  venus = new Map(); ligne = montee(id);
   const haut = mode !== "desc" ? bloc(id, pres ? 2 : niveaux ? niveaux - 1 : Infinity, ouverts).x : {};
   const bas = mode !== "anc" ? grappe(id, new Set(), pres ? 1 : etroit() ? 2 : Infinity, ouvertsBas).x : {};
   const dx = id in haut && id in bas ? haut[id] - bas[id] : 0, x = { ...haut };
   for (const q in bas) x[q] = bas[q] + dx;                       // les deux moitiés se rejoignent sur la personne choisie
-  for (const q of masques()) if (q !== id) delete x[q];          // les branches masquées (atteintes par un autre chemin, ou côté descendants)
+  // Les frères et sœurs de la personne du centre : à gauche de tout ce qui est sur sa rangée
+  { const g = Math.min(...Object.keys(x).filter((q) => P[q].r === p.r).map((q) => x[q])); aPoser(id, x).reverse().forEach((q, i) => { x[q] = g - (i + 1) * PAS; }); }
+  // Un frère déplié exprès reste, même s'il n'est pas des familles choisies ; mais il s'en va avec celui dont on masque la branche
+  const masq = masques();
+  for (const q of masq) if (q !== id && !(venus.has(q) && famSet && !famSet.has(q))) delete x[q];
+  for (const [q, de] of venus) if (!(de in x)) delete x[q];      // les branches masquées (atteintes par un autre chemin, ou côté descendants)
   for (const q in P) { P[q].cache = !(q in x); if (q in x) P[q].x = Math.round(x[q] - x[id]) + 2000; }
   suivre(id); foyer = { id, mode, pres }; elu = id;
   majBarre(); dessiner(); choisir([id]);
@@ -1721,8 +1794,8 @@ function defocaliser() {
   if (!foyer) return;
   const P = A.personnes;
   suspendu = false; if (elu && horsFamilles(elu)) elu = null;     // retour à la feuille des familles choisies : il n'y est pas
-  const masq = masques();
-  for (const q in P) { if (q in chezSoi) P[q].x = chezSoi[q]; P[q].cache = horsFeuille(q, masq); }
+  if (perimee) ranger();                                          // des fratries ont changé entre-temps
+  else { const masq = masques(); for (const q in P) { if (q in chezSoi) P[q].x = chezSoi[q]; P[q].cache = horsFeuille(q, masq); } }
   foyer = null; coupes = new Set(); ouverts = {}; coupesBas = new Set(); ouvertsBas = {}; trace = [];
   majBarre(); dessiner(); toutVoir(900);           // la personne choisie reste choisie : sa lignée est en lumière dans le grand arbre
 }
@@ -1735,6 +1808,7 @@ function relacher() {
 function majBarre() {
   const id = foyer ? foyer.id : elu, p = id && A.personnes[id];
   $("foyer").hidden = !p; document.body.classList.toggle("foyer", !!foyer); regler();
+  $("b-fratries").setAttribute("aria-pressed", partout);
   $("b-exclus").hidden = !exclus.size; $("b-exclus").textContent = `${exclus.size} masquée${exclus.size > 1 ? "s" : ""} ×`;
   // Téléphone : la carte du bas (de qui est cet arbre, et « Sa fiche ») et le bouton « Toute la famille »
   // La carte : la personne qu'on vient de toucher (« pointe »), sinon celle dont on regarde l'arbre
@@ -1819,6 +1893,32 @@ function descendre(id) {
   // Les deux rangées apparues (et leurs pastilles) doivent se voir, sans faire sortir la personne touchée par le haut
   const l = libre(), bas = vue.y + (Y(P[id].r + 2) + H + 64) * k, marge = vue.y + Y(P[id].r) * k - l.y - 10;
   voler({ k, x: vue.x, y: vue.y - Math.max(0, Math.min(bas - (l.y + l.h), marge)) }, 500);
+}
+/* Déplier ou replier les frères et sœurs de quelqu'un, sans changer d'arbre. Il ne bouge pas à l'écran, sauf si
+   ses frères et sœurs n'y tiennent pas : on recule alors juste assez pour les voir tous. */
+function basculerFratrie(id, oui = !fratries.has(id)) {
+  const P = A.personnes, p = P[id], ici = !p.cache, k = vue.k, sx = vue.x + p.x * k, sy = vue.y + Y(p.r) * k;
+  if (oui) fratries.add(id); else { fratries.delete(id); for (const q of fratrie(id)) fratries.delete(q); }
+  redessinerFratries();
+  if (!ici || p.cache) return;
+  vue.x = sx - p.x * k; vue.y = sy - Y(p.r) * k; appliquer();
+  if (!oui) return;
+  const l = libre(), xs = [id, ...fratrie(id)].filter((q) => !P[q].cache).map((q) => P[q].x), g = Math.min(...xs) - L / 2 - 20, d = Math.max(...xs) + L / 2 + 20;
+  const z = Math.max(.2, Math.min(k, l.w / (d - g))), x = vue.x + p.x * (k - z), y = vue.y + Y(p.r) * (k - z);
+  voler({ k: z, x: Math.max(l.x - g * z, Math.min(l.x + l.w - d * z, x)), y }, 500);
+}
+function redessinerFratries() {
+  if (foyer && !VUES[foyer.mode]) { perimee = true; focaliser(foyer.id, modeFoyer(), true); }
+  else if (foyer) perimee = true;                                 // une roue, une frise : rien à y déplier, mais la feuille suivra
+  else { ranger(); dessiner(); majBarre(); }
+  if (fichee) choisir([fichee]);
+}
+// Partout à la fois, ou plus du tout
+function toutesFratries(oui) {
+  partout = oui; if (!oui) fratries.clear();
+  try { if (oui) localStorage.setItem("arbre.fratries", "1"); else localStorage.removeItem("arbre.fratries"); } catch (e) { /* mémoire bloquée : le choix vaut pour cette visite */ }
+  redessinerFratries(); majBarre();
+  if (!foyer || !VUES[foyer.mode]) cadrer(boite(), .08, 1, 700);
 }
 /* « L'arbre de… » : les dernières personnes choisies sont gardées dans CET appareil (localStorage : des
    identifiants, rien d'autre) pour les reproposer. Depuis la v1.15.0 la page s'ouvre TOUJOURS sur l'arbre
@@ -2043,6 +2143,8 @@ function fiche(id) {
   // Un ancêtre de la personne affichée, plus haut que les générations montrées : on remonte jusqu'à lui, sans quitter son arbre
   if (!ici && p.cache && foyer && !VUES[foyer.mode] && foyer.mode !== "desc") { const c = chemin(foyer.id, id);
     if (c) { for (const q of c.slice(0, -1)) ouverts[q] = Math.max(ouverts[q] || 0, 1); focaliser(foyer.id, modeFoyer(), true); } }
+  // Le frère ou la sœur de quelqu'un qui est à l'écran : on déplie la fratrie, toujours sans quitter l'arbre
+  if (!ici && p.cache && foyer && !VUES[foyer.mode]) { const de = fratrie(id).find((q) => !A.personnes[q].cache); if (de) { fratries.add(de); redessinerFratries(); } }
   if (etroit()) { if (!ici && (!foyer || p.cache)) focaliser(id, "tout", true); }      // téléphone : lire quelqu'un, c'est être dans son arbre
   else { if (!ici && p.cache && foyer) defocaliser();
     if (!ici && p.cache) focaliser(id, "tout", true); }
@@ -2076,7 +2178,7 @@ function fiche(id) {
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${proches(id, parents, unions)}
-    <div class="liens"><button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : foyer ? "Le mettre au centre" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button><button class="lien" data-act="carte" data-id="${id}">Sa carte</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
+    <div class="liens">${!ici && !partout && (fratries.has(id) || fratrie(id).some((q) => A.personnes[q].cache)) ? `<button class="lien" data-act="fratrie" data-id="${id}">${fratries.has(id) ? "Replier" : "Montrer"} ses frères et sœurs dans l'arbre</button>` : ""}<button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : foyer ? "Le mettre au centre" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button><button class="lien" data-act="carte" data-id="${id}">Sa carte</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
     ${(p.photos || []).map(([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`).join("")}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
@@ -2296,6 +2398,7 @@ function vues(id) {
       ${b("ascendance", "", "L'ascendance numérotée", "La liste des généalogistes : 1, puis 2 et 3, puis 4 à 7…", aParents)}
       ${b("descendance", "", "La descendance en liste", "Enfants, petits-enfants… un retrait par génération", aSuite)}
     </div>
+    <p><button class="lien" data-act="fratries">${partout ? "Ne plus montrer les frères et sœurs partout" : "Montrer les frères et sœurs partout dans l'arbre"}</button></p>
     <p class="src">Dans la roue et l'éventail, une case en pointillé marque des parents qu'on ne connaît pas encore. Toucher une case ouvre la fiche ; « Recentrer » fait repartir la roue de cet ancêtre.</p>
     ${foyer ? `<div class="boutons"><button class="bouton plein" data-act="tout">Revoir tout l'arbre</button><button class="bouton" data-act="exporter">Exporter cette vue</button></div>` : ""}`);
 }
@@ -2437,6 +2540,8 @@ panneau.addEventListener("click", (e) => {
      foyer: () => { const fin = foyer && foyer.id === id; fermer(); if (fin) toutLeMonde(); else voirDe(id); }, tout: () => { fermer(); toutLeMonde(); },
      exclure: () => { fermer(); exclure(id, true); },            // « Masquer sa branche » d'une fiche
      inclure: () => { exclure(id, false); ouvrir(lignees, true); },
+     fratrie: () => { if (etroit()) { fermer(); basculerFratrie(id); } else { basculerFratrie(id); b.textContent = `${fratries.has(id) ? "Replier" : "Montrer"} ses frères et sœurs dans l'arbre`; } },
+     fratries: () => { if (etroit()) fermer(); toutesFratries(!partout); if (!etroit() && vueCourante) vueCourante(); },
      maison: () => { try { localStorage.setItem("arbre.maison", id); } catch (e) { /* mémoire bloquée */ } b.textContent = "Point de départ enregistré ✓"; b.disabled = true; },
      de: () => { fermer(); voirDe(id); },                        // choisi dans « L'arbre de qui ? » : plus que ses ancêtres
      chiffres: () => ouvrir(chiffres), sources: () => ouvrir(sources),
@@ -2533,6 +2638,7 @@ $("b-grand").onclick = () => enGrand(!document.body.classList.contains("grand"))
 // Sorti par Échap ou par le bouton retour du téléphone
 document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) return; if (document.body.classList.contains("grand")) enGrand(false); if (CA && atlas.classList.contains("plein")) carteEnGrand(false); });
 $("b-familles").onclick = demanderFamilles;
+$("b-fratries").onclick = () => toutesFratries(!partout);
 $("b-figures").onclick = () => ouvrir(figures);
 $("b-maison").onclick = () => { const q = maison(); if (q) { fermer(); voirDe(q); } };
 $("qc-vue").onclick = () => { if (foyer) ouvrir(() => vues(foyer.id)); };
@@ -2563,6 +2669,7 @@ addEventListener("resize", appliquer);
   if (!code) try { code = localStorage.getItem("arbre.code") || ""; } catch (e) {}
   planterRacines(); placerRacines(); raconter();
   fusionner(window.FAMILLE);                  // la suite de l'arbre, en clair : plus besoin de code
+  partout = memoire("arbre.fratries") === "1";
   relever(); mesFamilles = lireFamilles() || []; poserFamilles();      // les familles choisies lors d'une visite précédente
   // Téléphone : on arrive sur l'arbre complet, sans le menu par-dessus (il est dans les rubriques du bas)
   if (etroit()) { panneau.hidden = true; onglet("arbre"); $("astuce").textContent = "Touchez quelqu'un pour lire sa fiche, ▲ pour remonter. Glissez pour vous promener, pincez pour zoomer."; } else accueil();
@@ -2583,8 +2690,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.18.3"></script>
-  <script src="export.js?v=1.18.3"></script>
-  <script src="film.js?v=1.18.3"></script>
+  <script src="carte.js?v=1.19.0"></script>
+  <script src="export.js?v=1.19.0"></script>
+  <script src="film.js?v=1.19.0"></script>
 </body>
 </html>
