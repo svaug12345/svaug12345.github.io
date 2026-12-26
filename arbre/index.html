@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.18.0
+  Version 1.18.1
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,11 +26,11 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.18.1 (26/12/2026) : retrait du voyage d'une lignée (demande de Seb ; il est resté dans le commit dfb0786).
    • v1.18.0 (26/12/2026) : MOINS DE FILS CROISÉS, EN GRAND, LE FILM (demandes de Seb).
      1. ordonner() cherche l'ordre des étiquettes où les fils se croisent le moins, pour tous les choix de familles et pour
         la grande feuille (avant : l'ordre écrit à la main ; Vaugoude + Mermet + Le Mière passe de 140 croisements à aucun).
      2. Bouton « en grand » (⛶) sur l'arbre et sur la carte : plein écran, sans les barres ni le panneau.
-     4. LE VOYAGE D'UNE LIGNÉE (3e mode de la carte) : on remonte de parent en parent, d'un lieu à l'autre, en choisissant sa branche.
      3. LE FILM (film.js) : l'arbre pousse année après année, chacun apparaît à sa naissance et pâlit à son décès.
    • v1.17.0 (26/12/2026) : MES FAMILLES, LA CARTE REFAITE, L'EXPORT (demandes de Seb).
      1. À la première visite, la page demande quelles familles intéressent (FAMILLES, dans cet ordre : Guillemarre, Vaugoude,
@@ -645,14 +645,6 @@
       #atlas footer { padding: 8px 10px; }  #atlas .legende-fils { font-size: 12.5px; padding: 5px 9px; }
       #carte-svg .an-carte { font-size: 32px; }
     }
-    /* Le voyage d'une lignée (carte.js) */
-    #atlas.voyage .temps { flex-wrap: wrap; gap: 6px 12px; }
-    #atlas.voyage .temps p { flex: 1 1 150px; min-width: 0; margin: 0; line-height: 1.25; }  #atlas.voyage .temps p > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }  #atlas.voyage .temps small { font-size: 14px; color: #d5dffb; }
-    #atlas.voyage .temps input { flex: 1 1 100%; }
-    #atlas-infos .ici > [data-c="etape"] { background: #ffe9ae; border-color: #c98f00; }
-    #atlas-infos li .lien { display: block; width: auto; min-height: 44px; padding: 0 0 0 10px; border: 0; background: none; color: #24499f; font-weight: 700; }
-    @media (max-width: 759px) { #atlas .bascule { flex: 1 1 100%; }  #atlas .bascule button { flex: 1 1 auto; padding: 0 8px; }  #atlas .temps { flex-basis: 100%; }  #atlas.voyage .legende-fils { display: none; } }
-    @media (max-width: 370px) { #atlas header { gap: 5px; }  #atlas header button { padding: 0 8px; font-size: 14px; }  #atlas.voyage [data-c="vitesse"] { display: none; } }
     /* La carte en grand : plus de panneau, sauf quand on touche un point ou qu'on cherche quelqu'un (il passe alors par-dessus) */
     #atlas.plein { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }      /* deux rangées : la carte, le temps */
     #atlas.plein header { display: none; }
@@ -733,14 +725,14 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.18.0"></script>
-  <script src="racines.js?v=1.18.0"></script>
-  <script src="recits.js?v=1.18.0"></script>
-  <script src="famille.js?v=1.18.0"></script>
-  <script src="lieux.js?v=1.18.0"></script>
+  <script src="ancetres.js?v=1.18.1"></script>
+  <script src="racines.js?v=1.18.1"></script>
+  <script src="recits.js?v=1.18.1"></script>
+  <script src="famille.js?v=1.18.1"></script>
+  <script src="lieux.js?v=1.18.1"></script>
   <script>
 "use strict";
-const VERSION = "1.18.0";
+const VERSION = "1.18.1";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1545,7 +1537,6 @@ function accueil() {
       <button data-act="vues"><strong>Les vues</strong>Roue, éventail, frise…</button>
       <button data-act="carte"><strong>La carte</strong>Leurs lieux, leurs déplacements</button>
       <button data-act="familles"><strong>Les familles</strong>Choisir celles qu'on affiche</button>
-      <button data-act="voyage"><strong>▶ Le voyage</strong>Remonter une lignée sur la carte</button>
       <button data-act="film"><strong>▶ Le film</strong>L'arbre qui pousse, année après année</button>
       <button data-act="exporter"><strong>Exporter</strong>Cette vue en image ou en code</button>
       <button data-act="chiffres"><strong>En chiffres</strong>Records et curiosités</button>
@@ -2446,7 +2437,7 @@ panneau.addEventListener("click", (e) => {
      chiffres: () => ouvrir(chiffres), sources: () => ouvrir(sources),
      manques: () => ouvrir(manques), vues: () => ouvrir(() => vues(id)), vue: () => { fermer(); focaliser(id, b.dataset.mode); },
      ascendance: () => ouvrir(() => ascendance(id)), descendance: () => ouvrir(() => descendance(id)),
-     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrirCarte(id), familles: demanderFamilles, film: () => ouvrirFilm(), voyage: () => { ouvrirCarte(id); reglerMode("voyage"); }, exporter: () => ouvrirExport(), liste: () => ouvrir(generations),
+     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrirCarte(id), familles: demanderFamilles, film: () => ouvrirFilm(), exporter: () => ouvrirExport(), liste: () => ouvrir(generations),
      visite: () => ouvrir(() => visite(0)), avant: () => ouvrir(() => visite(n - 1), true), apres: () => ouvrir(() => visite(n + 1), true),
      sommaire: () => ouvrir(sommaire, true), etape: () => { const k = +b.dataset.n; ouvrir(() => visite(k), true); },
      gens: () => ouvrir(() => fiche(id)),
@@ -2587,8 +2578,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.18.0"></script>
-  <script src="export.js?v=1.18.0"></script>
-  <script src="film.js?v=1.18.0"></script>
+  <script src="carte.js?v=1.18.1"></script>
+  <script src="export.js?v=1.18.1"></script>
+  <script src="film.js?v=1.18.1"></script>
 </body>
 </html>
