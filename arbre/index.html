@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.18.1
+  Version 1.18.2
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,10 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.18.2 (26/12/2026) : LES DONNÉES ARRIVENT TOUT DE SUITE. Le navigateur gardait quatre heures les fichiers de données
+     (même adresse tant que la version ne change pas) : une branche ajoutée ne se voyait pas sur le téléphone. ancetres.js,
+     recits.js et famille.js portent maintenant « &d=date-heure » dans leur adresse ; scripts/publier.py (dépôt privé) change
+     ce tampon à chaque publication. Si l'on modifie ancetres.js ou recits.js à la main, relancer publier.py --ecrire.
    • v1.18.1 (26/12/2026) : retrait du voyage d'une lignée (demande de Seb ; il est resté dans le commit dfb0786).
    • v1.18.0 (26/12/2026) : MOINS DE FILS CROISÉS, EN GRAND, LE FILM (demandes de Seb).
      1. ordonner() cherche l'ordre des étiquettes où les fils se croisent le moins, pour tous les choix de familles et pour
@@ -725,14 +729,14 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.18.1"></script>
-  <script src="racines.js?v=1.18.1"></script>
-  <script src="recits.js?v=1.18.1"></script>
-  <script src="famille.js?v=1.18.1"></script>
-  <script src="lieux.js?v=1.18.1"></script>
+  <script src="ancetres.js?v=1.18.2&d=20261226-0754"></script>
+  <script src="racines.js?v=1.18.2"></script>
+  <script src="recits.js?v=1.18.2&d=20261226-0754"></script>
+  <script src="famille.js?v=1.18.2&d=20261226-0754"></script>
+  <script src="lieux.js?v=1.18.2"></script>
   <script>
 "use strict";
-const VERSION = "1.18.1";
+const VERSION = "1.18.2";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2578,8 +2582,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.18.1"></script>
-  <script src="export.js?v=1.18.1"></script>
-  <script src="film.js?v=1.18.1"></script>
+  <script src="carte.js?v=1.18.2"></script>
+  <script src="export.js?v=1.18.2"></script>
+  <script src="film.js?v=1.18.2"></script>
 </body>
 </html>
