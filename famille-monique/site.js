@@ -45,6 +45,9 @@ function suivreAdresse() {
   const c = document.querySelector(".choix-vue"), r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .2) c.scrollIntoView();
 }
 addEventListener("hashchange", suivreAdresse);
+// Arrivée directe sur une adresse : on se replace une fois les polices chargées, car le texte a changé de hauteur
+let touche = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { touche = true; }, { once: true, passive: true }));
+if (location.hash) addEventListener("load", () => document.fonts.ready.then(() => { if (!touche) suivreAdresse(); }));
 
 // ---------- L'histoire, avec lecture à voix haute par l'appareil ----------
 const parle = "speechSynthesis" in window;
