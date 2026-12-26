@@ -1206,6 +1206,14 @@ sources: {
  "henrichemont": [
   "Monumentum, la maison dite de Sully à Henrichemont (notice des Monuments historiques)",
   "https://monumentum.fr/monument-historique/pa00096811/henrichemont-maison-dite-de-sully"
+ ],
+ "filaePT": [
+  "Filae, le nom Pichol-Thievend",
+  "https://www.filae.com/nom-de-famille/PICHOL-THIEVEND.html"
+ ],
+ "savoie": [
+  "Archives de la Savoie, registre paroissial de Hauteluce, 1702-1792, cote 3E 562",
+  "https://archives.savoie.fr/ark:/77293/lqmrx6hkpt47"
  ]
 },
 branches: [
@@ -1347,7 +1355,8 @@ groupes: [
    "geneaHt",
    "clangregor",
    "birniephilip",
-   "henrichemont"
+   "henrichemont",
+   "savoie"
   ]
  },
  {
@@ -1362,7 +1371,8 @@ groupes: [
    "filaeHo",
    "filaeLe",
    "filaeSc",
-   "filaeG"
+   "filaeG",
+   "filaePT"
   ]
  }
 ],
@@ -1375,7 +1385,8 @@ limites: [
  "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres.",
  "Côté Le Mière, les actes sont lus jusqu'aux parents de Jean Claude (naissance de 1910, mariage de 1908, naissance d'Andrée Blot en 1886) ; le mariage de ses grands-parents Blot et Souchard est lu à Versailles (1881), ses grands-parents Le Mière et leurs parents ne sont connus que par des arbres en ligne (La Haye-du-Puits, dans la Manche). Chez les Coste et les Montauzan, le mariage de 1909 et la naissance de Marie Raymonde sont lus à Lacenas ; plus haut, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731 viennent toujours d'arbres en ligne. Côté Lequiller, le mariage des parents de Jean est lu à Paris (1914) : il mène à Abbeville, dans la Somme, et à Neuvy-sur-Barangeon, dans le Cher, où leurs actes de naissance restent à lire.",
  "La génération ajoutée au-dessus des Sanson, Fouré, Joutel et Massif (nés vers 1750-1790) vient de copies d'écran d'un arbre en ligne : plusieurs prénoms y sont coupés, et aucun acte n'a été relu.",
- "Chez les Black, les ancêtres sont nés en Écosse, c'est lu au recensement de 1841. Leur village, Tullynessle, est très probable mais pas prouvé, et leur appartenance au clan MacGregor est une tradition familiale qu'aucun document ne confirme."
+ "Chez les Black, les ancêtres sont nés en Écosse, c'est lu au recensement de 1841. Leur village, Tullynessle, est très probable mais pas prouvé, et leur appartenance au clan MacGregor est une tradition familiale qu'aucun document ne confirme.",
+ "Les Pichol-Thievend viennent très probablement de Hauteluce, en Savoie. Le registre du village y montre en 1713 un Joseph Pichol « dit Tievent », puis son fils Jacques et son petit-fils François, né en 1753. Aucun acte ne les relie encore à la famille d'aujourd'hui : ils ne sont donc pas placés sur l'arbre."
 ],
 noms: {
  "Germain de Montauzan": [
@@ -1429,6 +1440,10 @@ noms: {
  "Black": [
   "« Noir » en anglais : un nom porté par des familles sans lien entre elles. Des MacGregor l'ont pris quand leur nom était interdit en Écosse ; pour nos Black, c'est une tradition familiale, pas une preuve.",
   "clangregor"
+ ],
+ "Pichol-Thievend": [
+  "Un nom rare de Savoie : 116 naissances en France de 1891 à 1990, dont 92 dans ce département. « Pichol » serait un petit pic, l'outil, et « Thievend » une forme régionale d'Étienne.",
+  "filaePT"
  ]
 }
 };
