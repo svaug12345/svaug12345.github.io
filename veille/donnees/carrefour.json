@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-26T11:46+00:00",
+ "maj": "2026-12-26T18:12+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,18 @@
  ],
  "articles": [
   {
+   "id": "27ffc1cd7439",
+   "titre": "Publicité TV : la marque alsacienne Stoeffler choisit l’humour pour sa première campagne nationale vantant le spaetzle",
+   "lien": "https://www.lsa-conso.fr/metiers/marketing/marketing-digital/publicite-la-marque-alsacienne-stoeffler-choisit-lhumour-pour-sa-premiere-campagne-nationale-vantant-le-spaetzle.ZJUV2PZZ4VMIZPFQTQW5O3ZNAU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-26T15:53+00:00",
+   "vu_le": "2026-12-26T18:12+00:00",
+   "resume": "",
+   "enrichi": "2026-12-26"
+  },
+  {
    "id": "c997539a4117",
    "titre": "Photovoltaïque : E.Leclerc, Carrefour.... Comment ils transforment une obligation en un avantage stratégique",
    "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/photovoltaique-eleclerc-carrefour-comment-ils-transforment-une-obligation-en-un-avantage-strategique.OCIVQ3VFX5IVLEXKTICCW44CAE.html",
@@ -58,6 +70,18 @@
    "site": "lsa-conso.fr",
    "date": "2026-12-26T08:44+00:00",
    "vu_le": "2026-12-26T11:46+00:00",
+   "resume": "",
+   "enrichi": "2026-12-26"
+  },
+  {
+   "id": "830a012bf404",
+   "titre": "Quels supermarchés ouvrent aujourd’hui, le 26 décembre, et demain dimanche : horaires de Mercadona, Lidl, Carrefour, Aldi et Dia",
+   "lien": "https://www.democrata.es/fr/actualite/quels-supermarches-ouvrent-aujourd-hui-le-26-decembre-et-demain-dimanche-horaires-de-mercadona-lidl-carrefour-aldi-et-dia/",
+   "source": "autres",
+   "media": "Demócrata",
+   "site": "democrata.es",
+   "date": "2026-12-26T06:56+00:00",
+   "vu_le": "2026-12-26T18:12+00:00",
    "resume": "",
    "enrichi": "2026-12-26"
   },
