@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-25T23:28+00:00",
+ "maj": "2026-12-26T11:46+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,31 @@
   }
  ],
  "articles": [
+  {
+   "id": "c997539a4117",
+   "titre": "Photovoltaïque : E.Leclerc, Carrefour.... Comment ils transforment une obligation en un avantage stratégique",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/photovoltaique-eleclerc-carrefour-comment-ils-transforment-une-obligation-en-un-avantage-strategique.OCIVQ3VFX5IVLEXKTICCW44CAE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-26T08:44+00:00",
+   "vu_le": "2026-12-26T11:46+00:00",
+   "resume": "",
+   "enrichi": "2026-12-26"
+  },
+  {
+   "id": "f9c3fa8f2abd",
+   "titre": "ÇA BALANCE (pas mal) le SAMEDI",
+   "lien": "https://www.olivierdauvers.fr/2026/12/26/ca-balance-pas-mal-le-samedi-67/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-26T01:59+00:00",
+   "vu_le": "2026-12-26T11:46+00:00",
+   "resume": "Profitez-en, c’est… cadeau 🎁. Et tant pis si ça pique 🌶️ 🌶️ 🌶️ Derniers achats de jouets de Noël. Chez Auchan, évidemment, histoire de se marrer une dernière fois de l’année des écarts de prix entre affichage statique (le stop rayon papier) et affiche électronique, l’étiquette. Jusqu’au dernier jour Auchan me regale de son à peu près dans l’exécution …",
+   "enrichi": "2026-12-26",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/SC--scaled.jpg"
+  },
   {
    "id": "b67f6a463f58",
    "titre": "Fruits et légumes: Lunor étend à la patate douce son savoir-faire dans les frites fraîches",
@@ -9648,31 +9673,6 @@
    "resume": "Bruno Retailleau, président des Républicains et candidat LR à la présidentielle, répond aux questions de Laurence Ferrari.",
    "enrichi": "2026-12-14",
    "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/08/27/06/ferrari_0_6a8fbe9850a53.jpg?itok=MpvOz0nv"
-  },
-  {
-   "id": "c13e8eaa3838",
-   "titre": "Carrefour Cherbourg (50) vendu pour… 1 euro (symbolique)",
-   "lien": "https://www.olivierdauvers.fr/2026/10/27/carrefour-cherbourg-50-vendu-pour-1-euro-symbolique/",
-   "source": "dauvers",
-   "date": "2026-10-27T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "En théorie, c’est la destinée normale d’un magasin en location-gérance que d’être racheté par son locataire. Dans le parc des hypermarchés Carrefour, néanmoins, les gérants devenus propriétaires se comptent pour l’instant sur les doigts d’une main. Un p’tit nouveau vient de s’ajouter à la liste : Didier Julien. Enfin, pas si petit que ça puisque …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/carrefour_cherbourg.jpg"
-  },
-  {
-   "id": "1875d6a49d87",
-   "titre": "Match frais, un nouveau concept de supermarché va ouvrir à Thillois",
-   "lien": "https://www.lunion.fr/id836564/article/2026-10-27/match-frais-un-nouveau-concept-de-supermarche-va-ouvrir-thillois",
-   "source": "autres",
-   "media": "L'Union",
-   "site": "lunion.fr",
-   "date": "2026-10-27T07:00+00:00",
-   "vu_le": "2026-11-21T20:55+00:00",
-   "resume": "Après une première ouverture près de Lille à l’été 2026, le deuxième magasin Match Frais de France sous ce format ouvre ses portes le mercredi 4 novembre 2026 à Thillois.",
-   "enrichi": "2026-11-21",
-   "image": "https://remeng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2026/10/27/node_836564/15542079/public/2026/10/27/110231020.jpeg?itok=zIN8gOUd1793115823"
   }
  ]
 }
