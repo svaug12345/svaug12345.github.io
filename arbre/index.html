@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.19.0
+  Version 1.20.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -16,6 +16,8 @@
    • vivants.json  : les générations d'aujourd'hui, CHIFFRÉES ;
    • lieux.js      : où se trouve chaque lieu cité (pour la carte et l'export) ;
    • carte.js      : la carte plein écran, avec les déplacements dans le temps ;
+   • voix.js, voix.css : « Demander à l'arbre », l'assistant vocal qui montre ses sources ;
+   • actes/       : les actes transcrits et leurs images, CHIFFRÉS (pour voix.js) ;
    • film.js       : « Le film », l'arbre qui pousse au fil des années ;
    • export.js     : « Exporter » une vue en image (PNG, SVG) ou en code (JSON) ;
    • index.html    : l'affichage (ce fichier).
@@ -26,6 +28,10 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.20.0 (26/12/2026) : DEMANDER À L'ARBRE (demande de Seb). On pose une question à voix haute, l'arbre répond à voix haute
+     et ouvre le document qui le prouve, passage surligné. Agent ElevenLabs « L'arbre de famille – la mémoire des actes », qui
+     ne sait rien par lui-même : la page lui prête quatre outils (voix.js). Sans appel, la case écrite cherche dans les mêmes
+     documents, gratuitement. Les actes transcrits demandent le code famille (actes/, scripts/publier_actes.py du dépôt privé).
    • v1.19.0 (26/12/2026) : LES FRÈRES ET SŒURS À LA DEMANDE (demande de Seb). L'arbre reste compact ; une pastille au coin
      d'une étiquette dit combien de frères et sœurs manquent à l'écran, la toucher les déplie à côté sans changer d'arbre.
      Un bouton « Frères et sœurs » (barre du haut, menu, « Vues ») les montre partout. Voir fratries, aPoser(), ranger().
@@ -395,7 +401,7 @@
     .manques small { color: var(--gris); font-size: 14px; white-space: nowrap; font-variant-numeric: lining-nums; }
     .manques span { grid-column: 1 / -1; color: var(--gris); font-size: 15px; }
     body.foyer #b-ici { top: calc(206px + env(safe-area-inset-top)); }
-    @media (min-width: 760px) { #foyer { left: 16px; top: 72px; transform: none; } }
+    @media (min-width: 760px) { #foyer { left: 16px; top: var(--sous-barre, 72px); transform: none; } }      /* sous la barre du haut, même quand ses boutons passent sur plusieurs lignes (tablette) */
     .seule { display: block; margin-top: 6px; }
     /* Les photos d'une fiche (champ « photos » : [fichier du dossier photos/, légende]) : on touche pour l'agrandir */
     .photo { margin: 14px 0 6px; }
@@ -576,7 +582,7 @@
       body.choix #barre #b-famille { display: inline-block; }
       body.foyer #b-ici { top: calc(62px + env(safe-area-inset-top)); }
       :root { --onglets: calc(58px + env(safe-area-inset-bottom)); }
-      #onglets { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; height: var(--onglets); padding: 0 4px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(3, 1fr);
+      #onglets { position: fixed; z-index: 7; left: 0; right: 0; bottom: 0; height: var(--onglets); padding: 0 4px env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(4, 1fr);
         background: var(--toile-ombre); box-shadow: 0 -2px 16px rgba(10, 20, 60, .55); }
       #onglets button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 58px; padding: 0; border: 0; background: none; color: #b4c2ec;
         font: 700 12.5px/1.2 var(--sans); -webkit-tap-highlight-color: transparent; }
@@ -585,7 +591,7 @@
       #onglets button[aria-current="true"] svg { stroke: var(--v); }
       #onglets button:active { transform: scale(.94); }
       #barre { justify-content: flex-start; }
-      #barre #b-menu, #barre #b-figures, #barre #b-cherche { display: none; }      /* ces trois-là sont dans les rubriques du bas */
+      #barre #b-menu, #barre #b-figures, #barre #b-cherche, #barre #b-voix { display: none; }      /* ceux-là sont dans les rubriques du bas */
       #barre button { min-height: 40px; background: rgba(20, 42, 104, .92); }
       #panneau, #panneau.grand, #panneau.bas { bottom: var(--onglets); padding: 0 20px 18px; transition: max-height .28s cubic-bezier(.2, .8, .2, 1); }
       #panneau.tire { transition: none; }
@@ -689,6 +695,7 @@
     .film .noeud.ne, .film #fils path.ne { opacity: 1; }  .film #fils path.ombre.ne { opacity: .55; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
+  <link rel="stylesheet" href="voix.css?v=1.20.0">
 </head>
 <body>
   <main id="scene" aria-label="Arbre de famille : glisser pour se déplacer, pincer pour zoomer">
@@ -707,6 +714,7 @@
     <button id="b-exclus" hidden aria-label="Réafficher les branches masquées"></button>
     <button id="b-figures" aria-label="Les figures">★<span> Figures</span></button>
     <input id="q-haut" type="search" enterkeyhint="search" placeholder="Chercher quelqu'un…" aria-label="Chercher une personne" autocomplete="off" spellcheck="false">
+    <button class="rond" id="b-voix" aria-label="Demander à l'arbre, à voix haute" title="Demander à l'arbre"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
     <button class="rond" id="b-grand" aria-pressed="false" aria-label="Voir l'arbre en grand" title="En grand">⛶</button>
     <button class="zoom" id="b-plus" aria-label="Agrandir">+</button>
     <button class="zoom" id="b-moins" aria-label="Réduire">−</button>
@@ -725,6 +733,7 @@
   <nav id="onglets" aria-label="Rubriques">
     <button data-onglet="arbre"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5V12M5.5 16.5V12h13v4.5"/></svg>Arbre</button>
     <button data-onglet="cherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>Chercher</button>
+    <button data-onglet="voix"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Demander</button>
     <button data-onglet="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
   </nav>
   <button id="b-ici" hidden>Revenir à l'arbre</button>
@@ -738,20 +747,22 @@
   <dialog id="dlg-familles" class="boite" aria-labelledby="df-titre"><form method="dialog"></form></dialog>
   <!-- « Exporter » : rempli par export.js -->
   <dialog id="dlg-export" class="boite" aria-labelledby="de-titre"></dialog>
+  <!-- « Demander à l'arbre » : rempli par voix.js -->
+  <dialog id="dlg-voix" aria-labelledby="vx-titre"></dialog>
   <!-- Le film : rempli par film.js -->
   <div id="film" role="group" aria-label="Le film de l'arbre" hidden></div>
   <!-- La carte plein écran : remplie par carte.js -->
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.19.0&d=20261226-1114"></script>
-  <script src="racines.js?v=1.19.0"></script>
-  <script src="recits.js?v=1.19.0&d=20261226-1114"></script>
-  <script src="famille.js?v=1.19.0&d=20261226-1114"></script>
-  <script src="lieux.js?v=1.19.0"></script>
+  <script src="ancetres.js?v=1.20.0&d=20261226-1114"></script>
+  <script src="racines.js?v=1.20.0"></script>
+  <script src="recits.js?v=1.20.0&d=20261226-1114"></script>
+  <script src="famille.js?v=1.20.0&d=20261226-1114"></script>
+  <script src="lieux.js?v=1.20.0"></script>
   <script>
 "use strict";
-const VERSION = "1.19.0";
+const VERSION = "1.20.0";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1569,6 +1580,7 @@ $("onglets").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const n = b.dataset.onglet;
   if (n === "arbre") { if (panneau.hidden) { regler(false); toutVoir(); } else fermer(); return; }
+  if (n === "voix") return void ouvrirVoix();
   pile = []; vueCourante = accueil;
   ({ visite: () => ouvrir(() => visite(Math.min(dernier, A.visite.length - 1))), figures: () => ouvrir(figures), cherche: () => ouvrir(recherche), menu: accueil })[n]();
 });
@@ -1598,6 +1610,7 @@ function accueil() {
     <button class="champ" data-act="cherche">${LOUPE} Chercher un prénom, un nom, un village…</button>
     <div class="menu">
       ${A.visite.length ? `<button class="fort" data-act="visite"><strong>La visite guidée</strong>${A.visite.length} étape${A.visite.length > 1 ? "s" : ""}, à partir de ${sur(A.visite[0].an)}</button>` : ""}
+      <button data-act="voix"><strong>Demander à l'arbre</strong>À voix haute, avec les documents à l'appui</button>
       <button data-act="figures"><strong>★ Les figures</strong>${P.filter((p) => p.figure).length} destins pas ordinaires</button>
       <button data-act="lignees"><strong>L'arbre de…</strong>Les ancêtres d'une seule personne</button>
       <button data-act="vues"><strong>Les vues</strong>Roue, éventail, frise…</button>
@@ -2178,7 +2191,7 @@ function fiche(id) {
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${proches(id, parents, unions)}
-    <div class="liens">${!ici && !partout && (fratries.has(id) || fratrie(id).some((q) => A.personnes[q].cache)) ? `<button class="lien" data-act="fratrie" data-id="${id}">${fratries.has(id) ? "Replier" : "Montrer"} ses frères et sœurs dans l'arbre</button>` : ""}<button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : foyer ? "Le mettre au centre" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button><button class="lien" data-act="carte" data-id="${id}">Sa carte</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
+    <div class="liens">${!ici && !partout && (fratries.has(id) || fratrie(id).some((q) => A.personnes[q].cache)) ? `<button class="lien" data-act="fratrie" data-id="${id}">${fratries.has(id) ? "Replier" : "Montrer"} ses frères et sœurs dans l'arbre</button>` : ""}<button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : foyer ? "Le mettre au centre" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button><button class="lien" data-act="carte" data-id="${id}">Sa carte</button><button class="lien" data-act="voix" data-id="${id}">Poser une question</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
     ${(p.photos || []).map(([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`).join("")}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
@@ -2547,7 +2560,7 @@ panneau.addEventListener("click", (e) => {
      chiffres: () => ouvrir(chiffres), sources: () => ouvrir(sources),
      manques: () => ouvrir(manques), vues: () => ouvrir(() => vues(id)), vue: () => { fermer(); focaliser(id, b.dataset.mode); },
      ascendance: () => ouvrir(() => ascendance(id)), descendance: () => ouvrir(() => descendance(id)),
-     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrirCarte(id), familles: demanderFamilles, film: () => ouvrirFilm(), exporter: () => ouvrirExport(), liste: () => ouvrir(generations),
+     code: () => ouvrir(demanderCode), cherche: () => ouvrir(recherche), carte: () => ouvrirCarte(id), familles: demanderFamilles, film: () => ouvrirFilm(), voix: () => ouvrirVoix(id), exporter: () => ouvrirExport(), liste: () => ouvrir(generations),
      visite: () => ouvrir(() => visite(0)), avant: () => ouvrir(() => visite(n - 1), true), apres: () => ouvrir(() => visite(n + 1), true),
      sommaire: () => ouvrir(sommaire, true), etape: () => { const k = +b.dataset.n; ouvrir(() => visite(k), true); },
      gens: () => ouvrir(() => fiche(id)),
@@ -2599,6 +2612,7 @@ async function dechiffrer(code) {
 /* ============================================================
    6. LES BOUTONS ET LE DÉMARRAGE
    ============================================================ */
+new ResizeObserver(() => document.documentElement.style.setProperty("--sous-barre", $("barre").offsetHeight + 28 + "px")).observe($("barre"));      // la barre #foyer se pose juste dessous
 function regler() { $("b-lignee").setAttribute("aria-pressed", !!foyer); }     // « Arbre de… » est allumé tant qu'on ne montre que l'arbre de quelqu'un
 $("b-tout").onclick = () => { fermer(); toutVoir(); };
 // « Arbre de… » : toujours la même chose, le choix de la personne (avant la v1.14.0, le bouton « Lignée » faisait trois choses selon le moment)
@@ -2690,8 +2704,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.19.0"></script>
-  <script src="export.js?v=1.19.0"></script>
-  <script src="film.js?v=1.19.0"></script>
+  <script src="carte.js?v=1.20.0"></script>
+  <script src="export.js?v=1.20.0"></script>
+  <script src="film.js?v=1.20.0"></script>
+  <script src="voix.js?v=1.20.0"></script>
 </body>
 </html>

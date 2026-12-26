@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.19.0 (26 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.20.0 (26 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -52,6 +52,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.3 | Lacenas, aux archives du Rhône : mariage Coste × Germain de Montauzan (1909), naissance de Marie Raymonde (1881), parents de François Coste. Données seulement. |
 | 1.14.4 | Deux mariages lus : Lequiller × Courtillat (Paris 2e, 1914) et Blot × Souchard (Versailles, 1881) ; huit ancêtres de plus du côté de Louise. Données seulement. |
 | 1.14.5 | Naissance d'Henri Blot (Paris, 1852, état civil reconstitué) mariage de ses parents, Blot × Fisanne (Versailles, 1848), naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne. Données seulement. |
+| 1.20.0 | « Demander à l'arbre » : on pose une question à voix haute, l'arbre répond à voix haute et ouvre le document qui le prouve, passages surlignés ; sans appel, la case écrite cherche dans les mêmes documents. |
 | 1.19.0 | Les frères et sœurs à la demande : une pastille au coin d'une étiquette les déplie ou les replie, un bouton les montre partout ; l'arbre reste compact par défaut. |
 | 1.18.3 | Les Black viennent d'Écosse : lignée remontée de Londres à Tullynessle (Aberdeenshire, « très probable »), clan MacGregor noté comme tradition non prouvée ; l'Écosse est dessinée sur la carte. |
 | 1.18.2 | Les données publiées se voient tout de suite : leur adresse porte un tampon « &d= » que `publier.py` change à chaque publication (le navigateur les gardait quatre heures). |
@@ -79,6 +80,8 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `lieux.js` | La commune et les coordonnées de chaque lieu cité dans une fiche. Un nouveau lieu s'ajoute ici, écrit exactement pareil. | À la main |
 | `carte.js` | La carte plein écran et la vue dans le temps. | À la main |
 | `film.js` | Le film de l'arbre. | À la main |
+| `voix.js`, `voix.css` | « Demander à l'arbre » : recherche dans les documents, passages surlignés, conversation avec l'agent vocal ElevenLabs. | À la main |
+| `actes/` | Les actes transcrits et leurs images, chiffrés avec le code famille (absent tant que le script n'a pas été lancé). | Par `scripts/publier_actes.py --ecrire` |
 | `export.js` | L'export en image et en code. | À la main |
 | `sw.js`, `manifest.webmanifest`, `icones/`, `polices/` | L'appli installable et ses polices. | `outils/generer-pwa.py` |
 
