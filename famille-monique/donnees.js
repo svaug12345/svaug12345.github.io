@@ -121,6 +121,27 @@ const DOCUMENTS = {
   insee: { t: "Décès d'Evdokime Sirotenko", quand: "14 mars 1991, Saint-Girons (Ariège)", dit: "Relevé du fichier national des décès : né le 31 août 1898 à Koursk, en Russie.", ref: "Fichier des décès de l'INSEE, acte 19" }
 };
 
+// Les pistes : ce qui n'est PAS prouvé. Rien d'ici ne doit entrer dans PERSONNES tant qu'un registre n'a pas été lu.
+// force = "Simple hypothèse" ou "Date à vérifier" ; qui = les personnes concernées (un lien apparaît sur leur fiche).
+const PISTES = [
+  { id: "korotcha", t: "La famille d'Evdokime venait-elle de Korotcha ?", force: "Simple hypothèse", qui: [2, 4, 5],
+    trouve: "Le papier du mariage dit « né à Kursk ». Ce mot désigne une ville, mais aussi toute une province. Korotcha, une petite ville entre Koursk et Kharkiv, en faisait partie. Plusieurs personnes nommées Sirotenko y sont nées, surtout au hameau de Dolgi.",
+    manque: "Le baptême d'Evdokime, en 1898. Les registres de Korotcha sont aux archives de Belgorod, en Russie. Le nom Sirotenko est aussi courant en Ukraine.",
+    ref: "Liste russe des victimes de la répression soviétique (openlist.wiki) ; archives de Belgorod, fonds 137" },
+  { id: "konstantin", t: "Evdokime avait-il un frère, Konstantin ?", force: "Simple hypothèse", qui: [2, 4],
+    trouve: "Un Konstantin Sirotenko, né en 1894 et mort en 1971, avait un père nommé Porfiri, presque comme Parfiry. Son fils est né à Korotcha en 1926. Lui-même a vécu tout près de Kharkiv, la ville où habitait la mère d'Evdokime en 1931.",
+    manque: "Son acte de naissance, avec le nom de sa mère. Cette fiche vient d'un arbre en ligne aujourd'hui disparu : nous n'en avons lu qu'un résumé.",
+    ref: "Arbre publié en ligne, vgdru.com" },
+  { id: "naissance", t: "Evdokime est-il né un mois plus tôt ?", force: "Simple hypothèse", qui: [2],
+    trouve: "En Russie, on donnait souvent à l'enfant le nom du saint fêté à ce moment-là. Or la Saint-Evdokime tombe le 31 juillet de l'ancien calendrier russe. Il est peut-être né le 31 juillet 1898, et non le 31 août.",
+    manque: "Son baptême. En 1931, à Paris, sa date de naissance a été donnée par des témoins, sans papier russe.",
+    ref: "Mariage de 1931 ; calendrier orthodoxe" },
+  { id: "remi", t: "Rémi Poignant est-il mort le 10 décembre 1923 ?", force: "Date à vérifier", qui: [6],
+    trouve: "Un arbre en ligne donne cette date, à Paris, dans le 7e arrondissement. Elle est possible : Rémi était mort en août 1931.",
+    manque: "L'acte de décès. Il n'est pas à cette date dans le registre du 7e.",
+    ref: "Arbre publié en ligne ; archives de Paris" }
+];
+
 const QUESTIONS = [
   { q: "Que sont devenus les parents d'Evdokime ?", r: "La famille raconte qu'ils ont été tués pendant la Révolution. En 1931, le papier du mariage dit le père décédé, mais la mère en vie, à Kharkiv. A-t-on reçu d'elle une lettre, une photo ?" },
   { q: "Quand Evdokime est-il arrivé en France ?", r: "On le trouve à Paris en 1931, pas avant. Les archives des réfugiés russes sont gardées par l'OFPRA. La famille peut demander son dossier." },

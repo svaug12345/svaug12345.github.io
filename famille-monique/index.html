@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <!--
-  La famille de Monique — version 1.1.0 (26/12/2026)
+  La famille de Monique — version 1.2.0 (26/12/2026)
+   • v1.2.0 : « Les pistes à confirmer » (PISTES dans donnees.js), avec un lien sur la fiche des personnes concernées
    • v1.1.0 : deux dessins de la famille, l'arbre et le cercle (vues.js), avec zoom et plein écran
    • v1.0.0 : première version
   À quoi sert la page : raconter et montrer la famille de Monique Sirotenko, en gros caractères et sans rien à apprendre.
   C'est une AUTRE famille que celle de arbre/ : les deux sites ne partagent aucune donnée.
-   • donnees.js  : les faits (personnes, histoire, lieux, documents, questions). C'est là qu'on corrige.
+   • donnees.js  : les faits (personnes, histoire, lieux, documents, pistes, questions). C'est là qu'on corrige.
    • contours.js : le dessin de la France pour la carte.
    • vues.js     : l'arbre et le cercle.
    • site.js     : l'affichage.   • style.css : l'habillage (une plaque de rue parisienne et des porte-clés d'hôtel).
@@ -20,7 +21,7 @@
 <title>La famille de Monique</title>
 <meta name="description" content="Des Poignant, des Paris et des Sirotenko : l'histoire de la famille de Monique, documents à l'appui.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23216043'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%231b3f7a'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=1.1.0">
+<link rel="stylesheet" href="style.css?v=1.2.0">
 <!-- PWA : la page est installable sur téléphone (voir outils/generer-pwa.py) -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
@@ -42,7 +43,7 @@
   </div>
   <p class="intro">Un homme venu de Koursk loue une chambre dans un hôtel de Paris. Il épouse la fille de la patronne. Voici leur histoire, et celle des familles d'où ils viennent.</p>
   <nav aria-label="Les parties du site">
-    <a href="#histoire">L'histoire</a><a href="#arbre-1">L'arbre</a><a href="#cercle-1">Le cercle</a><a href="#lieux">Les lieux</a><a href="#documents">Les documents</a><a href="#questions">Les questions</a>
+    <a href="#histoire">L'histoire</a><a href="#arbre-1">L'arbre</a><a href="#cercle-1">Le cercle</a><a href="#lieux">Les lieux</a><a href="#documents">Les documents</a><a href="#pistes">Les pistes</a><a href="#questions">Les questions</a>
   </nav>
 </header>
 <main>
@@ -68,9 +69,12 @@
   <section id="documents"><h2>Les documents</h2>
     <p class="aide">Voici les documents consultés. Les ancêtres plus anciens viennent d'arbres publiés en ligne : ils restent à vérifier dans les registres.</p>
     <ol id="liste-docs"></ol></section>
+  <section id="pistes"><h2>Les pistes à confirmer</h2>
+    <p class="aide">Rien de tout cela n'est prouvé. Ce sont des indices à vérifier dans les registres.</p>
+    <div id="liste-pistes"></div></section>
   <section id="questions"><h2>Ce qu'on aimerait savoir</h2><p class="aide">Monique a peut-être la réponse.</p><div id="liste-questions"></div></section>
 </main>
 <footer>Recherches faites en décembre 2026 dans les archives de Paris, du Jura et de la Côte-d'Or.</footer>
-<script src="donnees.js?v=1.1.0"></script><script src="contours.js?v=1.1.0"></script><script src="vues.js?v=1.1.0"></script><script src="site.js?v=1.1.0"></script>
+<script src="donnees.js?v=1.2.0"></script><script src="contours.js?v=1.2.0"></script><script src="vues.js?v=1.2.0"></script><script src="site.js?v=1.2.0"></script>
 </body>
 </html>

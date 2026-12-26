@@ -73,6 +73,10 @@ details { margin-top: 1.5rem; } summary { min-height: 2.7rem; padding: .5rem .8r
 #liste-docs li:target { box-shadow: 0 0 0 .2rem var(--laiton); }
 #liste-docs h3 { font-size: 1.15rem; } #liste-docs .quand { color: var(--vert); font-weight: 700; }
 #liste-docs .ref { font-size: .85rem; color: var(--gris); margin-top: .3rem; }
+/* Une piste n'est pas prouvée : bord en pointillé, à la différence des documents */
+.piste { background: var(--papier); border: 2px dashed var(--gris); border-radius: .35rem; padding: 1rem 1.2rem; margin-bottom: .8rem; scroll-margin-top: 1rem; }
+.piste:target { border-color: var(--laiton); border-style: solid; }
+.piste h3 { font-size: 1.25rem; margin-bottom: .4rem; } .piste p { margin: 0 0 .5rem; } .piste .force { font-weight: 700; font-size: .9rem; color: #9a4708; margin: 0; } .piste .ref { font-size: .85rem; color: var(--gris); }
 .question { padding: 1rem 0; border-top: 1px solid var(--trait); } .question h3 { font-size: 1.2rem; margin-bottom: .2rem; }
 footer { color: var(--gris); font-size: .85rem; padding-top: 2rem; padding-bottom: 3rem; }
 
@@ -113,5 +117,5 @@ footer { color: var(--gris); font-size: .85rem; padding-top: 2rem; padding-botto
 .cles-couleurs li::before { content: ""; display: inline-block; width: .95em; height: .95em; margin-right: .4em; vertical-align: -.1em; border: 1px solid #7d8ba0; border-radius: .2em; background: #f7c9a8; }
 .cles-couleurs .po::before { background: #bcd6f7; } .cles-couleurs .pa::before { background: #b5dfc5; } .cles-couleurs .doux::before { background: #fff; }
 .personne .ecouter { border: 0; }
-@media (min-width: 621px) { nav { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 621px) { nav { grid-template-columns: repeat(4, 1fr); } }
 @media print { #dessin { display: none; } }

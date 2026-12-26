@@ -28,9 +28,10 @@ function fiche(k, bouger) {
   const vide = t => `<span class="inconnu">${t} : pas encore connu${t === "Mère" ? "e" : ""}</span>`;
   const parents = PERSONNES[P] || PERSONNES[M] ? `<div class="parents">${PERSONNES[P] ? cle(P) : vide("Père")}${PERSONNES[M] ? cle(M) : vide("Mère")}</div>` : `<span class="inconnu">Parents pas encore connus</span>`;
   const preuve = q.c === "acte" ? `Lu dans : ${q.d.map(d => `<a href="#doc-${d}">${DOCUMENTS[d].t.replace(/^[A-Z]/, c => c.toLowerCase())}</a>`).join(", ")}.` : q.c === "arbre" ? "D'après un arbre publié en ligne. À vérifier dans les registres." : "";
+  const siennes = PISTES.filter(o => o.qui.includes(+k)), pistes = siennes.length ? `<p class="doute"><b>À confirmer.</b> ${siennes.map(o => `<a href="#piste-${o.id}">${o.t}</a>`).join("<br>")}</p>` : "";
   $("fiche").innerHTML = parents + `<div class="lien"></div><div class="personne"><h3 tabindex="-1">${nomDe(k)}</h3><p class="role">${role(k)}</p>
     <dl>${li(q.f ? "Née" : "Né", q.ne)}${li(q.f ? "Morte" : "Mort", q.mort)}${li("Métier", q.m)}</dl>
-    ${q.t ? `<p>${q.t}</p>` : ""}${q.doute ? `<p class="doute"><b>Pas certain.</b> ${q.doute}</p>` : ""}${preuve ? `<p class="preuve">${preuve}</p>` : ""}
+    ${q.t ? `<p>${q.t}</p>` : ""}${q.doute ? `<p class="doute"><b>Pas certain.</b> ${q.doute}</p>` : ""}${preuve ? `<p class="preuve">${preuve}</p>` : ""}${pistes}
     ${PERSONNES[P] || PERSONNES[M] ? `<div class="pied"><button type="button" class="ecouter" data-de="${k}" data-en="arbre">Ses ancêtres en arbre</button><button type="button" class="ecouter" data-de="${k}" data-en="cercle">En cercle</button></div>` : ""}</div>`
     + (k > 1 ? `<div class="lien"></div><div class="enfant">${cle(Math.floor(k / 2))}</div>` : "");
   if (bouger) { $("arbre").scrollIntoView(); $("fiche").querySelector("h3").focus({ preventScroll: true }); }
@@ -80,6 +81,9 @@ function lieu(i) {
   document.querySelectorAll("[data-lieu]").forEach(e => { const oui = +e.dataset.lieu === +i; e.classList.toggle("choisi", oui); if (e.tagName === "BUTTON") e.setAttribute("aria-pressed", oui); });
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-lieu]"); if (b) lieu(b.dataset.lieu); });
+
+// ---------- Pistes à confirmer (rien de prouvé : cadre en pointillé) ----------
+$("liste-pistes").innerHTML = PISTES.map(o => `<article class="piste" id="piste-${o.id}"><p class="force">${o.force}</p><h3>${o.t}</h3><p><b>Ce qu'on a trouvé.</b> ${o.trouve}</p><p><b>Ce qui manque.</b> ${o.manque}</p><p class="ref">${o.ref}</p><div class="pied">${o.qui.map(cle).join("")}</div></article>`).join("");
 
 // ---------- Documents et questions ----------
 $("liste-docs").innerHTML = Object.entries(DOCUMENTS).map(([k, o]) => `<li id="doc-${k}"><h3>${o.t}</h3><p class="quand">${o.quand}</p><p>${o.dit}</p><p class="ref">${o.ref}${o.l ? `. <a href="${o.l}" target="_blank" rel="noopener">Voir le registre</a>` : ""}</p></li>`).join("");
