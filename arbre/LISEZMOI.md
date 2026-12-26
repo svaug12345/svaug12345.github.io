@@ -54,6 +54,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.5 | Naissance d'Henri Blot (Paris, 1852, état civil reconstitué) mariage de ses parents, Blot × Fisanne (Versailles, 1848), naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne. Données seulement. |
 | 1.21.0 | « Demander à l'arbre » est retiré : l'assistant vocal n'est pas encore au point. |
 | 1.22.0 | Vingt et une photos et papiers de famille sur douze fiches ; au-delà de deux, les photos se déplient. Premiers extraits de documents surlignés sous les sources. |
+| 1.23.0 | Les actes en entier : images et texte sous 390 actes. |
 | 1.20.0 | « Demander à l'arbre » : on pose une question à voix haute, l'arbre répond à voix haute et ouvre le document qui le prouve, passages surlignés ; sans appel, la case écrite cherche dans les mêmes documents. |
 | 1.19.0 | Les frères et sœurs à la demande : une pastille au coin d'une étiquette les déplie ou les replie, un bouton les montre partout ; l'arbre reste compact par défaut. |
 | 1.18.3 | Les Black viennent d'Écosse : lignée remontée de Londres à Tullynessle (Aberdeenshire, « très probable »), clan MacGregor noté comme tradition non prouvée ; l'Écosse est dessinée sur la carte. |
@@ -80,6 +81,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `vivants.json` | Complément chiffré, facultatif (voir plus bas). | **Fabriqué** |
 | `photos/` | Photos et papiers de famille, réduits et sans métadonnées. Jamais une personne en vie. | À la main |
 | `extraits.js`, `extraits/` | Les morceaux de documents surlignés, sous les sources. Papiers de famille et archives sous Licence Ouverte. | **Fabriqué** (`scripts/extraits.py`) |
+| `actes-lus.js`, `actes/` | Les actes en entier : ce qu'ils disent et leurs images. Archives sous licence ouverte seulement (Paris, Aisne, Creuse, Seine-Maritime). | **Fabriqué** (`scripts/actes_lus.py`) |
 | `lieux.js` | La commune et les coordonnées de chaque lieu cité dans une fiche. Un nouveau lieu s'ajoute ici, écrit exactement pareil. | À la main |
 | `carte.js` | La carte plein écran et la vue dans le temps. | À la main |
 | `film.js` | Le film de l'arbre. | À la main |
@@ -103,7 +105,8 @@ de données, sinon les navigateurs gardent les anciennes données), et mettre `C
    les dates des vivants.
 3. **Le code famille n'est écrit nulle part**, dans aucun dépôt.
 4. Les morts récents des familles alliées sont nommés sans date.
-5. Des papiers de famille, on ne publie que ce qu'ils disent d'ancêtres décédés : ni image, ni adresse.
+5. Des papiers de famille, on ne publie que ce qui parle de personnes décédées (depuis la v1.22.0, avec leur image quand
+   Seb le demande).
 6. Les photos viennent de l'album de famille, jamais du web, et ne montrent personne en vie.
 7. Les auteurs des arbres en ligne consultés ne sont pas nommés.
 8. Chaque phrase a sa source, citée dans la fiche. Ce qui n'est pas prouvé est dit : champ `doute` d'une

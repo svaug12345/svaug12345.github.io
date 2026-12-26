@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.22.0
+  Version 1.23.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,8 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.23.0 (26/12/2026) : LES ACTES EN ENTIER. Sous un acte, « Voir l'acte et ce qu'il dit » (actes-lus.js et actes/,
+     fabriqués par scripts/actes_lus.py) : Paris, Aisne, Creuse, Seine-Maritime, archives sous licence ouverte.
    • v1.22.0 (26/12/2026) : LES PHOTOS DE L'ONCLE. Vingt et une images de famille (photos/), sur douze fiches ;
      au-delà de deux photos, une fiche replie les suivantes sous « Voir les n autres photos » (.plus-photos).
      LES EXTRAITS SURLIGNÉS (demande de Seb) : sous une trouvaille ou un acte, le morceau du document qui le prouve
@@ -414,6 +416,10 @@
     #panneau .extrait { margin: 8px 0 4px; }  #panneau .extrait a { display: block; padding: 0; }
     #panneau .extrait img { display: block; width: 100%; height: auto; border: 1px solid var(--carreau); border-radius: 4px; }
     #panneau .extrait figcaption { margin-top: 5px; font-size: 14px; line-height: 1.4; color: var(--gris); }
+    #panneau .acte-lu { margin: 6px 0; }  #panneau .acte-lu summary { cursor: pointer; padding: 10px 0; font-weight: 700; color: var(--lien, #1f3f96); }
+    #panneau .acte-lu p { margin: 0 0 10px; line-height: 1.5; }  #panneau .acte-lu a { display: block; padding: 0; margin: 0 0 8px; }
+    #panneau .acte-lu img { display: block; width: 100%; height: auto; border: 1px solid var(--carreau); border-radius: 4px; }
+    #panneau .acte-lu small { display: block; font-size: 14px; color: var(--gris); }
     .plus-photos { margin: 10px 0 14px; }
     .plus-photos summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     /* Les actes d'une fiche (champ « actes ») : la référence, le bouton qui montre la page du registre, le lien vers l'archive */
@@ -759,15 +765,16 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.22.0&d=20261226-2013"></script>
-  <script src="racines.js?v=1.22.0"></script>
-  <script src="recits.js?v=1.22.0&d=20261226-2013"></script>
-  <script src="famille.js?v=1.22.0&d=20261226-2013"></script>
-  <script src="extraits.js?v=1.22.0&d=20261226-2013"></script>
-  <script src="lieux.js?v=1.22.0"></script>
+  <script src="ancetres.js?v=1.23.0&d=20261226-2026"></script>
+  <script src="racines.js?v=1.23.0"></script>
+  <script src="recits.js?v=1.23.0&d=20261226-2026"></script>
+  <script src="famille.js?v=1.23.0&d=20261226-2026"></script>
+  <script src="extraits.js?v=1.23.0&d=20261226-2026"></script>
+  <script src="actes-lus.js?v=1.23.0&d=20261226-2026"></script>
+  <script src="lieux.js?v=1.23.0"></script>
   <script>
 "use strict";
-const VERSION = "1.22.0";
+const VERSION = "1.23.0";
 const DATE_VERSION = "26 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2188,11 +2195,16 @@ function fiche(id) {
   // pour une trouvaille, ou par le titre de l'acte.
   const extrait = (texte, acte) => { const e = Object.entries(window.EXTRAITS || {}).find(([, x]) => x.ou.some((o) => acte ? o === texte : `${id}: ${texte}`.startsWith(o) && o.startsWith(`${id}: `)));
     return e ? `<figure class="extrait"><a href="extraits/${e[0]}.jpg" target="_blank" rel="noopener"><img src="extraits/${e[0]}.jpg" width="${e[1].l}" height="${e[1].h}" alt="Extrait du document, passage surligné" loading="lazy"></a><figcaption>« ${sur(e[1].lu)} »<br>${sur(e[1].ref)}.</figcaption></figure>` : ""; };
+  // Un acte en entier (actes-lus.js) : ce qu'il dit, puis ses images, qui ne se chargent qu'une fois la partie ouverte
+  const enEntier = (a) => { const x = (window.ACTES_LUS || {})[a[0] + "|" + a[1]]; if (!x) return "";
+    const n = x.im.length;
+    return `<details class="acte-lu"><summary>${n ? "Voir l'acte" + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit l'acte"}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
+      x.im.map(([f, l, h], i) => `<a href="actes/${f}" target="_blank" rel="noopener"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy"></a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. Touchez une image pour l'agrandir.</small>` : ""}</details>`; };
   const trouvaille = (t) => `<li>${sur(t[0])}${extrait(t[0])}${extrait(t[0]) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
-  const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${extrait(a[0], true)}${a[2]
-    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">Voir l'acte</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">${a[2].includes("archives.paris.fr") ? "La double page, aux Archives ↗" : "Le document en grand ↗"}</a>`
+  const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${extrait(a[0], true)}${enEntier(a)}${a[2]
+    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">L'image de l'archive</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">${a[2].includes("archives.paris.fr") ? "La double page, aux Archives ↗" : "Le document en grand ↗"}</a>`
     : !/Archives de Paris/.test(a[1]) ? "" : `<a href="https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil" target="_blank" rel="noopener">Le chercher aux Archives de Paris ↗</a>`}</li>`;
   // Les photos : les deux premières se voient tout de suite, les suivantes se déplient (sinon la fiche commence trop bas)
   const photo = ([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="${sur(l)}" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`;
@@ -2715,8 +2727,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.22.0"></script>
-  <script src="export.js?v=1.22.0"></script>
-  <script src="film.js?v=1.22.0"></script>
+  <script src="carte.js?v=1.23.0"></script>
+  <script src="export.js?v=1.23.0"></script>
+  <script src="film.js?v=1.23.0"></script>
 </body>
 </html>
