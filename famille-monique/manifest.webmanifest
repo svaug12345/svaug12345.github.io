@@ -1,0 +1,39 @@
+{
+  "name": "La famille de Monique",
+  "short_name": "Famille M.",
+  "description": "L'histoire de la famille de Monique, documents à l'appui",
+  "id": "/famille-monique/",
+  "start_url": "/famille-monique/",
+  "scope": "/famille-monique/",
+  "display": "standalone",
+  "background_color": "#e9edf2",
+  "theme_color": "#1b3f7a",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-masquable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/icone-masquable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

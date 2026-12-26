@@ -1,0 +1,85 @@
+/* style.css — la plaque de rue (bleu émail, liseré vert) et le porte-clés d'hôtel (laiton). Gros caractères partout. */
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url(polices/alegreya-sans-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(polices/alegreya-sans-700.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(polices/alegreya-sans-800.woff2) format("woff2"); font-display: swap; }
+:root { --email: #1b3f7a; --email-fonce: #122c57; --vert: #216043; --laiton: #e2b74c; --mur: #e9edf2; --papier: #fff; --encre: #16202e; --gris: #4a5568; --trait: #b9c4d3; }
+html { font-size: 137.5%; scroll-behavior: smooth; }            /* 22 px : lisible à bout de bras ; A− / A+ change cette valeur */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mur); color: var(--encre); font: 400 1rem/1.5 "Alegreya Sans", "Segoe UI", sans-serif; overflow-wrap: break-word; }
+header, main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h2 { font-size: 1.75rem; font-weight: 800; color: var(--email); margin-bottom: .6rem; }
+section { padding-top: 2.6rem; scroll-margin-top: 0; }
+button, summary { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--email); }
+:focus-visible { outline: .18rem solid #b4540a; outline-offset: .15rem; }
+.evite { position: absolute; left: -99rem; } .evite:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 2; }
+
+.outils { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; padding: .7rem 0; font-size: .85rem; color: var(--gris); }
+.outils button { min-width: 2.6rem; min-height: 2.3rem; background: var(--papier); border: 1px solid var(--trait); border-radius: .3rem; font-weight: 700; color: var(--encre); }
+.plaque { background: var(--email); color: #fff; border: .45rem solid var(--vert); border-radius: .35rem; padding: 1.3rem 1rem 1.2rem; text-align: center; box-shadow: inset 0 0 0 .12rem #fff, 0 .15rem .5rem #16202e40; }
+.plaque h1 { font-size: clamp(1.7rem, 7vw, 3rem); font-weight: 800; }
+.plaque p { font-size: 1.15rem; margin-top: .25rem; }
+.intro { font-size: 1.2rem; margin: 1.3rem 0; max-width: 36rem; }
+nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .5rem; }
+nav a { display: grid; place-items: center; min-height: 3rem; padding: .3rem; text-align: center; background: var(--papier); border: 1px solid var(--trait); border-radius: .3rem; text-decoration: none; font-weight: 700; }
+nav a:hover, .outils button:hover, .cle:hover, .ecouter:hover { border-color: var(--email); background: #f3f7fd; }
+.aide { color: var(--gris); margin-bottom: 1rem; max-width: 34rem; }
+
+.chapitre { background: var(--papier); border-radius: .35rem; padding: 1.2rem; margin-bottom: 1rem; }
+.chapitre .an { font-weight: 700; color: var(--vert); }
+.chapitre h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: .5rem; }
+.chapitre p + p { margin-top: .7rem; }
+.pied { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.ecouter { background: var(--papier); border: 1px solid var(--trait); border-radius: .3rem; min-height: 2.7rem; padding: .2rem .8rem; font-weight: 700; color: var(--email); }
+.ecouter[aria-pressed=true] { background: var(--email); color: #fff; }
+
+/* Le porte-clés : une plaque de laiton avec le numéro, puis le nom */
+.cle { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.7rem; padding: .25rem .8rem .25rem .3rem; background: var(--papier); border: 1px solid var(--trait); border-radius: 1.5rem .3rem .3rem 1.5rem; text-align: left; line-height: 1.15; font-weight: 700; }
+.cle i { flex: none; display: grid; place-items: center; min-width: 2.1rem; height: 2.1rem; padding: 0 .4rem; border-radius: 1.1rem; background: var(--laiton); color: #2b2005; font-style: normal; font-weight: 800; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.cle small { display: block; font-weight: 400; font-size: .85rem; color: var(--gris); }
+
+.parents { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.parents .cle, .enfant .cle { width: 100%; }
+.inconnu { display: grid; place-items: center; min-height: 2.7rem; padding: .3rem; border: 1px dashed var(--trait); border-radius: .3rem; color: var(--gris); text-align: center; font-size: .9rem; line-height: 1.2; }
+.lien { width: .16rem; height: 1.2rem; background: var(--email); margin: 0 auto; }
+.personne { background: var(--email); color: #fff; border-radius: .35rem; padding: 1.3rem; }
+.personne h3 { font-size: 1.75rem; font-weight: 800; } .personne h3:focus { outline: none; }
+.personne .role { color: #d6e2f5; margin-bottom: .7rem; }
+.personne dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .9rem; margin: 0 0 .7rem; }
+.personne dt { color: #d6e2f5; } .personne dd { margin: 0; font-weight: 700; }
+.personne p + p { margin-top: .6rem; }
+.personne .doute { background: #fff; color: var(--encre); border-radius: .3rem; padding: .7rem .9rem; margin-top: .8rem; }
+.personne .preuve { margin-top: .8rem; } .personne .preuve a { color: #fff; }
+.enfant { max-width: 24rem; margin: 0 auto; }
+details { margin-top: 1.5rem; } summary { min-height: 2.7rem; padding: .5rem .8rem; background: var(--papier); border: 1px solid var(--trait); border-radius: .3rem; font-weight: 700; color: var(--email); }
+#generations h3 { font-size: 1.15rem; margin: 1.3rem 0 .5rem; }
+.jetons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+
+.carte { background: var(--papier); border-radius: .35rem; overflow: hidden; }
+#carte { display: block; width: 100%; height: auto; background: #d5e2ef; }
+.terre { fill: #f7f8f4; stroke: #8b9cb3; stroke-width: 2; }
+.voyage { fill: none; stroke: var(--vert); stroke-width: 5; stroke-dasharray: 4 12; stroke-linecap: round; }
+.point { cursor: pointer; } .point circle { fill: var(--email); stroke: #fff; stroke-width: 4; } .point .prise { fill: transparent; stroke: none; }
+.point text { font: 700 30px "Alegreya Sans", sans-serif; fill: var(--encre); paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+.point.choisi circle:not(.prise) { fill: #b4540a; }
+.legende { font: 400 26px "Alegreya Sans", sans-serif; fill: var(--vert); }
+#lieu { padding: 1.1rem 1.2rem; } #lieu h3 { font-size: 1.35rem; margin-bottom: .3rem; }
+#noms-lieux .ecouter[aria-pressed=true] { background: var(--email); }
+
+#liste-docs { list-style: none; margin: 0; padding: 0; }
+#liste-docs li { background: var(--papier); border-radius: .35rem; padding: 1rem 1.2rem; margin-bottom: .6rem; scroll-margin-top: 1rem; }
+#liste-docs li:target { box-shadow: 0 0 0 .2rem var(--laiton); }
+#liste-docs h3 { font-size: 1.15rem; } #liste-docs .quand { color: var(--vert); font-weight: 700; }
+#liste-docs .ref { font-size: .85rem; color: var(--gris); margin-top: .3rem; }
+.question { padding: 1rem 0; border-top: 1px solid var(--trait); } .question h3 { font-size: 1.2rem; margin-bottom: .2rem; }
+footer { color: var(--gris); font-size: .85rem; padding-top: 2rem; padding-bottom: 3rem; }
+
+@media (max-width: 620px) {
+  html { font-size: 125%; }
+  .parents { grid-template-columns: 1fr; } .personne dl { grid-template-columns: 1fr; gap: 0; } .personne dd { margin-bottom: .4rem; }
+  .point text { font-size: 44px; } .legende { font-size: 40px; } nav { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .outils, nav, .pied, .ecouter { display: none; } body { background: #fff; } }
