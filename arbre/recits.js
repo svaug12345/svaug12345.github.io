@@ -172,7 +172,7 @@ window.RECITS = {
     "Les ancêtres d'avant 1794 n'ont pas été vérifiés dans les registres : ils viennent d'arbres en ligne.",
     "Le lien entre Jean Baptiste Vaugoude et le maître d'école de Bueil est un rapprochement, solide mais pas prouvé.",
     "La Légion d'honneur de Jean-Baptiste Malherbaud et son château de La Hallotière viennent d'un arbre en ligne. La base Léonore n'a pas de dossier à son nom.",
-    "Rien de plus ancien n'a été trouvé pour les familles Granger, Launay, Houet, Ducoin, Gaujal et Jumeau, ni pour les Fendt au-delà des parents de Marguerite.",
+    "Rien de plus ancien n'a été trouvé pour les familles Granger, Launay, Ducoin, Gaujal et Jumeau, ni pour les Fendt au-delà des parents de Marguerite.",
     "Le mariage de Jacques Vaugoude et de Marguerite Fendt est daté de 1849 sur la feuille de famille, et du 2 mai 1848 dans l'état civil relevé en ligne : l'arbre retient 1848, l'acte reste à lire.",
     "La presse ancienne de la Bibliothèque nationale (Gallica) n'a pas pu être consultée."
   ]
