@@ -84,8 +84,8 @@ window.RACINES = {
     fil: "m",
     deja: { 2: "pierrel", 3: "roussy" },
     gens: [
-      [4, "Lascour-Giraud", "Jacques", "1782", "", "1852"], [5, "Gorce", "Louise", "1784", "", "1828"],
-      [6, "Roussy", "Pierre", "1783", "", "1825", "", "Un autre arbre le fait naître en 1786."], [7, "Biard", "Léonarde", "1791", "", "1857"],
+      [4, "Lascour-Giraud", "Jacques", "1782", "", "1852", "", "Propriétaire aux Jarousses. Il assiste au mariage de son fils Pierre, en 1838."], [5, "Gorce", "Louise", "1784", "", "20/03/1828", "les Jarousses", "Le jour de sa mort est donné par l'acte de mariage de son fils, qui écrit Gorse."],
+      [6, "Roussy", "Pierre", "1783", "", "11/09/1825", "Le Grand-Bourg", "Le jour de sa mort est donné par l'acte de mariage de sa fille. Un autre arbre le fait naître en 1786."], [7, "Biard", "Léonarde", "1791", "", "1857", "", "Veuve, elle vit à La Faye en 1838, comme son frère Jacques, maçon."],
       [8, "Lascour-Giraud", "Jean", "1754", "", "1804"], [9, "Valette", "Marie-Anne", "vers 1750", "", "avant 1805"],
       [10, "Gorce", "René", "vers 1750", "", "1790", "", "René Léonard de ses prénoms complets."], [11, "Lacôte", "Marie", "1753", "", "1790"],
       [12, "Roussy", "André", "vers 1754", "", "1826"], [13, "Suchaud", "Marie", "vers 1754", "", "1815"],
