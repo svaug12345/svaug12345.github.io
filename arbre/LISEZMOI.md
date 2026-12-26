@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.21.0 (26 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.22.0 (26 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -53,6 +53,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.4 | Deux mariages lus : Lequiller × Courtillat (Paris 2e, 1914) et Blot × Souchard (Versailles, 1881) ; huit ancêtres de plus du côté de Louise. Données seulement. |
 | 1.14.5 | Naissance d'Henri Blot (Paris, 1852, état civil reconstitué) mariage de ses parents, Blot × Fisanne (Versailles, 1848), naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne. Données seulement. |
 | 1.21.0 | « Demander à l'arbre » est retiré : l'assistant vocal n'est pas encore au point. |
+| 1.22.0 | Vingt et une photos et papiers de famille sur douze fiches ; au-delà de deux, les photos se déplient. Premiers extraits de documents surlignés sous les sources. |
 | 1.20.0 | « Demander à l'arbre » : on pose une question à voix haute, l'arbre répond à voix haute et ouvre le document qui le prouve, passages surlignés ; sans appel, la case écrite cherche dans les mêmes documents. |
 | 1.19.0 | Les frères et sœurs à la demande : une pastille au coin d'une étiquette les déplie ou les replie, un bouton les montre partout ; l'arbre reste compact par défaut. |
 | 1.18.3 | Les Black viennent d'Écosse : lignée remontée de Londres à Tullynessle (Aberdeenshire, « très probable »), clan MacGregor noté comme tradition non prouvée ; l'Écosse est dessinée sur la carte. |
@@ -77,7 +78,8 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `recits.js` | Sources, figures, visite, carte et « ce qui reste à prouver » du côté paternel. | À la main |
 | `famille.js` | Le côté maternel, les familles alliées, les générations d'aujourd'hui. | **Fabriqué** : ne pas le modifier ici |
 | `vivants.json` | Complément chiffré, facultatif (voir plus bas). | **Fabriqué** |
-| `photos/` | Quatre photos de l'album de famille. | À la main |
+| `photos/` | Photos et papiers de famille, réduits et sans métadonnées. Jamais une personne en vie. | À la main |
+| `extraits.js`, `extraits/` | Les morceaux de documents surlignés, sous les sources. Papiers de famille et archives sous Licence Ouverte. | **Fabriqué** (`scripts/extraits.py`) |
 | `lieux.js` | La commune et les coordonnées de chaque lieu cité dans une fiche. Un nouveau lieu s'ajoute ici, écrit exactement pareil. | À la main |
 | `carte.js` | La carte plein écran et la vue dans le temps. | À la main |
 | `film.js` | Le film de l'arbre. | À la main |
