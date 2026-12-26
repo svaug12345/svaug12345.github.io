@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.18.2 (26 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.18.3 (26 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -52,6 +52,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.14.3 | Lacenas, aux archives du Rhône : mariage Coste × Germain de Montauzan (1909), naissance de Marie Raymonde (1881), parents de François Coste. Données seulement. |
 | 1.14.4 | Deux mariages lus : Lequiller × Courtillat (Paris 2e, 1914) et Blot × Souchard (Versailles, 1881) ; huit ancêtres de plus du côté de Louise. Données seulement. |
 | 1.14.5 | Naissance d'Henri Blot (Paris, 1852, état civil reconstitué) mariage de ses parents, Blot × Fisanne (Versailles, 1848), naissance de son père (Paris, 1823) ; les Le Mière de La Haye-du-Puits d'après un arbre en ligne. Données seulement. |
+| 1.18.3 | Les Black viennent d'Écosse : lignée remontée de Londres à Tullynessle (Aberdeenshire, « très probable »), clan MacGregor noté comme tradition non prouvée ; l'Écosse est dessinée sur la carte. |
 | 1.18.2 | Les données publiées se voient tout de suite : leur adresse porte un tampon « &d= » que `publier.py` change à chaque publication (le navigateur les gardait quatre heures). |
 | 1.18.1 | Retrait du voyage d'une lignée sur la carte. |
 | 1.18.0 | Les fils ne se croisent presque plus (l'ordre des étiquettes est calculé) ; bouton « en grand » sur l'arbre et sur la carte ; « Le film » : l'arbre pousse année après année. |

@@ -339,8 +339,8 @@ personnes: {
   "eporter": {"nom":"Porter","prenom":"Emily","fil":"l","r":3,"x":0,"annexe":1,"complet":"Emily Euretta","src":["familysearch","fsArbre"],"n":["10/11/1874","Norbiton (Surrey, Angleterre)"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte ; on ne sait pas quand elle est morte","trouve":[["Mère d'Ian, d'après son acte de baptême et le recensement de 1901.","familysearch"]],"actes":[["Baptême d'Ian Embleton Black, 23 mars 1901, Guildford","FamilySearch, « England Births and Christenings, 1538-1975 », fiche JS2Y-4P1"]]},
   "gblack": {"nom":"Black","prenom":"Gordon","fil":"l","r":4,"x":0,"annexe":1,"complet":"Gordon Embleton","src":["fsArbre"],"n":["1904"],"d":["1984"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte"},
   "sblack": {"nom":"Black","prenom":"Shirley","fil":"l","r":4,"x":0,"annexe":1,"complet":"Shirley Embleton","src":["fsArbre"],"n":["1907"],"d":["2004"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte"},
-  "algblack": {"nom":"Black","prenom":"Algernon","fil":"l","r":2,"x":0,"annexe":1,"src":["fsArbre"],"n":["1828"],"d":["1910"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte"},
-  "ecantor": {"nom":"Cantor","prenom":"Elizabeth","fil":"l","r":2,"x":0,"annexe":1,"src":["fsArbre"],"n":["1839"],"d":["1919"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte","trouve":[["Onze enfants d'après un arbre en ligne ; John Embleton, le père d'Ian, est né en 1873.","fsArbre"]]},
+  "algblack": {"nom":"Black","prenom":"Algernon","fil":"l","r":2,"x":0,"annexe":1,"src":["familysearch","fsArbre"],"n":["1828","Londres (Westminster)"],"d":["16/03/1910","Londres"],"doute":"son année de naissance, calculée d'après son âge aux recensements","trouve":[["En 1851, il a vingt-trois ans et il est employé de bureau, comme son père. Il vit à Westminster avec ses parents, John et Frances, et trois sœurs.","familysearch"],["En 1881, il habite Clapham avec sa femme Elizabeth et leurs enfants, dont John Embleton et Algernon Murray.","familysearch"],["Sa sœur Frances épouse en 1853, d'après un arbre en ligne, le sculpteur John Birnie Philip. Leur fille Beatrice se marie en 1888 avec le peintre James Whistler : elle est la cousine germaine de John Embleton.","birniephilip"]],"actes":[["Recensement de 1851, Westminster","FamilySearch, « England and Wales, Census, 1851 », fiche SGT8-95N"],["Recensement de 1881, Clapham","FamilySearch, « England and Wales Census, 1881 », fiche Q27Q-PVVG"]]},
+  "ecantor": {"nom":"Cantor","prenom":"Elizabeth","fil":"l","r":2,"x":0,"annexe":1,"src":["fsArbre","familysearch"],"n":["1839"],"d":["1919"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte","trouve":[["Onze enfants d'après un arbre en ligne ; John Embleton, le père d'Ian, est né en 1873.","fsArbre"]]},
   "aporter": {"nom":"Porter","prenom":"Arthur","fil":"l","r":2,"x":0,"annexe":1,"src":["fsArbre"],"n":["1832"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte"},
   "sasimpson": {"nom":"Simpson","prenom":"Sarah","fil":"l","r":2,"x":0,"annexe":1,"complet":"Sarah Alicia","src":["fsArbre"],"n":["1851"],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte"},
   "ctyndall": {"nom":"Tyndall","prenom":"Cecil","fil":"l","r":3,"x":0,"annexe":1,"complet":"Cecil Charles Robert","src":["familysearch","fsArbre"],"n":["8/11/1868","Kamptee (Inde)"],"d":["14/01/1917","Londres (Kensington)"],"notes":["Pasteur de l'Église d'Angleterre, né aux Indes dans une ville de garnison ; en 1901, il tient la paroisse de Washford Pyne, un village du Devon."],"doute":"ses dates viennent d'un arbre collaboratif en ligne, pas d'un acte","trouve":[["Au recensement de 1901 : trente-deux ans, né à Kamptee, aux Indes, sujet britannique, « clergyman, Church of England », à Washford Pyne.","familysearch"],["Un arbre en ligne le dit né le 8 novembre 1868 et mort à Kensington le 14 janvier 1917 ; sa fille Doris avait dix-sept ans.","fsArbre"]],"actes":[["Recensement de 1901 : le presbytère de Washford Pyne (Devon)","FamilySearch, « England and Wales Census, 1901 », district de Crediton, fiche XSWV-T8J"]]},
@@ -422,7 +422,15 @@ personnes: {
   "fgoulfier": {"nom":"Golfier","prenom":"François","fil":"v","r":-1,"x":0,"annexe":1,"src":["correze"],"n":["avant 1762"],"d":["avant février 1814"],"doute":"ses dates, encore à chercher ; les actes écrivent « Goulphier » ou « Goulfier »","trouve":[["Il vivait à Rosiers, en Corrèze. Il est mort quand son fils Yrieix se marie, en 1814.","correze"],["Vigneron à la Combe Dumas, dans la paroisse de Rosiers, en 1780 et 1782.","correze"]],"actes":[["Mariage Golfier × Judicis, Juillac, 16 février 1814","Archives départementales de la Corrèze, 2E/94/8, vue 267, acte n° 5"],["Baptême d'Yrieix Golfier, Rosiers-de-Juillac, 23 novembre 1780","Archives départementales de la Corrèze, EDEP/177/GG/1, vue 314"],["Baptême d'André, son frère, Rosiers-de-Juillac, 7 avril 1782","Archives départementales de la Corrèze, EDEP/177/GG/1, vue 327"]]},
   "roubertie": {"nom":"Robertie","prenom":"Jeanne","fil":"v","r":-1,"x":0,"annexe":1,"src":["correze"],"n":["avant 1765"],"d":["après février 1814"],"doute":"ses dates, encore à chercher ; l'acte de 1814 écrit « Roubertye »","trouve":[["Elle vient au mariage de son fils soldat, en février 1814, et donne son accord de vive voix. Elle ne sait pas signer.","correze"]],"actes":[["Mariage Golfier × Judicis, Juillac, 16 février 1814","Archives départementales de la Corrèze, 2E/94/8, vue 267, acte n° 5"],["Baptême d'Yrieix Golfier, Rosiers-de-Juillac, 23 novembre 1780","Archives départementales de la Corrèze, EDEP/177/GG/1, vue 314"],["Baptême d'André, son frère, Rosiers-de-Juillac, 7 avril 1782","Archives départementales de la Corrèze, EDEP/177/GG/1, vue 327"]]},
   "jajudicis": {"nom":"Judicis","prenom":"Jacques","fil":"v","r":-1,"x":0,"annexe":1,"src":["correze"],"n":["avant 1774"],"d":["après février 1814"],"doute":"ses dates, encore à chercher","trouve":[["Il vit à Juillac, assiste au mariage de sa fille en 1814 et signe « Judicis aîné ».","correze"],["Cordonnier au bourg de Juillac en 1791. Vingt-deux ans plus tard, il marie sa fille à un soldat.","correze"]],"actes":[["Mariage Golfier × Judicis, Juillac, 16 février 1814","Archives départementales de la Corrèze, 2E/94/8, vue 267, acte n° 5"],["Baptême de Françoise Judicis, Juillac, 6 décembre 1791","Archives départementales de la Corrèze, EDEP/94/GG/7, vue 270"]]},
-  "trarieux": {"nom":"Trarieux","prenom":"Léonarde","fil":"v","r":-1,"x":0,"annexe":1,"src":["correze"],"n":["avant 1776"],"d":["après décembre 1791"],"doute":"ses dates, encore à chercher ; l'acte de 1814 ne dit pas si elle est encore en vie","trouve":[["D'une famille de marchands de Juillac : deux Trarieux, Pierre et Gauthier, sont témoins au mariage de sa fille.","correze"]],"actes":[["Mariage Golfier × Judicis, Juillac, 16 février 1814","Archives départementales de la Corrèze, 2E/94/8, vue 267, acte n° 5"],["Baptême de Françoise Judicis, Juillac, 6 décembre 1791","Archives départementales de la Corrèze, EDEP/94/GG/7, vue 270"]]}
+  "trarieux": {"nom":"Trarieux","prenom":"Léonarde","fil":"v","r":-1,"x":0,"annexe":1,"src":["correze"],"n":["avant 1776"],"d":["après décembre 1791"],"doute":"ses dates, encore à chercher ; l'acte de 1814 ne dit pas si elle est encore en vie","trouve":[["D'une famille de marchands de Juillac : deux Trarieux, Pierre et Gauthier, sont témoins au mariage de sa fille.","correze"]],"actes":[["Mariage Golfier × Judicis, Juillac, 16 février 1814","Archives départementales de la Corrèze, 2E/94/8, vue 267, acte n° 5"],["Baptême de Françoise Judicis, Juillac, 6 décembre 1791","Archives départementales de la Corrèze, EDEP/94/GG/7, vue 270"]]},
+  "jblack1796": {"nom":"Black","prenom":"John","fil":"l","r":1,"x":0,"annexe":1,"src":["familysearch","fsArbre"],"n":["12/08/1796","Londres (Marylebone)"],"d":["20/10/1873","Londres"],"doute":"ses jours de naissance et de mort viennent d'un arbre collaboratif ; son baptême est daté du 18 ou du 28 septembre 1796 selon la fiche","notes":["Employé de bureau à Londres, fils de parents écossais."],"trouve":[["Il est baptisé en septembre 1796 à l'église écossaise de Westminster, fils d'Algernon et de Mary.","familysearch"],["En 1851, il a cinquante-quatre ans, il est employé de bureau et vit à Westminster avec sa femme Frances et quatre enfants.","familysearch"]],"actes":[["Baptême de John Black, septembre 1796, Westminster","FamilySearch, « Scotland, Church Records and Kirk Session Records, 1658-1919 », fiche Q2HR-17ZK"],["Recensement de 1851, Westminster","FamilySearch, « England and Wales, Census, 1851 », fiche SGT8-95N"]]},
+  "fmurray": {"nom":"Murray","prenom":"Frances","fil":"l","r":1,"x":0,"annexe":1,"src":["familysearch","fsArbre"],"n":["1800","Londres (Westminster)"],"d":["1882"],"doute":"son nom de naissance et son année de mort viennent d'un arbre collaboratif en ligne","trouve":[["En 1851, elle a cinquante ans et se dit née à Westminster, dans la paroisse Saint James.","familysearch"],["Un arbre en ligne lui donne neuf enfants. Une fille s'appelle Elspet, un prénom écossais déjà porté dans la famille de son mari.","fsArbre"]]},
+  "ablack1766": {"nom":"Black","prenom":"Algernon","fil":"l","r":0,"x":0,"annexe":1,"src":["familysearch","fsArbre"],"n":["1766","Tullynessle (Aberdeenshire, Écosse)"],"d":["1850","Londres (Westminster)"],"doute":"le lien entre les Black de Londres et ceux de Tullynessle : il est très probable, pas prouvé","figure":["L'Écossais de Londres","Né en Écosse, il fait baptiser ses sept enfants à l'église écossaise de Westminster."],"notes":["Né en Écosse, c'est sûr. Né à Tullynessle, dans l'Aberdeenshire : très probable."],"trouve":[["Au recensement de 1841, il vit à Marylebone, à Londres, avec Mary. Ils ont soixante-dix ans tous les deux (les âges y sont arrondis) et sont nés en Écosse.","familysearch"],["Un Algernon Black est baptisé le 24 janvier 1766 à Tullynessle, fils de John. C'est le seul baptême écossais à ce nom trouvé dans l'index, et l'âge correspond.","familysearch"],["À Tullynessle, sa sœur et sa grand-mère s'appellent Elspet ; à Londres, une de ses petites-filles aussi.","fsArbre"],["Une tradition familiale rattache les Black au clan MacGregor. Ce n'est pas prouvé : aucun document trouvé ne relie cette famille au clan. Black fait partie des noms d'emprunt pris par des MacGregor quand le leur était interdit, mais ce nom a aussi d'autres origines.","clangregor"]],"actes":[["Recensement de 1841, Upper Charlton Street, Marylebone","FamilySearch, « England and Wales, Census, 1841 », fiche MQJK-NWK"]]},
+  "msouter": {"nom":"Souter","prenom":"Mary","fil":"l","r":0,"x":0,"annexe":1,"src":["familysearch","fsArbre"],"n":["vers 1771","Écosse"],"d":["après juin 1841"],"doute":"son nom de naissance, qui vient d'un arbre collaboratif en ligne, et ses dates","trouve":[["Au recensement de 1841, Mary Black, soixante-dix ans, née en Écosse, vit à Marylebone avec Algernon.","familysearch"]]},
+  "jblack1735": {"nom":"Black","prenom":"John","fil":"l","r":-1,"x":0,"annexe":1,"src":["familysearch","fsArbre"],"n":["1735","Tullynessle (Aberdeenshire, Écosse)"],"d":["27/01/1776","Tullynessle (Aberdeenshire, Écosse)"],"doute":"le lien entre les Black de Londres et ceux de Tullynessle : il est très probable, pas prouvé ; ses dates viennent d'un arbre collaboratif, qui cite la tombe de famille","trouve":[["Fermier à Tullynessle, d'après un arbre en ligne. Une même tombe, au vieux cimetière de Keig, porte son nom, celui de sa femme et ceux de ses parents.","fsArbre"]]},
+  "jmackie": {"nom":"Mackie","prenom":"Jean","fil":"l","r":-1,"x":0,"annexe":1,"src":["fsArbre"],"n":["1739"],"d":["1811"],"doute":"le lien entre les Black de Londres et ceux de Tullynessle : il est très probable, pas prouvé ; ses dates viennent d'un arbre collaboratif en ligne","trouve":[["Mère de six enfants, d'après un arbre en ligne : Algernon, John, George, William, Elspet et Margaret. En Écosse, Jean est un prénom de femme.","fsArbre"]]},
+  "jblack1687": {"nom":"Black","prenom":"John","fil":"l","r":-2,"x":0,"annexe":1,"src":["fsArbre"],"n":["1687","Tullynessle (Aberdeenshire, Écosse)"],"d":["10/11/1764","Tullynessle (Aberdeenshire, Écosse)"],"doute":"le lien entre les Black de Londres et ceux de Tullynessle : il est très probable, pas prouvé ; ses dates viennent d'un arbre collaboratif, qui cite la tombe de famille","trouve":[["Son nom est sur la tombe de famille, au vieux cimetière de Keig, près de Tullynessle, d'après un arbre en ligne.","fsArbre"]]},
+  "estrachan": {"nom":"Strachan","prenom":"Elspet","fil":"l","r":-2,"x":0,"annexe":1,"src":["fsArbre"],"n":["1690"],"d":["1764"],"doute":"le lien entre les Black de Londres et ceux de Tullynessle : il est très probable, pas prouvé ; ses dates viennent d'un arbre collaboratif, qui cite la tombe de famille","trouve":[["Son nom est sur la même tombe que son mari, son fils et sa belle-fille, d'après un arbre en ligne.","fsArbre"]]}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -609,7 +617,11 @@ unions: [
   {"parents":["agolfier","debeaune"],"enfants":["golfier"]},
   {"parents":["ygolfier","fjudicis"],"enfants":["agolfier"],"m":["16/02/1814","Juillac (Corrèze)","L'époux est soldat."]},
   {"parents":["fgoulfier","roubertie"],"enfants":["ygolfier"]},
-  {"parents":["jajudicis","trarieux"],"enfants":["fjudicis"]}
+  {"parents":["jajudicis","trarieux"],"enfants":["fjudicis"]},
+  {"parents":["jblack1796","fmurray"],"enfants":["algblack"],"m":["30/01/1822","Londres (St Pancras)"]},
+  {"parents":["ablack1766","msouter"],"enfants":["jblack1796"]},
+  {"parents":["jblack1735","jmackie"],"enfants":["ablack1766"],"m":["28/09/1764","Tullynessle (Aberdeenshire, Écosse)"]},
+  {"parents":["jblack1687","estrachan"],"enfants":["jblack1735"],"m":["vers 1734"]}
 ],
 visite: [
  {
@@ -1006,7 +1018,7 @@ sources: {
   "https://www.freebmd.org.uk/"
  ],
  "familysearch": [
-  "Relevés de FamilySearch : recensements anglais de 1901 et 1911, baptêmes, index des successions, listes de passagers de New York",
+  "Relevés de FamilySearch : baptêmes, mariages, recensements anglais de 1841 à 1911, index des successions, listes de passagers de New York",
   "https://www.familysearch.org/"
  ],
  "fsArbre": [
@@ -1064,6 +1076,14 @@ sources: {
  "correze": [
   "Archives départementales de la Corrèze, état civil en ligne",
   "https://www.archives.correze.fr/"
+ ],
+ "clangregor": [
+  "American Clan Gregor Society, les noms de famille rattachés au clan",
+  "https://www.acgsus.org/clan-gregor-septs-family-names/"
+ ],
+ "birniephilip": [
+  "London Remembers, le sculpteur John Birnie Philip",
+  "https://www.londonremembers.com/subjects/john-birnie-philip"
  ]
 },
 branches: [
@@ -1202,7 +1222,9 @@ groupes: [
    "tableauO",
    "valdemarne",
    "gro",
-   "geneaHt"
+   "geneaHt",
+   "clangregor",
+   "birniephilip"
   ]
  },
  {
@@ -1229,7 +1251,8 @@ limites: [
  "Les personnes en vie n'ont ici ni date ni lieu : seulement leur nom et leur place dans l'arbre.",
  "Pour beaucoup d'épouses, on ne connaît pas encore les parents : leurs actes de mariage, qui les nomment, restent à lire dans les registres.",
  "Côté Le Mière, les actes sont lus jusqu'aux parents de Jean Claude (naissance de 1910, mariage de 1908, naissance d'Andrée Blot en 1886) ; le mariage de ses grands-parents Blot et Souchard est lu à Versailles (1881), ses grands-parents Le Mière et leurs parents ne sont connus que par des arbres en ligne (La Haye-du-Puits, dans la Manche). Chez les Coste et les Montauzan, le mariage de 1909 et la naissance de Marie Raymonde sont lus à Lacenas ; plus haut, les Germain de Montauzan jusqu'à Philippe, né en 1746, et les Dugas du Villard jusqu'à Jacques, né en 1731 viennent toujours d'arbres en ligne. Côté Lequiller, le mariage des parents de Jean est lu à Paris (1914) : il mène à Abbeville, dans la Somme, et à Neuvy-sur-Barangeon, dans le Cher, où leurs actes de naissance restent à lire.",
- "La génération ajoutée au-dessus des Sanson, Fouré, Joutel et Massif (nés vers 1750-1790) vient de copies d'écran d'un arbre en ligne : plusieurs prénoms y sont coupés, et aucun acte n'a été relu."
+ "La génération ajoutée au-dessus des Sanson, Fouré, Joutel et Massif (nés vers 1750-1790) vient de copies d'écran d'un arbre en ligne : plusieurs prénoms y sont coupés, et aucun acte n'a été relu.",
+ "Chez les Black, les ancêtres sont nés en Écosse, c'est lu au recensement de 1841. Leur village, Tullynessle, est très probable mais pas prouvé, et leur appartenance au clan MacGregor est une tradition familiale qu'aucun document ne confirme."
 ],
 noms: {
  "Germain de Montauzan": [
@@ -1279,6 +1302,10 @@ noms: {
  "Guillemarre": [
   "Il serait une forme de Guillemard, tiré du prénom Guillaume. 60 naissances en France de 1891 à 1990, surtout en Seine-Maritime (19) et dans l'Eure (15).",
   "filaeG"
+ ],
+ "Black": [
+  "« Noir » en anglais : un nom porté par des familles sans lien entre elles. Des MacGregor l'ont pris quand leur nom était interdit en Écosse ; pour nos Black, c'est une tradition familiale, pas une preuve.",
+  "clangregor"
  ]
 }
 };

@@ -77,7 +77,11 @@ window.LIEUX = {
   "Les Trois-Pierres (Seine-Maritime)": ["Les Trois-Pierres", "Seine-Maritime", 49.551, 0.404],
   "Levallois-Perret": ["Levallois-Perret", "Hauts-de-Seine", 48.895, 2.287],
   "Lignières-hors-Foucaucourt (Somme)": ["Lignières-hors-Foucaucourt", "Somme", 49.95, 1.77, 1],
+  "Londres": ["Londres", "Angleterre", 51.507, -0.128],
   "Londres (Kensington)": ["Londres", "Angleterre", 51.507, -0.128],
+  "Londres (Marylebone)": ["Londres", "Angleterre", 51.507, -0.128],
+  "Londres (St Pancras)": ["Londres", "Angleterre", 51.507, -0.128],
+  "Londres (Westminster)": ["Londres", "Angleterre", 51.507, -0.128],
   "Loreux (Loir-et-Cher)": ["Loreux", "Loir-et-Cher", 47.404, 1.84],
   "Louveciennes": ["Louveciennes", "Yvelines", 48.859, 2.113],
   "Lyon 3e": ["Lyon", "Rhône", 45.758, 4.835],
@@ -162,8 +166,10 @@ window.LIEUX = {
   "Vermand (Aisne)": ["Vermand", "Aisne", 49.884, 3.155],
   "Versailles": ["Versailles", "Yvelines", 48.804, 2.119],
   "Vinay (Isère)": ["Vinay", "Isère", 45.214, 5.408],
+  "Tullynessle (Aberdeenshire, Écosse)": ["Tullynessle", "Écosse", 57.267, -2.733],
   "Virville (Seine-Maritime)": ["Virville", "Seine-Maritime", 49.591, 0.355],
   "Washford Pyne (Devon, Angleterre)": ["Washford Pyne", "Angleterre", 50.89, -3.72],
   "York (Angleterre)": ["York", "Angleterre", 53.96, -1.08],
-  "Yvetot (Seine-Maritime)": ["Yvetot", "Seine-Maritime", 49.618, 0.768]
+  "Yvetot (Seine-Maritime)": ["Yvetot", "Seine-Maritime", 49.618, 0.768],
+  "Écosse": ["Écosse", "Écosse", 56.8, -4.2, 1]
 };
