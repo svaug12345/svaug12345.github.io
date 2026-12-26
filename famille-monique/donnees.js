@@ -14,20 +14,20 @@
 "use strict";
 const PERSONNES = {
   1: { p: "Monique", n: "Sirotenko" },
-  2: { p: "Evdokime", n: "Sirotenko", ne: "31 août 1898, à Koursk (Russie)", mort: "14 mars 1991, à Saint-Girons (Ariège), à 92 ans", m: "Peintre en 1931, mécanicien en 1936",
+  2: { p: "Evdokime", n: "Sirotenko", ne: "31 août 1898, à Koursk (Russie)", mort: "14 mars 1991, à Saint-Girons (Ariège), à 92 ans", m: "Peintre en 1931, mécanicien en 1936, ouvrier agricole en 1946",
        t: "Il loge à l'hôtel du 165, rue de Grenelle quand il épouse Yvonne, la fille de l'hôtelière, le 25 août 1931.",
-       doute: "L'acte de mariage écrit deux dates, « trente-un août / treize septembre 1898 » : la Russie avait alors douze ou treize jours de retard sur notre calendrier.", c: "acte", d: ["m1931", "r1931", "r1936", "insee"] },
+       doute: "L'acte de mariage écrit deux dates, « trente-un août / treize septembre 1898 » : la Russie avait alors douze ou treize jours de retard sur notre calendrier.", c: "acte", d: ["m1931", "r1931", "r1936", "r1946", "insee"] },
   3: { p: "Yvonne Élodie Fanny", n: "Poignant", ne: "24 octobre 1894, rue des Martyrs, à Paris (18e)", mort: "16 octobre 1970, à Villebon-sur-Yvette, à 75 ans", m: "Dactylo en 1936",
-       t: "Née à cinq heures du soir. On ne lui a trouvé ni frère ni sœur, comme le dit la famille.", c: "acte", d: ["n1894", "m1931", "r1926", "r1931", "r1936"] },
+       t: "Née à cinq heures du soir. On ne lui a trouvé ni frère ni sœur, comme le dit la famille.", c: "acte", d: ["n1894", "m1931", "r1926", "r1931", "r1936", "r1946", "tombe"] },
   4: { p: "Parfiry", n: "Sirotenko", mort: "avant août 1931",
        t: "Son nom n'est connu que par l'acte de mariage de son fils.", doute: "La famille raconte qu'il a été tué pendant la Révolution russe. L'acte dit seulement qu'il est décédé, sans date ni lieu.", c: "acte", d: ["m1931"] },
   5: { p: "Anastasia", n: "Kusk", t: "En août 1931, l'acte de mariage de son fils la dit veuve, sans profession, et domiciliée à Kharkoff (aujourd'hui Kharkiv, en Ukraine).",
        doute: "Son nom est difficile à lire : « Amastasiay Kusk ». Et la famille la croyait morte pendant la Révolution, alors que ce papier la donne en vie en 1931.", c: "acte", d: ["m1931"] },
-  6: { p: "Rémi", n: "Poignant", ne: "21 octobre 1864, à Brazey-en-Plaine (Côte-d'Or)", mort: "avant août 1931", m: "Hôtelier",
-       t: "Fils d'un manouvrier et d'une journalière, il quitte la Bourgogne et tient un hôtel à Paris. En 1893, il habite 6, rue Dancourt, à Montmartre.",
-       doute: "Un arbre en ligne le dit mort le 10 décembre 1923 à Paris (7e). L'acte n'a pas été retrouvé.", c: "acte", d: ["n1864", "m1893", "m1931"] },
-  7: { p: "Marie Élodie", n: "Paris", ne: "25 mars 1870, à Cousance (Jura)", mort: "28 octobre 1947, à Villebon-sur-Yvette (d'après un arbre en ligne)", m: "Hôtelière, patronne",
-       t: "Fille d'un garçon meunier du Jura. Devenue veuve, elle dirige seule l'hôtel du 165, rue de Grenelle. En 1936, elle y vit avec sa fille et son gendre.", c: "acte", d: ["n1870", "m1893", "r1926", "r1931", "r1936"] },
+  6: { p: "Rémi", n: "Poignant", ne: "21 octobre 1864, à Brazey-en-Plaine (Côte-d'Or)", mort: "8 janvier 1923, au 165, rue de Grenelle, à Paris (7e), à 58 ans", m: "Hôtelier",
+       t: "Fils d'un manouvrier et d'une journalière, il quitte la Bourgogne pour Paris. Soldat à cheval, puis conducteur de convois, il passe quatorze mois en Afrique, en 1888 et 1889. L'armée a noté son portrait : 1 m 64, les cheveux châtains, les yeux gris, le visage ovale. En 1890, il habite 6, rue Dancourt, à Montmartre. En juin 1903, il est au 165, rue de Grenelle. Il y tient son hôtel et y meurt. Des arbres en ligne le disent mort en décembre 1923 : c'est une faute de frappe de la mairie, qui a tapé « décembre » pour « janvier ».",
+       c: "acte", d: ["n1864", "mil1884", "m1893", "d1923"] },
+  7: { p: "Marie Élodie", n: "Paris", ne: "25 mars 1870, à Cousance (Jura)", mort: "1947, à Villebon-sur-Yvette (le 28 octobre, d'après un arbre en ligne)", m: "Hôtelière, patronne",
+       t: "Fille d'un garçon meunier du Jura. Devenue veuve, elle dirige seule l'hôtel du 165, rue de Grenelle. En 1936, elle y vit avec sa fille et son gendre.", c: "acte", d: ["n1870", "m1893", "r1926", "r1931", "r1936", "tombe"] },
   12: { p: "Rémi", n: "Poignant", ne: "14 novembre 1826, à Brazey-en-Plaine", mort: "6 juin 1911", m: "Manouvrier", t: "Marié le 25 avril 1855 à Brazey-en-Plaine. Il signe l'acte de naissance de son fils.", doute: "Naissance et décès viennent d'arbres en ligne ; le mariage et le métier, de l'acte de 1864.", c: "acte", d: ["n1864"] },
   13: { p: "Marguerite", n: "Frizon", ne: "30 septembre 1823, à Brazey-en-Plaine", mort: "17 février 1907", m: "Journalière", doute: "Naissance et décès viennent d'arbres en ligne ; le mariage et le métier, de l'acte de 1864.", c: "acte", d: ["n1864"] },
   14: { p: "François", n: "Paris", ne: "5 avril 1842, à Châtenois (Jura)", mort: "avant décembre 1893", m: "Meunier, à Gizia puis à Cousance",
@@ -80,24 +80,30 @@ const HISTOIRE = [
   { an: "1864 – 1893", titre: "Un Bourguignon à Montmartre", qui: [6, 7, 12, 13], texte: [
     "Rémi Poignant naît en 1864 à Brazey-en-Plaine, en Côte-d'Or. Son père travaille à la journée dans les fermes, sa mère aussi. Lui part pour Paris et devient hôtelier.",
     "Le 7 décembre 1893, il épouse Élodie Paris à la mairie du 18e. Un cuisinier, un maître d'hôtel, un coupeur en cuir et un culottier signent comme témoins."] },
+  { an: "1885 – 1889", titre: "Rémi, soldat à cheval", qui: [6], texte: [
+    "À vingt et un ans, Rémi entre au 10e régiment de hussards, des soldats à cheval. Il passe ensuite aux équipages, qui conduisent les convois de l'armée.",
+    "Du 12 juillet 1888 au 25 septembre 1889, il sert en Afrique. Sa fiche ne dit pas dans quel pays. Il rentre avec un certificat de bonne conduite."] },
   { an: "1894", titre: "Yvonne, l'enfant unique", qui: [3], texte: [
     "Yvonne Élodie Fanny naît le 24 octobre 1894, à cinq heures du soir, rue des Martyrs. On ne lui a trouvé ni frère ni sœur."] },
-  { an: "1920 – 1931", titre: "L'hôtel du 165, rue de Grenelle", qui: [15, 7, 3], texte: [
-    "La famille tient un hôtel au 165, rue de Grenelle, dans le 7e arrondissement. La grand-mère Virginie y meurt en 1920. Élodie, veuve, en reste la patronne.",
+  { an: "1903 – 1931", titre: "L'hôtel du 165, rue de Grenelle", qui: [6, 15, 7, 3], texte: [
+    "En juin 1903, la famille est au 165, rue de Grenelle, dans le 7e arrondissement. Rémi et Élodie y tiennent un hôtel. La grand-mère Virginie y meurt en 1920. Rémi y meurt à son tour le 8 janvier 1923. Élodie, veuve, en reste la patronne.",
     "On y loge des gens de partout. Au recensement de 1931, les chambres abritent un chauffeur, une vendeuse, un coiffeur, des maçons italiens, un artiste de cinéma. Et beaucoup de Russes, arrivés après la Révolution."] },
   { an: "1931", titre: "Le locataire venu de Koursk", qui: [2, 3, 4, 5], texte: [
     "L'un de ces Russes s'appelle Evdokime Sirotenko. Il est né à Koursk en 1898. Cette année-là, l'agent du recensement le trouve seul dans sa chambre, au 165, rue de Grenelle. À la première ligne de l'immeuble, il a inscrit la patronne, Élodie, et sa fille Yvonne.",
     "Quelques mois plus tard, le 25 août 1931, Evdokime épouse Yvonne. Il a trente-deux ans, elle en a trente-six. Il se dit peintre."] },
   { an: "1936", titre: "Sous le même toit", qui: [7, 3, 2], texte: [
     "Cinq ans après, la famille vit toujours à l'hôtel. Élodie est la patronne, Yvonne est dactylo. Evdokime est mécanicien, et toujours de nationalité russe."] },
+  { an: "1946", titre: "La porte d'à côté", qui: [3, 2], texte: [
+    "Après la guerre, la famille habite au 167, la porte d'à côté. Au 165, l'agent du recensement ne trouve plus ni patronne ni locataires russes : l'hôtel a sans doute fermé.",
+    "Evdokime est toujours de nationalité russe. Il est devenu ouvrier agricole, et il est absent le jour du recensement. Le papier ne dit pas où il travaille."] },
   { an: "1947 – 1991", titre: "De Paris à l'Ariège", qui: [7, 3, 2], texte: [
-    "Élodie puis Yvonne finissent leur vie à Villebon-sur-Yvette, en 1947 et en 1970. Evdokime meurt en 1991 à Saint-Girons, au pied des Pyrénées. Il avait quatre-vingt-douze ans, et 2 400 kilomètres le séparaient de Koursk."] }
+    "Élodie puis Yvonne finissent leur vie à Villebon-sur-Yvette, en 1947 et en 1970. Elles reposent ensemble au cimetière du village. Evdokime meurt en 1991 à Saint-Girons, au pied des Pyrénées. Il avait quatre-vingt-douze ans, et 2 400 kilomètres le séparaient de Koursk."] }
 ];
 
 /* Les lieux : [latitude, longitude]. pos = de quel côté écrire le nom sur la carte. */
 const LIEUX = [
-  { nom: "Paris", ll: [48.857, 2.31], pos: "g", texte: "Rue des Martyrs, où naît Yvonne en 1894. Rue Dancourt, où habite Rémi en 1893. Et surtout le 165, rue de Grenelle : l'hôtel de la famille, au moins de 1920 à 1936.", qui: [6, 7, 3, 2, 15] },
-  { nom: "Villebon-sur-Yvette", ll: [48.70, 2.24], pos: "gb", texte: "Yvonne y meurt en 1970 ; sa mère Élodie en 1947, d'après un arbre en ligne.", qui: [7, 3] },
+  { nom: "Paris", ll: [48.857, 2.31], pos: "g", texte: "Rue des Martyrs, où naît Yvonne en 1894. Rue Dancourt, où habite Rémi dès 1890. Et surtout le 165, rue de Grenelle : l'hôtel de la famille, au moins de 1903 à 1936.", qui: [6, 7, 3, 2, 15] },
+  { nom: "Villebon-sur-Yvette", ll: [48.70, 2.24], pos: "gb", texte: "Élodie y meurt en 1947 et sa fille Yvonne en 1970. Elles ont la même tombe.", qui: [7, 3] },
   { nom: "Brazey-en-Plaine", ll: [47.137, 5.215], pos: "g", texte: "Un village de Côte-d'Or, près de Saint-Jean-de-Losne. C'est le berceau des Poignant et des Frizon, que des arbres en ligne font remonter aux années 1600.", qui: [6, 12, 13, 54] },
   { nom: "Châtenois", ll: [47.166, 5.55], pos: "d", texte: "Dans le Jura, près de Dole. François Paris y naît en 1842.", qui: [14, 28, 29] },
   { nom: "Cousance", ll: [46.53, 5.39], pos: "b", texte: "Dans le Jura, au sud de Lons-le-Saunier. Les Tamisier y cultivent la terre, au hameau de Fléria. Élodie y naît en 1870.", qui: [7, 15, 30, 31] },
@@ -114,15 +120,19 @@ const DOCUMENTS = {
   m1893: { t: "Mariage de Rémi Poignant et Élodie Paris", quand: "7 décembre 1893, Paris (18e)", dit: "Rémi est hôtelier et habite 6, rue Dancourt. Le père d'Élodie est déjà mort.", ref: "Archives de Paris, V4E 10285, acte 2096, vue 12" },
   n1894: { t: "Naissance d'Yvonne Poignant", quand: "27 octobre 1894, Paris (18e)", dit: "Née le 24 à cinq heures du soir, rue des Martyrs. La marge indique son décès à Villebon-sur-Yvette, le 16 octobre 1970.", ref: "Archives de Paris, V4E 10300, acte 4988, vue 1" },
   d1920: { t: "Décès de Virginie Tamisier", quand: "31 mars 1920, Paris (7e)", dit: "Veuve de François Paris, elle meurt au 165, rue de Grenelle.", ref: "Archives de Paris, 7D 167, acte 674, vue 27" },
+  mil1884: { t: "Fiche militaire de Rémi Poignant", quand: "classe 1884, bureau d'Auxonne", dit: "Hussard, puis conducteur du train des équipages. En Afrique de juillet 1888 à septembre 1889. Elle donne aussi son portrait et ses adresses à Paris en 1890 et 1903.", ref: "Archives de la Côte-d'Or, R 2197, matricule 1109, vue 118" },
+  d1923: { t: "Décès de Rémi Poignant", quand: "8 janvier 1923, Paris (7e)", dit: "Il meurt chez lui, au 165, rue de Grenelle, à huit heures du soir. L'acte est daté par erreur de décembre ; la table des décès dit bien janvier.", ref: "Archives de Paris, 7D 177, acte 57, vue 6" },
   r1926: { t: "Recensement de 1926", quand: "165, rue de Grenelle, Paris (7e)", dit: "Élodie est patronne de l'hôtel, avec sa fille Yvonne et une femme de chambre. Plusieurs locataires viennent déjà de Russie.", ref: "Archives de Paris, D2M8 236, vue 303" },
   r1931: { t: "Recensement de 1931", quand: "165, rue de Grenelle, Paris (7e)", dit: "Élodie et Yvonne au premier logement, Evdokime Sirotenko au douzième.", ref: "Archives de Paris, D2M8 381, vue 330" },
   m1931: { t: "Mariage d'Evdokime Sirotenko et Yvonne Poignant", quand: "25 août 1931, Paris (7e)", dit: "Il donne la naissance d'Evdokime à Koursk et le nom de ses parents. Son père est décédé, sa mère habite Kharkoff.", ref: "Archives de Paris, 7M 240, acte 745, vue 19" },
   r1936: { t: "Recensement de 1936", quand: "165, rue de Grenelle, Paris (7e)", dit: "Élodie, patronne ; Yvonne, dactylo ; Evdokime, mécanicien, de nationalité russe.", ref: "Archives de Paris, D2M8 568, vue 334" },
+  r1946: { t: "Recensement de 1946", quand: "167, rue de Grenelle, Paris (7e)", dit: "La famille habite la maison voisine. Evdokime est ouvrier agricole, de nationalité russe, absent ce jour-là.", ref: "Archives de Paris, D2M8 861, vue 102" },
+  tombe: { t: "Tombe d'Élodie et Yvonne Poignant", quand: "cimetière de Villebon-sur-Yvette", dit: "« Yvonne Poignant 1894-1970 » et « Mme Élodie Poignant », morte en 1947.", ref: "Photos publiées sur Geneanet" },
   insee: { t: "Décès d'Evdokime Sirotenko", quand: "14 mars 1991, Saint-Girons (Ariège)", dit: "Relevé du fichier national des décès : né le 31 août 1898 à Koursk, en Russie.", ref: "Fichier des décès de l'INSEE, acte 19" }
 };
 
 // Les pistes : ce qui n'est PAS prouvé. Rien d'ici ne doit entrer dans PERSONNES tant qu'un registre n'a pas été lu.
-// force = "Simple hypothèse" ou "Date à vérifier" ; qui = les personnes concernées (un lien apparaît sur leur fiche).
+// force = "Simple hypothèse" (ou un autre mot court) ; qui = les personnes concernées (un lien apparaît sur leur fiche).
 const PISTES = [
   { id: "korotcha", t: "La famille d'Evdokime venait-elle de Korotcha ?", force: "Simple hypothèse", qui: [2, 4, 5],
     trouve: "Le papier du mariage dit « né à Kursk ». Ce mot désigne une ville, mais aussi toute une province. Korotcha, une petite ville entre Koursk et Kharkiv, en faisait partie. Plusieurs personnes nommées Sirotenko y sont nées, surtout au hameau de Dolgi.",
@@ -135,11 +145,7 @@ const PISTES = [
   { id: "naissance", t: "Evdokime est-il né un mois plus tôt ?", force: "Simple hypothèse", qui: [2],
     trouve: "En Russie, on donnait souvent à l'enfant le nom du saint fêté à ce moment-là. Or la Saint-Evdokime tombe le 31 juillet de l'ancien calendrier russe. Il est peut-être né le 31 juillet 1898, et non le 31 août.",
     manque: "Son baptême. En 1931, à Paris, sa date de naissance a été donnée par des témoins, sans papier russe.",
-    ref: "Mariage de 1931 ; calendrier orthodoxe" },
-  { id: "remi", t: "Rémi Poignant est-il mort le 10 décembre 1923 ?", force: "Date à vérifier", qui: [6],
-    trouve: "Un arbre en ligne donne cette date, à Paris, dans le 7e arrondissement. Elle est possible : Rémi était mort en août 1931.",
-    manque: "L'acte de décès. Il n'est pas à cette date dans le registre du 7e.",
-    ref: "Arbre publié en ligne ; archives de Paris" }
+    ref: "Mariage de 1931 ; calendrier orthodoxe" }
 ];
 
 const QUESTIONS = [
@@ -147,5 +153,6 @@ const QUESTIONS = [
   { q: "Quand Evdokime est-il arrivé en France ?", r: "On le trouve à Paris en 1931, pas avant. Les archives des réfugiés russes sont gardées par l'OFPRA. La famille peut demander son dossier." },
   { q: "A-t-on gardé ses peintures ?", r: "Il se dit peintre en 1931. Peignait-il des tableaux, ou des murs ? L'acte ne le précise pas." },
   { q: "Comment s'appelait l'hôtel ?", r: "On connaît l'adresse et la patronne, pas l'enseigne. Une vieille facture ou une carte postale le dirait." },
-  { q: "Quand et où est mort Rémi Poignant ?", r: "Peut-être en décembre 1923. L'acte n'est pas à la date indiquée par un arbre en ligne." }
+  { q: "Où est enterré Rémi Poignant ?", r: "Il est mort à Paris en janvier 1923. Il n'est inscrit dans aucun des dix-sept cimetières parisiens dont nous avons lu les registres. Est-il à Villebon, avec sa femme et sa fille ?" },
+  { q: "Où Evdokime travaillait-il en 1946 ?", r: "Il est ouvrier agricole, loin de la rue de Grenelle. Dans quelle ferme, dans quel village ?" }
 ];
