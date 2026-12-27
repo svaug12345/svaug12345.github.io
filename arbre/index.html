@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.25.0
+  Version 1.26.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.26.0 (27/12/2026) : LE PASSAGE UTILE EST SURLIGNÉ sur les images d'actes (demande de Seb) : noms, dates, parents.
+     Les passages viennent d'actes-lus.js (4e valeur de chaque image, en %) et sont peints par la page, l'image reste
+     intacte. Toucher une image l'ouvre en grand dans la page (#dlg-acte), surlignage compris, qu'on peut enlever.
    • v1.25.0 (27/12/2026) : UN ACTE, UNE PREUVE SUR CHAQUE FICHE (demande de Seb). Tous les actes cités ont leur image, ou à
      défaut ce que dit l'acte et une phrase qui explique pourquoi l'image manque (champ « pq » d'actes-lus.js). Images en plus :
      Loir-et-Cher, Eure-et-Loir, Drôme et Mémoire des hommes.
@@ -426,6 +429,16 @@
     #panneau .acte-lu { margin: 6px 0; }  #panneau .acte-lu summary { cursor: pointer; padding: 10px 0; font-weight: 700; color: var(--lien, #1f3f96); }
     #panneau .acte-lu p { margin: 0 0 10px; line-height: 1.5; }  #panneau .acte-lu a { display: block; padding: 0; margin: 0 0 8px; }
     #panneau .acte-lu img { display: block; width: 100%; height: auto; border: 1px solid var(--carreau); border-radius: 4px; }
+    /* Les passages surlignés, posés sur l'image comme un feutre jaune */
+    .feuille { position: relative; display: block; isolation: isolate; }  .feuille img { display: block; width: 100%; height: auto; }
+    .feuille i { position: absolute; background: #ffe240; mix-blend-mode: multiply; border-radius: 3px; pointer-events: none; }
+    #dlg-acte { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #20242c; color: #fff; }
+    #dlg-acte[open] { display: flex; flex-direction: column; }  #dlg-acte .vue { flex: 1; overflow: auto; overscroll-behavior: contain; }
+    #dlg-acte .feuille { width: max(100%, 1100px); max-width: 1500px; margin: 0 auto; }  #dlg-acte.sans .feuille i { display: none; }
+    #dlg-acte .barre-acte { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
+    #dlg-acte .barre-acte b { flex: 1 1 260px; font-size: 16px; line-height: 1.3; }
+    #dlg-acte button { min-height: 44px; padding: 0 16px; border: 1px solid #fff; border-radius: 6px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    #dlg-acte button:focus-visible { outline: 3px solid #ffe240; outline-offset: 2px; }
     #panneau .acte-lu small { display: block; font-size: 14px; color: var(--gris); }
     .plus-photos { margin: 10px 0 14px; }
     .plus-photos summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -770,6 +783,7 @@
   <!-- Le code famille, demandé à la première visite : rempli par demanderEntree() -->
   <dialog id="dlg-code" class="boite" aria-labelledby="dc-titre"></dialog>
   <!-- « Exporter » : rempli par export.js -->
+  <dialog id="dlg-acte" aria-label="L'acte en grand"></dialog>
   <dialog id="dlg-export" class="boite" aria-labelledby="de-titre"></dialog>
   <!-- Le film : rempli par film.js -->
   <div id="film" role="group" aria-label="Le film de l'arbre" hidden></div>
@@ -777,16 +791,16 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.25.0&d=20261227-0402"></script>
-  <script src="racines.js?v=1.25.0"></script>
-  <script src="recits.js?v=1.25.0&d=20261227-0402"></script>
-  <script src="famille.js?v=1.25.0&d=20261227-0402"></script>
-  <script src="extraits.js?v=1.25.0&d=20261227-0402"></script>
-  <script src="actes-lus.js?v=1.25.0&d=20261227-0402"></script>
-  <script src="lieux.js?v=1.25.0&d=20261227-0402"></script>
+  <script src="ancetres.js?v=1.26.0&d=20261227-0420"></script>
+  <script src="racines.js?v=1.26.0"></script>
+  <script src="recits.js?v=1.26.0&d=20261227-0420"></script>
+  <script src="famille.js?v=1.26.0&d=20261227-0420"></script>
+  <script src="extraits.js?v=1.26.0&d=20261227-0420"></script>
+  <script src="actes-lus.js?v=1.26.0&d=20261227-0420"></script>
+  <script src="lieux.js?v=1.26.0&d=20261227-0420"></script>
   <script>
 "use strict";
-const VERSION = "1.25.0";
+const VERSION = "1.26.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1527,6 +1541,18 @@ const lienRetour = () => etroit() && !pile.length ? "" : `<button class="lien re
    vue, et montrer() en remet une. Panneau fermé, le bouton quitte la page comme d'habitude. */
 let sentinelle = false, onRetire = false;
 function garder() { if (!sentinelle) { history.pushState({ arbre: 1 }, ""); sentinelle = true; } }
+// Un acte en grand : la même image avec ses passages surlignés, par-dessus la page. Ctrl + clic garde l'onglet à part.
+document.addEventListener("click", (e) => {
+  const f = e.target.closest("a.feuille"); if (!f || e.ctrlKey || e.metaKey || e.shiftKey || !HTMLDialogElement.prototype.showModal) return;
+  e.preventDefault();
+  const d = document.getElementById("dlg-acte"), peint = f.querySelector("i"); d.className = ""; d.innerHTML = "";
+  const barre = document.createElement("div"), vue = document.createElement("div"), titre = document.createElement("b"), g = document.createElement("div");
+  barre.className = "barre-acte"; vue.className = "vue"; vue.tabIndex = 0; g.className = "feuille"; titre.textContent = f.dataset.titre; g.innerHTML = f.innerHTML; g.querySelector("img").loading = "eager"; barre.append(titre);
+  if (peint) { const b = document.createElement("button"); b.textContent = "Sans le surlignage"; b.onclick = () => { b.textContent = d.classList.toggle("sans") ? "Avec le surlignage" : "Sans le surlignage"; }; barre.append(b); }
+  const x = document.createElement("button"); x.textContent = "Fermer"; x.onclick = () => d.close(); barre.append(x);
+  vue.append(g); d.append(barre, vue); d.onkeydown = (k) => k.stopPropagation(); d.showModal(); x.focus();
+  if (peint) { const l = [...g.querySelectorAll("i")], large = l.reduce((p, q) => q.offsetWidth > p.offsetWidth ? q : p); vue.scrollLeft = large.offsetLeft - 24; vue.scrollTop = Math.min(...l.map((q) => q.offsetTop)) - 60; }
+});
 addEventListener("popstate", () => {
   sentinelle = false;
   if (onRetire) { onRetire = false; if (!panneau.hidden || gardeArbre() || !$("atlas").hidden) garder(); return; }   // c'est nous qui avons retiré la sentinelle
@@ -2234,7 +2260,7 @@ function fiche(id) {
   const enEntier = (a) => { const x = (window.ACTES_LUS || {})[a[0] + "|" + a[1]]; if (!x) return "";
     const n = x.im.length;
     return `<details class="acte-lu"><summary>${n ? "Voir l'acte" + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit l'acte"}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
-      x.im.map(([f, l, h], i) => `<a href="actes/${f}" target="_blank" rel="noopener"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy"></a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
+      x.im.map(([f, l, h, z], i) => `<a class="feuille" href="actes/${f}" target="_blank" rel="noopener" data-titre="${sur(a[0])}"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy">${(z || []).map(([g, t, d, b]) => `<i style="left:${g}%;top:${t}%;width:${+(d - g).toFixed(1)}%;height:${+(b - t).toFixed(1)}%"></i>`).join("")}</a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. ${x.im.some((m) => m[3]) ? "En jaune, le passage qui parle de la famille. " : ""}Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
   const trouvaille = (t) => `<li>${sur(t[0])}${extrait(t[0])}${extrait(t[0]) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
@@ -2779,8 +2805,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.25.0"></script>
-  <script src="export.js?v=1.25.0"></script>
-  <script src="film.js?v=1.25.0"></script>
+  <script src="carte.js?v=1.26.0"></script>
+  <script src="export.js?v=1.26.0"></script>
+  <script src="film.js?v=1.26.0"></script>
 </body>
 </html>

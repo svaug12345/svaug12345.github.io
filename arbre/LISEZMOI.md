@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.25.0 (27 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.26.0 (27 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -55,6 +55,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | 1.21.0 | « Demander à l'arbre » est retiré : l'assistant vocal n'est pas encore au point. |
 | 1.22.0 | Vingt et une photos et papiers de famille sur douze fiches ; au-delà de deux, les photos se déplient. Premiers extraits de documents surlignés sous les sources. |
 | 1.23.0 | Les actes en entier : images et texte sous 390 actes. |
+| 1.26.0 | Sur les images d'actes des ancêtres directs, jusqu'à la sixième génération, le passage utile est surligné ; l'image s'ouvre en grand dans la page. |
 | 1.25.0 | Tous les actes cités (785) ont leur image ou, à défaut, ce que dit l'acte et la raison de l'absence d'image. |
 | 1.20.0 | « Demander à l'arbre » : on pose une question à voix haute, l'arbre répond à voix haute et ouvre le document qui le prouve, passages surlignés ; sans appel, la case écrite cherche dans les mêmes documents. |
 | 1.19.0 | Les frères et sœurs à la demande : une pastille au coin d'une étiquette les déplie ou les replie, un bouton les montre partout ; l'arbre reste compact par défaut. |
