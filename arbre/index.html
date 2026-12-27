@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.33.0
+  Version 1.34.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.34.0 (27/12/2026) : LE DEUXIÈME ENVOI DE L'ONCLE (demande de Seb). Neuf photos de plus (équipage du B-26, maison des Meilleux, testament de Philippe Ceccaldi, Jane en Côte d'Ivoire, Edgard Domissy) ; les légendes des photos de groupe disent enfin qui est qui ; la cousine Livia et sa famille.
    • v1.33.0 (27/12/2026) : LA FICHE S'ÉTIRE, LE FILTRE SE LÈVE, TOUTES LES PIÈCES (demande de Seb). Grand écran : on tire le bord gauche, le bas ou le coin de la fiche, taille gardée (« arbre.taille »), double-clic = taille d'origine ; téléphone : la fiche reste à la hauteur où on la lâche (« arbre.hauteur »). Choisir quelqu'un d'une famille filtrée lève le filtre (leverFiltre, petit mot #avis avec « Remettre le filtre »). nommes.js : 343 actes ajoutés aux fiches de ceux qu'ils nomment (rattacher) ; « Chez ses proches » (chezSesProches) : photos, récits et actes des parents, conjoints, enfants, frères et sœurs.
    • v1.32.0 (27/12/2026) : LES CECCALDI DE PIANA (demande de Seb). Trois générations de plus en Corse, lues dans les registres : Eugenio (vers 1712-1769), le capitaine Saverio (vers 1696-1756) et Jean Thomas. Sept fiches nouvelles, huit actes.
    • v1.31.0 (27/12/2026) : LES ACTES DERRIÈRE LES ARTICLES (demande de Seb). Dix pièces de plus, surlignées : morts de François Joutel, d'Eugène Alleaume et d'Edmond Forthomme, naissance de Raymond Dubosc, deux sœurs Alleaume retrouvées avec leurs mariages. Histoire de la première voiture de Vohémar (Madagascar).
@@ -849,18 +850,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.33.0&d=20261227-1114"></script>
-  <script src="racines.js?v=1.33.0"></script>
-  <script src="recits.js?v=1.33.0&d=20261227-1114"></script>
-  <script src="famille.js?v=1.33.0&d=20261227-1114"></script>
-  <script src="nommes.js?v=1.33.0&d=20261227-1114"></script>
-  <script src="extraits.js?v=1.33.0&d=20261227-1114"></script>
-  <script src="actes-lus.js?v=1.33.0&d=20261227-1114"></script>
-  <script src="visionneuse.js?v=1.33.0"></script>
-  <script src="lieux.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="ancetres.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="racines.js?v=1.34.0"></script>
+  <script src="recits.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="famille.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="nommes.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="extraits.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="actes-lus.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="visionneuse.js?v=1.34.0"></script>
+  <script src="lieux.js?v=1.34.0&d=20261227-1148"></script>
   <script>
 "use strict";
-const VERSION = "1.33.0";
+const VERSION = "1.34.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2963,8 +2964,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.33.0"></script>
-  <script src="export.js?v=1.33.0"></script>
-  <script src="film.js?v=1.33.0"></script>
+  <script src="carte.js?v=1.34.0"></script>
+  <script src="export.js?v=1.34.0"></script>
+  <script src="film.js?v=1.34.0"></script>
 </body>
 </html>
