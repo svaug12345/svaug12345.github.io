@@ -51,6 +51,11 @@ RACINE = Path(__file__).resolve().parent.parent  # racine du dépôt
 #   theme : couleur de la barre d'état Android
 # ------------------------------------------------------------
 PAGES = [
+    # Fabriquée seule le 27/12/2026 (sans relancer tout le script)
+    dict(dossier="ouvrir-ses-applis", nom="Ouvrir ses applis à la famille", court="Ouvrir applis",
+         desc="Rendre les applis de son NAS accessibles à la famille, sans VPN",
+         picto="waypoints", tuile="#0b4f55", trait="#ffffff",
+         fond="#f6f9f9", theme="#0b4f55"),
     # Fabriquée seule le 26/12/2026 (sans relancer tout le script ; icônes « clé d'hôtel » dessinées à part)
     dict(dossier="famille-monique", nom="La famille de Monique", court="Famille M.",
          desc="L'histoire de la famille de Monique, documents à l'appui",

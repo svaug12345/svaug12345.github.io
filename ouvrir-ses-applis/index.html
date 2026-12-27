@@ -1,0 +1,439 @@
+<!doctype html>
+<!--
+  Guide « Ouvrir ses applis à la famille »
+  Version 1.0.0 – 27/12/2026
+  En ligne : https://baiji.fr/ouvrir-ses-applis/ (non listé sur l'accueil, en « noindex » : Seb envoie le lien)
+
+  Historique :
+   • 1.0.0 : première version (Cloudflare Tunnel + Access derrière une connexion sans IPv4 publique)
+
+  Une seule page autonome (HTML + CSS + un peu de JS), aux couleurs de la charte SV.
+  Page PUBLIQUE volontairement ANONYME : ni prénom, ni domaine réel, ni matériel de la personne aidée.
+  « mondomaine.fr », les adresses 192.168.1.50 et le port 3001 sont des exemples.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ouvrir ses applis à la famille</title>
+  <!-- PWA = page installable. Fichiers fabriqués par outils/generer-pwa.py (manifeste, icônes, sw.js). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <meta name="theme-color" content="#0b4f55">
+  <meta name="description" content="Rendre les applis de son NAS accessibles à la famille, sans VPN ni port ouvert.">
+  <!-- Page non listée : on demande aux moteurs de recherche de ne pas l'indexer. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <!-- Polices de la charte SV : Manrope (texte) et JetBrains Mono (adresses, code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Couleurs de la charte SV, écrites une seule fois en variables CSS ===== */
+    :root {
+      --surface: #f6f9f9;        /* fond de page */
+      --surface-raised: #ffffff; /* cartes */
+      --line: #d6e2e3;           /* bordures fines */
+      --ink: #102a2e;            /* texte principal */
+      --ink-muted: #4d6468;      /* texte secondaire */
+      --teal: #0f7c7b;           /* couleur de marque */
+      --on-teal: #ffffff;        /* texte posé sur du teal */
+      --teal-deep: #0b4f55;      /* bandeau du haut */
+      --teal-soft: #d4ecea;      /* zones mises en avant */
+      --accent: #20b2a6;         /* touche décorative uniquement */
+      --danger: #b23a34;         /* avertissements */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+    /* Thème sombre automatique si le téléphone ou le PC est en mode sombre */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #0e1a1c; --surface-raised: #152427; --line: #26393c;
+        --ink: #e6f1f1; --ink-muted: #9db3b5;
+        --teal: #3cc2b8; --on-teal: #062022; --teal-deep: #1d6b6e;
+        --teal-soft: #1c4245; --accent: #5fe0d2; --danger: #f0857f;
+      }
+    }
+
+    /* ===== Mise en page générale ===== */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+    /* Bandeau d'en-tête */
+    header {
+      background: var(--teal-deep);
+      color: #fff;
+      padding: 48px 0 40px;
+    }
+    @media (prefers-color-scheme: dark) { header { color: var(--ink); } }
+    .kicker {
+      font-size: 12px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; opacity: .85; margin: 0 0 8px;
+    }
+    h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -.02em; margin: 0 0 12px; }
+    header p.lead { margin: 0; font-size: 18px; opacity: .92; max-width: 56ch; }
+
+    /* « main.wrap » (et pas juste « main ») : sinon le padding de .wrap, plus prioritaire, écraserait celui-ci */
+    main.wrap { padding-top: 32px; padding-bottom: 48px; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: 22px; line-height: 1.3; margin: 0 0 12px; }
+    h3 { font-size: 17px; margin: 24px 0 8px; }
+    p { margin: 0 0 12px; }
+    a { color: var(--teal); font-weight: 600; }
+
+    /* Cartes */
+    .card {
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .card + .card { margin-top: 12px; }
+
+    /* Encadré « rien ne change » (Plex) */
+    .ok {
+      background: var(--teal-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .ok svg { flex: none; margin-top: 3px; }
+
+    /* Étapes numérotées */
+    ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+    ol.steps > li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 20px 48px;
+    }
+    ol.steps > li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 0;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--teal); color: var(--on-teal);
+      font-weight: 800; display: grid; place-items: center;
+    }
+    ol.steps > li:last-child { padding-bottom: 0; }
+    ol.steps strong.t { display: block; font-size: 17px; margin-bottom: 4px; }
+    ul.sub { margin: 6px 0 0; padding-left: 20px; }
+    ul.sub li { margin-bottom: 4px; }
+
+    /* Adresse à taper, en police à chasse fixe */
+    code, .mono {
+      font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 14px;
+      background: var(--teal-soft);
+      padding: 2px 6px; border-radius: var(--radius-sm);
+      word-break: break-all;
+    }
+    .addr {
+      display: block; margin: 8px 0; padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    /* Note d'avertissement */
+    .note {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: var(--surface-raised);
+      font-size: 15px;
+    }
+    .note b { color: var(--danger); }
+
+    /* Questions fréquentes (dépliables) */
+    details {
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0 16px;
+    }
+    details + details { margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 700; padding: 14px 0; list-style-position: outside; }
+    details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+    details > p:last-child { padding-bottom: 14px; margin: 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--ink-muted); font-size: 13px; }
+    footer .mono { background: none; padding: 0; font-size: 13px; }
+  
+    /* Blocs de code à copier : défilent dans leur cadre, jamais toute la page */
+    .bloc { margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+    .bloc .barre { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+    .bloc button {
+      font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      min-height: 40px; padding: 8px 14px; border: 0; border-radius: var(--radius-sm);
+      background: var(--teal); color: var(--on-teal); cursor: pointer;
+    }
+    .bloc button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .bloc pre { margin: 0; padding: 14px; overflow-x: auto; }
+    .bloc pre code { background: none; padding: 0; font-size: 13px; line-height: 1.6; word-break: normal; white-space: pre; }
+
+    /* Listes à cocher : toute la ligne est cliquable */
+    ul.cases { list-style: none; margin: 0; padding: 0; }
+    ul.cases label { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+    ul.cases li + li { border-top: 1px solid var(--line); }
+    ul.cases input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); }
+    ul.cases input:checked + span { color: var(--ink-muted); text-decoration: line-through; }
+
+    /* Tableaux : défilent seuls sur un petit écran */
+    .table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; min-width: 130px; }
+    th { font-size: 13px; color: var(--ink-muted); }
+    tr + tr td, thead + tbody td { border-top: 1px solid var(--line); }
+    .apres { margin-top: 14px; }
+    main ul:not(.cases) { padding-left: 20px; } main ul:not(.cases) li { margin-bottom: 8px; }
+    ol.steps > li { padding-bottom: 14px; min-height: 46px; }
+  </style>
+  <!-- Compteur de visites de baiji.fr (voir /journal.js) -->
+  <script src="/journal.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="kicker">Auto-hébergement · plan d'attaque</p>
+      <h1>Ouvrir ses applis à la famille</h1>
+      <p class="lead">Tes applis tournent sur un NAS, derrière une connexion sans adresse IPv4 publique, comme Starlink. Avec Cloudflare Tunnel et Cloudflare Access, la famille ouvre une adresse dans son navigateur, saisit un code reçu par e-mail, et c'est tout. C'est gratuit jusqu'à 50 utilisateurs.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section>
+      <h2>Qui passe par où</h2>
+      <p>Le NAS ouvre lui-même une connexion sortante vers Cloudflare. L'absence d'adresse IPv4 publique, les adresses qui changent et le manque d'IPv6 ne gênent donc plus, et aucun port n'est ouvert à la maison.</p>
+      <div class="table"><table><thead><tr><th>Qui</th><th>Chemin</th><th>Protection</th></tr></thead><tbody>
+          <tr><td>La famille, partout</td><td>Navigateur → Cloudflare → tunnel → appli</td><td>Code par e-mail, adresses autorisées</td></tr>
+          <tr><td>Toi, pour administrer le NAS</td><td>Tailscale</td><td>Ton compte Tailscale</td></tr>
+          <tr><td>À la maison, si Internet est coupé</td><td>Adresse locale de l'appli</td><td>Réseau local</td></tr></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Avant de commencer</h2>
+      <div class="card"><ul class="cases">
+          <li><label><input type="checkbox" data-cle="prep1"><span>Accès au compte où le domaine a été acheté</span></label></li>
+          <li><label><input type="checkbox" data-cle="prep2"><span>Copie de tous les enregistrements DNS actuels, surtout ceux des e-mails (MX, SPF, DKIM, DMARC)</span></label></li>
+          <li><label><input type="checkbox" data-cle="prep3"><span>Compte Cloudflare gratuit, protégé par une double authentification</span></label></li>
+          <li><label><input type="checkbox" data-cle="prep4"><span>Adresse IP locale fixe pour chaque machine qui héberge une appli</span></label></li>
+          <li><label><input type="checkbox" data-cle="prep5"><span>Liste des applis à ouvrir, avec la machine et le port de chacune</span></label></li>
+          <li><label><input type="checkbox" data-cle="prep6"><span>Liste des adresses e-mail de la famille</span></label></li>
+          <li><label><input type="checkbox" data-cle="prep7"><span>Une première appli peu sensible pour le test</span></label></li>
+        </ul></div>
+      <p class="apres">Si tes services sont répartis sur deux machines, vérifie qu'elles peuvent se joindre. L'une branchée au boîtier Internet et l'autre à un Wi-Fi mesh en mode routeur peuvent être sur deux réseaux séparés. Le plus simple est de brancher les deux derrière le mesh.</p>
+    </section>
+
+    <section>
+      <h2>Étape 1 : confier le DNS à Cloudflare</h2>
+      <p>Le domaine reste chez son vendeur actuel. Seuls les serveurs de noms changent.</p>
+      <div class="card"><ol class="steps">
+          <li>Si DNSSEC est actif chez le vendeur du domaine, désactive-le et attends au moins 24 heures. Sinon, le domaine peut devenir injoignable.</li>
+          <li>Dans Cloudflare, ajoute ton domaine avec l'offre gratuite.</li>
+          <li>Compare les enregistrements importés avec ta copie et ajoute ceux qui manquent. Laisse-les en « DNS only » pour l'instant.</li>
+          <li>Chez le vendeur du domaine, remplace les serveurs de noms par ceux que Cloudflare t'indique, et uniquement ceux-là.</li>
+          <li>Attends le statut « Active », ce qui peut prendre jusqu'à 24 heures.</li>
+          <li>Envoie et reçois un e-mail de test si le domaine sert pour ta messagerie.</li>
+        </ol></div>
+    </section>
+
+    <section>
+      <h2>Étape 2 : fermer la porte avant de publier</h2>
+      <p>Le contrôle d'accès se règle <strong>avant</strong> le tunnel. Ainsi, aucune appli n'est visible publiquement, même quelques minutes.</p>
+      <div class="card"><ol class="steps">
+          <li>Ouvre <strong>Zero Trust</strong> et choisis l'offre gratuite. Cloudflare peut demander un moyen de paiement même pour celle-ci.</li>
+          <li>Dans les fournisseurs d'identité, ajoute <strong>One-time PIN</strong> : c'est le code par e-mail.</li>
+          <li>Dans <strong>Access controls &gt; Applications</strong>, crée une application de type « Self-hosted ».</li>
+          <li>Donne-lui comme adresse <code>*.mondomaine.fr</code>, pour couvrir tous les sous-domaines.</li>
+          <li>Ajoute une règle <strong>Allow</strong> avec les adresses e-mail exactes de la famille. N'utilise ni « Everyone » ni « Bypass ».</li>
+          <li>Passe la durée de session de l'application à un mois.</li>
+          <li>Dans <strong>Access settings</strong>, passe aussi la session globale à un mois. Elle est de 24 heures par défaut.</li>
+        </ol></div>
+      <p class="apres">Pour un enfant sans adresse e-mail, un parent reçoit le code et le saisit une fois sur l'appareil.</p>
+    </section>
+
+    <section>
+      <h2>Étape 3 : lancer le tunnel sur le NAS</h2>
+      <div class="card"><ol class="steps">
+          <li>Dans Cloudflare, va dans <strong>Networking &gt; Tunnels</strong>, crée un tunnel et choisis Docker.</li>
+          <li>Dans la commande affichée, copie seulement le jeton, qui commence par <code>eyJ</code>.</li>
+          <li>Sur le NAS, crée un dossier <code>cloudflared</code> avec les deux fichiers ci-dessous.</li>
+          <li>Démarre le projet dans l'appli Docker du NAS, ou avec <code>docker compose up -d</code>.</li>
+          <li>Vérifie que le tunnel apparaît comme connecté dans Cloudflare.</li>
+        </ol></div>
+      <div class="bloc"><div class="barre"><span>docker-compose.yml</span><button type="button" class="copier">Copier</button></div><pre tabindex="0"><code>services:
+  cloudflared:
+    # Programme officiel de Cloudflare. La version est fixée exprès :
+    # tu décides quand mettre à jour, en changeant ce numéro.
+    image: cloudflare/cloudflared:2026.10.2
+    container_name: cloudflared
+
+    # Redémarre après une coupure ou un redémarrage du NAS,
+    # sauf si tu l'as arrêté toi-même.
+    restart: unless-stopped
+
+    # "run" lance le tunnel. La liste des applis publiées
+    # se règle ensuite dans le tableau de bord Cloudflare.
+    command: tunnel --no-autoupdate run
+
+    environment:
+      # Le jeton est lu dans le fichier .env, jamais écrit ici.
+      # S'il manque, Docker refuse de démarrer et affiche ce message.
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Jeton absent du fichier .env}
+
+    # Pas de section "ports" : le tunnel est uniquement sortant.
+</code></pre></div>
+      <div class="bloc"><div class="barre"><span>.env, dans le même dossier</span><button type="button" class="copier">Copier</button></div><pre tabindex="0"><code># Secret : quiconque possède ce jeton peut lancer ton tunnel.
+# Ne le mets ni sur GitHub, ni dans un message.
+TUNNEL_TOKEN=colle_ici_ton_jeton
+</code></pre></div>
+    </section>
+
+    <section>
+      <h2>Étape 4 : publier une première appli</h2>
+      <div class="card"><ol class="steps">
+          <li>Ouvre le tunnel, puis <strong>Routes &gt; Add route &gt; Published application</strong>.</li>
+          <li>Saisis un sous-domaine, par exemple <code>piano</code>, et choisis ton domaine.</li>
+          <li>Dans <strong>Service URL</strong>, mets l'adresse locale, par exemple <code>http://192.168.1.50:3001</code>. N'écris pas <code>localhost</code> : dans ce conteneur, il désigne le conteneur lui-même.</li>
+          <li>Enregistre. Cloudflare crée l'entrée DNS et gère le certificat HTTPS.</li>
+        </ol></div>
+      <p class="apres">Reste sur un seul niveau de sous-domaine. <code>piano.mondomaine.fr</code> est couvert par le certificat gratuit, pas <code>piano.enfants.mondomaine.fr</code>.</p>
+    </section>
+
+    <section>
+      <h2>Étape 5 : tester avant d'aller plus loin</h2>
+      <p>Fais ces tests sur un téléphone en 4G ou 5G, Tailscale coupé.</p>
+      <div class="card"><ul class="cases">
+          <li><label><input type="checkbox" data-cle="test1"><span>En navigation privée, l'adresse affiche la page de connexion, jamais l'appli directement</span></label></li>
+          <li><label><input type="checkbox" data-cle="test2"><span>Une adresse e-mail autorisée reçoit un code et entre</span></label></li>
+          <li><label><input type="checkbox" data-cle="test3"><span>Une adresse non autorisée ne peut pas entrer</span></label></li>
+          <li><label><input type="checkbox" data-cle="test4"><span>L'appli fonctionne vraiment : son, sauvegarde, envoi de fichiers</span></label></li>
+          <li><label><input type="checkbox" data-cle="test5"><span>Après un redémarrage du NAS, l'accès revient tout seul</span></label></li>
+          <li><label><input type="checkbox" data-cle="test6"><span>L'administration du NAS reste joignable par Tailscale</span></label></li>
+        </ul></div>
+      <div class="note apres" role="note"><b>Stop</b> : si l'appli s'ouvre sans demander de code, supprime tout de suite la route et reprends l'étape 2.</div>
+    </section>
+
+    <section>
+      <h2>Étape 6 : ouvrir le reste</h2>
+      <div class="card"><ol class="steps">
+          <li>Laisse la première appli tourner une semaine avec un ou deux membres de la famille.</li>
+          <li>Ajoute les autres une par une, avec les mêmes tests.</li>
+          <li>Pour un service hébergé sur une autre machine, utilise l'adresse IP de cette machine dans <strong>Service URL</strong>. Le même tunnel suffit.</li>
+          <li>Pour réserver une appli à certaines personnes, crée une application Access à son adresse exacte. Elle remplace la règle générale, donc remets-y toutes les adresses voulues.</li>
+          <li>Réactive DNSSEC depuis Cloudflare une fois que tout est stable, si tu l'avais désactivé.</li>
+        </ol></div>
+    </section>
+
+    <section>
+      <h2>Les règles à garder</h2>
+      <ul>
+        <li><strong>Jamais dans le tunnel :</strong> l'administration du NAS et des autres machines, Portainer, SSH et les bases de données.</li>
+        <li><strong>Sauvegardes :</strong> garde une copie des données des applis hors du NAS.</li>
+        <li><strong>Mises à jour :</strong> mets à jour <code>cloudflared</code> et les applis régulièrement.</li>
+        <li><strong>Appareil perdu :</strong> révoque la session de la personne dans Zero Trust.</li>
+        <li><strong>Jeton divulgué :</strong> renouvelle-le dans Cloudflare, puis remplace-le dans <code>.env</code>.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>À prévoir dans tes applis web</h2>
+      <ul>
+        <li><strong>Appli installable (PWA) :</strong> ajoute <code>crossorigin="use-credentials"</code> à la balise du manifeste. Sinon, le navigateur le demande sans être connecté et Access le bloque.</li>
+        <li><strong>Session expirée :</strong> les appels <code>fetch</code> échouent ou reçoivent la page de connexion. Prévois un message qui invite à recharger la page.</li>
+        <li><strong>Reconnaître la personne :</strong> Access transmet son identité dans l'en-tête <code>Cf-Access-Jwt-Assertion</code>. Vérifie la signature de ce jeton avant de t'y fier.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>En cas de problème</h2>
+      <div class="table"><table><thead><tr><th>Symptôme</th><th>À vérifier en premier</th></tr></thead><tbody>
+          <tr><td>Erreur 502</td><td>L'IP et le port dans Service URL, puis que l'appli tourne</td></tr>
+          <tr><td>Erreur 1033</td><td>Le conteneur <code>cloudflared</code> est arrêté ou déconnecté</td></tr>
+          <tr><td>Pas de code reçu</td><td>L'adresse est dans la règle Allow, puis les indésirables</td></tr>
+          <tr><td>L'appli d'une autre machine ne répond pas</td><td>Les deux machines sont sur le même réseau</td></tr>
+          <tr><td>Erreur 413</td><td>L'envoi dépasse 100 Mo</td></tr></tbody></table></div>
+      <p class="apres">Pour revenir en arrière, supprime la route dans Cloudflare : l'appli n'est plus accessible de l'extérieur et rien ne change sur le NAS.</p>
+    </section>
+
+    <section>
+      <h2>Les limites à connaître</h2>
+      <ul>
+        <li>Cloudflare déchiffre le trafic au passage et peut donc techniquement le voir.</li>
+        <li>Chaque envoi est limité à 100 Mo avec l'offre gratuite.</li>
+        <li>La vidéo et les gros fichiers ne sont pas prévus dans cette offre. Garde Tailscale pour cet usage.</li>
+        <li>Si ta connexion ou Cloudflare tombe, l'accès extérieur tombe aussi.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Si Cloudflare ne te convient pas</h2>
+      <div class="table"><table><thead><tr><th>Option</th><th>Intérêt</th><th>Inconvénient</th></tr></thead><tbody>
+          <tr><td>Petit serveur loué (VPS) avec Pangolin ou WireGuard</td><td>Tu maîtrises toute la chaîne</td><td>Quelques euros par mois et un serveur à maintenir</td></tr>
+          <tr><td>Passer par la fibre d'un proche</td><td>Pas d'abonnement</td><td>Tes applis dépendent de sa connexion et sortent sous son adresse IP</td></tr>
+          <tr><td>IPv6 direct</td><td>Aucun intermédiaire</td><td>Routeur avec pare-feu IPv6 réglable ; inaccessible depuis les réseaux sans IPv6</td></tr></tbody></table></div>
+      <p class="apres">Le VPS est le meilleur second choix.</p>
+    </section>
+
+    <section>
+      <h2>Sources</h2>
+      <p>Vérifié dans la documentation le 27 décembre 2026, mais pas testé de bout en bout. Les noms de menus peuvent changer.</p>
+      <ul>
+        <li><a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/" rel="noopener">Changer les serveurs de noms</a> et <a href="https://developers.cloudflare.com/dns/dnssec/" rel="noopener">DNSSEC</a></li>
+        <li><a href="https://developers.cloudflare.com/learning-paths/clientless-access/connect-private-applications/create-tunnel/" rel="noopener">Créer un tunnel et publier une application</a></li>
+        <li><a href="https://developers.cloudflare.com/tunnel/reference/run-parameters/" rel="noopener">Paramètres de cloudflared</a></li>
+        <li><a href="https://developers.cloudflare.com/cloudflare-one/identity/one-time-pin/" rel="noopener">Code par e-mail</a> et <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/" rel="noopener">durée des sessions</a></li>
+        <li><a href="https://developers.cloudflare.com/cloudflare-one/access-controls/policies/app-paths/" rel="noopener">Adresses génériques et priorité des règles</a></li>
+        <li><a href="https://www.cloudflare.com/plans/sase-zero-trust.md" rel="noopener">Offre gratuite</a>, <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-413/" rel="noopener">limite de 100 Mo</a> et <a href="https://developers.cloudflare.com/tunnel/concepts/routing/" rel="noopener">règle sur les vidéos</a></li>
+        <li><a href="https://starlink.com/support/article/1192f3ef-2a17-31d9-261a-a59d215629f4" rel="noopener">Adresses IP et pare-feu chez Starlink</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">Une question ? Envoie un message à Seb. · <span class="mono">v1.0.0</span></div>
+  </footer>
+
+  <script>
+    // ===== Cases à cocher : gardées dans CE navigateur =====
+    // localStorage peut être refusé (navigation privée stricte) : try / catch,
+    // et dans ce cas les cases marchent quand même, sans être mémorisées.
+    const CLE = "ouvrir-applis.cases";
+    let coches = {};
+    try { coches = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) {}
+    document.querySelectorAll("input[data-cle]").forEach(c => {
+      c.checked = !!coches[c.dataset.cle];
+      c.addEventListener("change", () => {
+        coches[c.dataset.cle] = c.checked;
+        try { localStorage.setItem(CLE, JSON.stringify(coches)); } catch (e) {}
+      });
+    });
+
+    // ===== Boutons « Copier » des blocs de code =====
+    document.querySelectorAll(".copier").forEach(b => b.addEventListener("click", async () => {
+      const code = b.closest(".bloc").querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        b.textContent = "Copié";
+      } catch (e) {
+        // Presse-papiers refusé : on sélectionne le texte, il reste à le copier à la main
+        getSelection().selectAllChildren(code);
+        b.textContent = "Sélectionné";
+      }
+      setTimeout(() => b.textContent = "Copier", 2000);
+    }));
+
+    // ---- Page installable : enregistrement du service worker (« réseau d'abord ») ----
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>

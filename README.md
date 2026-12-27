@@ -74,6 +74,7 @@ Ne pas supprimer ni modifier `CNAME` (sinon baiji.fr ne répond plus) ni `.well-
 | [`mp3/`](https://baiji.fr/mp3/) | MP3 & vidéo |
 | [`nas-aide/`](https://baiji.fr/nas-aide/) | Accès au NAS — ce qui change |
 | [`nego-papa/`](https://baiji.fr/nego-papa/) | Négo avec Papa |
+| [`ouvrir-ses-applis/`](https://baiji.fr/ouvrir-ses-applis/) | Ouvrir ses applis à la famille |
 | [`paraphe/`](https://baiji.fr/paraphe/) | Paraphe |
 | [`petite-souris/`](https://baiji.fr/petite-souris/) | Allô la Petite Souris ! |
 | [`photos/`](https://baiji.fr/photos/) | Photos |

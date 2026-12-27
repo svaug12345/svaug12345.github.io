@@ -1,0 +1,39 @@
+{
+  "name": "Ouvrir ses applis à la famille",
+  "short_name": "Ouvrir applis",
+  "description": "Rendre les applis de son NAS accessibles à la famille, sans VPN",
+  "id": "/ouvrir-ses-applis/",
+  "start_url": "/ouvrir-ses-applis/",
+  "scope": "/ouvrir-ses-applis/",
+  "display": "standalone",
+  "background_color": "#f6f9f9",
+  "theme_color": "#0b4f55",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-masquable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/icone-masquable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
