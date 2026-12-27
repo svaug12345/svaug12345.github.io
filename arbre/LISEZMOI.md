@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.32.0 (27 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.33.0 (27 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -83,6 +83,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `vivants.json` | Complément chiffré ; le code qui l'ouvre est demandé à l'entrée (voir plus bas). | **Fabriqué** |
 | `photos/` | Photos et papiers de famille, réduits et sans métadonnées. Jamais une personne en vie. | À la main |
 | `extraits.js`, `extraits/` | Les morceaux de documents surlignés, sous les sources. Papiers de famille et archives sous Licence Ouverte. | **Fabriqué** (`scripts/extraits.py`) |
+| `nommes.js` | Qui est nommé dans l'acte d'un proche : la page ajoute ces actes à sa fiche. Fabriqué par `scripts/nommes.py` (dépôt privé). |
 | `actes-lus.js`, `actes/` | Les actes en entier : ce qu'ils disent et leurs images. Images : seulement les archives qui le permettent (Paris, Aisne, Creuse, Seine-Maritime, Loir-et-Cher, Eure-et-Loir, Drôme, Mémoire des hommes). Pour les autres : le texte de l'acte et une phrase d'explication. | **Fabriqué** (`scripts/actes_lus.py`) |
 | `lieux.js` | La commune et les coordonnées de chaque lieu cité dans une fiche. Un nouveau lieu s'ajoute ici, écrit exactement pareil. | À la main |
 | `carte.js` | La carte plein écran et la vue dans le temps. | À la main |

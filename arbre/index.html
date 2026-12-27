@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.32.0
+  Version 1.33.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -14,6 +14,7 @@
    • recits.js     : les sources, les figures (★), la visite guidée, la carte ;
    • ancetres.js   : les générations anciennes, en clair (données + visite) ;
    • vivants.json  : les générations d'aujourd'hui, CHIFFRÉES ;
+   • nommes.js     : qui est nommé dans l'acte d'un proche (fabriqué par le dépôt privé) ;
    • lieux.js      : où se trouve chaque lieu cité (pour la carte et l'export) ;
    • carte.js      : la carte plein écran, avec les déplacements dans le temps ;
    • film.js       : « Le film », l'arbre qui pousse au fil des années ;
@@ -26,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.33.0 (27/12/2026) : LA FICHE S'ÉTIRE, LE FILTRE SE LÈVE, TOUTES LES PIÈCES (demande de Seb). Grand écran : on tire le bord gauche, le bas ou le coin de la fiche, taille gardée (« arbre.taille »), double-clic = taille d'origine ; téléphone : la fiche reste à la hauteur où on la lâche (« arbre.hauteur »). Choisir quelqu'un d'une famille filtrée lève le filtre (leverFiltre, petit mot #avis avec « Remettre le filtre »). nommes.js : 343 actes ajoutés aux fiches de ceux qu'ils nomment (rattacher) ; « Chez ses proches » (chezSesProches) : photos, récits et actes des parents, conjoints, enfants, frères et sœurs.
    • v1.32.0 (27/12/2026) : LES CECCALDI DE PIANA (demande de Seb). Trois générations de plus en Corse, lues dans les registres : Eugenio (vers 1712-1769), le capitaine Saverio (vers 1696-1756) et Jean Thomas. Sept fiches nouvelles, huit actes.
    • v1.31.0 (27/12/2026) : LES ACTES DERRIÈRE LES ARTICLES (demande de Seb). Dix pièces de plus, surlignées : morts de François Joutel, d'Eugène Alleaume et d'Edmond Forthomme, naissance de Raymond Dubosc, deux sœurs Alleaume retrouvées avec leurs mariages. Histoire de la première voiture de Vohémar (Madagascar).
    • v1.30.0 (27/12/2026) : LE JOURNAL DE ROUEN ET LE PETIT HAVRE (demande de Seb). 27 articles de plus dans « Actes », avec image
@@ -577,8 +579,23 @@
     .trouves b { min-width: 5.4em; }
     .trouves small { color: var(--gris); font-size: 15px; }
     @media (min-width: 760px) {
-      #panneau, #panneau.grand { left: auto; right: 16px; top: 16px; bottom: auto; width: 370px; max-height: calc(100dvh - 32px); border-radius: 10px; padding: 26px 24px 24px; }
-      #barre { justify-content: flex-start; left: 16px; top: 16px; right: 400px; flex-wrap: wrap; }
+      #panneau, #panneau.grand { left: auto; right: 16px; top: 16px; bottom: auto; width: var(--pl); max-height: min(var(--ph, 100dvh), calc(100dvh - 32px)); border-radius: 10px; padding: 26px 24px 24px; }
+      /* v1.33.0 : la fiche s'étire par son bord gauche, son bas ou son coin ; double-clic = taille d'origine (voir « La taille de la fiche ») */
+      :root { --pl: clamp(300px, var(--pv, 370px), max(370px, calc(100vw - 360px))); }
+      #tailles { position: fixed; z-index: 7; right: 16px; top: 16px; width: var(--pl); pointer-events: none; }
+      #panneau[hidden] ~ #tailles { display: none; }
+      #tailles button { position: absolute; min-height: 0; padding: 0; border: 0; background: none; pointer-events: auto; touch-action: none; border-radius: 8px; }
+      #tailles button::before { content: ""; position: absolute; border-radius: 3px; background: #8fa2d8; transition: opacity .15s, background .15s; }
+      #tailles button:is(:hover, :focus-visible, .prise)::before { background: var(--v); opacity: 1; }
+      #t-bord { left: -9px; top: 0; bottom: 18px; width: 18px; cursor: ew-resize; }
+      #t-bord::before { left: 6px; top: calc(50% - 26px); width: 5px; height: 52px; }
+      #t-bas { left: 22px; right: 0; bottom: -9px; height: 16px; cursor: ns-resize; }
+      #t-bas::before { top: 5px; left: calc(50% - 26px); width: 52px; height: 5px; }
+      #t-coin { left: -9px; bottom: -9px; width: 26px; height: 26px; cursor: nesw-resize; }
+      #t-coin::before { left: 5px; bottom: 5px; width: 13px; height: 13px; border: solid #8fa2d8; border-width: 0 0 5px 5px; border-radius: 0 0 0 9px; background: none !important; }
+      #t-coin:is(:hover, :focus-visible, .prise)::before { border-color: var(--v); }
+      body.etire { user-select: none; }
+      #barre { justify-content: flex-start; left: 16px; top: 16px; right: calc(var(--pl) + 30px); flex-wrap: wrap; }
       #barre .zoom { display: block; width: 44px; padding: 0; font-size: 22px; }
       #poignee { display: none; }
     }
@@ -613,7 +630,7 @@
     /* v1.16.0 : la recherche est toujours sous la main (grand écran ; sur téléphone elle est dans les rubriques du bas) */
     #barre input { pointer-events: auto; width: 210px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: #fff; color: var(--encre); font: 600 16px/1 var(--sans); box-shadow: 0 2px 10px rgba(10, 20, 60, .4); }
     /* La carte de la personne désignée : « Son arbre », « Sa fiche » (sur téléphone, elle est redessinée plus bas) */
-    #qui-carte { position: fixed; z-index: 6; left: 16px; bottom: 16px; width: min(480px, calc(100vw - 440px)); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px;
+    #qui-carte { position: fixed; z-index: 6; left: 16px; bottom: 16px; width: min(480px, calc(100vw - var(--pl, 370px) - 70px)); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px;
       border-radius: 12px; border-left: 7px solid var(--c, var(--v)); background: var(--papier); color: var(--encre); box-shadow: 0 6px 22px rgba(10, 20, 60, .5); }
     #qui-carte[hidden] { display: none; }
     #qc-nom { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
@@ -660,6 +677,20 @@
       #poignee::after { content: none; }
       #fermer { top: 22px; }
     }
+    @media (max-width: 759px) { #tailles { display: none; } }
+    /* Le petit mot « toutes les familles sont affichées », quand on choisit quelqu'un d'une famille filtrée */
+    #avis { position: fixed; z-index: 7; left: 50%; top: calc(66px + env(safe-area-inset-top)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 24px); display: flex; align-items: center; gap: 10px;
+      padding: 8px 8px 8px 16px; border-radius: 12px; background: var(--papier); color: var(--encre); font-size: 16px; line-height: 1.3; box-shadow: 0 6px 22px rgba(10, 20, 60, .5); }
+    #avis b { display: block; }
+    #avis[hidden] { display: none; }
+    #avis button { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--toile-ombre); color: #fff; font: 700 15px/1.1 var(--sans); cursor: pointer; }
+    #avis button:last-child { width: 44px; padding: 0; background: none; color: var(--gris); font-size: 24px; }
+    /* Les papiers des proches, en bas de fiche : un volet par personne, rempli quand on l'ouvre */
+    .chez { margin: 8px 0 0; border: 1px solid #b9c6e8; border-left: 5px solid var(--c, #b9c6e8); border-radius: 6px; background: #f6f8ff; }
+    .chez > summary { min-height: 48px; padding: 8px 12px; cursor: pointer; line-height: 1.25; }
+    .chez > summary b { font-weight: 700; }  .chez > summary small { display: block; font-size: 14px; color: var(--gris); }
+    .chez > div { padding: 0 12px 12px; }
+    .nomme { display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 10px; background: #dfe8ff; font-size: 14px; font-weight: 700; }
     /* ---------- Les boîtes « Familles » et « Exporter » ---------- */
     .boite { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: 24px; border: 0; border-radius: 12px; background: var(--papier); color: var(--encre); box-shadow: 0 20px 60px rgba(10, 20, 60, .6); }
     .boite::backdrop { background: rgba(20, 42, 104, .72); }
@@ -800,6 +831,8 @@
   <div id="astuce" hidden>Glissez pour vous promener, pincez pour zoomer, touchez une étiquette pour lire une vie.</div>
 
   <section id="panneau" aria-live="polite"></section>
+  <div id="tailles"><button id="t-bord" data-t="l" aria-label="Élargir ou rétrécir la fiche (flèches gauche et droite)" title="Tirer pour élargir · double-clic : taille d'origine"></button><button id="t-bas" data-t="h" aria-label="Changer la hauteur de la fiche (flèches haut et bas)" title="Tirer pour changer la hauteur · double-clic : taille d'origine"></button><button id="t-coin" data-t="lh" tabindex="-1" aria-hidden="true" title="Tirer pour changer la taille · double-clic : taille d'origine"></button></div>
+  <div id="avis" role="status" hidden></div>
   <!-- TÉLÉPHONE : de qui on regarde l'arbre, et le bouton pour en savoir plus (après le panneau : la feuille de style la cache quand il est ouvert) -->
   <div id="qui-carte" hidden><span id="qc-nom"></span><button id="qc-vue">Vue</button><button id="qc-arbre">Son arbre</button><button id="qc-fiche">Sa fiche</button></div>
 
@@ -816,17 +849,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.32.0&d=20261227-1028"></script>
-  <script src="racines.js?v=1.32.0"></script>
-  <script src="recits.js?v=1.32.0&d=20261227-1028"></script>
-  <script src="famille.js?v=1.32.0&d=20261227-1028"></script>
-  <script src="extraits.js?v=1.32.0&d=20261227-1028"></script>
-  <script src="actes-lus.js?v=1.32.0&d=20261227-1028"></script>
-  <script src="visionneuse.js?v=1.32.0"></script>
-  <script src="lieux.js?v=1.32.0&d=20261227-1028"></script>
+  <script src="ancetres.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="racines.js?v=1.33.0"></script>
+  <script src="recits.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="famille.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="nommes.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="extraits.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="actes-lus.js?v=1.33.0&d=20261227-1114"></script>
+  <script src="visionneuse.js?v=1.33.0"></script>
+  <script src="lieux.js?v=1.33.0&d=20261227-1114"></script>
   <script>
 "use strict";
-const VERSION = "1.32.0";
+const VERSION = "1.33.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1189,6 +1223,20 @@ function poserFamilles() {
 }
 // Caché sur la grande feuille : hors du choix, ou sans place quand il n'y a pas de choix, ou dans une branche masquée
 const horsFeuille = (q, masq) => masq.has(q) || (!famSet && !!A.personnes[q].annexe && !enPlus.has(q));
+/* Quelqu'un d'une famille filtrée est choisi (recherche, lien, proche dans une fiche) : le filtre se lève et toutes les familles
+   reviennent (demande de Seb, v1.33.0). Le choix gardé sur l'appareil ne change pas : il revient à la prochaine visite, ou par le bouton du petit mot.
+   Le frère ou la sœur de quelqu'un d'affiché n'est pas « d'une autre famille » : on le montre sans rien lever. */
+const autreFamille = (q) => !!famSet && !!A.personnes[q] && !A.personnes[q].fantome && !famSet.has(q) && !enPlus.has(q) && !fratrie(q).some((s) => famSet.has(s));
+let minuterieAvis = 0;
+function leverFiltre(id) {
+  const avant = mesFamilles, chemin = foyer ? [...trace, foyer.id] : [...trace], p = A.personnes[id], noms = avant.map((k) => FAMILLES.find((f) => f.id === k).nom);
+  mesFamilles = []; poserFamilles(); trace = chemin;
+  const a = $("avis"); a.innerHTML = `<span><b>Toutes les familles sont affichées</b>${sur(p.prenom)} ${sur(p.nom)} n'est pas dans ${avant.length > 1 ? "les familles" : "la famille"} ${sur(noms.join(", "))}.</span><button>Remettre le filtre</button><button aria-label="Fermer ce message">×</button>`;
+  const [remettre, fin] = a.querySelectorAll("button");
+  remettre.onclick = () => { a.hidden = true; if (!panneau.hidden) fermer(); mesFamilles = avant; poserFamilles(); ouvrirArbre(700); };
+  fin.onclick = () => { a.hidden = true; };
+  a.hidden = false; clearTimeout(minuterieAvis); minuterieAvis = setTimeout(() => { a.hidden = true; }, 15000);
+}
 const lireFamilles = () => { try { const v = JSON.parse(localStorage.getItem("arbre.familles")); return Array.isArray(v) ? v.filter((id) => FAMILLES.some((f) => f.id === id)) : null; } catch (e) { return null; } };   // null = jamais demandé
 function demanderFamilles() {
   const d = $("dlg-familles"), choisies = lireFamilles(), tout = choisies && !choisies.length;
@@ -1206,6 +1254,7 @@ function demanderFamilles() {
     mesFamilles = c.length === FAMILLES.length ? [] : c;
     try { localStorage.setItem("arbre.familles", JSON.stringify(mesFamilles)); } catch (e) { /* mémoire bloquée : le choix vaut pour cette visite */ }
     if (!panneau.hidden) fermer();
+    $("avis").hidden = true;
     poserFamilles(); if (!etroit()) accueil();
     ouvrirArbre(700);
   };
@@ -1608,13 +1657,19 @@ function montrer(html, focus, grand) {
 }
 /* ---------- Le panneau sur téléphone : trois crans, et il suit le doigt ----------
    cran 0 = on voit surtout l'arbre ; 1 = la moitié de l'écran ; 2 = presque tout, pour lire.
-   On tire la poignée : le panneau suit le doigt, puis se cale sur le cran voisin.
+   On tire la poignée : le panneau suit le doigt et reste où on le lâche (v1.33.0) ; tout près d'un cran, il s'y pose.
    Tiré tout en bas, il se ferme. Un simple appui sur la poignée monte d'un cran. */
 const etroit = () => innerWidth < 760;
 const piedH = () => (etroit() ? $("onglets").offsetHeight : 0);       // la hauteur des rubriques du bas
 const carteH = () => (etroit() && !$("qui-carte").hidden ? $("qui-carte").offsetHeight + 16 : 0);      // et celle de la carte « de qui est cet arbre »
 const crans = () => { const h = innerHeight - piedH(); return [100, Math.round(h * .52), h - 64]; };
 let cran = 1;
+let posee = 0;                                                             // la hauteur choisie au doigt, en part de l'écran ; 0 = les crans
+try { posee = +localStorage.getItem("arbre.hauteur") || 0; } catch (e) { /* rien de gardé */ }
+const garderHauteur = (v) => { posee = v; try { localStorage.setItem("arbre.hauteur", v); } catch (e) { /* mémoire bloquée */ } };
+function poserHauteur() {                                                  // la fiche reste à la hauteur où on l'a lâchée
+  const h = innerHeight - piedH(); cran = 1; panneau.classList.remove("bas", "grand"); panneau.style.maxHeight = Math.round(Math.max(130, Math.min(crans()[2], posee * h))) + "px";
+}
 function caler(n) {
   cran = n;
   panneau.classList.toggle("bas", n === 0); panneau.classList.toggle("grand", n === 2);
@@ -1636,15 +1691,56 @@ function lacher() {
   if (!prise) return;
   const { dy, h } = prise, c = crans(), ici = Math.min(c[2], h - dy);
   prise = null; panneau.classList.remove("tire");
+  if (Math.abs(dy) < 8) garderHauteur(0);
   if (Math.abs(dy) < 8) return caler(cran === 2 ? 1 : cran + 1);         // un appui : un cran plus haut (tout en haut : retour au milieu)
   if (dy > 0 && (ici < 70 || cran === 0)) return fermer();               // tiré tout en bas : on ferme
-  // Sinon : le premier cran rencontré dans le sens du geste
-  let n = dy < 0 ? c.findIndex((v) => v >= ici - 30) : 2 - [...c].reverse().findIndex((v) => v <= ici + 30);
-  if (n < 0 || n > 2) n = dy < 0 ? 2 : 0;
+  // Tout près d'un cran, il s'y pose ; ailleurs, il reste où on l'a lâché, et les fiches suivantes s'ouvrent à cette hauteur
+  const n = c.findIndex((v) => Math.abs(v - ici) < 30);
+  if (n < 0 && ici < 130) return caler(0);
+  if (n < 0) { garderHauteur(ici / (innerHeight - piedH())); return poserHauteur(); }
+  if (n) garderHauteur(0);
   caler(n);
 }
 panneau.addEventListener("pointerup", lacher); panneau.addEventListener("pointercancel", lacher);
-addEventListener("resize", () => { if (!panneau.hidden) caler(cran); });
+addEventListener("resize", () => { if (panneau.hidden) return; if (etroit() && fichee && posee) poserHauteur(); else caler(cran); });
+
+/* ---------- La taille de la fiche (grand écran) ---------- v1.33.0, demande de Seb
+   On tire le bord gauche, le bas ou le coin (souris, doigt, ou flèches du clavier). La taille est gardée sur l'appareil ;
+   double-clic ou touche Origine (Home) = taille d'origine. Les poignées sont à côté du panneau, qui est redessiné à chaque fiche. */
+const tailles = $("tailles"), racine = document.documentElement.style;
+let taille = { l: 0, h: 0 };                                             // 0 = la taille d'origine
+try { const t = JSON.parse(localStorage.getItem("arbre.taille")) || {}; taille = { l: +t.l || 0, h: +t.h || 0 }; } catch (e) { /* rien de gardé */ }
+function poserTaille(garder) {
+  taille.l ? racine.setProperty("--pv", taille.l + "px") : racine.removeProperty("--pv");
+  taille.h ? racine.setProperty("--ph", taille.h + "px") : racine.removeProperty("--ph");
+  if (garder) try { localStorage.setItem("arbre.taille", JSON.stringify(taille)); } catch (e) { /* mémoire bloquée : la taille vaut pour cette visite */ }
+}
+const etirer = (quoi, l, h) => {
+  if (quoi.includes("l")) taille.l = Math.round(Math.max(300, Math.min(Math.max(370, innerWidth - 360), l)));
+  if (quoi.includes("h")) taille.h = h >= innerHeight - 40 ? 0 : Math.round(Math.max(180, h));      // tiré tout en bas : toute la hauteur
+};
+poserTaille();
+new ResizeObserver(() => { tailles.style.height = panneau.offsetHeight + "px"; }).observe(panneau);
+let etire = null;
+tailles.addEventListener("pointerdown", (e) => {
+  const b = e.target.closest("button"); if (!b || e.button) return;
+  e.preventDefault(); etire = { b, x: e.clientX, y: e.clientY, l: panneau.offsetWidth, h: panneau.offsetHeight, bouge: false };
+  b.classList.add("prise"); document.body.classList.add("etire"); try { b.setPointerCapture(e.pointerId); } catch (err) { /* vieux navigateur */ }
+});
+tailles.addEventListener("pointermove", (e) => {
+  if (!etire) return;
+  const dx = etire.x - e.clientX, dy = e.clientY - etire.y;
+  if (!etire.bouge && Math.hypot(dx, dy) < 3) return;
+  etire.bouge = true; etirer(etire.b.dataset.t, etire.l + dx, etire.h + dy); poserTaille();
+});
+const finEtirer = () => { if (!etire) return; const m = etire.bouge; etire.b.classList.remove("prise"); document.body.classList.remove("etire"); etire = null; if (m) { poserTaille(true); majBarre(); } };
+tailles.addEventListener("pointerup", finEtirer); tailles.addEventListener("pointercancel", finEtirer);
+tailles.addEventListener("dblclick", (e) => { const t = (e.target.closest("button") || {}).dataset; if (!t) return; if (t.t.includes("l")) taille.l = 0; if (t.t.includes("h")) taille.h = 0; poserTaille(true); });
+tailles.addEventListener("keydown", (e) => {
+  const t = (e.target.closest("button") || {}).dataset, pas = e.shiftKey ? 100 : 25, l = panneau.offsetWidth, h = panneau.offsetHeight; if (!t) return;
+  const f = t.t === "l" ? { ArrowLeft: () => etirer("l", l + pas), ArrowRight: () => etirer("l", l - pas), Home: () => { taille.l = 0; } } : { ArrowDown: () => etirer("h", 0, h + pas), ArrowUp: () => etirer("h", 0, h - pas), Home: () => { taille.h = 0; } };
+  if (f[e.key]) { e.preventDefault(); e.stopPropagation(); f[e.key](); poserTaille(true); }
+});
 
 // Pendant la visite, on feuillette : glisser le panneau vers la gauche = étape suivante, vers la droite = la précédente
 let frole = null;
@@ -1844,7 +1940,8 @@ function grappe(id, vus = new Set(), reste = Infinity, plus) {
 const deQui = (qui) => (/^[aeiouyhéèêâîô]/i.test(qui) ? "d'" : "de ") + qui;      // « de Louise », « d'Edmond »
 function focaliser(id, mode, discret) {
   const P = A.personnes, p = P[id]; if (!p || p.fantome) return;
-  suspendu = !!famSet && !famSet.has(id);                        // quelqu'un d'une autre famille, demandé exprès : son arbre se montre entier
+  if (autreFamille(id)) leverFiltre(id);                         // quelqu'un d'une autre famille : le filtre se lève
+  suspendu = !!famSet && !famSet.has(id);                        // le frère d'un ancêtre affiché : son arbre se montre entier
   reveler(id);                                                   // on ne peut pas regarder l'arbre de quelqu'un qu'on a masqué
   const aParents = A.unions.some((u) => u.enfants.includes(id)), aSuite = A.unions.some((u) => u.parents.includes(id));
   if (VUES[mode] && (mode === "frise" || aParents)) {            // une vue spéciale : plus aucune étiquette, dessiner() fait le reste
@@ -2232,9 +2329,48 @@ function autresModes(id, parents, unions) {
   return [["anc", "Ses ancêtres seuls"], ["desc", "Sa descendance seule"], ["tout", "Ancêtres et descendants"]].filter(([m]) => foyer.pres || m !== foyer.mode)
     .map(([m, t]) => `<button class="lien" data-act="vue" data-id="${id}" data-mode="${m}">${t}</button>`).join("");
 }
+/* Les actes où quelqu'un est nommé sans être celui de l'acte (nommes.js, fabriqué par scripts/nommes.py) rejoignent sa fiche,
+   avec les siens. Jamais pour une personne en vie. */
+function rattacher() {
+  const cle = (a) => a[0] + "|" + a[1], ou = {};
+  for (const p of Object.values(A.personnes)) for (const a of p.actes || []) if (!(cle(a) in ou) || a[2]) ou[cle(a)] = a;
+  for (const [id, L] of Object.entries(window.NOMMES || {})) { const p = A.personnes[id]; if (!p || p.vivant || p.sansDate) continue;
+    const deja = new Set((p.actes || []).map(cle)), plus = L.filter((k) => ou[k] && !deja.has(k)).map((k) => Object.assign([...ou[k]], { nomme: true }));
+    if (plus.length) p.actes = [...(p.actes || []), ...plus]; }
+}
+/* Les papiers des proches : parents, conjoints, enfants, frères et sœurs. Tout ce que leurs fiches montrent (photos, trouvailles, actes)
+   et que celle-ci n'a pas déjà. Une fiche presque vide mène ainsi quand même à toutes les pièces de sa famille. */
+const montrable = (p) => p && !p.fantome && !p.vivant && !p.sansDate && !p.prive;
+function chezSesProches(id, parents, unions) {
+  const p = A.personnes[id]; if (!montrable(p)) return "";
+  const siens = new Set([...(p.actes || []).map((a) => a[0] + "|" + a[1]), ...(p.photos || []).map((f) => f[0])]), vus = new Set([id]), L = [];
+  const voir = (q, role) => { const x = A.personnes[q]; if (vus.has(q) || !montrable(x)) return; vus.add(q);
+    const ph = (x.photos || []).filter((f) => !siens.has(f[0])), ac = (x.actes || []).filter((a) => !siens.has(a[0] + "|" + a[1])), tr = x.trouve || [];
+    if (ph.length + ac.length + tr.length) L.push({ q, x, role, ph, ac, tr }); };
+  for (const q of parents ? parents.parents : []) voir(q, "Parent");
+  for (const u of unions) for (const q of u.parents) voir(q, "Union");
+  for (const u of unions) for (const q of u.enfants) voir(q, "Enfant");
+  for (const q of parents ? parents.enfants : []) voir(q, "Frère ou sœur");
+  // Rien de proche en proche : on va un peu plus loin, jusqu'aux premiers de la famille qui ont une pièce
+  if (!(p.actes || []).length && !(p.photos || []).length && !L.some((c) => c.ph.length + c.ac.length)) {
+    const faits = new Set([id]); let bord = [id];
+    for (let pas = 0; pas < 9 && bord.length; pas++) {
+      const suivant = new Set();
+      for (const u of A.unions) { const t = [...u.parents, ...u.enfants]; if (t.some((q) => bord.includes(q))) for (const q of t) if (!faits.has(q)) { faits.add(q); suivant.add(q); } }
+      bord = [...suivant]; if (!pas) continue;
+      const n = L.length; for (const q of bord) if (((A.personnes[q] || {}).actes || []).length && L.length < n + 4) voir(q, "Plus loin dans la famille");
+      if (L.length > n) break;
+    }
+  }
+  return L;
+}
+const compter = (n, un, des) => (n ? `${n} ${n > 1 ? des || un + "s" : un}` : "");
+let volets = [];                             // ce que chaque volet montrera, quand on l'ouvrira
+panneau.addEventListener("toggle", (e) => { const d = e.target; if (d.className !== "chez" || !d.open || d.dataset.plein) return; d.dataset.plein = 1; d.lastElementChild.innerHTML = volets[+d.dataset.n](); }, true);
 function fiche(id) {
   etape = -1;
   const p = A.personnes[id];
+  if (autreFamille(id)) leverFiltre(id);
   // Quelqu'un qui n'est pas à l'écran : hors de la lignée affichée, on revient à tout l'arbre ;
   // s'il n'a pas de place sur la grande feuille (« annexe »), on affiche sa lignée
   if (reveler(id)) remasquer();                                // sa branche était masquée : la demander, c'est la réafficher
@@ -2269,17 +2405,17 @@ function fiche(id) {
   // Une trouvaille = [phrase, clé de source] (recits.js) ou [phrase, nom de la source, adresse] (ancetres.js)
   // Un extrait = un morceau du document, passage surligné (extraits.js). On le retrouve par « identifiant: début de la phrase »
   // pour une trouvaille, ou par le titre de l'acte.
-  const extrait = (texte, acte) => { const e = Object.entries(window.EXTRAITS || {}).find(([, x]) => x.ou.some((o) => acte ? o === texte : `${id}: ${texte}`.startsWith(o) && o.startsWith(`${id}: `)));
+  const extrait = (texte, acte, de = id) => { const e = Object.entries(window.EXTRAITS || {}).find(([, x]) => x.ou.some((o) => acte ? o === texte : `${de}: ${texte}`.startsWith(o) && o.startsWith(`${de}: `)));
     return e ? `<figure class="extrait"><a href="extraits/${e[0]}.jpg" target="_blank" rel="noopener"><img src="extraits/${e[0]}.jpg" width="${e[1].l}" height="${e[1].h}" alt="Extrait du document, passage surligné" loading="lazy"></a><figcaption>« ${sur(e[1].lu)} »<br>${sur(e[1].ref)}.</figcaption></figure>` : ""; };
   // Un acte en entier (actes-lus.js) : ce qu'il dit, puis ses images, qui ne se chargent qu'une fois la partie ouverte
   const enEntier = (a) => { const x = (window.ACTES_LUS || {})[a[0] + "|" + a[1]]; if (!x) return "";
     const n = x.im.length, quoi = a[0].startsWith("Article") ? "l'article" : "l'acte";
     return `<details class="acte-lu"><summary>${n ? "Voir " + quoi + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit " + quoi}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
       x.im.map(([f, l, h, z], i) => `<a class="acte-image" href="actes/${f}" target="_blank" rel="noopener" data-titre="${sur(a[0])}"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy">${(z || []).map(([g, t, d, b]) => `<i style="left:${g}%;top:${t}%;width:${+(d - g).toFixed(1)}%;height:${+(b - t).toFixed(1)}%"></i>`).join("")}</a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. ${x.im.some((m) => m[3]) ? "En jaune, le passage qui parle de la famille. " : ""}Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
-  const trouvaille = (t) => `<li>${sur(t[0])}${extrait(t[0])}${extrait(t[0]) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
+  const trouvaille = (t, de) => `<li>${sur(t[0])}${extrait(t[0], false, de)}${extrait(t[0], false, de) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
-  const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${extrait(a[0], true)}${enEntier(a)}${a[2]
+  const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${a.nomme ? `<span class="nomme">Il y est question de ${sur(p.prenom)}</span>` : ""}${extrait(a[0], true)}${enEntier(a)}${a[2]
     ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">L'image de l'archive</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">${a[2].includes("archives.paris.fr") ? "La double page, aux Archives ↗" : "Le document en grand"}</a>`
     : !/Archives de Paris/.test(a[1]) ? "" : `<a href="https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil" target="_blank" rel="noopener">Le chercher aux Archives de Paris ↗</a>`}</li>`;
   // Les photos : les deux premières se voient tout de suite, les suivantes se déplient (sinon la fiche commence trop bas)
@@ -2287,6 +2423,11 @@ function fiche(id) {
   const lesPhotos = (tout) => tout.length <= 2 ? tout.map(photo).join("") : tout.slice(0, 2).map(photo).join("")
     + `<details class="plus-photos"><summary>${tout.length === 3 ? "Voir l'autre photo" : `Voir les ${tout.length - 2} autres photos`}</summary>${tout.slice(2).map(photo).join("")}</details>`;
   const temps = epoque(p), place = lignee(id);
+  const chez = chezSesProches(id, parents, unions) || [], seul = !(p.actes || []).length && !(p.photos || []).length;
+  const aOuvrir = seul ? chez.findIndex((c) => c.ph.length + c.ac.length) : -1;      // une fiche sans pièce à elle : le premier volet est déjà ouvert
+  const contenu = (c) => `${lesPhotos(c.ph)}${c.tr.length ? `<ul class="trouve">${c.tr.map((t) => trouvaille(t, c.q)).join("")}</ul>` : ""}${c.ac.length ? `<ul class="actes">${c.ac.map((a) => acte(Object.assign([...a], { nomme: false }))).join("")}</ul>` : ""}<button class="lien" data-act="gens" data-id="${c.q}">Ouvrir la fiche de ${sur(c.x.prenom)}</button>`;
+  volets = chez.map((c) => () => contenu(c));
+  const lesProches = chez.length ? `<h3>Chez ses proches</h3><p class="src">Les photos, les récits et les actes de sa famille proche.</p>${chez.map((c, n) => `<details class="chez" data-n="${n}" style="--c:var(--${c.x.fil})"${n === aOuvrir ? " open data-plein=1" : ""}><summary><b>${sur(c.x.prenom)} ${sur(c.x.nom)}</b><small>${c.role} · ${[compter(c.ph.length, "photo"), compter(c.tr.length, "trouvaille"), compter(c.ac.length, "acte")].filter(Boolean).join(", ")}</small></summary><div>${n === aOuvrir ? contenu(c) : ""}</div></details>`).join("")}` : "";
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
     ${grand ? `<div class="annees">${grand.replace(/~/g, "vers ")}</div>` : ""}
     ${proches(id, parents, unions)}
@@ -2297,15 +2438,17 @@ function fiche(id) {
     ${temps ? `<h3>Son époque</h3><p class="epoque">${temps}</p>` : ""}${place ? `<h3>Sa place dans la lignée</h3><p class="epoque">${place}</p>` : ""}
     ${reperes(id)}
     ${piste(id) ? `<p class="doute">Ses parents ne sont pas connus. Piste : ${sur(piste(id))}.</p>` : ""}
-    ${p.trouve ? `<h3>Ce qu'on a retrouvé</h3><ul class="trouve">${p.trouve.map(trouvaille).join("")}</ul>` : ""}
+    ${p.trouve ? `<h3>Ce qu'on a retrouvé</h3><ul class="trouve">${p.trouve.map((t) => trouvaille(t, id)).join("")}</ul>` : ""}
     ${p.actes && !p.vivant && !p.sansDate ? `<h3>Les actes</h3><ul class="actes">${p.actes.map(acte).join("")}</ul>` : ""}
     ${p.achats ? `<h3>Ses achats</h3><table>${p.achats.map((a) => `<tr>${a.map((c) => `<td>${sur(c)}</td>`).join("")}</tr>`).join("")}</table>` : ""}
     ${parents && parents.parents.some((q) => (A.personnes[q] || {}).fantome) ? `<p class="doute">Père inconnu.</p>` : ""}
     ${parents ? liste("Frères et sœurs", parents.enfants.filter((q) => q !== id)) : ""}
+    ${lesProches}
     ${p.doute ? `<p class="doute">À vérifier : ${sur(p.doute)}.</p>` : ""}
     <p class="src">${p.prive ? origine(id, p) : p.vivant ? "En vie : ses dates ne sont pas publiées." : p.sansDate ? "Ses dates ne sont pas publiées ici." : origine(id, p)}</p>
     ${p.prive || p.vivant || p.sansDate ? "" : `<button class="lien" data-act="partager" data-id="${id}">Partager cette fiche</button>`}`);
   if (!p.prive && !p.vivant && !p.sansDate) history.replaceState(history.state, "", "#qui=" + id);     // l'adresse mène droit à cette fiche
+  if (etroit() && posee) poserHauteur();                        // la hauteur choisie au doigt vaut pour toutes les fiches
   choisir([id]);
   // On vole vers son étiquette, ou vers sa case dans la roue ou la frise
   const lieu = (foyer && foyer.ou && foyer.ou[id]) || { x: p.x, y: Y(p.r) + H / 2 }, k = Math.max(vue.k, ici ? .55 : .75), l = libre();
@@ -2794,7 +2937,7 @@ addEventListener("resize", appliquer);
   if (m) { try { code = decodeURIComponent(m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
   if (!code) try { code = localStorage.getItem("arbre.code") || ""; } catch (e) {}
   planterRacines(); placerRacines(); raconter();
-  fusionner(window.FAMILLE);                  // la suite de l'arbre, en clair : plus besoin de code
+  fusionner(window.FAMILLE); rattacher();     // la suite de l'arbre, en clair : plus besoin de code
   partout = memoire("arbre.fratries") === "1";
   relever(); mesFamilles = lireFamilles() || []; poserFamilles();      // les familles choisies lors d'une visite précédente
   // Téléphone : on arrive sur l'arbre complet, sans le menu par-dessus (il est dans les rubriques du bas)
@@ -2820,8 +2963,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.32.0"></script>
-  <script src="export.js?v=1.32.0"></script>
-  <script src="film.js?v=1.32.0"></script>
+  <script src="carte.js?v=1.33.0"></script>
+  <script src="export.js?v=1.33.0"></script>
+  <script src="film.js?v=1.33.0"></script>
 </body>
 </html>
