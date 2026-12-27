@@ -19,14 +19,31 @@ window.NOMMES = {
 "alevesque": [
 "Mariage Le Mière × Blot, 21 avril 1908, Paris 17e|Archives de Paris, 17M 303, vue 29, acte n° 768"
 ],
+"aljolivet": [
+"Mariage Jolivet × Le Corre, Plogastel-Saint-Germain, 10 juillet 1887|Archives départementales du Finistère, 3 E 206/28/5, vues 6 et 7, acte n° 12"
+],
 "alleaume": [
 "Décès de Juliette Léonie Dubosc, 21 novembre 1949, Paris 17e|Archives de Paris, 17D 285, vue 10, acte n° 2286"
+],
+"allecorre": [
+"Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26"
 ],
 "amgoguet": [
 "Naissance de Thérèse Pierrette Marguerite Mermet, Romans, 10 février 1917|Archives & Patrimoine, Valence Romans Agglo, VR-E 141, vue 16, acte n° 29"
 ],
 "angossart": [
 "Mariage de Jean Louis Massot et de Marie Madeleine Gossart à Pontruet, 30 avril 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 89"
+],
+"anlecorre": [
+"Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6",
+"Décès de Pierre Jolivet, Plogastel-Saint-Germain, 14 août 1931|Archives départementales du Finistère, 3 E 206/40/9, vue 5, acte n° 21"
+],
+"anlepape": [
+"Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26",
+"Décès d'Alain Le Corre, Landudec, 23 août 1906|Archives départementales du Finistère, 3 E 131/24/18, vue 4, acte n° 20"
+],
+"anmourrain": [
+"Décès de Marie Jeanne Le Calvez, Peumerit, 11 avril 1891|Archives départementales du Finistère, 3 E 198/28/4, vue 4, acte n° 22"
 ],
 "annette": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
@@ -67,6 +84,9 @@ window.NOMMES = {
 "Mariage Malherbaud × Granger, 11 janvier 1898, Paris 14e|Archives de Paris, V4E 9722, vue 18, acte n° 30",
 "Naissance d'Annette Malherbaud, 10 octobre 1901, Paris 15e|Archives de Paris, V4E 9957, vue 31, acte n° 2977",
 "Mariage Gaujal × Ducoin, 7 octobre 1905, Paris 15e|Archives de Paris, 15M 188, vue 15, acte n° 1254"
+],
+"colepape": [
+"Décès d'Anne Le Pape, Landudec, 13 juillet 1875|Archives départementales du Finistère, 3 E 131/22/6, vue 4, acte n° 26"
 ],
 "courtillat": [
 "Naissance d'Alphonsine Juliette Courtillat, 11 janvier 1883, Neuvy-sur-Barangeon|Archives départementales du Cher, 3E 5118, naissances de Neuvy-sur-Barangeon, vue 192, acte n° 1 de 1883"
@@ -553,6 +573,9 @@ window.NOMMES = {
 "ianblack": [
 "Succession de Doris Black, morte le 23 août 1927|FamilySearch, « England and Wales, National Index of Wills and Administrations », 24 novembre 1927, fiche QPLD-QB62"
 ],
+"ismourrain": [
+"Mariage Brigant × Le Calvez, Peumerit, 7 juillet 1878|Archives départementales du Finistère, 3 E 198/18, vue 64, acte n° 7"
+],
 "jacquesv2": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
 ],
@@ -579,6 +602,12 @@ window.NOMMES = {
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
 ],
+"jemourrain": [
+"Mariage Le Calvez × Mourrain, Pont-l'Abbé, 16 janvier 1858|Archives départementales du Finistère, 3 E 263/22/6, vue 2, acte n° 2"
+],
+"jetanter": [
+"Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
+],
 "jlmassot": [
 "Mariage de Charles Antoine Massot et de Marie Marguerite Élisabeth Gossart à Pontruet, 27 janvier 1761|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 99 et 100",
 "Mariage de Mathieu Henry Gossart et de Marguerite Boucher à Pontruet, 11 septembre 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 90",
@@ -592,6 +621,10 @@ window.NOMMES = {
 ],
 "josm1": [
 "Naissance de Rose Mermet, Biol, 12 septembre 1828|Archives départementales de l'Isère, 9NUM/AC044/6 (1813-1842), vue 154, acte n° 35"
+],
+"jpjolivet": [
+"Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6",
+"Naissance de Jean Louis Marie Brigant, Plogastel-Saint-Germain, 23 avril 1912|Archives départementales du Finistère, 3 E 206/32/7, vue 7, acte n° 33"
 ],
 "jrimette": [
 "Double mariage Domissy × Clérot, Vermand, 6 février 1759|Archives départementales de l'Aisne, 5Mi1298 (1747-1769), vue 116 et 117"
@@ -650,11 +683,17 @@ window.NOMMES = {
 "Naissance de Julien Étienne Sanson, Dieppe, 17 mars 1890|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 11615, acte n° 165",
 "Naissance de Max Robert Sanson, Dieppe, 8 mai 1896|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 12877, acte n° 245"
 ],
+"lotanter": [
+"Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
+],
 "lusanson": [
 "Naissance d'Henriette Marie Suzanne Lion, Le Havre, 14 juillet 1885|Archives de la Seine-Maritime, état civil du Havre, 4 E 12444, naissances de 1885, acte n° 2090"
 ],
 "majouin": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
+],
+"maleberre": [
+"Décès de René Le Calvez, Loctudy, 13 janvier 1865|Archives départementales du Finistère, 3 E 165/31/3, vue 2, acte n° 3"
 ],
 "maried": [
 "Naissance de Maurice Gaujal, 14 juillet 1907, Paris 15e|Archives de Paris, 15N 187, vue 27, acte n° 1904"
@@ -667,6 +706,10 @@ window.NOMMES = {
 ],
 "mavermand0": [
 "Baptême de Marie Louise Target à Lehaucourt, 26 juillet 1757|Archives départementales de l'Aisne, 5Mi1502 (1756-1791), vue 13"
+],
+"mcjaouen": [
+"Décès d'André Brigant, Peumerit, 29 mars 1916|Archives départementales du Finistère, 3 E 198/35/12, vue 3, acte n° 8",
+"Fiche matricule d'André Brigant (le père), classe 1870, bureau de Quimper|Archives départementales du Finistère, 1 R 849, vue 257, matricule 1020"
 ],
 "mdets": [
 "Mariage Granger × Seignot, 10 juillet 1869, Paris 20e|Archives de Paris, V4E 2467, vue 28, acte n° 493",
@@ -692,6 +735,12 @@ window.NOMMES = {
 ],
 "mimalezieux1": [
 "Mariage de Joseph Athanase Décamp et de Marie Véronique Hydron à Nauroy, 27 avril 1773|Archives départementales de l'Aisne, 5Mi1510 (1740-1779), vue 301"
+],
+"mjecalvez": [
+"Mariage Brigant × Plouzennec, Peumerit, 15 novembre 1891|Archives départementales du Finistère, 3 E 198/27/3, vue 5, acte n° 9"
+],
+"mjlehenaff": [
+"Décès de Pierre Jolivet, Plogastel-Saint-Germain, 14 août 1931|Archives départementales du Finistère, 3 E 206/40/9, vue 5, acte n° 21"
 ],
 "mnbeaucourt": [
 "Mort de Charles Louis François Frizon à Vermand, 20 juillet 1781|Archives départementales de l'Aisne, 5Mi1298 (1747-1789, sépultures), vue 210"
@@ -732,12 +781,22 @@ window.NOMMES = {
 "pietri": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
 ],
+"pimourrain": [
+"Naissance de Marie Jeanne Le Calvez, Loctudy, 27 août 1860|Archives départementales du Finistère, 3 E 165/11/8, vue 10, acte n° 51"
+],
+"pivigouroux": [
+"Mariage Jolivet × Le Corre, Plogastel-Saint-Germain, 10 juillet 1887|Archives départementales du Finistère, 3 E 206/28/5, vues 6 et 7, acte n° 12",
+"Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26"
+],
 "plarive": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
 ],
 "rduvau": [
 "Décès d'Alexandre Courtillat, Neuvy-sur-Barangeon, 13 décembre 1928|Archives départementales du Cher, 3E 6563, vue 282, acte n° 26",
 "Décès de Jean-Baptiste Courtillat, Neuvy-sur-Barangeon, 10 juin 1896|Archives départementales du Cher, 3E 5602, vue 278, acte n° 6"
+],
+"revigouroux": [
+"Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6"
 ],
 "seignot": [
 "Mariage Malherbaud × Granger, 11 janvier 1898, Paris 14e|Archives de Paris, V4E 9722, vue 18, acte n° 30",
