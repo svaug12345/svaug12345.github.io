@@ -116,7 +116,7 @@ window.RECITS = {
       trouvePlus: [["Sa Légion d'honneur reste à confirmer : aucun dossier à son nom dans la base Léonore, qui recense les décorés morts avant 1977. La base a des manques.", "leonore"],
         ["En février 1904, un journal de droit raconte un procès : le chantier lui avait été attribué, puis le propriétaire a renvoyé l'architecte.", "jo"],
         ["En juin 1928, à Paris, il prend la parole au congrès international de la maçonnerie et du béton armé. Le Temps cite « un entrepreneur parisien, M. Malherbaud ».", "jo"],
-        ["En juin 1935, la revue L'Architecture d'aujourd'hui publie sa publicité : « J. Malherbaud & Gendre », 49, 55 et 57 rue d'Alleray, ciment armé et travaux publics.", "ia"],
+        ["En juin 1935, la revue L'Architecture d'aujourd'hui publie sa publicité : « J. Malherbaud & Gendre », 49, 55 et 57 rue d'Alleray, ciment armé et travaux publics. Dans le même numéro, « J. Malherbaud » fait partie du jury des récompenses de la Société d'encouragement à l'art et à l'industrie.", "ia"],
         ["En janvier 1939, à soixante-huit ans, il préside la chambre syndicale de la maçonnerie, qui ouvre un foyer rue Saint-Lambert, dans son quartier. D'après Le Temps, il lui donne « le meilleur de lui-même ».", "jo"],
         ["L'entreprise travaille pour la Ville de Paris après lui : en 1952, Malherbaud et Gendre obtient un chantier de 18,5 millions d'anciens francs.", "jo"]] },
     granger: { figure: ["Céleste", "Fille d'un appareilleur de gaz, elle signe de son deuxième prénom, Céleste. Elle meurt à trente-deux ans. Son mari ne se remariera jamais : quarante-quatre ans plus tard, son acte de décès porte encore le nom de Céleste."] },

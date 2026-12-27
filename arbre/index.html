@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.29.0
+  Version 1.30.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.30.0 (27/12/2026) : LE JOURNAL DE ROUEN ET LE PETIT HAVRE (demande de Seb). 27 articles de plus dans « Actes », avec image
+     (licence ouverte / domaine public) : François Joutel et les cartouches de 1871, la lettre anonyme Forthomme, les noces de diamant
+     Guillemarre, le député André Genty… Sources « jrouen », « phavre », « parlement ». CORRECTION : le jaune était posé 11 px trop haut sur les fiches.
    • v1.29.0 (27/12/2026) : LES COUPURES DE JOURNAUX SUR LES FICHES (demande de Seb). 44 articles dans « Actes » : image de La Vigie
      de Dieppe (réutilisation non commerciale libre, source citée), texte seul pour les journaux de Romans (image : accord à demander).
    • v1.28.0 (27/12/2026) : LES HISTOIRES TIRÉES DES JOURNAUX ANCIENS (demande de Seb). Une cinquantaine de fiches complétées,
@@ -439,6 +442,7 @@
     #panneau .acte-lu p { margin: 0 0 10px; line-height: 1.5; }  #panneau .acte-lu a { display: block; padding: 0; margin: 0 0 8px; }
     #panneau .acte-lu img { display: block; width: 100%; height: auto; border: 1px solid var(--carreau); border-radius: 4px; }
     /* Les passages surlignés, posés sur l'image comme un feutre jaune */
+    #panneau a.acte-image { padding: 0 !important; }  #panneau a.acte-image img { margin: 0 !important; }   /* sinon le jaune se pose 11 px trop haut */
     .acte-image { position: relative; display: block; isolation: isolate; }  .acte-image img { display: block; width: 100%; height: auto; }
     .acte-image i { position: absolute; background: #ffe240; mix-blend-mode: multiply; border-radius: 3px; pointer-events: none; }
     /* La visionneuse (visionneuse.js) : un document en grand, par-dessus la page */
@@ -810,17 +814,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.29.0&d=20261227-0746"></script>
-  <script src="racines.js?v=1.29.0"></script>
-  <script src="recits.js?v=1.29.0&d=20261227-0746"></script>
-  <script src="famille.js?v=1.29.0&d=20261227-0746"></script>
-  <script src="extraits.js?v=1.29.0&d=20261227-0746"></script>
-  <script src="actes-lus.js?v=1.29.0&d=20261227-0746"></script>
-  <script src="visionneuse.js?v=1.29.0"></script>
-  <script src="lieux.js?v=1.29.0&d=20261227-0746"></script>
+  <script src="ancetres.js?v=1.30.0&d=20261227-0915"></script>
+  <script src="racines.js?v=1.30.0"></script>
+  <script src="recits.js?v=1.30.0&d=20261227-0915"></script>
+  <script src="famille.js?v=1.30.0&d=20261227-0915"></script>
+  <script src="extraits.js?v=1.30.0&d=20261227-0915"></script>
+  <script src="actes-lus.js?v=1.30.0&d=20261227-0915"></script>
+  <script src="visionneuse.js?v=1.30.0"></script>
+  <script src="lieux.js?v=1.30.0&d=20261227-0915"></script>
   <script>
 "use strict";
-const VERSION = "1.29.0";
+const VERSION = "1.30.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2814,8 +2818,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.29.0"></script>
-  <script src="export.js?v=1.29.0"></script>
-  <script src="film.js?v=1.29.0"></script>
+  <script src="carte.js?v=1.30.0"></script>
+  <script src="export.js?v=1.30.0"></script>
+  <script src="film.js?v=1.30.0"></script>
 </body>
 </html>
