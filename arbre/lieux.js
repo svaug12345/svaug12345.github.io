@@ -183,6 +183,7 @@ window.LIEUX = {
   "Tréogat (Finistère)": ["Tréogat", "Finistère", 47.908, -4.342],
   "Plonéour-Lanvern (Finistère)": ["Plonéour-Lanvern", "Finistère", 47.907, -4.268],
   "Plobannalec (Finistère)": ["Plobannalec", "Finistère", 47.827, -4.233],
+  "Lababan (Finistère)": ["Lababan", "Finistère", 47.944, -4.377],
   "Plovan (Finistère)": ["Plovan", "Finistère", 47.917, -4.364],
   "Penmarc'h (Finistère)": ["Penmarc'h", "Finistère", 47.814, -4.337],
   "Treffiagat (Finistère)": ["Treffiagat", "Finistère", 47.808, -4.263],

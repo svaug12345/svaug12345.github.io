@@ -606,9 +606,6 @@ window.NOMMES = {
 "jebalouinf": [
 "Décès de Guillaume Balouin, Tréogat, 7 juin 1820|Archives départementales du Finistère, 3 E 372/29/8, vue 2"
 ],
-"jejaouenf": [
-"Décès de Louise Le Berre, Pouldreuzic, 28 février 1856|Archives départementales du Finistère, 3 E 268/21/4, vue 3, acte n° 13"
-],
 "jemourrain": [
 "Mariage Le Calvez × Mourrain, Pont-l'Abbé, 16 janvier 1858|Archives départementales du Finistère, 3 E 263/22/6, vue 2, acte n° 2"
 ],
@@ -768,6 +765,9 @@ window.NOMMES = {
 "mnbeaucourt": [
 "Mort de Charles Louis François Frizon à Vermand, 20 juillet 1781|Archives départementales de l'Aisne, 5Mi1298 (1747-1789, sépultures), vue 210"
 ],
+"mrvoquer": [
+"Sépulture de Marguerite Stéphan, Peumerit, mai 1790|Archives départementales du Finistère, 3 E 198/4, vue 296"
+],
 "navez": [
 "Mariage Houët × Dubosc, Rouen, 3 octobre 1889|Archives de la Seine-Maritime, état civil de Rouen, 4 E 11301, mariages d'octobre-novembre 1889, acte n° 592",
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34",
@@ -804,9 +804,15 @@ window.NOMMES = {
 "pietri": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
 ],
+"pijolivetf": [
+"Mariage Jolivet × Le Guellec, Plogastel-Saint-Germain, 17 janvier 1809|Archives départementales du Finistère, 3 E 206/13/13, vue 1, acte n° 1"
+],
 "pivigouroux": [
 "Mariage Jolivet × Le Corre, Plogastel-Saint-Germain, 10 juillet 1887|Archives départementales du Finistère, 3 E 206/28/5, vues 6 et 7, acte n° 12",
 "Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26"
+],
+"pivoquer": [
+"Mariage Brigant × Voquer, Peumerit, 27 janvier 1761|Archives départementales du Finistère, 3 E 198/2, vue 171"
 ],
 "plarive": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
