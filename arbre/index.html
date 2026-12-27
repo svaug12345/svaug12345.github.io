@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.36.0
+  Version 1.37.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,8 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.37.0 (27/12/2026) : LE DOSSIER COMPLET DE FÉLIX MERMET (demande de Seb) : page felix-mermet/ (récit, contexte, cartes, photos, documents, sources) et son PDF ;
+     bouton « Lire son dossier complet » sur la fiche (champ « dossier » d'une personne : [adresse, titre, phrase]). Poya : la « trentaine d'individus » de sa lettre était le camp.
    • v1.36.0 (27/12/2026) : FÉLIX MERMET, le frère aîné de Philippe, retrouvé en Australie (demande de Seb) : sept dossiers des Archives nationales d'Australie, son histoire, une figure ; Philippe et Livie complétés. Texte seulement, images dans le dépôt privé.
    • v1.35.0 (27/12/2026) : TOUTES LES FICHES REPASSÉES (demande de Seb). Ligne « Reste à trouver » dans la fiche d'une personne décédée (fonction manque()) ; dates vérifiées dans le fichier des décès ; 12 figures de plus et 3 refaites. Dépôt privé : base/ et scripts/refaire.py refont tout.
    • v1.34.0 (27/12/2026) : LE DEUXIÈME ENVOI DE L'ONCLE (demande de Seb). Neuf photos de plus (équipage du B-26, maison des Meilleux, testament de Philippe Ceccaldi, Jane en Côte d'Ivoire, Edgard Domissy) ; les légendes des photos de groupe disent enfin qui est qui ; la cousine Livia et sa famille.
@@ -557,6 +559,8 @@
     #panneau .src a, #panneau .limites a { color: #24499f; }
     #panneau .epoque { color: var(--gris); font-variant-numeric: lining-nums; }
     #panneau .ruban { padding: 10px 12px; border: 1px solid #e6d7a8; border-radius: 6px; background: #fff8e1; }
+    #panneau a.dossier { display: block; margin: 12px 0; padding: 14px 16px; border-radius: 8px; background: var(--toile); color: #dbe4f7; text-decoration: none; }
+    #panneau a.dossier b { display: block; font-size: 19px; font-weight: 800; color: #fff; text-decoration: underline; text-underline-offset: 3px; }  #panneau a.dossier:hover { background: #142a68; }
     .ruban b, .figures em { display: block; font-style: normal; font-weight: 800; color: var(--v-encre); }
     .figures, .etapes, .lieux, .limites { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
     .figures button { width: 100%; padding: 9px 12px; border: 1px solid #e6d7a8; border-radius: 6px; background: #fff8e1; text-align: left; line-height: 1.3; font-size: 16px; }
@@ -852,18 +856,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.36.0&d=20261227-1302"></script>
-  <script src="racines.js?v=1.36.0"></script>
-  <script src="recits.js?v=1.36.0&d=20261227-1302"></script>
-  <script src="famille.js?v=1.36.0&d=20261227-1302"></script>
-  <script src="nommes.js?v=1.36.0&d=20261227-1302"></script>
-  <script src="extraits.js?v=1.36.0&d=20261227-1302"></script>
-  <script src="actes-lus.js?v=1.36.0&d=20261227-1302"></script>
-  <script src="visionneuse.js?v=1.36.0"></script>
-  <script src="lieux.js?v=1.36.0&d=20261227-1302"></script>
+  <script src="ancetres.js?v=1.37.0&d=20261227-1343"></script>
+  <script src="racines.js?v=1.37.0"></script>
+  <script src="recits.js?v=1.37.0&d=20261227-1343"></script>
+  <script src="famille.js?v=1.37.0&d=20261227-1343"></script>
+  <script src="nommes.js?v=1.37.0&d=20261227-1343"></script>
+  <script src="extraits.js?v=1.37.0&d=20261227-1343"></script>
+  <script src="actes-lus.js?v=1.37.0&d=20261227-1343"></script>
+  <script src="visionneuse.js?v=1.37.0"></script>
+  <script src="lieux.js?v=1.37.0&d=20261227-1343"></script>
   <script>
 "use strict";
-const VERSION = "1.36.0";
+const VERSION = "1.37.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2446,6 +2450,7 @@ function fiche(id) {
     ${proches(id, parents, unions)}
     <div class="liens">${!ici && !partout && (fratries.has(id) || fratrie(id).some((q) => A.personnes[q].cache)) ? `<button class="lien" data-act="fratrie" data-id="${id}">${fratries.has(id) ? "Replier" : "Montrer"} ses frères et sœurs dans l'arbre</button>` : ""}<button class="lien" data-act="foyer" data-id="${id}">${foyer && foyer.id === id ? "Revoir toute la famille" : foyer ? "Le mettre au centre" : "Voir sa famille proche"}</button>${autresModes(id, parents, unions)}<button class="lien" data-act="vues" data-id="${id}">Changer de vue…</button><button class="lien" data-act="carte" data-id="${id}">Sa carte</button>${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${ici || (foyer && foyer.id in montee(id)) ? "" : `<button class="lien" data-act="exclure" data-id="${id}">Masquer sa branche</button>`}${ici && foyer.id !== id ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>
     ${p.figure ? `<p class="ruban"><b>★ ${sur(p.figure[0])}</b>${sur(p.figure[1])}</p>` : ""}
+    ${p.dossier ? `<a class="dossier" href="${sur(p.dossier[0])}"><b>${sur(p.dossier[1])}</b>${sur(p.dossier[2])}</a>` : ""}
     ${lesPhotos(p.photos || [])}
     ${dl ? `<dl>${dl}</dl>` : ""}${phrases.map((t) => `<p>${sur(t)}</p>`).join("")}
     ${temps ? `<h3>Son époque</h3><p class="epoque">${temps}</p>` : ""}${place ? `<h3>Sa place dans la lignée</h3><p class="epoque">${place}</p>` : ""}
@@ -2977,8 +2982,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.36.0"></script>
-  <script src="export.js?v=1.36.0"></script>
-  <script src="film.js?v=1.36.0"></script>
+  <script src="carte.js?v=1.37.0"></script>
+  <script src="export.js?v=1.37.0"></script>
+  <script src="film.js?v=1.37.0"></script>
 </body>
 </html>

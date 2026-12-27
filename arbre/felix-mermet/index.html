@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<!--
+  Félix Mermet, le dossier complet — page de L'arbre de famille (baiji.fr/arbre/felix-mermet/)
+  Version 1.0.0 (27/12/2026), demande de Seb. Reliée à la fiche « felixeug » par le champ « dossier ».
+  Le PDF (felix-mermet.pdf) se refabrique avec scripts/dossier_pdf.py du dépôt privé après chaque changement ici.
+  Images : documents officiels australiens (droits expirés, cote sous chaque image), photos de famille, images libres créditées.
+  Les lettres de Félix ne sont pas montrées, seulement résumées ou citées brièvement.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3a8a">
+<title>Félix Mermet, le dossier complet</title>
+<meta name="description" content="La vie de Félix Eugène Mermet, de Paris à l'Australie.">
+<link rel="icon" href="../icones/icone-192.png">
+<script src="/journal.js" defer></script>
+<style>
+@font-face { font-family: "Playwrite FR"; src: url(../polices/playwrite-fr.woff2) format("woff2"); font-weight: 100 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../polices/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../polices/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(../polices/alegreya-sans-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root { --toile: #1d3a8a; --papier: #fbfcff; --carreau: #dbe4f7; --encre: #1a2447; --gris: #505c80; --v: #f6bd3a; --rouge: #c22d21; --lien: #24499f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 400 19px/1.55 "Alegreya Sans", system-ui, sans-serif; }
+a { color: var(--lien); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--v); outline-offset: 3px; }
+.couverture { background: var(--toile); color: #fff; }
+.couverture > div { max-width: 1040px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 20px 40px; display: grid; gap: 24px; }
+.couverture nav a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 700; }
+.couverture h1 { margin: 0 0 12px; font: 400 clamp(34px, 7vw, 60px)/1.45 "Playwrite FR", cursive; }
+.couverture p { margin: 0 0 20px; font-size: 22px; line-height: 1.4; max-width: 30em; }
+.couverture img { display: block; width: 100%; max-width: 340px; height: auto; border-radius: 6px; }
+.pdf { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 22px; border-radius: 8px; background: var(--v); color: #1a2447; font-weight: 800; text-decoration: none; }
+.pdf:hover { background: #ffd062; }
+main, .sommaire { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.sommaire { padding-top: 32px; }
+.sommaire h2 { margin-top: 0; }
+.sommaire ol { margin: 0; padding: 0; list-style: none; }
+.sommaire a { display: block; padding: 9px 0; border-bottom: 1px solid var(--carreau); font-weight: 700; text-decoration: none; }
+.sommaire a:hover { text-decoration: underline; }
+section { padding: 48px 0 8px; }
+h2 { margin: 0 0 18px; font-size: clamp(28px, 5vw, 36px); line-height: 1.15; font-weight: 800; text-wrap: balance; }
+h3 { margin: 32px 0 8px; font-size: 23px; line-height: 1.25; font-weight: 800; }
+p { margin: 0 0 16px; }
+.chapeau { font-size: 23px; line-height: 1.45; }
+.reperes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 28px; margin: 24px 0; }
+.reperes b { display: block; color: var(--rouge); font-weight: 800; }
+figure { margin: 26px 0; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--carreau); border-radius: 4px; background: #fff; }
+.moyen { max-width: 540px; margin-inline: auto; }
+figcaption { margin-top: 8px; font-size: 17px; line-height: 1.4; color: var(--gris); }
+figcaption small { display: block; font-size: 14.5px; }
+.paire { display: grid; gap: 8px 28px; margin: 26px 0; align-items: start; }
+.paire figure { margin: 0 0 16px; }
+.contexte { margin: 28px 0; padding: 20px 22px 6px; background: var(--carreau); border-radius: 8px; }
+.contexte h3, .extrait h3 { margin-top: 0; }
+.extrait { margin: 26px 0; padding: 20px 22px 6px; background: #fff; border: 1px solid #b9c8ec; border-radius: 8px; }
+.nuance, .ignore { color: var(--gris); }
+.etapes { margin: 20px 0; padding: 0; list-style: none; }
+.etapes li { padding: 10px 0; border-bottom: 1px solid var(--carreau); }
+.etapes b { display: block; }
+.lettres dt { font-weight: 800; }
+.lettres dd { margin: 0 0 14px; }
+blockquote { margin: 32px 0; font-size: 27px; line-height: 1.35; font-weight: 700; color: var(--toile); }
+blockquote p { margin: 0 0 6px; }
+blockquote footer { font-size: 17px; font-weight: 400; color: var(--gris); }
+ul { padding-left: 1.2em; margin: 0 0 16px; }
+li { margin-bottom: 8px; }
+table { width: 100%; margin: 20px 0; border-collapse: collapse; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--carreau); text-align: left; vertical-align: top; }
+.dates th { width: 40%; }
+.plan svg { display: block; width: 100%; height: auto; background: var(--carreau); border-radius: 6px; font: 700 17px "Alegreya Sans", sans-serif; }
+.plan .t { fill: #fff; stroke: #9db0dc; stroke-width: 1; }
+.plan .r { fill: none; stroke: var(--rouge); stroke-width: 2; stroke-dasharray: 6 5; }
+.plan circle { fill: var(--rouge); }  .plan circle.q { fill: var(--gris); }
+.plan text { fill: var(--encre); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.plan .p { font-weight: 400; font-size: 14.5px; }
+.monde svg { font-size: 21px; }  .monde .p { font-size: 18px; }
+.australie { max-width: 540px; margin-inline: auto; }
+.fin { max-width: 760px; margin: 40px auto 0; padding: 28px 20px calc(48px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.fin a:not(.pdf) { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+@media (min-width: 700px) {
+  .couverture > div { grid-template-columns: 1fr 340px; column-gap: 48px; align-items: center; }
+  .couverture nav { grid-column: 1 / -1; }
+  .paire { grid-template-columns: 1fr 1fr; }
+  .sommaire ol { columns: 2; column-gap: 36px; }  .sommaire li { break-inside: avoid; margin: 0; }
+}
+@media (max-width: 699px) { .plan.monde { overflow-x: auto; }  .plan.monde svg { min-width: 620px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* La visionneuse (visionneuse.js) : un document en grand, par-dessus la page */
+#dlg-acte { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #161a22; color: #fff; overflow: hidden; }
+#dlg-acte[open] { display: grid; grid-template-rows: auto 1fr auto; }  #dlg-acte [hidden] { display: none; }
+.vis-haut { display: flex; align-items: center; gap: 12px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px 16px; }
+.vis-haut b { flex: 1; min-width: 0; font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vis-scene { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }  .vis-scene:active { cursor: grabbing; }
+.vis-toile { position: absolute; left: 0; top: 0; transform-origin: 0 0; isolation: isolate; }  .vis-toile img { display: block; width: 100%; height: 100%; }
+.vis-toile i { position: absolute; background: #ffe240; mix-blend-mode: multiply; border-radius: 3px; }  #dlg-acte.sans .vis-toile i { display: none; }
+.vis-mot { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 90%; margin: 0; padding: 8px 14px; border-radius: 8px; background: rgba(0, 0, 0, .78); font-size: 15px; line-height: 1.35; text-align: center; }
+.vis-mot:empty { display: none; }  .vis-mot a { color: #ffe240; }
+.vis-bas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+.vis-groupe { display: flex; align-items: center; gap: 6px; }  .vis-groupe span { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+#dlg-acte button { min-width: 48px; min-height: 48px; padding: 0 12px; border: 1px solid #5b6476; border-radius: 8px; background: #262c38; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+#dlg-acte .vis-groupe button { font-size: 20px; }  #dlg-acte .vis-groupe button:nth-child(2) { font-size: 16px; }  #dlg-acte .vis-fermer { font-size: 28px; line-height: 1; }
+#dlg-acte button:disabled { opacity: .35; cursor: default; }  #dlg-acte button[aria-pressed="true"] { background: #ffe240; border-color: #ffe240; color: #161a22; }
+#dlg-acte button:focus-visible { outline: 3px solid #ffe240; outline-offset: 2px; }
+@page { size: A4; margin: 17mm 17mm 18mm; }
+@media print {
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 11.5pt; line-height: 1.45; background: #fff; }
+  .couverture nav, .pdf, .fin, dialog { display: none !important; }
+  .couverture { break-after: page; height: 260mm; border-radius: 4mm; }
+  .couverture > div { height: 100%; grid-template-columns: 1fr; align-content: center; justify-items: start; padding: 16mm; }
+  .couverture h1 { font-size: 40pt; }  .couverture p { font-size: 16pt; }  .couverture img { max-width: 78mm; }
+  main, .sommaire { max-width: none; padding: 0; }
+  .sommaire { break-after: page; }  .sommaire ol { columns: 1; }  .sommaire a { color: var(--encre); }
+  section { padding: 0 0 6mm; }  section + section { padding-top: 5mm; }
+  h2 { font-size: 22pt; }  h3 { font-size: 14.5pt; margin-top: 6mm; }  h2, h3 { break-after: avoid; }
+  .chapeau { font-size: 14pt; }  blockquote { font-size: 16pt; margin: 6mm 0; }  blockquote footer, figcaption { font-size: 10pt; }  figcaption small { font-size: 8.5pt; }
+  p, li { orphans: 3; widows: 3; }
+  figure, blockquote, .contexte, .extrait, tr, .lettres dd, .etapes li, .reperes div { break-inside: avoid; }
+  .lettres dt { break-after: avoid; }
+  figure { margin: 5mm 0; }  figure img { max-height: 84mm; width: auto; max-width: 100%; }
+  .paire { grid-template-columns: 1fr 1fr; gap: 0 7mm; margin: 5mm 0; }  .paire figure img { max-height: 92mm; }  .moyen { max-width: 130mm; }  .moyen img { max-height: 80mm; }  #haute-cour .moyen img { max-height: 105mm; }
+  .reperes { grid-template-columns: 1fr 1fr; }  .plan svg { max-height: 95mm; width: auto; max-width: 100%; }  .moyen, .australie { margin-inline: 0; }  .australie { max-width: none; }  .australie svg { height: 150mm; max-height: 150mm; }  .plan.monde svg { min-width: 0; }
+  th, td { padding: 1.6mm 3mm 1.6mm 0; }
+  a { color: inherit; }  .refs a { color: var(--lien); }
+}
+</style>
+</head>
+<body>
+<header class="couverture"><div>
+<nav aria-label="Retour"><a href="../#qui=felixeug">← L'arbre de famille</a></nav>
+<div><h1>Félix Mermet</h1>
+<p>Né à Paris en 1914, parti au bout du monde, interné pendant la guerre, devenu australien.</p>
+<a class="pdf" href="felix-mermet.pdf" download="Félix Mermet - le dossier.pdf">Télécharger en PDF</a></div>
+<img src="../photos/felix-eugene-mermet.jpg" width="761" height="1000" alt="Félix Mermet dans les années 1930">
+</div></header>
+<nav class="sommaire" aria-label="Sommaire"><h2>Sommaire</h2><ol><li><a href="#resume">Félix en une page</a></li><li><a href="#enfance">1914-1935 : Paris, puis Romans</a></li><li><a href="#partir">1935-1942 : le Maroc, puis le bout du monde</a></li><li><a href="#arrestation">Mars 1942 : le refus et l'arrestation</a></li><li><a href="#haute-cour">Mai 1942 : huit hommes devant la Haute Cour</a></li><li><a href="#camp">1942-1943 : quinze mois au camp de Liverpool</a></li><li><a href="#liberation">2 septembre 1943 : libre, sous conditions</a></li><li><a href="#wollongong">1945-1949 : maçon, marchand de timbres, australien</a></li><li><a href="#herbes">1952-1957 : la ferme aux herbes</a></li><li><a href="#ignore">Ce qu'on ne sait pas</a></li><li><a href="#dates">Toutes les dates</a></li><li><a href="#sources">Les sources</a></li></ol></nav>
+<main id="panneau">
+<section id="resume">
+<h2>Félix en une page</h2>
+<p class="chapeau">Un jeune homme de Paris et de Romans part planter du coton en Nouvelle-Calédonie. La guerre l'y rattrape. Arrêté, expulsé, interné en Australie, il n'en repart pas : il devient maçon, marchand de timbres, australien, puis auteur de livres sur les herbes.</p>
+<div class="reperes">
+<div><b>2 mai 1914</b>Il naît à Paris, aîné de Félix Mermet et de Livie Ceccaldi.</div>
+<div><b>Juillet 1936</b>Il s'installe en Nouvelle-Calédonie. Il a une ferme à Poya.</div>
+<div><b>2 mars 1942</b>Il est arrêté : il a refusé de s'inscrire dans la milice et l'a écrit.</div>
+<div><b>20 mai 1942</b>Il débarque en Australie, expulsé avec sept autres Français.</div>
+<div><b>2 septembre 1943</b>Il sort du camp de Liverpool.</div>
+<div><b>24 juin 1949</b>Il devient australien.</div>
+<div><b>1955 à 1957</b>Il publie trois livres depuis sa ferme aux herbes.</div>
+<div><b>Après 1957</b>On perd sa trace.</div>
+</div>
+<figure class="plan monde"><svg class="carte" viewBox="0 0 960 455" role="img" aria-label="Carte : de Paris au Maroc, puis à la Nouvelle-Calédonie et en Australie"><path class="t" d="M829 323L827 325L828 326L824 326L823 325L829 323ZM678 306L680 316L683 315L686 318L687 324L689 326L691 335L701 340L704 349L706 350L706 348L708 349L709 353L713 356L719 364L718 369L720 375L718 386L711 395L706 405L705 412L704 413L697 413L690 417L691 418L687 416L687 415L684 415L686 414L685 413L679 417L670 415L664 411L664 407L660 404L662 403L657 404L659 401L657 398L655 402L652 402L654 401L656 395L656 391L653 396L647 401L645 400L646 399L645 397L641 394L641 391L628 387L607 390L600 393L596 397L582 397L575 401L568 401L562 398L562 395L564 396L565 394L565 388L561 377L555 365L557 366L556 362L559 365L556 358L558 347L559 349L569 342L587 338L592 331L592 327L595 324L597 329L598 326L597 324L602 324L601 324L601 321L603 320L602 319L605 319L604 317L606 315L607 316L607 314L610 315L611 313L613 314L616 317L616 320L618 318L622 319L623 318L621 316L626 308L629 306L635 307L635 305L632 303L644 307L648 305L647 307L649 308L650 306L652 308L650 311L648 311L646 318L665 330L668 328L670 323L671 314L674 302L675 301L678 306ZM822 328L823 331L819 332L817 331L818 329L822 328ZM764 340L775 348L773 348L767 345L764 340ZM614 253L618 250L616 253L619 256L615 255L617 260L614 257L613 252L616 247L614 253ZM572 222L581 211L581 213L572 222ZM593 208L595 210L591 213L590 207L593 208ZM595 219L592 216L595 212L597 212L595 219ZM601 210L603 210L604 214L603 215L601 211L600 209L601 210ZM604 205L606 211L605 210L600 204L604 205ZM585 201L589 202L587 206L584 201L585 201ZM730 284L728 284L725 280L726 279L730 284ZM718 276L715 271L709 268L718 273L718 276ZM659 291L655 291L658 287L660 288L659 291ZM623 268L626 269L627 272L623 270L618 270L616 270L615 271L616 268L623 268ZM611 269L612 271L610 272L607 270L611 269ZM594 292L582 293L582 291L585 291L592 292L595 290L594 292ZM583 295L586 298L584 299L583 298L578 296L583 295ZM575 291L578 291L579 292L572 294L569 294L570 292L574 293L575 292L573 290L575 291ZM564 290L565 291L563 293L562 292L560 290L564 290ZM525 263L527 267L528 267L528 269L525 268L524 266L522 265L523 263L525 263ZM183 14L186 15L180 17L180 14L183 14ZM188 109L198 110L198 112L192 112L187 111L188 109ZM186 95L189 97L191 99L190 99L184 96L186 95ZM232 109L230 110L230 112L224 113L223 111L232 109ZM169 17L165 21L165 18L169 17ZM142 26L139 30L136 26L140 24L142 26ZM886 7L888 9L885 9L880 7L886 7ZM897 29L898 30L891 31L892 29L897 29ZM940 17L942 17L942 19L940 19L941 19L936 22L936 21L934 20L933 18L937 19L936 17L940 17ZM714 274L716 274L714 279L708 282L704 282L699 280L705 279L706 277L706 279L709 279L712 277L712 274L714 274ZM612 291L601 298L598 299L598 296L604 292L612 291ZM685 425L691 427L698 425L699 431L698 430L697 435L696 435L695 433L693 437L689 437L690 436L687 434L686 431L687 432L684 428L684 425L685 425ZM801 401L805 402L807 409L810 410L810 407L813 412L818 414L821 412L823 412L820 419L817 419L816 423L811 428L807 427L809 423L803 419L807 417L808 413L807 410L808 410L802 403L803 403L800 402L799 399L801 401ZM800 427L806 426L805 430L798 436L800 438L796 437L793 440L791 446L786 449L780 448L773 447L775 446L774 445L776 444L775 443L781 439L792 434L798 424L800 424L799 425L800 427ZM607 218L610 226L608 230L606 226L605 233L604 231L600 231L600 226L597 224L596 226L593 224L591 228L592 223L597 220L598 222L598 223L600 223L603 219L605 219L605 216L607 218ZM587 179L592 180L591 183L593 186L588 193L590 198L592 199L593 197L595 200L596 198L598 199L597 200L600 204L598 203L593 199L593 202L590 199L585 199L586 196L585 195L584 197L583 195L582 189L584 190L585 180L587 179ZM638 259L640 260L641 266L644 270L646 270L650 266L656 263L687 275L688 279L697 283L697 284L693 285L700 294L702 294L703 296L706 297L705 298L709 299L707 301L696 298L689 290L680 287L680 290L674 290L678 293L675 295L669 295L665 290L665 289L660 291L661 288L659 286L661 286L659 285L660 285L658 280L653 277L640 272L639 269L638 273L636 273L635 270L632 268L639 267L640 265L633 266L632 263L628 262L629 260L633 258L638 259ZM603 252L598 255L584 255L583 258L585 262L589 260L597 260L588 264L592 268L592 271L594 275L589 276L589 273L586 271L587 268L584 269L584 280L581 280L580 278L580 271L578 270L584 252L587 251L598 253L603 249L604 250L603 252ZM531 281L535 282L536 285L543 285L545 283L552 285L554 288L560 289L560 293L559 292L527 287L527 286L522 284L525 281L531 281ZM486 235L490 235L503 247L504 248L505 247L513 254L511 256L515 254L516 256L515 259L518 261L520 265L520 267L523 266L525 268L524 281L520 279L519 281L511 274L497 255L495 249L491 247L488 242L482 237L481 233L486 235ZM569 229L571 228L573 230L572 232L574 231L574 233L580 234L575 236L577 238L572 239L573 241L570 241L575 247L573 248L578 252L574 252L573 260L569 261L567 264L568 266L567 269L563 273L561 274L559 270L557 271L554 269L549 271L548 268L543 269L541 262L538 260L537 253L540 248L547 251L548 245L554 243L558 238L564 236L564 234L569 228L569 229ZM676 31L678 37L678 42L684 55L680 52L677 53L675 59L679 63L679 66L678 64L675 63L673 67L672 64L674 45L671 40L672 36L675 35L676 34L674 32L676 31ZM680 74L684 75L687 73L686 76L687 77L689 77L681 79L678 83L672 80L667 80L666 82L669 84L665 85L664 81L666 77L670 77L671 69L680 74ZM670 85L673 93L669 99L669 103L667 107L668 109L666 111L664 112L665 109L664 109L660 113L659 111L657 113L653 113L653 113L652 111L650 113L652 114L647 118L645 116L646 113L640 114L633 114L632 116L627 116L627 114L636 110L647 109L652 102L654 101L652 103L653 104L658 103L664 96L664 88L666 86L669 87L670 86L668 86L670 85ZM641 115L643 117L641 119L638 118L635 121L634 119L632 119L636 115L641 115ZM628 117L631 117L630 119L632 120L629 127L626 128L627 125L626 127L624 127L624 124L626 122L625 119L625 121L623 122L622 120L624 121L622 119L627 116L628 117ZM587 163L586 166L583 161L586 154L589 152L590 153L587 163ZM545 174L546 175L542 180L540 181L536 179L536 177L539 174L545 174ZM418 216L421 218L426 226L425 230L421 232L419 231L418 228L417 223L419 217L420 217L418 216ZM293 308L297 320L296 322L294 321L295 325L293 332L284 359L277 362L271 360L268 349L270 343L273 337L271 329L273 324L281 322L281 321L283 320L285 318L285 319L287 317L287 313L290 311L290 308L292 306L293 308ZM130 87L129 94L126 95L125 92L124 87L128 86L130 87ZM129 79L128 85L126 83L126 80L129 79ZM154 98L152 105L143 101L141 100L143 99L154 98ZM78 14L73 18L83 19L80 22L77 23L79 24L75 24L81 25L85 30L90 33L91 35L88 34L91 36L90 38L95 38L97 39L92 44L96 45L91 46L78 47L75 49L67 49L73 45L77 45L80 42L77 44L74 43L69 42L73 40L73 38L71 38L73 37L79 36L78 35L78 32L76 31L78 29L70 30L69 29L71 25L69 25L69 24L67 28L69 22L65 22L67 21L67 18L69 17L68 16L70 14L78 14ZM61 29L65 28L68 31L64 33L66 38L64 40L50 44L51 43L49 43L51 42L48 42L50 41L48 41L50 40L54 39L50 39L54 36L49 36L51 34L49 32L55 32L57 30L54 30L56 28L59 28L59 29L60 27L62 28L61 29ZM-40 -29L-40 -9L-40 -18L-40 -13L828 -13L823 -11L816 -13L814 -13L817 -12L806 -11L813 -12L813 -11L818 -11L819 -10L821 -10L823 -8L822 -7L827 -3L825 -1L817 -3L817 -2L799 2L790 6L789 8L785 6L781 6L772 9L773 6L767 9L761 9L755 16L756 18L760 17L758 20L760 24L758 25L757 24L759 23L758 23L755 24L754 27L755 30L747 32L747 37L740 37L739 42L733 46L728 28L730 22L734 19L734 17L740 17L755 6L762 4L764 -1L769 -2L765 -3L760 -2L759 2L756 1L747 6L748 4L746 4L748 0L735 1L723 9L723 10L727 12L711 13L710 12L715 11L704 9L700 11L675 11L645 29L651 31L651 34L655 32L654 33L656 33L653 35L659 33L658 35L659 32L664 32L670 36L668 37L671 41L667 46L665 56L646 75L637 80L633 79L633 77L631 78L623 84L622 87L614 92L613 94L617 96L621 103L622 108L620 111L614 112L613 114L612 113L609 115L608 111L610 108L608 104L611 104L610 100L606 99L605 100L602 99L605 96L604 96L605 93L600 91L587 96L590 94L588 93L592 89L590 87L587 87L578 94L573 95L573 98L578 99L579 103L582 103L586 100L594 102L592 104L583 107L579 112L584 115L586 121L590 125L583 124L585 124L590 129L583 131L588 131L591 133L589 134L591 134L590 136L589 136L589 139L586 141L583 146L581 146L582 148L579 148L581 149L581 151L579 151L577 155L574 155L575 156L572 159L570 159L568 162L561 162L559 164L556 161L556 165L543 168L543 173L541 173L540 170L541 168L538 168L536 166L530 170L528 170L524 178L527 183L537 193L539 204L537 210L530 213L528 213L528 216L526 214L527 217L524 215L526 218L522 221L520 221L521 215L515 213L515 210L513 211L511 206L508 204L504 204L504 201L501 201L500 206L497 214L497 218L500 218L502 227L507 228L514 235L515 244L518 251L517 250L515 251L506 245L501 230L495 222L494 222L496 208L492 195L491 188L490 188L488 184L487 187L485 187L485 188L482 191L481 190L479 191L479 188L477 190L478 184L476 177L476 178L474 176L476 176L469 170L467 164L466 162L463 163L462 159L461 159L462 160L462 164L460 166L459 164L458 166L457 164L457 167L456 165L454 167L454 165L454 167L452 167L451 164L451 166L447 169L446 172L440 175L435 181L428 186L428 188L420 191L419 194L420 201L419 200L420 201L417 210L418 214L416 214L414 217L416 218L412 219L408 223L404 220L391 188L388 174L389 171L388 168L390 166L388 167L389 164L386 164L386 169L379 170L373 164L378 163L379 161L376 162L373 161L371 159L372 158L370 159L367 158L363 151L342 153L327 150L325 150L323 144L314 147L302 141L296 132L294 132L291 130L291 132L287 132L288 134L286 135L287 135L290 142L296 146L296 148L298 154L300 149L302 149L301 156L304 157L312 156L322 147L323 155L325 158L331 159L336 164L330 172L329 171L328 173L327 178L323 179L322 182L318 183L316 186L306 188L304 192L293 196L290 198L270 204L268 202L265 193L266 188L264 184L257 175L251 170L251 163L248 158L244 156L235 140L232 140L234 134L231 142L227 138L223 133L224 137L237 157L236 158L237 162L241 165L244 179L249 182L252 192L259 196L268 205L265 209L267 209L272 213L275 213L296 209L299 207L301 208L300 213L301 213L299 214L299 217L287 238L255 268L251 276L249 282L252 286L252 291L253 298L257 301L256 310L258 317L257 320L254 324L244 329L240 334L232 338L235 349L236 349L236 356L225 363L224 373L213 386L205 393L195 397L183 397L172 400L167 397L166 399L163 392L165 391L165 388L159 376L153 369L150 357L150 349L139 331L138 322L142 312L146 307L147 302L144 294L145 291L141 282L144 281L140 280L139 275L130 266L127 262L129 263L126 259L128 258L129 255L131 256L129 254L130 254L129 252L131 244L130 240L127 240L127 238L124 236L124 238L119 237L119 238L118 237L118 238L115 239L113 236L113 234L112 234L113 233L108 230L104 230L106 229L96 231L82 237L77 235L77 234L72 235L59 238L39 226L36 222L37 221L36 221L34 215L27 210L28 208L27 208L28 207L25 208L22 205L23 204L21 204L22 201L27 201L23 201L22 198L18 195L22 191L24 182L23 176L24 173L21 169L20 170L21 166L25 158L29 154L31 148L35 146L37 141L43 139L51 132L50 126L52 122L62 116L66 108L69 108L71 111L78 110L82 111L95 105L106 104L112 105L117 103L123 104L130 102L133 105L136 104L133 106L136 111L132 115L133 117L141 121L153 122L155 126L168 131L172 129L173 123L179 120L192 124L194 126L210 129L218 126L224 128L232 126L238 114L237 106L239 104L233 104L225 107L218 104L216 104L215 106L212 107L209 105L203 105L206 103L202 104L203 103L201 101L202 99L198 98L199 97L202 97L200 96L201 93L197 93L198 91L200 89L209 89L213 88L210 87L210 86L218 86L227 83L234 82L240 86L248 87L255 87L260 85L262 83L260 80L241 70L245 69L246 66L248 66L245 64L248 63L251 61L237 64L234 66L235 64L233 65L234 67L236 69L240 69L240 70L236 70L229 73L227 72L228 70L224 69L228 66L221 65L220 64L224 64L222 64L221 61L221 63L217 64L212 67L212 71L209 70L207 77L203 81L209 87L203 87L198 91L200 88L193 87L188 88L190 90L188 90L188 91L183 89L183 91L186 94L184 94L185 95L183 96L189 99L189 101L187 99L185 100L187 102L183 101L185 106L183 104L182 106L181 103L180 104L177 100L180 98L184 99L185 99L177 98L175 96L177 95L170 90L171 84L160 79L163 79L160 77L156 76L150 69L147 71L146 67L141 68L141 74L146 76L150 82L157 83L155 85L166 90L166 92L160 89L158 92L161 95L156 100L154 99L157 95L155 91L136 81L132 75L126 73L115 78L107 76L104 78L104 83L93 88L89 93L91 96L88 98L87 101L84 102L81 104L72 105L67 107L62 102L53 103L55 98L52 97L54 95L51 96L55 87L55 82L53 78L59 75L82 77L84 76L86 68L88 70L85 67L86 65L82 63L82 61L83 61L73 59L71 58L73 57L71 56L77 54L79 56L85 55L83 51L92 52L91 51L96 49L98 46L108 44L104 43L108 44L107 42L110 37L113 36L120 36L120 35L122 34L125 36L126 34L130 35L126 32L127 31L126 28L124 26L124 22L128 22L128 20L124 22L126 20L134 18L132 22L135 23L130 27L129 29L131 31L135 32L135 33L137 33L144 31L150 35L147 33L149 33L164 30L170 31L177 26L175 29L177 29L177 22L179 18L183 18L187 21L190 20L191 15L188 15L187 12L214 9L207 5L199 6L185 9L184 7L182 8L183 7L178 6L179 2L177 -3L179 -5L194 -12L194 -14L191 -16L182 -16L178 -14L177 -12L179 -10L175 -8L162 -2L163 -1L161 2L161 5L164 6L168 9L164 11L166 11L165 12L157 14L160 15L157 22L155 24L149 25L148 27L143 27L141 24L143 22L136 15L137 12L135 12L134 9L132 12L129 12L121 16L113 14L113 12L116 12L114 12L117 10L111 11L112 10L116 9L114 9L115 7L119 6L111 10L112 8L114 8L111 6L113 5L111 6L111 4L121 3L111 3L112 2L110 1L118 1L111 -1L123 -3L118 -3L121 -5L126 -3L124 -5L126 -7L134 -6L137 -8L132 -6L130 -7L137 -12L143 -13L140 -14L144 -16L143 -17L148 -18L144 -18L144 -19L148 -21L154 -22L150 -22L152 -23L154 -22L151 -24L156 -26L157 -24L157 -26L162 -27L158 -27L165 -31L168 -30L167 -31L171 -32L171 -31L174 -33L173 -30L175 -31L175 -33L180 -32L178 -34L183 -35L186 -33L191 -37L196 -37L193 -34L199 -37L199 -35L203 -36L202 -37L206 -37L207 -37L205 -36L206 -36L206 -34L209 -37L217 -35L208 -34L212 -32L221 -33L226 -32L222 -32L223 -31L228 -31L226 -29L237 -30L258 -24L260 -22L259 -20L249 -17L221 -21L233 -16L231 -14L234 -10L244 -7L246 -9L240 -12L242 -13L253 -11L256 -11L254 -15L263 -19L271 -17L273 -20L270 -22L272 -26L268 -28L279 -27L282 -24L274 -22L281 -20L286 -21L287 -23L290 -24L305 -26L307 -27L305 -27L311 -29L314 -29L311 -29L312 -27L309 -26L315 -26L318 -27L333 -29L334 -28L333 -27L335 -26L340 -29L337 -31L340 -32L354 -31L371 -26L374 -29L365 -31L366 -36L364 -38L370 -40L389 -40L385 -39L389 -37L388 -29L392 -27L390 -24L383 -21L384 -19L373 -20L385 -18L397 -24L395 -27L398 -28L404 -29L407 -27L407 -24L414 -23L409 -24L410 -26L409 -29L393 -30L392 -32L395 -35L390 -39L393 -40L401 -40L399 -40L399 -39L412 -37L415 -37L411 -38L402 -40L432 -40L428 -38L427 -36L431 -37L429 -34L431 -33L434 -35L431 -38L433 -40L420 -40L621 -40L619 -40L623 -38L628 -36L633 -40L640 -39L649 -40L656 -38L657 -40L665 -39L661 -40L706 -40L701 -40L708 -39L706 -38L710 -39L716 -37L733 -38L744 -36L746 -35L746 -32L750 -31L752 -29L750 -27L753 -29L753 -31L760 -32L779 -32L786 -28L790 -28L792 -30L788 -32L790 -34L812 -33L828 -29L-40 -29ZM829 -29L848 -23L848 -22L850 -22L850 -19L853 -17L854 -18L851 -21L855 -21L857 -21L856 -20L862 -20L871 -17L867 -15L864 -16L865 -15L858 -15L861 -14L859 -13L861 -13L857 -12L860 -10L856 -9L847 -12L845 -14L835 -14L833 -17L835 -18L830 -17L831 -15L829 -13L1000 -13L1000 -11L1000 -13L1000 400L1000 132L1000 -40L1000 -18L1000 -40L1000 -27L1000 -34L1000 -29L829 -29ZM750 291L752 296L750 294L750 291ZM655 404L657 405L653 406L651 404L655 404ZM596 217L599 210L599 213L596 217ZM598 206L599 208L597 206L596 207L596 204L598 206ZM490 250L492 252L492 254L491 253L489 251L490 250ZM700 69L693 73L696 70L700 69ZM690 72L691 73L687 76L690 72ZM929 178L927 175L928 173L932 176L929 178ZM884 34L885 34L879 36L884 34ZM1000 -40L1000 434L1000 11L1000 16L1000 12L1000 16L1000 12L994 10L995 8L996 10L997 9L995 8L991 9L987 8L976 8L973 7L974 6L969 6L970 6L966 5L967 4L960 5L961 3L958 5L959 5L957 6L960 6L958 8L954 8L945 12L944 11L948 9L944 9L946 5L956 5L952 3L953 2L939 7L941 8L935 12L938 13L917 23L917 25L906 27L905 26L897 30L904 25L910 26L910 24L921 19L921 16L922 16L921 15L924 12L918 14L917 13L919 13L916 13L915 15L909 12L902 14L904 12L903 12L903 10L901 7L903 5L900 7L900 8L895 9L889 6L891 5L895 6L897 5L895 5L896 5L890 4L891 4L888 4L885 1L891 -2L893 -5L897 -4L907 -7L907 -9L905 -10L907 -12L900 -10L898 -11L886 -11L882 -13L886 -14L878 -15L892 -19L896 -19L894 -17L896 -17L907 -17L903 -18L901 -20L904 -18L910 -18L903 -19L904 -21L896 -21L894 -23L883 -26L885 -28L895 -29L903 -34L910 -36L911 -34L913 -35L910 -36L912 -36L919 -37L925 -39L929 -38L927 -37L932 -38L942 -37L942 -36L944 -35L980 -34L996 -31L1000 -30L1000 -28L1000 -35L1000 -18L1000 -40ZM-33 -40L43 -40L-23 -40L0 -40L-2 -39L1 -39L2 -35L-2 -35L-2 -37L-3 -35L-5 -35L-11 -38L-21 -40L-16 -39L-15 -38L-26 -37L-25 -36L-29 -35L-19 -35L-22 -33L-14 -35L-1 -33L-18 -28L-37 -25L-40 -27L-40 3L-40 -40L-40 -39L-40 -40L-33 -40Z"/><path class="r" d="M100 54Q81 89 62 124"/><path class="r" d="M100 54Q434 79 767 345"/><path class="r" d="M773 349Q743 405 713 393"/><circle class="" cx="100" cy="54" r="4.5"/><text x="110" y="48" text-anchor="start">Paris, Romans</text><circle class="" cx="62" cy="124" r="4.5"/><text x="72" y="138" text-anchor="start">Maroc</text><text class="p" x="72" y="153" text-anchor="start">oct. 1935 – avril 1936</text><circle class="" cx="769" cy="345" r="4.5"/><text x="779" y="343" text-anchor="start">Nouvelle-Calédonie</text><text class="p" x="779" y="358" text-anchor="start">juillet 1936 – mai 1942</text><circle class="" cx="713" cy="393" r="4.5"/><text x="723" y="415" text-anchor="start">Australie</text><text class="p" x="723" y="430" text-anchor="start">à partir du 20 mai 1942</text></svg><figcaption>Ses grands voyages. Les traits relient les étapes ; ils ne montrent pas la route des bateaux.</figcaption></figure>
+<p>Ce dossier suit surtout huit dossiers conservés aux Archives nationales d'Australie. Ils contiennent des formulaires, des rapports de police et des lettres arrêtées par la censure. Ce qui vient d'ailleurs est signalé, et la dernière partie dit ce qu'on ne sait pas.</p>
+</section>
+
+<section id="enfance">
+<h2>1914-1935 : Paris, puis Romans</h2>
+<p>Félix Eugène Mermet naît le 2 mai 1914 à quatre heures de l'après-midi, à l'hôpital Saint-Louis, à Paris. Ses parents habitent 14, rue Jouffroy, dans le 17<sup>e</sup> arrondissement. Son père, Félix Édouard Louis Mermet, est employé de commerce. Sa mère, Livie Rose Ceccaldi, est d'une famille corse. Ils se sont mariés à Paris le 10 juillet 1913.</p>
+<p>Trois mois après sa naissance, la guerre éclate et son père part au front. En février 1917 naissent des jumeaux, Philippe et Thérèse. La petite fille meurt à l'automne. Un troisième frère, Georges, viendra plus tard.</p>
+<figure class="photo large"><a href="../actes/paris_1914-05-02_naissance_Mermet-Felix-Eugene-1.webp" data-titre="L'acte de naissance de Félix, Paris 10e, 2 mai 1914, n° 2070."><img src="../actes/paris_1914-05-02_naissance_Mermet-Felix-Eugene-1.webp" width="1300" height="697" loading="lazy" alt="L'acte de naissance de Félix, Paris 10e, 2 mai 1914, n° 2070."></a><figcaption>L'acte de naissance de Félix, Paris 10<sup>e</sup>, 2 mai 1914, n° 2070. <small>Archives de Paris, 10N 418, vue 11. Licence Ouverte</small></figcaption></figure>
+<p>La famille s'installe à Romans, dans la Drôme. Le père y devient assureur : en 1925, il dirige l'agence des Assurances générales, avenue Duchesne. La maison de famille est « Les Meilleux ». C'est là que Félix adressera ses lettres pendant la guerre.</p>
+<div class="paire">
+<figure class="photo"><a href="../photos/maison-meilleux-romans.jpg" data-titre="La maison des Meilleux, à Romans."><img src="../photos/maison-meilleux-romans.jpg" width="588" height="253" loading="lazy" alt="La maison des Meilleux, à Romans."></a><figcaption>La maison des Meilleux, à Romans. <small>Photo de famille</small></figcaption></figure>
+<figure class="photo"><a href="../photos/mermet-trois-freres-1.jpg" data-titre="Aux Meilleux, de gauche à droite : Philippe, leur cousine Livia Ceccaldi, Georges et Félix."><img src="../photos/mermet-trois-freres-1.jpg" width="1039" height="960" loading="lazy" alt="Aux Meilleux, de gauche à droite : Philippe, leur cousine Livia Ceccaldi, Georges et Félix."></a><figcaption>Aux Meilleux, de gauche à droite : Philippe, leur cousine Livia Ceccaldi, Georges et Félix. <small>Photo de famille</small></figcaption></figure>
+</div>
+<p>Le père meurt en décembre 1934, à quarante-sept ans. Félix a vingt ans. Dix mois plus tard, il quitte la France.</p>
+</section>
+
+<section id="partir">
+<h2>1935-1942 : le Maroc, puis le bout du monde</h2>
+<p>En octobre 1935, Félix part au Maroc « pour essayer de s'installer », dira-t-il plus tard aux Australiens. L'essai dure six mois : il en repart en avril 1936.</p>
+<p>En juillet 1936, il est en Nouvelle-Calédonie, une colonie française à l'est de l'Australie. Il a vingt-deux ans. Il y restera près de six ans. « J'étais propriétaire d'une ferme », écrit-il en 1948.</p>
+<figure class="plan caledonie"><svg class="carte" viewBox="0 0 620 435" role="img" aria-label="Carte de la Nouvelle-Calédonie : Poya et Nouméa"><path class="t" d="M-40.0 -40.0L660.0 -40.0L-40.0 -40.0L284.7 -40.0L-40.0 -40.0L-7.3 -40.0L-40.0 -40.0L-36.4 -40.0L-40.0 -40.0L-40.0 475.0L-40.0 -40.0L660.0 -40.0L-40.0 -40.0ZM35.6 5.5L37.4 7.8L37.4 8.7L34.2 11.9L30.5 3.2L30.1 -5.3L29.2 -7.3L27.4 -8.7L28.3 -10.3L30.1 -9.2L31.5 -7.3L34.2 -0.9L35.6 5.5ZM521.6 390.0L525.7 396.0L525.7 399.4L524.3 398.3L522.5 395.1L521.6 394.8L520.7 395.7L521.6 400.8L519.8 403.8L515.7 403.3L508.4 400.3L509.3 396.9L509.3 389.1L510.2 386.3L512.5 385.9L515.7 386.6L519.3 388.2L521.6 390.0ZM409.5 98.5L415.0 102.4L414.1 103.8L412.7 104.2L407.7 104.7L405.4 107.0L405.4 108.4L402.2 115.5L402.7 121.4L403.2 122.4L408.6 121.9L403.6 131.3L400.0 135.2L394.0 137.5L391.3 137.7L389.5 135.9L393.6 133.6L396.8 130.4L398.6 127.4L400.0 123.3L400.4 112.9L405.0 105.6L405.4 103.1L405.0 100.5L401.3 96.0L400.0 96.6L400.4 95.5L403.6 93.2L405.4 93.0L406.8 93.7L409.5 98.5ZM73.8 47.3L74.3 49.8L73.4 52.1L72.5 50.0L70.2 50.7L69.3 49.8L67.9 46.4L69.7 41.1L70.6 40.9L71.5 41.8L73.8 47.3ZM430.5 366.8L433.2 366.4L435.5 368.7L435.5 371.2L434.6 371.4L433.7 370.5L432.3 371.9L430.5 372.6L430.5 373.2L432.8 373.7L432.8 374.6L431.4 375.5L427.8 374.9L426.4 373.9L428.2 370.5L428.7 368.0L430.5 366.8ZM382.7 138.7L387.2 138.7L386.3 139.8L381.8 141.4L380.4 140.3L378.6 139.6L379.5 138.9L382.7 138.7ZM104.3 59.5L106.2 62.2L103.9 61.8L97.5 57.6L96.6 55.1L96.6 49.1L97.5 49.1L104.3 59.5ZM599.5 235.5L600.4 238.3L600.4 243.1L599.5 248.4L597.7 252.3L598.6 258.5L598.1 261.2L596.3 262.6L590.4 264.2L586.7 266.3L581.3 265.8L576.7 263.5L577.2 259.6L570.8 257.8L567.6 257.6L564.9 258.7L564.0 256.9L568.1 252.7L568.5 250.4L567.6 249.3L564.0 244.7L561.2 234.1L557.6 228.9L561.2 227.5L564.9 227.9L569.9 230.0L580.4 222.4L580.8 224.0L577.6 230.2L579.9 235.1L583.1 238.3L586.7 239.2L591.3 238.7L599.5 235.5ZM510.2 180.4L513.9 183.6L514.3 185.5L510.2 186.9L509.3 188.9L509.3 196.7L508.4 198.6L504.7 201.1L502.9 200.2L499.7 200.2L497.5 199.0L496.1 194.9L491.1 193.5L490.2 192.1L490.2 189.8L489.3 189.2L477.9 188.0L474.2 186.6L470.6 183.9L467.8 180.4L466.5 177.2L464.2 176.3L463.3 174.9L463.3 173.1L464.2 171.2L459.2 166.7L458.3 164.8L466.0 165.3L471.0 163.4L478.3 153.6L479.7 150.8L478.8 147.8L470.6 144.2L461.0 145.3L461.5 140.9L462.8 138.2L465.6 136.8L469.7 136.1L473.8 137.7L476.5 137.3L477.4 136.4L478.3 133.6L482.4 132.2L492.0 137.5L493.8 137.7L494.7 140.0L491.1 147.4L492.0 152.7L493.8 156.3L491.1 162.3L491.5 163.4L495.2 165.1L497.5 167.1L504.3 168.7L506.6 173.1L505.2 175.4L504.7 177.9L507.5 180.0L510.2 180.4ZM459.6 345.0L459.6 346.2L457.8 346.4L457.4 347.3L458.7 351.4L456.5 357.4L454.6 359.5L454.2 358.1L451.0 359.9L450.5 361.1L451.4 362.2L447.3 365.4L445.1 366.4L441.9 365.9L445.5 364.3L446.0 363.1L443.2 363.4L439.6 356.5L438.7 357.4L437.8 360.4L436.0 358.6L434.6 355.6L436.4 354.9L435.5 353.0L434.1 353.5L433.2 355.3L432.8 359.2L433.2 362.5L435.5 364.1L434.1 364.5L430.5 363.6L427.3 365.9L424.1 365.2L422.7 363.6L422.7 361.8L425.0 360.4L425.0 359.5L420.0 359.5L418.2 358.1L419.1 355.6L418.2 354.9L416.4 355.6L413.6 354.4L409.1 350.3L405.0 351.9L399.5 349.6L399.1 348.2L400.4 346.6L398.1 345.0L393.1 344.6L389.5 351.7L387.2 351.0L386.3 351.9L387.2 354.4L385.9 355.1L384.0 354.4L384.5 348.7L385.4 346.4L381.8 346.2L379.5 343.4L383.6 343.6L385.4 343.2L386.3 341.8L384.0 341.6L383.1 340.4L383.6 336.1L378.6 336.1L377.2 340.0L375.4 340.2L373.6 343.2L372.6 343.6L371.7 342.7L373.1 340.0L369.0 336.1L369.0 335.1L370.4 333.5L370.4 332.4L368.5 333.8L365.4 332.8L365.4 334.2L363.1 335.1L359.0 333.3L356.7 333.3L356.7 330.8L355.3 328.7L350.3 326.0L349.0 324.4L347.6 324.1L345.3 326.9L342.6 325.0L343.5 324.4L343.9 321.1L347.1 323.0L348.0 322.5L348.0 320.2L344.9 317.9L343.9 316.5L347.1 316.5L349.9 317.5L349.9 316.1L348.0 314.7L346.7 314.7L346.2 313.8L346.2 312.0L347.1 310.1L346.2 306.9L340.3 304.4L338.5 305.3L338.0 304.8L338.0 303.7L339.4 302.5L337.1 300.9L336.7 298.0L333.9 300.5L333.5 304.6L329.8 304.4L330.3 306.7L329.4 307.8L327.5 306.7L324.8 303.0L320.7 301.4L318.0 297.0L314.3 295.2L313.0 293.8L312.1 293.4L309.8 294.3L306.1 294.1L305.2 293.4L304.8 291.3L307.5 292.4L302.9 287.6L303.9 284.4L301.1 284.2L300.7 285.1L301.1 287.6L299.3 286.9L298.4 281.2L295.2 277.1L295.2 274.5L294.3 274.5L292.0 278.4L288.4 280.3L288.4 275.9L287.0 275.2L284.7 275.5L284.7 277.1L283.8 277.5L266.5 268.8L262.4 265.4L263.8 261.5L261.0 261.9L261.0 261.0L262.9 260.5L261.0 259.2L254.7 261.5L252.4 261.0L239.2 255.0L237.4 253.7L235.1 246.8L232.3 246.5L227.3 242.9L224.6 242.4L221.9 239.2L217.3 230.7L216.9 229.6L217.3 228.2L216.4 227.3L213.7 227.9L213.2 230.0L211.8 230.5L210.9 230.0L210.5 227.9L208.2 229.6L205.9 228.9L208.2 226.3L207.7 224.0L205.9 222.9L203.2 223.4L204.1 221.3L203.6 219.9L200.5 217.8L199.5 219.7L200.0 222.4L199.1 224.3L197.7 225.2L195.4 223.8L194.5 222.4L195.4 219.0L196.4 217.8L195.4 216.7L192.3 215.5L190.9 213.0L181.3 201.5L180.4 192.4L179.5 190.8L177.2 191.7L177.2 189.8L178.1 188.9L178.1 188.0L175.4 187.1L176.3 185.9L175.9 185.5L173.6 186.2L173.6 187.8L171.8 188.0L170.4 184.8L168.1 185.0L166.7 185.7L167.7 187.1L165.8 188.9L162.2 180.0L159.9 178.6L162.2 177.0L161.3 175.6L158.5 174.7L156.3 173.1L158.5 172.9L159.5 171.9L159.0 169.4L154.9 167.6L154.4 165.5L151.7 166.9L149.9 166.0L146.7 162.8L141.7 161.8L139.4 158.2L136.7 157.5L134.4 156.1L128.9 150.4L125.3 147.8L122.1 143.9L124.8 144.2L126.7 143.2L128.0 141.2L127.1 139.3L125.3 138.2L123.0 137.7L121.2 136.4L118.5 129.9L116.2 128.3L112.1 119.1L109.8 120.1L108.4 117.5L100.2 112.3L98.4 109.3L96.1 99.6L91.6 96.6L91.1 93.9L92.5 93.4L95.7 94.8L97.1 93.4L97.5 91.1L97.5 86.8L94.3 82.4L92.5 81.7L86.6 81.5L85.2 80.8L86.1 79.0L86.1 77.1L85.2 76.2L83.4 77.1L84.3 78.5L81.1 81.7L79.3 81.3L78.4 78.7L75.2 76.7L75.6 73.9L77.9 72.1L82.0 73.2L82.9 71.6L82.5 70.0L80.2 67.0L81.6 66.3L82.5 65.0L82.9 63.1L82.0 61.3L80.2 59.9L74.7 61.3L74.7 60.4L76.1 59.2L76.6 57.6L74.7 56.9L74.3 55.8L74.7 52.1L77.5 52.1L80.2 53.5L82.5 55.6L84.3 57.9L85.7 61.1L89.8 63.1L98.9 74.4L106.6 79.7L109.4 80.1L113.0 79.0L116.2 84.3L118.5 84.5L117.1 82.9L115.3 78.3L114.4 73.7L114.8 72.8L115.7 72.8L138.5 81.5L142.6 85.2L151.3 95.7L153.5 97.6L158.5 99.4L162.6 103.1L167.7 105.1L169.5 106.7L173.1 111.6L176.3 113.6L180.9 120.1L187.2 126.0L188.6 126.0L192.3 128.6L194.1 130.4L193.6 132.2L195.9 133.8L200.9 133.8L210.0 140.5L223.7 143.2L226.0 145.3L227.8 144.2L230.1 144.6L235.1 149.4L236.0 151.3L235.5 153.3L236.4 159.1L237.8 160.9L241.9 163.4L244.2 166.9L251.9 168.3L254.7 169.9L254.2 174.2L252.4 179.3L253.3 180.9L253.8 184.3L259.2 188.9L262.9 190.8L266.1 194.0L271.1 195.1L271.5 195.8L271.1 197.4L272.9 196.3L278.3 201.3L280.2 204.8L276.1 204.3L272.9 202.0L274.2 204.8L278.8 207.5L281.1 213.3L292.0 216.5L294.3 218.8L297.9 217.8L301.1 219.7L303.9 222.9L304.8 226.1L307.0 225.6L308.4 231.4L310.7 233.7L309.3 230.9L309.8 228.9L312.5 228.2L314.3 230.7L315.2 228.2L314.8 226.6L313.4 225.2L315.7 225.9L317.5 228.2L322.5 238.7L322.1 239.9L319.3 239.2L320.3 240.6L325.3 243.8L324.8 245.2L328.0 244.2L327.1 241.3L325.3 239.2L324.4 236.0L324.4 233.5L325.3 232.5L327.5 233.9L331.6 238.3L336.2 239.0L337.1 239.7L337.6 240.6L335.3 241.3L335.3 241.9L337.6 242.9L338.5 248.6L341.2 247.0L343.9 247.0L352.1 254.1L354.9 255.0L356.7 257.8L361.3 260.8L365.8 263.1L375.8 266.3L375.8 267.2L372.2 267.2L372.2 268.1L373.1 268.6L374.0 270.9L382.7 273.6L384.5 276.1L390.0 280.7L390.0 283.3L390.9 284.4L394.0 285.8L393.1 286.7L401.3 295.7L406.3 298.6L409.5 302.3L412.7 304.4L414.1 302.5L420.0 306.2L420.0 307.1L418.2 308.5L415.5 309.0L415.5 310.1L416.8 310.6L420.5 310.1L424.6 311.5L425.0 310.8L425.9 313.3L427.3 314.7L439.6 317.5L447.8 323.4L450.5 327.8L450.5 332.4L448.7 334.9L451.0 335.1L451.9 335.8L454.6 340.0L459.2 343.4L459.6 345.0Z"/><circle class="" cx="221" cy="224" r="4.5"/><text x="211" y="240" text-anchor="end">Poya</text><text class="p" x="211" y="255" text-anchor="end">sa ferme, 1936-1942</text><circle class="" cx="385" cy="349" r="4.5"/><text x="375" y="363" text-anchor="end">Nouméa</text><text class="p" x="375" y="378" text-anchor="end">île Nou, îlot Freycinet</text><circle class="q" cx="306" cy="266" r="4.5"/><text x="297" y="280" text-anchor="end">La Foa</text></svg><figcaption>La Nouvelle-Calédonie : sa ferme à Poya, et Nouméa, où il sera enfermé.</figcaption></figure>
+<h3>La ferme de Poya</h3>
+<p>Poya est sur la côte ouest, une région de brousse et d'élevage. Félix y fait du coton. Entre les rangs, il a planté des cocotiers. On le sait par une lettre de 1943, écrite du camp au missionnaire de Poya, le père Joseph Gagnaire, devenu son ami. Il lui demande de rappeler à une certaine Maria de couper la brousse autour des arbres.</p>
+<p>La même lettre garde un souvenir plus gai : le Noël de 1938, avec la distribution des prix et les « petits artistes » de l'école.</p>
+<p class="ignore"><b>On ne sait pas</b> comment il a choisi la Nouvelle-Calédonie, avec quel argent il s'est installé, ni ce que la ferme est devenue.</p>
+</section>
+
+<section id="arrestation">
+<h2>Mars 1942 : le refus et l'arrestation</h2>
+<aside class="contexte"><h3>Le contexte : la Nouvelle-Calédonie choisit de Gaulle</h3>
+<p>Après la défaite de juin 1940, la colonie se divise. Le 19 septembre 1940, elle rejoint la France libre. Henri Sautot, envoyé par de Gaulle, débarque à Nouméa avec l'appui d'un croiseur australien et devient gouverneur. Des partisans de Vichy sont embarqués pour l'Indochine.</p>
+<p>En août 1941, Sautot crée une milice civique de volontaires. En novembre, Georges Thierry d'Argenlieu arrive comme haut-commissaire. Le mois suivant, le Japon entre en guerre. Fin janvier 1942, l'inscription dans la milice devient obligatoire. Le 12 mars, des milliers de soldats américains débarquent à Nouméa.</p></aside>
+<figure class="photo large"><a href="images/sautot-1940.jpg" data-titre="Nouméa, 19 septembre 1940 : le gouverneur Henri Sautot arrive et la colonie rejoint la France libre. C'est lui qui signera l'internement de Félix."><img src="images/sautot-1940.jpg" width="1062" height="708" loading="lazy" alt="Nouméa, 19 septembre 1940 : le gouverneur Henri Sautot arrive et la colonie rejoint la France libre. C'est lui qui signera l'internement de Félix."></a><figcaption>Nouméa, 19 septembre 1940 : le gouverneur Henri Sautot arrive et la colonie rejoint la France libre. C'est lui qui signera l'internement de Félix. <small>Musée de la Ville de Nouméa, par Wikimedia Commons. Domaine public</small></figcaption></figure>
+<p>Tous les Français de dix-huit à soixante ans doivent s'inscrire. Félix refuse. Le 19 février 1942, il l'écrit à d'Argenlieu lui-même : il ne reconnaît que le maréchal Pétain et l'amiral Decoux, qui gouverne l'Indochine pour Vichy.</p>
+<p>Il est arrêté le 2 mars. Le lendemain, un arrêté signé par Sautot ordonne son internement pour hostilité à la France libre. Il doit être expulsé dès que ce sera possible.</p>
+<ol class="etapes">
+<li><b>3 mars</b> Il est enfermé au camp Est, sur l'île Nou, en face de Nouméa.</li>
+<li><b>10 mars</b> Le tribunal le condamne à 25 francs d'amende pour refus d'inscription.</li>
+<li><b>Fin mars</b> En appel, la peine devient un mois de prison et 100 francs d'amende. Il avait demandé à se défendre en personne.</li>
+<li><b>Fin avril</b> Il sort de prison et passe à l'îlot Freycinet, l'ancienne station de quarantaine du port.</li>
+<li><b>14 mai</b> Il est expulsé avec sept autres Français.</li>
+</ol>
+<p class="nuance">On a sa version, dans un récit signé, et les copies des arrêtés. Le dossier de police de Nouvelle-Calédonie n'a pas été vu. Félix n'est accusé nulle part d'autre chose que de ce refus et de ses opinions.</p>
+<aside class="contexte"><h3>Neuf jours avant lui, son gouverneur</h3>
+<p>Début mai 1942, Sautot et d'Argenlieu se brouillent. De Gaulle a rappelé Sautot ; le 5 mai, on l'embarque de force. Nouméa se met en grève et des colons retiennent d'Argenlieu à La Foa. Au même moment se livre la bataille de la mer de Corail. L'homme qui avait fait interner Félix a donc été écarté de l'île neuf jours avant lui.</p></aside>
+<figure class="photo large"><a href="images/noumea-1942.jpg" data-titre="Un croiseur américain au mouillage devant Nouméa, le 3 août 1942. En quelques mois, le port est devenu une grande base des Alliés."><img src="images/noumea-1942.jpg" width="1200" height="945" loading="lazy" alt="Un croiseur américain au mouillage devant Nouméa, le 3 août 1942. En quelques mois, le port est devenu une grande base des Alliés."></a><figcaption>Un croiseur américain au mouillage devant Nouméa, le 3 août 1942. En quelques mois, le port est devenu une grande base des Alliés. <small>US Navy, 80-G-K-563, par Wikimedia Commons. Domaine public</small></figcaption></figure>
+</section>
+
+<section id="haute-cour">
+<h2>Mai 1942 : huit hommes devant la Haute Cour</h2>
+<p>Le cargo Cap Tarifa accoste à Newcastle, au nord de Sydney, le 20 mai 1942. Le soir même, le consul de France Charles Lancial attend les huit hommes à la gare centrale de Sydney. L'officier d'escorte refuse, poliment mais fermement, qu'il leur parle.</p>
+<p>Le consul apprend ensuite que l'Australie ne les accepte qu'en transit. Ils doivent repartir pour l'Afrique équatoriale, que tient la France libre. Le 22 mai, il écrit d'urgence au Premier ministre, John Curtin. Ce sont pour lui des prisonniers politiques, et ils ont droit à l'asile. L'un a plus de soixante-dix ans, un autre est à l'hôpital depuis des mois. Pour certains, dit-il, le climat serait une mort certaine.</p>
+<p>Puis il saisit la justice. Fin mai, l'affaire arrive devant le juge Williams, à la Haute Cour d'Australie, contre le ministre de l'Armée, Francis Forde.</p>
+<p>Les avocats du consul invoquent le traité d'extradition signé en 1878 entre la France et le Royaume-Uni. On ne peut pas livrer quelqu'un pour un délit politique. Or c'est bien ce que l'Australie ferait en renvoyant ces hommes à la France libre.</p>
+<div class="paire">
+<div><p>Le juge ne s'estime pas compétent sur les pièces qu'on lui présente. Mais il écrit une phrase importante : arrivés en Australie, ces Français ont droit à leur liberté, sauf si une loi australienne permet de les détenir.</p>
+<p>L'armée régularise alors leur situation. Le 5 juin, elle signe pour Félix un ordre de détention en bonne et due forme. Le départ pour l'Afrique n'a pas lieu. <strong>C'est ce qui fixe son destin : il reste en Australie.</strong></p></div>
+<figure class="photo"><a href="images/decision-haute-cour-1942.jpg" data-titre="Une page de l'avis du juge, corrigée à la main."><img src="images/decision-haute-cour-1942.jpg" width="933" height="1500" loading="lazy" alt="Une page de l'avis du juge, corrigée à la main."></a><figcaption>Une page de l'avis du juge, corrigée à la main. <small>National Archives of Australia, A10146, 1942/9</small></figcaption></figure>
+</div>
+<figure class="photo moyen"><a href="images/ordre-detention-1942.jpg" data-titre="L'ordre de détention du 5 juin 1942. Il cite le bateau, S.S. Cap Tarifa, et porte la signature du major Tyers."><img src="images/ordre-detention-1942.jpg" width="1200" height="1337" loading="lazy" alt="L'ordre de détention du 5 juin 1942. Il cite le bateau, S.S. Cap Tarifa, et porte la signature du major Tyers."></a><figcaption>L'ordre de détention du 5 juin 1942. Il cite le bateau, S.S. Cap Tarifa, et porte la signature du major Tyers. <small>National Archives of Australia, MP1103/2, CV22506</small></figcaption></figure>
+</section>
+
+<section id="camp">
+<h2>1942-1943 : quinze mois au camp de Liverpool</h2>
+<div class="paire">
+<figure class="photo"><a href="images/portrait-interne-1942.jpg" data-titre="Félix à vingt-huit ans, photographié par l'armée australienne le 26 août 1942."><img src="images/portrait-interne-1942.jpg" width="646" height="1500" loading="lazy" alt="Félix à vingt-huit ans, photographié par l'armée australienne le 26 août 1942."></a><figcaption>Félix à vingt-huit ans, photographié par l'armée australienne le 26 août 1942. <small>National Archives of Australia, SP11/2, FRENCH/MERMET F E</small></figcaption></figure>
+<div><p>Le camp de Liverpool est à une trentaine de kilomètres de Sydney. Ouvert au début de la guerre, il sert surtout de lieu de passage. Félix y porte le numéro 22506.</p>
+<p>Il n'est pas seul : les sept autres Français sont là aussi. Le consul leur envoie 25 livres, et Félix reçoit quelques visites.</p>
+<p>Les fiches le décrivent : 1 mètre 70, trapu, les yeux et les cheveux bruns, très sourd. La surdité reviendra dans presque tous les rapports.</p>
+<p>Il travaille dans le camp. Il y prie matin et soir, car il n'y a plus de messe depuis des mois. Il se met aux timbres, « un passe-temps après mon travail ». Ce passe-temps deviendra son métier.</p></div>
+</div>
+<aside class="contexte"><h3>D'autres Calédoniens avant lui</h3><p>Le 8 décembre 1941, au lendemain de Pearl Harbor, les autorités de Nouméa ont arrêté les quelque 1 100 Japonais de la colonie : des mineurs, des commerçants, des agriculteurs. De décembre 1941 à mai 1942, quatre convois les ont emmenés dans des camps australiens. Félix fait donc le même voyage qu'eux, à la même époque, pour une tout autre raison.</p></aside>
+<h3>Ce qu'il écrit</h3>
+<p>Ses lettres sont lues, traduites, souvent retenues. C'est pour cela qu'on les a encore : elles sont restées dans le dossier.</p>
+<dl class="lettres">
+<dt>29 juillet 1942, à sa mère</dt><dd>Il la rassure sur la nourriture : du beurre trois fois par jour, de la viande, des légumes, du thé, des confitures, des fruits.</dd>
+<dt>Le même jour, à Philippe</dt><dd>Il lui propose un sujet de thèse, les Nouvelles-Hébrides. Philippe étudie alors à l'École de la France d'outre-mer.</dd>
+<dt>10 août 1942, à ses oncles et tantes</dt><dd>Il raconte toute l'histoire, de l'arrestation au camp, et les embrasse tous.</dd>
+<dt>19 août 1942, au consul</dt><dd>Il demande de l'aide pour un ami prospecteur, encore interné à l'îlot Freycinet.</dd>
+<dt>Septembre et octobre 1942, à un marchand de Melbourne</dt><dd>Il achète des timbres, dans un anglais encore maladroit. Le trésorier du camp fait le chèque.</dd>
+<dt>18 janvier 1943, au gouverneur général de l'Algérie</dt><dd>Il cherche Philippe et demande que l'accord sur la libération des internés s'applique à lui.</dd>
+</dl>
+<blockquote><p>Rien ne nous manque « excepté la LIBERTÉ, le premier des principes de la R.F. »</p><footer>Au père Gagnaire, 1<sup>er</sup> mai 1943. R.F. : République française</footer></blockquote>
+<p>Cette lettre du 1<sup>er</sup> mai 1943 est la plus personnelle. Elle est en français, tapée à la machine. Un an d'internement en vaut dix, écrit-il ; c'est la période la plus longue et la plus ennuyeuse de sa vie. Les chrysanthèmes fleurissent à Pâques et lui rappellent la Toussaint en France. Il plaisante aussi : son « petit village d'une trentaine d'individus », le camp, battrait le record du monde des potins.</p>
+<figure class="photo moyen"><a href="images/enveloppe-1943.jpg" data-titre="L'enveloppe de cette lettre, pour le père Gagnaire, missionnaire à Poya. On y lit « Not approved by Camp Commandant » : non approuvée par le commandant du camp."><img src="images/enveloppe-1943.jpg" width="990" height="730" loading="lazy" alt="L'enveloppe de cette lettre, pour le père Gagnaire, missionnaire à Poya. On y lit « Not approved by Camp Commandant » : non approuvée par le commandant du camp."></a><figcaption>L'enveloppe de cette lettre, pour le père Gagnaire, missionnaire à Poya. On y lit « Not approved by Camp Commandant » : non approuvée par le commandant du camp. <small>National Archives of Australia, ST1233/1, N45706</small></figcaption></figure>
+<h3>Il change de camp politique</h3>
+<p>En novembre 1942, les Alliés débarquent en Afrique du Nord et les Allemands occupent toute la France. Le 29 mai 1943, Félix écrit au représentant de la France libre en Australie, André Brenac. Pour lui, Vichy n'existe plus depuis novembre. Il se dit pour le général Giraud, contre Laval, et pour la victoire des Alliés. Il est prêt à s'engager. S'il est trop sourd, il ira en usine.</p>
+<p>En juillet, il écrit à Philippe, devenu élève administrateur à Bignona, au Sénégal.</p>
+</section>
+
+<section id="liberation">
+<h2>2 septembre 1943 : libre, sous conditions</h2>
+<p>Le ministre de l'Armée signe sa libération en août. Le 2 septembre 1943, à dix heures et demie, Félix sort du camp.</p>
+<div class="paire">
+<figure class="photo"><a href="images/ordre-liberation-1943.jpg" data-titre="L'ordre de libération, signé par le ministre Forde en août 1943."><img src="images/ordre-liberation-1943.jpg" width="1043" height="1500" loading="lazy" alt="L'ordre de libération, signé par le ministre Forde en août 1943."></a><figcaption>L'ordre de libération, signé par le ministre Forde en août 1943. <small>National Archives of Australia, ST1233/1, N45706</small></figcaption></figure>
+<figure class="photo"><a href="images/engagement-1943.jpg" data-titre="L'engagement que Félix signe le 2 septembre. Il y donne sa nouvelle adresse : Villa Maria, Hunters Hill."><img src="images/engagement-1943.jpg" width="948" height="1500" loading="lazy" alt="L'engagement que Félix signe le 2 septembre. Il y donne sa nouvelle adresse : Villa Maria, Hunters Hill."></a><figcaption>L'engagement que Félix signe le 2 septembre. Il y donne sa nouvelle adresse : Villa Maria, Hunters Hill. <small>National Archives of Australia, ST1233/1, N45706</small></figcaption></figure>
+</div>
+<div class="extrait"><h3>Ce que dit l'ordre</h3><p>Félix doit :</p><ul><li>accepter le travail que les autorités lui indiquent, et ne pas le quitter sans prévenir ;</li><li>habiter un endroit approuvé, et ne pas en changer sans accord ;</li><li>s'inscrire au bureau des étrangers et s'y présenter aux jours fixés.</li></ul><p>Dans l'engagement, il promet de ne rien faire contre l'Empire britannique, l'Australie et leurs alliés.</p></div>
+<h3>Chez les pères maristes</h3>
+<p>Le père Gagnaire l'a recommandé à ses confrères de Sydney. Les maristes tiennent la Villa Maria, à Hunters Hill, un faubourg au bord de l'eau. Depuis 1847, c'est leur base pour les missions du Pacifique, dont la Nouvelle-Calédonie.</p>
+<p>Félix y est homme à tout faire, nourri et logé mais sans salaire. Chaque samedi après-midi, il se présente à la police. Les rapports le disent sérieux ; il sort rarement. Au printemps 1944, une visite par mois suffit.</p>
+<figure class="photo moyen"><a href="images/hunters-hill.jpg" data-titre="Hunters Hill, Alexander Street, au début du XXe siècle."><img src="images/hunters-hill.jpg" width="1200" height="721" loading="lazy" alt="Hunters Hill, Alexander Street, au début du XXe siècle."></a><figcaption>Hunters Hill, Alexander Street, au début du XX<sup>e</sup> siècle. <small>W. H. Broadhurst, State Library of New South Wales, par Wikimedia Commons. Domaine public</small></figcaption></figure>
+<p>En décembre 1943, le missionnaire de Poya prend encore de ses nouvelles : il parle de « mon ami Mermet ». En avril 1944, Félix demande à travailler à Castle Hill, au nord-ouest de Sydney. C'est refusé.</p>
+<h3>La ferme de Bilpin</h3>
+<p>En juillet 1944, il part travailler à Bilpin, dans les Montagnes Bleues, un pays de vergers. La ferme appartient au docteur Gilbert Phillips, l'un des premiers neurochirurgiens d'Australie. Les dernières restrictions sont levées le 23 août 1944. Félix a trente ans et il est libre.</p>
+<figure class="photo moyen"><a href="images/bilpin.jpg" data-titre="Bilpin en 2012."><img src="images/bilpin.jpg" width="1200" height="800" loading="lazy" alt="Bilpin en 2012."></a><figcaption>Bilpin en 2012. <small>Maksym Kozlenko, par Wikimedia Commons. CC BY-SA 3.0</small></figcaption></figure>
+</section>
+
+<section id="wollongong">
+<h2>1945-1949 : maçon, marchand de timbres, australien</h2>
+<figure class="plan australie"><svg class="carte" viewBox="0 0 560 926" role="img" aria-label="Carte de l'est de l'Australie : les lieux où Félix a vécu"><path class="t" d="M-40.0 620.5L-40.0 -40.0L429.8 -40.0L417.7 -40.0L423.4 -40.0L422.1 -40.0L421.4 -37.3L421.1 -16.7L421.7 -13.6L424.8 -12.6L424.1 -5.5L425.8 -0.1L424.8 0.6L424.1 4.8L424.8 13.7L429.8 26.7L430.1 30.2L428.4 32.6L425.1 31.0L421.4 31.5L418.4 33.9L415.0 38.3L414.3 42.9L418.0 44.0L421.1 42.6L421.7 43.3L421.4 48.3L417.4 51.8L416.4 54.0L416.7 55.6L419.0 58.0L426.4 61.5L428.4 70.7L430.1 72.5L434.2 73.3L435.8 75.8L437.2 81.4L439.5 84.7L439.5 91.5L442.9 96.6L443.9 100.5L448.9 106.9L448.3 109.9L448.9 110.6L450.6 110.1L451.6 108.0L452.3 108.0L451.0 115.6L451.0 123.7L449.6 120.7L447.9 125.7L448.3 127.5L449.3 128.1L451.6 125.1L452.6 138.8L460.4 150.2L463.1 149.8L464.1 151.8L465.7 159.9L465.7 165.4L463.1 185.7L465.1 196.9L468.8 200.9L469.4 202.8L468.1 206.5L468.4 210.1L466.8 213.6L467.8 220.8L467.1 225.2L465.1 228.3L459.4 233.5L455.0 239.8L451.3 249.0L452.3 256.1L449.6 257.6L443.2 270.3L442.6 274.9L443.2 278.9L445.2 282.8L443.9 285.9L444.6 290.9L442.9 298.1L440.9 302.5L441.2 307.6L440.2 308.9L440.9 314.1L438.2 319.8L437.5 323.6L438.2 329.7L436.2 333.0L434.8 342.4L431.5 347.2L429.1 352.5L429.8 362.6L428.4 367.6L423.4 376.8L424.4 379.7L423.1 384.0L419.0 391.0L417.7 396.3L415.3 400.2L412.7 411.4L412.3 417.6L411.3 419.7L409.6 428.7L410.6 430.5L411.0 439.7L414.7 445.4L416.7 446.0L417.4 444.7L419.0 447.3L418.7 450.6L415.0 456.8L414.3 460.9L415.0 462.7L416.0 463.3L416.4 466.0L411.6 470.8L409.0 475.6L408.6 479.3L406.9 483.7L408.0 485.3L408.6 492.3L404.3 497.5L402.9 500.6L402.9 503.4L404.6 505.4L405.3 508.0L404.6 510.2L396.2 519.5L396.5 522.9L395.5 525.6L396.5 527.6L390.8 534.3L392.5 535.9L392.2 537.4L386.8 544.0L386.1 547.7L387.1 549.4L384.1 551.2L382.1 553.9L374.4 560.6L368.3 571.2L369.3 574.4L366.6 577.1L364.9 584.1L365.6 585.8L370.0 588.9L370.3 590.4L366.3 597.2L366.6 600.5L369.0 601.4L367.3 605.1L366.0 611.2L366.0 613.0L367.6 614.7L354.9 619.8L344.8 627.5L344.1 630.7L339.4 632.7L335.4 637.6L334.7 639.3L337.7 642.4L336.4 642.6L335.0 641.0L333.7 641.1L330.0 638.8L327.6 641.0L322.9 642.6L326.0 644.8L333.0 644.8L335.7 645.9L334.7 650.0L330.3 650.3L329.3 652.2L327.6 652.9L322.9 652.0L315.9 653.5L301.8 660.6L298.8 663.8L299.1 666.7L292.7 672.4L292.7 677.0L289.7 678.5L286.7 682.2L282.3 696.3L281.3 698.0L278.9 699.3L277.2 702.0L276.6 704.2L277.9 706.3L277.2 707.2L272.2 711.0L274.6 705.7L272.2 703.9L269.9 705.2L266.5 708.7L266.2 709.4L267.8 711.2L265.2 711.8L266.2 714.2L268.2 714.9L270.2 712.5L271.2 712.9L269.2 718.4L265.5 723.0L266.2 724.8L264.8 725.9L265.8 728.3L263.8 729.3L264.1 732.2L262.8 733.5L257.8 733.5L256.1 735.1L252.7 735.1L250.4 736.6L249.0 736.6L247.0 732.2L245.7 733.7L245.3 735.9L246.0 737.9L247.7 738.8L245.0 741.8L247.3 741.6L250.4 737.9L252.0 737.5L253.1 738.5L251.0 744.7L251.7 746.2L253.7 743.2L254.4 739.9L255.7 742.7L252.7 751.0L252.4 754.5L253.7 758.0L252.7 760.5L252.4 765.3L249.0 765.7L247.0 768.8L247.7 770.6L249.0 771.0L250.7 768.8L251.4 770.3L251.4 772.7L249.7 777.6L250.4 779.1L247.3 784.8L243.0 779.8L241.0 780.4L239.3 784.4L233.9 784.4L232.9 785.9L237.3 787.9L238.9 786.3L245.7 787.0L245.7 788.9L240.0 789.6L238.6 792.2L236.6 793.5L240.0 793.8L240.6 795.3L232.9 802.1L226.5 806.3L221.1 813.0L217.1 820.3L217.4 824.0L215.4 828.8L215.1 833.6L216.4 837.4L214.4 839.1L212.1 843.9L210.4 843.3L211.7 841.3L211.1 840.4L209.0 840.0L205.3 844.0L206.4 845.5L209.4 845.5L214.4 849.9L216.1 850.1L213.1 850.5L212.1 852.7L209.7 866.3L208.4 869.6L203.3 872.2L201.0 877.9L198.6 879.2L201.0 881.8L203.3 882.7L203.3 883.6L200.3 884.3L204.0 887.5L203.0 891.9L205.0 893.7L210.0 895.0L209.4 901.8L206.0 905.3L203.3 901.8L204.7 898.9L203.7 896.5L204.0 895.0L202.3 894.1L195.6 896.1L193.9 901.6L195.6 902.0L196.3 906.4L198.0 908.1L202.3 906.8L202.7 909.5L201.6 912.8L199.3 913.0L196.6 915.1L194.6 912.5L190.2 912.8L182.5 916.5L181.2 920.4L176.4 926.6L175.8 928.7L176.4 934.0L173.1 937.3L169.1 944.1L168.7 953.1L167.0 954.1L159.3 966.0L-40.0 966.0L-40.0 620.5ZM-40.0 -40.0L600.0 -40.0L-40.0 -40.0L-40.0 873.8L-40.0 -40.0L600.0 -40.0L-40.0 -40.0ZM456.0 67.0L462.0 67.0L458.0 76.8L453.3 100.3L448.3 100.9L447.3 96.6L448.9 90.2L447.9 88.7L448.9 83.0L448.3 73.8L451.0 69.2L451.0 66.1L452.0 63.9L456.0 67.0ZM448.9 58.7L448.6 54.0L445.2 46.4L444.6 39.6L445.2 33.0L444.2 28.9L444.6 27.8L446.6 26.5L449.6 26.0L451.6 24.2L454.0 24.0L454.3 28.4L450.3 41.4L449.6 46.0L449.6 51.4L451.0 55.4L451.0 58.7L450.3 60.8L448.9 58.7Z"/><circle class="" cx="413" cy="76" r="4.5"/><text x="404" y="80" text-anchor="end">Pullenvale</text><text class="p" x="404" y="95" text-anchor="end">près de Brisbane, 1946</text><circle class="" cx="447" cy="167" r="4.5"/><text x="438" y="171" text-anchor="end">Dungay</text><text class="p" x="438" y="186" text-anchor="end">près de Murwillumbah, 1946</text><circle class="" cx="401" cy="371" r="4.5"/><text x="392" y="375" text-anchor="end">Lowanna</text><text class="p" x="392" y="390" text-anchor="end">la ferme aux herbes, années 1950</text><circle class="" cx="297" cy="668" r="4.5"/><text x="288" y="660" text-anchor="end">Newcastle</text><text class="p" x="288" y="675" text-anchor="end">le débarquement, 20 mai 1942</text><circle class="" cx="179" cy="730" r="4.5"/><text x="170" y="730" text-anchor="end">Bilpin</text><text class="p" x="170" y="745" text-anchor="end">1944-1945</text><circle class="" cx="238" cy="766" r="4.5"/><text x="248" y="768" text-anchor="start">Hunters Hill</text><text class="p" x="248" y="783" text-anchor="start">1943-1944</text><circle class="" cx="217" cy="776" r="4.5"/><text x="208" y="788" text-anchor="end">Liverpool</text><text class="p" x="208" y="803" text-anchor="end">le camp, 1942-1943</text><circle class="" cx="214" cy="830" r="4.5"/><text x="224" y="844" text-anchor="start">Wollongong, Port Kembla</text><text class="p" x="224" y="859" text-anchor="start">1945-1949, avec des absences</text></svg><figcaption>Les lieux où Félix a vécu en Australie.</figcaption></figure>
+<p>En février 1945, il s'installe à Wollongong, une ville de charbon et d'acier au sud de Sydney. Il est aide-maçon à la grande aciérie de Port Kembla, par périodes. Il essaie aussi la terre : en 1946, il est à Dungay, près de Murwillumbah, puis fermier à Pullenvale, près de Brisbane. En novembre, il revient à Wollongong.</p>
+<figure class="photo moyen"><a href="images/port-kembla-1937.jpg" data-titre="L'aciérie Australian Iron &amp; Steel de Port Kembla, vue du ciel en novembre 1937."><img src="images/port-kembla-1937.jpg" width="1200" height="1163" loading="lazy" alt="L'aciérie Australian Iron &amp; Steel de Port Kembla, vue du ciel en novembre 1937."></a><figcaption>L'aciérie Australian Iron &amp; Steel de Port Kembla, vue du ciel en novembre 1937. <small>Royal Australian Historical Society, par Wikimedia Commons. Sans restriction connue</small></figcaption></figure>
+<h3>Rester</h3>
+<p>Fin 1945, il a demandé à rester. L'accord arrive le 28 juin 1946. « J'aime l'Australie et je suis content d'y rester », répond-il le 8 juillet. Il veut déjà devenir australien, mais il faut cinq ans de séjour. Il attendra mai 1947.</p>
+<h3>Mermet Publications</h3>
+<p>Il monte en même temps son commerce, « Mermet Publications », fondé en 1946. Il vend des timbres et prend des abonnements à des revues de collectionneurs. Son papier en cite quatre : Stamp Mirror, un hebdomadaire, Philatelic Exporter, Monthly Stamp Digest et India Stamp Journal.</p>
+<figure class="photo large"><a href="images/en-tete-1952.jpg" data-titre="Le papier à en-tête de Mermet Publications, réutilisé en 1952."><img src="images/en-tete-1952.jpg" width="1074" height="420" loading="lazy" alt="Le papier à en-tête de Mermet Publications, réutilisé en 1952."></a><figcaption>Le papier à en-tête de Mermet Publications, réutilisé en 1952. <small>National Archives of Australia, A442, 1952/14/1137</small></figcaption></figure>
+<h3>Devenir australien</h3>
+<p>La loi demande d'annoncer sa candidature dans deux journaux. Félix le fait en mai et juin 1948, puis dépose sa demande le 1<sup>er</sup> juillet. La police enquête. Il lit et écrit bien l'anglais, note le rapport, mais il est sourd et parle avec beaucoup de mal. Son contremaître dit de lui le plus grand bien.</p>
+<div class="paire">
+<figure class="photo"><a href="images/annonces-1948.jpg" data-titre="Les deux annonces : The Advance, 20 mai 1948, et le South Coast Advertiser."><img src="images/annonces-1948.jpg" width="500" height="790" loading="lazy" alt="Les deux annonces : The Advance, 20 mai 1948, et le South Coast Advertiser."></a><figcaption>Les deux annonces : The Advance, 20 mai 1948, et le South Coast Advertiser. <small>National Archives of Australia, A442, 1952/14/1137</small></figcaption></figure>
+<figure class="photo"><a href="images/serment-1949.jpg" data-titre="Le serment du 12 juillet 1949, signé « Félix Eugène Mermet »."><img src="images/serment-1949.jpg" width="944" height="1500" loading="lazy" alt="Le serment du 12 juillet 1949, signé « Félix Eugène Mermet »."></a><figcaption>Le serment du 12 juillet 1949, signé « Félix Eugène Mermet ». <small>National Archives of Australia, A442, 1952/14/1137</small></figcaption></figure>
+</div>
+<p>Le certificat est daté du 24 juin 1949. Le 12 juillet, au tribunal de Wollongong, il renonce à la nationalité française et jure fidélité au roi George VI. La citoyenneté australienne n'existe que depuis le 26 janvier : avant, on devenait sujet britannique. Il est donc parmi les premiers à la recevoir.</p>
+<figure class="photo large"><a href="images/fiche-naturalise-1949.jpg" data-titre="Sa fiche de naturalisé, avec le numéro du certificat."><img src="images/fiche-naturalise-1949.jpg" width="1200" height="749" loading="lazy" alt="Sa fiche de naturalisé, avec le numéro du certificat."></a><figcaption>Sa fiche de naturalisé, avec le numéro du certificat. <small>National Archives of Australia, A7109</small></figcaption></figure>
+</section>
+
+<section id="herbes">
+<h2>1952-1957 : la ferme aux herbes</h2>
+<p>En 1952, Félix est à Lowanna, un hameau des collines derrière Coffs Harbour. Il a acheté une ferme, qu'il doit encore payer. Il l'appelle Glenelwyn Herbal Farm.</p>
+<figure class="photo moyen"><a href="images/lowanna.jpg" data-titre="Lowanna en 2013, avec l'ancienne voie ferrée."><img src="images/lowanna.jpg" width="1200" height="900" loading="lazy" alt="Lowanna en 2013, avec l'ancienne voie ferrée."></a><figcaption>Lowanna en 2013, avec l'ancienne voie ferrée. <small>Lobster1, par Wikimedia Commons. CC BY-SA 3.0</small></figcaption></figure>
+<h3>L'héritage bloqué</h3>
+<p>Il a hérité de 300 000 francs en France. Le contrôle des changes ne laisse partir l'argent que s'il prouve dix ans de résidence à l'étranger. Le consulat refuse de l'attester : il n'est plus français. Il écrit donc à Canberra, qui a tout son dossier. Pour gagner du temps, il joint le certificat déjà rédigé, en français.</p>
+<p>L'affaire presse. Son frère, administrateur des colonies, s'en occupe pendant ses congés et va repartir pour l'Afrique. Le 1<sup>er</sup> septembre, Félix envoie un télégramme.</p>
+<figure class="photo large"><a href="images/telegramme-1952.jpg" data-titre="« Confirme lettre du 19 août. Prière d'envoyer d'urgence certificat de résidence. » Canberra répond le jour même."><img src="images/telegramme-1952.jpg" width="1080" height="772" loading="lazy" alt="« Confirme lettre du 19 août. Prière d'envoyer d'urgence certificat de résidence. » Canberra répond le jour même."></a><figcaption>« Confirme lettre du 19 août. Prière d'envoyer d'urgence certificat de résidence. » Canberra répond le jour même. <small>National Archives of Australia, A442, 1952/14/1137</small></figcaption></figure>
+<h3>Ses trois livres</h3>
+<table><thead><tr><th>Année</th><th>Titre</th><th>Sujet</th></tr></thead><tbody>
+<tr><td>1955</td><td lang="en">Culinary, Scented and Medicinal Herbs</td><td>Les herbes de cuisine, parfumées et médicinales. 72 pages.</td></tr>
+<tr><td>1956</td><td lang="en">Geraniums and Pelargoniums in Australia</td><td>Les géraniums et les pélargoniums. 72 pages.</td></tr>
+<tr><td>1957</td><td lang="en">Pamphlet on Russian Comfrey in Australia</td><td>La consoude russe, une plante à fourrage. Une brochure.</td></tr>
+</tbody></table>
+<p>Le premier est imprimé à Coffs Harbour. En septembre 1955, le grand magazine féminin du pays, The Australian Women's Weekly, en parle. Félix avait joint des graines à son envoi.</p>
+<p>Pour la brochure de 1957, Félix remplit lui-même la demande de droits d'auteur. Il se dit « pépiniériste, auteur et éditeur ». Il annonce plusieurs autres livres ; on n'en a retrouvé aucun.</p>
+<div class="paire">
+<figure class="photo"><a href="images/depot-1957.jpg" data-titre="La demande de droits d'auteur du 29 mai 1957, écrite de sa main."><img src="images/depot-1957.jpg" width="940" height="1500" loading="lazy" alt="La demande de droits d'auteur du 29 mai 1957, écrite de sa main."></a><figcaption>La demande de droits d'auteur du 29 mai 1957, écrite de sa main. <small>National Archives of Australia, A1336, 57617</small></figcaption></figure>
+<div><figure class="photo"><a href="images/tampon-1957.jpg" data-titre="Le tampon de la ferme."><img src="images/tampon-1957.jpg" width="1200" height="787" loading="lazy" alt="Le tampon de la ferme."></a><figcaption>Le tampon de la ferme. <small>National Archives of Australia, A1336, 57617</small></figcaption></figure>
+<figure class="photo"><a href="images/consoude.jpg" data-titre="La consoude russe."><img src="images/consoude.jpg" width="1200" height="857" loading="lazy" alt="La consoude russe."></a><figcaption>La consoude russe. <small>Krzysztof Ziarnek, Kenraiz, par Wikimedia Commons. CC BY-SA 4.0</small></figcaption></figure></div>
+</div>
+<aside class="contexte"><h3>Pourquoi la consoude ?</h3><p>Dans les années 1950, l'Anglais Lawrence Hills en fait une plante miracle du jardinage sans chimie. Son livre paraît en 1953. Félix suit donc la mode de près. Il explique comment diviser les pieds, quand couper, et à quelles bêtes la donner : volailles, cochons, oies et moutons.</p></aside>
+<h3>Le premier livre d'herbes d'Australie ?</h3>
+<p>En octobre 1976, la revue de jardinage Earth Garden cite son livre sur les herbes. D'après son auteur, ce serait le premier publié en Australie. La revue le reprend avec prudence, et demande à ses lecteurs si quelqu'un sait où il est. On n'a pas trouvé de réponse.</p>
+</section>
+
+<section id="ignore">
+<h2>Ce qu'on ne sait pas</h2>
+<ul class="questions">
+<li><b>Sa mort.</b> Le tableau de famille dit qu'il est mort en Australie, sans date. Rien n'a été trouvé dans les avis de décès et les cimetières australiens consultés, ni dans le fichier français des décès.</li>
+<li><b>Une famille là-bas ?</b> Sa fiche de 1948 le dit célibataire. Aucun document plus récent ne parle d'une épouse ou d'enfants.</li>
+<li><b>L'héritage de 1952.</b> On ignore de qui il vient.</li>
+<li><b>La ferme de Poya.</b> On ne sait pas si elle a été vendue, saisie ou abandonnée.</li>
+<li><b>Ses liens avec la famille après 1952.</b> A-t-il revu sa mère, morte en 1966, ou ses frères ?</li>
+</ul>
+<h3>Où chercher encore</h3>
+<ul>
+<li>À la State Library of New South Wales : ses livres, dont les préfaces parlent peut-être de lui.</li>
+<li>À l'état civil de Nouvelle-Galles du Sud et du Queensland : mariage et décès.</li>
+<li>Dans les journaux de Coffs Harbour et de Wollongong.</li>
+<li>Aux Archives de la Nouvelle-Calédonie : la concession de Poya et le procès de 1942.</li>
+<li>Dans la famille : des lettres, des cartes ou un livre envoyés d'Australie.</li>
+</ul>
+</section>
+
+<section id="dates">
+<h2>Toutes les dates</h2>
+<table class="dates"><tbody>
+<tr><th>2 mai 1914</th><td>Naissance à Paris 10<sup>e</sup></td></tr>
+<tr><th>Décembre 1934</th><td>Mort de son père, à Romans</td></tr>
+<tr><th>Oct. 1935 – avril 1936</th><td>Maroc</td></tr>
+<tr><th>Juillet 1936</th><td>Arrivée en Nouvelle-Calédonie</td></tr>
+<tr><th>19 février 1942</th><td>Lettre de refus à d'Argenlieu</td></tr>
+<tr><th>2 mars 1942</th><td>Arrestation, puis internement</td></tr>
+<tr><th>10 et 24-25 mars 1942</th><td>Condamnations, en première instance puis en appel</td></tr>
+<tr><th>14 mai 1942</th><td>Expulsion</td></tr>
+<tr><th>20 mai 1942</th><td>Débarquement à Newcastle</td></tr>
+<tr><th>Fin mai 1942</th><td>Affaire devant la Haute Cour d'Australie</td></tr>
+<tr><th>5 juin 1942</th><td>Ordre de détention australien</td></tr>
+<tr><th>16 octobre 1942</th><td>Inscription au registre des étrangers</td></tr>
+<tr><th>29 mai 1943</th><td>Lettre de ralliement aux Alliés</td></tr>
+<tr><th>2 septembre 1943</th><td>Libération du camp de Liverpool</td></tr>
+<tr><th>23 août 1944</th><td>Fin des restrictions</td></tr>
+<tr><th>28 juin 1946</th><td>Droit de rester en Australie</td></tr>
+<tr><th>1<sup>er</sup> juillet 1948</th><td>Demande de naturalisation</td></tr>
+<tr><th>24 juin 1949</th><td>Certificat de naturalisation</td></tr>
+<tr><th>12 juillet 1949</th><td>Serment à Wollongong</td></tr>
+<tr><th>Août – sept. 1952</th><td>L'héritage bloqué</td></tr>
+<tr><th>1955</th><td>Livre sur les herbes</td></tr>
+<tr><th>6 janvier 1956</th><td>Livre sur les géraniums</td></tr>
+<tr><th>26 juin 1957</th><td>Brochure sur la consoude enregistrée. Dernière trace directe</td></tr>
+<tr><th>Octobre 1976</th><td>Earth Garden demande où il est</td></tr>
+</tbody></table>
+<h3>Ses adresses en Australie</h3>
+<table><thead><tr><th>Lieu</th><th>Quand</th></tr></thead><tbody>
+<tr><td>Camp de Liverpool</td><td>1942 – 2 septembre 1943</td></tr>
+<tr><td>Villa Maria, Mary Street, Hunters Hill</td><td>Septembre 1943 – juillet 1944</td></tr>
+<tr><td>Bilpin, chez le docteur Phillips</td><td>Juillet 1944 – 2 février 1945</td></tr>
+<tr><td>Hunters Hill</td><td>Jusqu'au 13 février 1945</td></tr>
+<tr><td>38, Dennison Street, Wollongong</td><td>Jusqu'au 4 juin 1945</td></tr>
+<tr><td>8, Smith Street, Wollongong</td><td>Jusqu'au 27 avril 1946</td></tr>
+<tr><td>Dungay, près de Murwillumbah</td><td>1946</td></tr>
+<tr><td>Pullenvale, Queensland</td><td>Jusqu'au 16 novembre 1946</td></tr>
+<tr><td>8, Smith Street, Wollongong</td><td>1948</td></tr>
+<tr><td>71, Corrimal Street, Wollongong</td><td>1949</td></tr>
+<tr><td>Glenelwyn Herbal Farm, Lowanna</td><td>1952 – 1957 au moins</td></tr>
+</tbody></table>
+<figure class="photo large"><a href="images/changement-adresse-1946.jpg" data-titre="En temps de guerre et juste après, un étranger doit déclarer chaque déménagement. Ici, de Pullenvale à Wollongong, en novembre 1946."><img src="images/changement-adresse-1946.jpg" width="1200" height="961" loading="lazy" alt="En temps de guerre et juste après, un étranger doit déclarer chaque déménagement. Ici, de Pullenvale à Wollongong, en novembre 1946."></a><figcaption>En temps de guerre et juste après, un étranger doit déclarer chaque déménagement. Ici, de Pullenvale à Wollongong, en novembre 1946. <small>National Archives of Australia, SP11/2, FRENCH/MERMET F E</small></figcaption></figure>
+</section>
+
+<section id="sources">
+<h2>Les sources</h2>
+<h3>Archives nationales d'Australie</h3>
+<ul class="refs">
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=8104645">Affaire des huit Français devant la Haute Cour, 1942</a> (A10146, 1942/9)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=9913224">Ordre de détention, 1942</a> (MP1103/2, CV22506)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=854642">Dossier d'internement, 1942-1944</a> (ST1233/1, N45706)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=5400732">Registre des étrangers, 1942-1948</a> (SP11/2, FRENCH/MERMET F E)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=7921966">Demande de séjour, 1945</a> (A997, 1945/413)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=1908644">Dossier de naturalisation, 1946-1952</a> (A442, 1952/14/1137)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=205652239">Fiche de naturalisation, 1949</a> (A7109)</li>
+<li><a href="https://recordsearch.naa.gov.au/SearchNRetrieve/Interface/ViewImage.aspx?B=4191070">Dépôt de la brochure sur la consoude, 1957</a> (A1336, 57617)</li>
+</ul>
+<h3>Autres pièces</h3>
+<ul class="refs">
+<li>Acte de naissance : Archives de Paris, 10N 418, n° 2070</li>
+<li><a href="https://archive.org/details/earth-garden-magazine-16">Earth Garden n° 16</a>, octobre 1976, p. 60</li>
+<li>The Australian Women's Weekly, 21 septembre 1955</li>
+<li><a href="https://archive.org/details/keith-winsers-garden-manual">Keith Winser's Garden Manual</a>, qui vend ses deux premiers livres</li>
+<li>Photos et tableau de famille</li>
+</ul>
+<h3>Pour le contexte</h3>
+<ul class="refs">
+<li>John Lawrey, The Cross of Lorraine in the South Pacific, université nationale australienne : le ralliement et la crise de mai 1942</li>
+<li><a href="https://www.noumea.nc/sites/default/files/lieux/musee-ville/1939-1945-nouvelle-caledonie-second-conflit-mondial.pdf">La Nouvelle-Calédonie dans le second conflit mondial</a>, musée de la Ville de Nouméa</li>
+<li><a href="https://journals.openedition.org/rha/6882">Revue historique des armées, n° 257</a> : le ralliement de 1940</li>
+<li><a href="https://www.lnc.nc/article/nouvelle-caledonie/quand-l-ilot-freycinet-accueillait-la-quarantaine">Les Nouvelles calédoniennes</a> : l'îlot Freycinet</li>
+<li><a href="https://isfar.org.au/?p=3408">Margaret Barrett, 2019</a> : le consul Charles Lancial</li>
+<li><a href="https://greenbook.huntershilltrust.org.au/?p=16530">Hunters Hill Trust</a> : la Villa Maria</li>
+<li><a href="https://adb.anu.edu.au/biography/phillips-gilbert-edward-11385">Australian Dictionary of Biography</a> : le docteur Phillips</li>
+<li><a href="https://www.naa.gov.au/explore-collection/immigration-and-citizenship/wartime-internment-camps-australia">Archives nationales d'Australie</a> : les camps d'internement</li>
+<li>Cartes : contours Natural Earth, domaine public</li>
+</ul>
+<p class="nuance">Les lettres de Félix sont résumées ou citées en quelques mots. Les noms des autres internés et de ses visiteurs ne sont pas donnés.</p>
+</section>
+
+</main>
+<footer class="fin"><a class="pdf" href="felix-mermet.pdf" download="Félix Mermet - le dossier.pdf">Télécharger en PDF</a><a href="../#qui=felixeug">Revenir à l'arbre</a></footer>
+<dialog id="dlg-acte" aria-label="Le document en grand"></dialog>
+<script src="../visionneuse.js?v=1.37.0"></script>
+</body>
+</html>
