@@ -91,6 +91,9 @@ window.NOMMES = {
 "eugceccaldi": [
 "Décès d'Alexis Ceccaldi, Piana, 12 juin 1825|Archives de Corse, 6 MI 212/6, vue 157, acte n° 22"
 ],
+"eugenecec": [
+"Fiche matricule de Philippe Antoine Ceccaldi, classe 1909|Archives de Paris, recrutement de la Seine, D4R1 1504, matricule n° 2611"
+],
 "fajolly": [
 "Mariage Jolly × Soyer, Pierrefitte-sur-Sauldre, 8 avril 1788|Archives départementales de Loir-et-Cher, 4 E 176/76, vues 4 et 5",
 "Baptême de Jean Simon Dézellus, Pierrefitte-sur-Sauldre, 23 novembre 1768|Archives départementales de Loir-et-Cher, 4 E 176/56, vue 15"
@@ -581,6 +584,9 @@ window.NOMMES = {
 "Mariage de Mathieu Henry Gossart et de Marguerite Boucher à Pontruet, 11 septembre 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 90",
 "Mort de Madeleine Pengnier à Pontruet, 27 avril 1770|Archives départementales de l'Aisne, 5Mi1324 (1770-an X), vue 4"
 ],
+"jmassimi": [
+"Décès de Philippe Antoine Ceccaldi, 12 avril 1916, transcrit à Paris 17e|Archives de Paris, 17D 194, vue 8, acte n° 2239"
+],
 "jntarget": [
 "Mariage d'Eustache Decaudin et de Marie Françoise Target à Lehaucourt, 19 janvier 1745|Archives départementales de l'Aisne, 5Mi1502 (1668-1755), vue 172"
 ],
@@ -589,6 +595,9 @@ window.NOMMES = {
 ],
 "jrimette": [
 "Double mariage Domissy × Clérot, Vermand, 6 février 1759|Archives départementales de l'Aisne, 5Mi1298 (1747-1769), vue 116 et 117"
+],
+"jthomas": [
+"Fiche matricule de Philippe Antoine Ceccaldi, classe 1909|Archives de Paris, recrutement de la Seine, D4R1 1504, matricule n° 2611"
 ],
 "jusanson": [
 "Mariage d'Edgard Domissy et Yvonne Sanson, Dieppe, 14 mai 1919|Archives de la Seine-Maritime, état civil de Dieppe, mariages de 1919, 4 E 18874, vue 60, acte n° 105"

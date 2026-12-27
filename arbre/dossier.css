@@ -1,0 +1,115 @@
+/* Feuille de style des dossiers détaillés (arbre/<nom>/index.html), fabriqués par scripts/dossier_page.py du dépôt privé.
+   Le dossier de Félix (felix-mermet/) garde la sienne dans sa page. Changer ce fichier = monter le ?v= dans dossier_page.py. */
+@font-face { font-family: "Playwrite FR"; src: url(polices/playwrite-fr.woff2) format("woff2"); font-weight: 100 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(polices/alegreya-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(polices/alegreya-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; src: url(polices/alegreya-sans-800.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+:root { --toile: #1d3a8a; --papier: #fbfcff; --carreau: #dbe4f7; --encre: #1a2447; --gris: #505c80; --v: #f6bd3a; --rouge: #c22d21; --lien: #24499f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 400 19px/1.55 "Alegreya Sans", system-ui, sans-serif; }
+a { color: var(--lien); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--v); outline-offset: 3px; }
+.couverture { background: var(--toile); color: #fff; }
+.couverture > div { max-width: 1040px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 20px 40px; display: grid; gap: 24px; }
+.couverture nav a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 700; }
+.couverture h1 { margin: 0 0 24px; font: 400 clamp(34px, 7vw, 60px)/1.45 "Playwrite FR", cursive; }
+.couverture p { margin: 0 0 20px; font-size: 22px; line-height: 1.4; max-width: 30em; }
+.couverture img { display: block; width: 100%; max-width: 340px; height: auto; border-radius: 6px; }
+.pdf { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 22px; border-radius: 8px; background: var(--v); color: #1a2447; font-weight: 800; text-decoration: none; }
+.pdf:hover { background: #ffd062; }
+main, .sommaire { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.sommaire { padding-top: 32px; }
+.sommaire h2 { margin-top: 0; }
+.sommaire ol { margin: 0; padding: 0; list-style: none; }
+.sommaire a { display: block; padding: 9px 0; border-bottom: 1px solid var(--carreau); font-weight: 700; text-decoration: none; }
+.sommaire a:hover { text-decoration: underline; }
+section { padding: 48px 0 8px; }
+h2 { margin: 0 0 18px; font-size: clamp(28px, 5vw, 36px); line-height: 1.15; font-weight: 800; text-wrap: balance; }
+h3 { margin: 32px 0 8px; font-size: 23px; line-height: 1.25; font-weight: 800; }
+p { margin: 0 0 16px; }
+.chapeau { font-size: 23px; line-height: 1.45; }
+.reperes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 28px; margin: 24px 0; }
+.reperes b { display: block; color: var(--rouge); font-weight: 800; }
+figure { margin: 26px 0; }
+figure a { display: block; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--carreau); border-radius: 4px; background: #fff; }
+.moyen { max-width: 540px; margin-inline: auto; }
+figcaption { margin-top: 8px; font-size: 17px; line-height: 1.4; color: var(--gris); }
+figcaption small { display: block; font-size: 14.5px; }
+.paire { display: grid; gap: 8px 28px; margin: 26px 0; align-items: start; }
+.paire figure { margin: 0 0 16px; }
+.tableau { overflow-x: auto; }  .tableau td:not(:first-child) { min-width: 9em; }
+.contexte { margin: 28px 0; padding: 20px 22px 6px; background: var(--carreau); border-radius: 8px; }
+.contexte h3, .extrait h3 { margin-top: 0; }
+.extrait { margin: 26px 0; padding: 20px 22px 6px; background: #fff; border: 1px solid #b9c8ec; border-radius: 8px; }
+.nuance, .ignore { color: var(--gris); }
+.etapes { margin: 20px 0; padding: 0; list-style: none; }
+.etapes li { padding: 10px 0; border-bottom: 1px solid var(--carreau); }
+.etapes b { display: block; }
+.lettres dt { font-weight: 800; }
+.lettres dd { margin: 0 0 14px; }
+blockquote { margin: 32px 0; font-size: 27px; line-height: 1.35; font-weight: 700; color: var(--toile); }
+blockquote p { margin: 0 0 6px; }
+blockquote footer { font-size: 17px; font-weight: 400; color: var(--gris); }
+ul { padding-left: 1.2em; margin: 0 0 16px; }
+li { margin-bottom: 8px; }
+table { width: 100%; margin: 20px 0; border-collapse: collapse; }
+th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--carreau); text-align: left; vertical-align: top; }
+.dates th { width: 40%; }
+.plan svg { display: block; width: 100%; height: auto; background: var(--carreau); border-radius: 6px; font: 700 17px "Alegreya Sans", sans-serif; }
+.plan .t { fill: #fff; stroke: #9db0dc; stroke-width: 1; }
+.plan .r { fill: none; stroke: var(--rouge); stroke-width: 2; stroke-dasharray: 6 5; }
+.plan circle { fill: var(--rouge); }  .plan circle.q { fill: var(--gris); }
+.plan text { fill: var(--encre); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.plan .p { font-weight: 400; font-size: 14.5px; }
+.monde svg { font-size: 21px; }  .monde .p { font-size: 18px; }
+.haute { max-width: 540px; margin-inline: auto; }
+.fin { max-width: 760px; margin: 40px auto 0; padding: 28px 20px calc(48px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.fin a:not(.pdf) { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+@media (min-width: 700px) {
+  .couverture > div { grid-template-columns: 1fr 340px; column-gap: 48px; align-items: center; }
+  .couverture nav { grid-column: 1 / -1; }
+  .paire { grid-template-columns: 1fr 1fr; }
+  .sommaire ol { columns: 2; column-gap: 36px; }  .sommaire li { break-inside: avoid; margin: 0; }
+}
+@media (max-width: 699px) { .plan.monde { overflow-x: auto; }  .plan.monde svg { min-width: 620px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* La visionneuse (visionneuse.js) : un document en grand, par-dessus la page */
+#dlg-acte { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #161a22; color: #fff; overflow: hidden; }
+#dlg-acte[open] { display: grid; grid-template-rows: auto 1fr auto; }  #dlg-acte [hidden] { display: none; }
+.vis-haut { display: flex; align-items: center; gap: 12px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px 16px; }
+.vis-haut b { flex: 1; min-width: 0; font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vis-scene { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }  .vis-scene:active { cursor: grabbing; }
+.vis-toile { position: absolute; left: 0; top: 0; transform-origin: 0 0; isolation: isolate; }  .vis-toile img { display: block; width: 100%; height: 100%; }
+.vis-toile i { position: absolute; background: #ffe240; mix-blend-mode: multiply; border-radius: 3px; }  #dlg-acte.sans .vis-toile i { display: none; }
+.vis-mot { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 90%; margin: 0; padding: 8px 14px; border-radius: 8px; background: rgba(0, 0, 0, .78); font-size: 15px; line-height: 1.35; text-align: center; }
+.vis-mot:empty { display: none; }  .vis-mot a { color: #ffe240; }
+.vis-bas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+.vis-groupe { display: flex; align-items: center; gap: 6px; }  .vis-groupe span { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+#dlg-acte button { min-width: 48px; min-height: 48px; padding: 0 12px; border: 1px solid #5b6476; border-radius: 8px; background: #262c38; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+#dlg-acte .vis-groupe button { font-size: 20px; }  #dlg-acte .vis-groupe button:nth-child(2) { font-size: 16px; }  #dlg-acte .vis-fermer { font-size: 28px; line-height: 1; }
+#dlg-acte button:disabled { opacity: .35; cursor: default; }  #dlg-acte button[aria-pressed="true"] { background: #ffe240; border-color: #ffe240; color: #161a22; }
+#dlg-acte button:focus-visible { outline: 3px solid #ffe240; outline-offset: 2px; }
+@page { size: A4; margin: 17mm 17mm 18mm; }
+@media print {
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-size: 11.5pt; line-height: 1.45; background: #fff; }
+  .couverture nav, .pdf, .fin, dialog { display: none !important; }
+  .couverture { break-after: page; height: 260mm; border-radius: 4mm; }
+  .couverture > div { height: 100%; grid-template-columns: 1fr; align-content: center; justify-items: start; padding: 16mm; }
+  .couverture h1 { font-size: 40pt; line-height: 1.5; padding-bottom: 5mm; }  .couverture p { font-size: 16pt; }  .couverture img { max-width: 78mm; }
+  main, .sommaire { max-width: none; padding: 0; }
+  .sommaire { break-after: page; }  .sommaire ol { columns: 1; }  .sommaire a { color: var(--encre); }
+  section { padding: 0 0 6mm; }  section + section { padding-top: 5mm; }
+  h2 { font-size: 22pt; }  h3 { font-size: 14.5pt; margin-top: 6mm; }  h2, h3 { break-after: avoid; }
+  .chapeau { font-size: 14pt; }  blockquote { font-size: 16pt; margin: 6mm 0; }  blockquote footer, figcaption { font-size: 10pt; }  figcaption small { font-size: 8.5pt; }
+  p, li { orphans: 3; widows: 3; }
+  figure, blockquote, .contexte, .extrait, tr, .lettres dd, .etapes li, .reperes div { break-inside: avoid; }
+  .lettres dt { break-after: avoid; }
+  figure { margin: 5mm 0; }  figure img { max-height: 84mm; width: auto; max-width: 100%; }
+  .paire { grid-template-columns: 1fr 1fr; gap: 0 7mm; margin: 5mm 0; }  .paire figure img { max-height: 92mm; }  .moyen { max-width: 130mm; }  .moyen img { max-height: 80mm; }
+  .reperes { grid-template-columns: 1fr 1fr; }  .plan svg { max-height: 95mm; width: auto; max-width: 100%; }  .moyen, .haute { margin-inline: 0; }  .haute { max-width: none; }  .haute svg { max-height: 130mm; }  .plan.monde svg { min-width: 0; }
+  th, td { padding: 1.6mm 3mm 1.6mm 0; }
+  a { color: inherit; }  .refs a { color: var(--lien); }
+}
