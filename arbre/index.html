@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.26.1
+  Version 1.27.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,6 +26,9 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.27.0 (27/12/2026) : LES DOCUMENTS S'OUVRENT DANS LA PAGE (demande de Seb). visionneuse.js : actes, extraits, photos,
+     images des archives ; deux doigts, molette, double appui ou boutons pour zoomer ; ×, Échap, « retour » ou un geste vers
+     le bas pour fermer. Et le passage utile est surligné sur toutes les images d'actes où il a été trouvé.
    • v1.26.1 (27/12/2026) : CORRECTION : le surligneur se posait sur les prénoms de toute la famille (« .feuille » est déjà
      la classe de la grande feuille ; les images d'actes ont maintenant « .acte-image »).
    • v1.26.0 (27/12/2026) : LE PASSAGE UTILE EST SURLIGNÉ sur les images d'actes (demande de Seb) : noms, dates, parents.
@@ -434,13 +437,23 @@
     /* Les passages surlignés, posés sur l'image comme un feutre jaune */
     .acte-image { position: relative; display: block; isolation: isolate; }  .acte-image img { display: block; width: 100%; height: auto; }
     .acte-image i { position: absolute; background: #ffe240; mix-blend-mode: multiply; border-radius: 3px; pointer-events: none; }
-    #dlg-acte { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #20242c; color: #fff; }
-    #dlg-acte[open] { display: flex; flex-direction: column; }  #dlg-acte .vue { flex: 1; overflow: auto; overscroll-behavior: contain; }
-    #dlg-acte .acte-image { width: max(100%, 1100px); max-width: 1500px; margin: 0 auto; }  #dlg-acte.sans .acte-image i { display: none; }
-    #dlg-acte .barre-acte { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: calc(8px + env(safe-area-inset-top)) 12px 8px; }
-    #dlg-acte .barre-acte b { flex: 1 1 260px; font-size: 16px; line-height: 1.3; }
-    #dlg-acte button { min-height: 44px; padding: 0 16px; border: 1px solid #fff; border-radius: 6px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    /* La visionneuse (visionneuse.js) : un document en grand, par-dessus la page */
+    #dlg-acte { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #161a22; color: #fff; overflow: hidden; }
+    #dlg-acte[open] { display: grid; grid-template-rows: auto 1fr auto; }  #dlg-acte [hidden] { display: none; }
+    .vis-haut { display: flex; align-items: center; gap: 12px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px 16px; }
+    .vis-haut b { flex: 1; min-width: 0; font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .vis-scene { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }  .vis-scene:active { cursor: grabbing; }
+    .vis-toile { position: absolute; left: 0; top: 0; transform-origin: 0 0; isolation: isolate; }  .vis-toile img { display: block; width: 100%; height: 100%; }
+    .vis-toile i { position: absolute; background: #ffe240; mix-blend-mode: multiply; border-radius: 3px; }  #dlg-acte.sans .vis-toile i { display: none; }
+    .vis-mot { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: max-content; max-width: 90%; margin: 0; padding: 8px 14px; border-radius: 8px; background: rgba(0, 0, 0, .78); font-size: 15px; line-height: 1.35; text-align: center; }
+    .vis-mot:empty { display: none; }  .vis-mot a { color: #ffe240; }
+    .vis-bas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+    .vis-groupe { display: flex; align-items: center; gap: 6px; }  .vis-groupe span { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+    #dlg-acte button { min-width: 48px; min-height: 48px; padding: 0 12px; border: 1px solid #5b6476; border-radius: 8px; background: #262c38; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    #dlg-acte .vis-groupe button { font-size: 20px; }  #dlg-acte .vis-groupe button:nth-child(2) { font-size: 16px; }  #dlg-acte .vis-fermer { font-size: 28px; line-height: 1; }
+    #dlg-acte button:disabled { opacity: .35; cursor: default; }  #dlg-acte button[aria-pressed="true"] { background: #ffe240; border-color: #ffe240; color: #161a22; }
     #dlg-acte button:focus-visible { outline: 3px solid #ffe240; outline-offset: 2px; }
+    #panneau a[href$=".jpg"] img, #panneau .acte-image img { cursor: zoom-in; }
     #panneau .acte-lu small { display: block; font-size: 14px; color: var(--gris); }
     .plus-photos { margin: 10px 0 14px; }
     .plus-photos summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -793,16 +806,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.26.1&d=20261227-0420"></script>
-  <script src="racines.js?v=1.26.1"></script>
-  <script src="recits.js?v=1.26.1&d=20261227-0420"></script>
-  <script src="famille.js?v=1.26.1&d=20261227-0420"></script>
-  <script src="extraits.js?v=1.26.1&d=20261227-0420"></script>
-  <script src="actes-lus.js?v=1.26.1&d=20261227-0420"></script>
-  <script src="lieux.js?v=1.26.1&d=20261227-0420"></script>
+  <script src="ancetres.js?v=1.27.0&d=20261227-0511"></script>
+  <script src="racines.js?v=1.27.0"></script>
+  <script src="recits.js?v=1.27.0&d=20261227-0511"></script>
+  <script src="famille.js?v=1.27.0&d=20261227-0511"></script>
+  <script src="extraits.js?v=1.27.0&d=20261227-0511"></script>
+  <script src="actes-lus.js?v=1.27.0&d=20261227-0511"></script>
+  <script src="visionneuse.js?v=1.27.0"></script>
+  <script src="lieux.js?v=1.27.0&d=20261227-0511"></script>
   <script>
 "use strict";
-const VERSION = "1.26.1";
+const VERSION = "1.27.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1543,20 +1557,9 @@ const lienRetour = () => etroit() && !pile.length ? "" : `<button class="lien re
    vue, et montrer() en remet une. Panneau fermé, le bouton quitte la page comme d'habitude. */
 let sentinelle = false, onRetire = false;
 function garder() { if (!sentinelle) { history.pushState({ arbre: 1 }, ""); sentinelle = true; } }
-// Un acte en grand : la même image avec ses passages surlignés, par-dessus la page. Ctrl + clic garde l'onglet à part.
-document.addEventListener("click", (e) => {
-  const f = e.target.closest("a.acte-image"); if (!f || e.ctrlKey || e.metaKey || e.shiftKey || !HTMLDialogElement.prototype.showModal) return;
-  e.preventDefault();
-  const d = document.getElementById("dlg-acte"), peint = f.querySelector("i"); d.className = ""; d.innerHTML = "";
-  const barre = document.createElement("div"), vue = document.createElement("div"), titre = document.createElement("b"), g = document.createElement("div");
-  barre.className = "barre-acte"; vue.className = "vue"; vue.tabIndex = 0; g.className = "acte-image"; titre.textContent = f.dataset.titre; g.innerHTML = f.innerHTML; g.querySelector("img").loading = "eager"; barre.append(titre);
-  if (peint) { const b = document.createElement("button"); b.textContent = "Sans le surlignage"; b.onclick = () => { b.textContent = d.classList.toggle("sans") ? "Avec le surlignage" : "Sans le surlignage"; }; barre.append(b); }
-  const x = document.createElement("button"); x.textContent = "Fermer"; x.onclick = () => d.close(); barre.append(x);
-  vue.append(g); d.append(barre, vue); d.onkeydown = (k) => k.stopPropagation(); d.showModal(); x.focus();
-  if (peint) { const l = [...g.querySelectorAll("i")], large = l.reduce((p, q) => q.offsetWidth > p.offsetWidth ? q : p); vue.scrollLeft = large.offsetLeft - 24; vue.scrollTop = Math.min(...l.map((q) => q.offsetTop)) - 60; }
-});
 addEventListener("popstate", () => {
   sentinelle = false;
+  if (window.Visionneuse && Visionneuse.fermer()) { garder(); return; }      // un document en grand : le bouton « retour » ne ferme que lui
   if (onRetire) { onRetire = false; if (!panneau.hidden || gardeArbre() || !$("atlas").hidden) garder(); return; }   // c'est nous qui avons retiré la sentinelle
   if (FI) { fermerFilm(true); if (gardeArbre()) garder(); return; }
   if (!$("atlas").hidden) { fermerCarte(true); if (!panneau.hidden || gardeArbre()) garder(); return; }      // la carte plein écran d'abord
@@ -2267,7 +2270,7 @@ function fiche(id) {
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
   const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${extrait(a[0], true)}${enEntier(a)}${a[2]
-    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">L'image de l'archive</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">${a[2].includes("archives.paris.fr") ? "La double page, aux Archives ↗" : "Le document en grand ↗"}</a>`
+    ? `<button class="lien" data-act="acte" data-img="${sur(a[2])}">L'image de l'archive</button><a href="${sur(a[2].replace(/\/pct:[^/]+\/[^/]+\//, "/full/full/"))}" target="_blank" rel="noopener">${a[2].includes("archives.paris.fr") ? "La double page, aux Archives ↗" : "Le document en grand"}</a>`
     : !/Archives de Paris/.test(a[1]) ? "" : `<a href="https://archives.paris.fr/archives-numerisees/etat-civil-de-paris/etat-civil-a-partir-de-1860/consulter-les-actes-detat-civil" target="_blank" rel="noopener">Le chercher aux Archives de Paris ↗</a>`}</li>`;
   // Les photos : les deux premières se voient tout de suite, les suivantes se déplient (sinon la fiche commence trop bas)
   const photo = ([f, l]) => `<figure class="photo"><a href="photos/${f}" target="_blank" rel="noopener"><img src="photos/${f}" alt="${sur(l)}" loading="lazy"></a><figcaption>${sur(l)}</figcaption></figure>`;
@@ -2807,8 +2810,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.26.1"></script>
-  <script src="export.js?v=1.26.1"></script>
-  <script src="film.js?v=1.26.1"></script>
+  <script src="carte.js?v=1.27.0"></script>
+  <script src="export.js?v=1.27.0"></script>
+  <script src="film.js?v=1.27.0"></script>
 </body>
 </html>

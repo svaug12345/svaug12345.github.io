@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.26.1 (27 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.27.0 (27 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la
@@ -88,6 +88,7 @@ c'est devenu un arbre des deux côtés de la famille et des familles alliées.
 | `carte.js` | La carte plein écran et la vue dans le temps. | À la main |
 | `film.js` | Le film de l'arbre. | À la main |
 | `export.js` | L'export en image et en code. | À la main |
+| `visionneuse.js` | Un document touché s'ouvre dans la page : zoom, déplacement, fermeture. | À la main |
 | `sw.js`, `manifest.webmanifest`, `icones/`, `polices/` | L'appli installable et ses polices. | `outils/generer-pwa.py` |
 
 `famille.js` et `vivants.json` sortent du dépôt privé : on y écrit l'ajout dans `scripts/maj_mermet.py`,
