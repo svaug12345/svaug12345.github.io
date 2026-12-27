@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.38.0
+  Version 1.38.1
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.38.1 (27/12/2026) : l'origine du moteur « Titanic » (page de livre envoyée par l'oncle de Seb), dans le dossier de l'atelier et sur trois fiches.
    • v1.38.0 (27/12/2026) : CINQ AUTRES DOSSIERS COMPLETS (demande de Seb), chacun avec son PDF : philippe-ceccaldi/, christophe-malherbaud/, edgard-domissy/,
      philippe-mermet/ (et Jane), atelier-de-romans/ ; style commun dossier.css ; pages fabriquées par scripts/dossier_page.py du dépôt privé : ne pas les modifier ici. Photos ajoutées.
    • v1.37.0 (27/12/2026) : LE DOSSIER COMPLET DE FÉLIX MERMET (demande de Seb) : page felix-mermet/ (récit, contexte, cartes, photos, documents, sources) et son PDF ;
@@ -858,18 +859,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.38.0&d=20261227-1655"></script>
-  <script src="racines.js?v=1.38.0"></script>
-  <script src="recits.js?v=1.38.0&d=20261227-1655"></script>
-  <script src="famille.js?v=1.38.0&d=20261227-1655"></script>
-  <script src="nommes.js?v=1.38.0&d=20261227-1655"></script>
-  <script src="extraits.js?v=1.38.0&d=20261227-1655"></script>
-  <script src="actes-lus.js?v=1.38.0&d=20261227-1655"></script>
-  <script src="visionneuse.js?v=1.38.0"></script>
-  <script src="lieux.js?v=1.38.0&d=20261227-1655"></script>
+  <script src="ancetres.js?v=1.38.1&d=20261227-1714"></script>
+  <script src="racines.js?v=1.38.1"></script>
+  <script src="recits.js?v=1.38.1&d=20261227-1714"></script>
+  <script src="famille.js?v=1.38.1&d=20261227-1714"></script>
+  <script src="nommes.js?v=1.38.1&d=20261227-1714"></script>
+  <script src="extraits.js?v=1.38.1&d=20261227-1714"></script>
+  <script src="actes-lus.js?v=1.38.1&d=20261227-1714"></script>
+  <script src="visionneuse.js?v=1.38.1"></script>
+  <script src="lieux.js?v=1.38.1&d=20261227-1714"></script>
   <script>
 "use strict";
-const VERSION = "1.38.0";
+const VERSION = "1.38.1";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2984,8 +2985,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.38.0"></script>
-  <script src="export.js?v=1.38.0"></script>
-  <script src="film.js?v=1.38.0"></script>
+  <script src="carte.js?v=1.38.1"></script>
+  <script src="export.js?v=1.38.1"></script>
+  <script src="film.js?v=1.38.1"></script>
 </body>
 </html>
