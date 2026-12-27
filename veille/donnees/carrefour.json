@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-27T11:54+00:00",
+ "maj": "2026-12-27T18:30+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,32 @@
   }
  ],
  "articles": [
+  {
+   "id": "e3c02936b55e",
+   "titre": "« la magnifique et incroyable face cachée de l’alliance entre Carrefour et le hightech en Israël ».",
+   "lien": "https://israelvalley.com/2026/12/27/la-magnifique-et-incroyable-face-cachee-de-lalliance-entre-carrefour-et-le-hightech-en-israel/",
+   "source": "autres",
+   "media": "IsraelValley",
+   "site": "israelvalley.com",
+   "date": "2026-12-27T17:20+00:00",
+   "vu_le": "2026-12-27T18:30+00:00",
+   "resume": "EMISSION SPECIALE SUR RADIO J. Daniel Rouach a rencontré Alexandre Bompard lors de l’inauguration de Carrefour en Israël. Un souvenir inoubliable… Demain en exclusivité pour les auditeurs de Radio J, dans l’émission de Ilana Ferhadian, nous allons vous raconter « la magnifique et incroyable face cachée de l’alliance entre Carrefour et le hightech en Israël ». Le PDG …",
+   "enrichi": "2026-12-27",
+   "image": "https://israelvalley.com/wp-content/uploads/2026/12/israel-Valley.png"
+  },
+  {
+   "id": "ba3e4588da59",
+   "titre": "[ EXCLU ] Recharge électrique : qui fait quoi (parmi les enseignes alimentaires) ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/27/exclu-recharge-electrique-qui-fait-quoi-parmi-les-enseignes-alimentaires/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-27T16:17+00:00",
+   "vu_le": "2026-12-27T18:30+00:00",
+   "resume": "Je continue le suivi précis des stratégies de recharge électrique des enseignes alimentaires, avec l’active collaboration de ChargeViz. Aujourd’hui : des fiches enseignes. Nombre de stations, de points de charge, rapidité et évidemment prix, l’offre est passée au peigne fin pour Carrefour, Auchan, Leclerc, Lidl, Intermarché et Coopérative. Profitez, c’est cadeau !",
+   "enrichi": "2026-12-27",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-9-scaled.jpg"
+  },
   {
    "id": "ae1777e2239b",
    "titre": "Radio J, ce lundi à 7h05. « L’Homme de l’année France-Israël : le PDG de Carrefour, Alexandre Bompard ».",
