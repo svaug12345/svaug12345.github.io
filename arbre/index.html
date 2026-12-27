@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.28.0
+  Version 1.29.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -26,8 +26,10 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.29.0 (27/12/2026) : LES COUPURES DE JOURNAUX SUR LES FICHES (demande de Seb). 44 articles dans « Actes » : image de La Vigie
+     de Dieppe (réutilisation non commerciale libre, source citée), texte seul pour les journaux de Romans (image : accord à demander).
    • v1.28.0 (27/12/2026) : LES HISTOIRES TIRÉES DES JOURNAUX ANCIENS (demande de Seb). Une cinquantaine de fiches complétées,
-     nouvelles « figures » ; sources « vigie » (La Vigie de Dieppe) et « presse » (extraits). Pas d'image de journal ici.
+     nouvelles « figures » ; sources « vigie » (La Vigie de Dieppe) et « presse » (extraits). Images ajoutées en v1.29.0.
    • v1.27.0 (27/12/2026) : LES DOCUMENTS S'OUVRENT DANS LA PAGE (demande de Seb). visionneuse.js : actes, extraits, photos,
      images des archives ; deux doigts, molette, double appui ou boutons pour zoomer ; ×, Échap, « retour » ou un geste vers
      le bas pour fermer. Et le passage utile est surligné sur toutes les images d'actes où il a été trouvé.
@@ -808,17 +810,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.28.0&d=20261227-0552"></script>
-  <script src="racines.js?v=1.28.0"></script>
-  <script src="recits.js?v=1.28.0&d=20261227-0552"></script>
-  <script src="famille.js?v=1.28.0&d=20261227-0552"></script>
-  <script src="extraits.js?v=1.28.0&d=20261227-0552"></script>
-  <script src="actes-lus.js?v=1.28.0&d=20261227-0552"></script>
-  <script src="visionneuse.js?v=1.28.0"></script>
-  <script src="lieux.js?v=1.28.0&d=20261227-0552"></script>
+  <script src="ancetres.js?v=1.29.0&d=20261227-0746"></script>
+  <script src="racines.js?v=1.29.0"></script>
+  <script src="recits.js?v=1.29.0&d=20261227-0746"></script>
+  <script src="famille.js?v=1.29.0&d=20261227-0746"></script>
+  <script src="extraits.js?v=1.29.0&d=20261227-0746"></script>
+  <script src="actes-lus.js?v=1.29.0&d=20261227-0746"></script>
+  <script src="visionneuse.js?v=1.29.0"></script>
+  <script src="lieux.js?v=1.29.0&d=20261227-0746"></script>
   <script>
 "use strict";
-const VERSION = "1.28.0";
+const VERSION = "1.29.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2265,8 +2267,8 @@ function fiche(id) {
     return e ? `<figure class="extrait"><a href="extraits/${e[0]}.jpg" target="_blank" rel="noopener"><img src="extraits/${e[0]}.jpg" width="${e[1].l}" height="${e[1].h}" alt="Extrait du document, passage surligné" loading="lazy"></a><figcaption>« ${sur(e[1].lu)} »<br>${sur(e[1].ref)}.</figcaption></figure>` : ""; };
   // Un acte en entier (actes-lus.js) : ce qu'il dit, puis ses images, qui ne se chargent qu'une fois la partie ouverte
   const enEntier = (a) => { const x = (window.ACTES_LUS || {})[a[0] + "|" + a[1]]; if (!x) return "";
-    const n = x.im.length;
-    return `<details class="acte-lu"><summary>${n ? "Voir l'acte" + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit l'acte"}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
+    const n = x.im.length, quoi = a[0].startsWith("Article") ? "l'article" : "l'acte";
+    return `<details class="acte-lu"><summary>${n ? "Voir " + quoi + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit " + quoi}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
       x.im.map(([f, l, h, z], i) => `<a class="acte-image" href="actes/${f}" target="_blank" rel="noopener" data-titre="${sur(a[0])}"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy">${(z || []).map(([g, t, d, b]) => `<i style="left:${g}%;top:${t}%;width:${+(d - g).toFixed(1)}%;height:${+(b - t).toFixed(1)}%"></i>`).join("")}</a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. ${x.im.some((m) => m[3]) ? "En jaune, le passage qui parle de la famille. " : ""}Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
   const trouvaille = (t) => `<li>${sur(t[0])}${extrait(t[0])}${extrait(t[0]) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
@@ -2812,8 +2814,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.28.0"></script>
-  <script src="export.js?v=1.28.0"></script>
-  <script src="film.js?v=1.28.0"></script>
+  <script src="carte.js?v=1.29.0"></script>
+  <script src="export.js?v=1.29.0"></script>
+  <script src="film.js?v=1.29.0"></script>
 </body>
 </html>
