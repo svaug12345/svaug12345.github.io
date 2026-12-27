@@ -1,6 +1,6 @@
 # L'arbre de famille
 
-La page : <https://baiji.fr/arbre/> — version 1.34.0 (27 décembre 2026).
+La page : <https://baiji.fr/arbre/> — version 1.35.0 (27 décembre 2026).
 
 Ce fichier résume le projet pour qui reprend le travail. Il est **public**, comme tout ce dépôt : on n'y
 trouve aucune date de personne en vie, aucun papier de famille, aucun secret. Le résumé complet de la

@@ -95,6 +95,9 @@ window.NOMMES = {
 "Mariage Jolly × Soyer, Pierrefitte-sur-Sauldre, 8 avril 1788|Archives départementales de Loir-et-Cher, 4 E 176/76, vues 4 et 5",
 "Baptême de Jean Simon Dézellus, Pierrefitte-sur-Sauldre, 23 novembre 1768|Archives départementales de Loir-et-Cher, 4 E 176/56, vue 15"
 ],
+"felixeug": [
+"Naissance de Félix Eugène Mermet, 2 mai 1914, Paris 10e|Archives de Paris, 10N 418, vue 11, acte n° 2070"
+],
 "fendt": [
 "Louis Vaugoude sur la liste du contingent, classe 1870|Archives de Paris, recrutement de la Seine, D4R1 98, n° 7718"
 ],

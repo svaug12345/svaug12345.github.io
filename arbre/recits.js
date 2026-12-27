@@ -105,7 +105,7 @@ window.RECITS = {
         ["Il voit la ville changer d'échelle : 4 346 habitants en 1851, 9 594 en 1872, 24 341 en 1901.", "puteaux"]] },
     victor: { figure: ["Un cultivateur parmi les usines", "Cultivateur à Puteaux, rue des Coutures, il voit son bourg de 4 346 habitants devenir une ville d'usines. L'armée ne le lâche qu'à quarante-six ans."],
       trouvePlus: [["Il naît dans un bourg de 4 346 habitants. En 1906, Puteaux en compte 29 131 : ateliers et usines se sont installés le long de la Seine.", "puteaux"]] },
-    launay: { figure: ["La doyenne", "92 ans. Née sous Napoléon III, elle meurt le 30 avril 1945, huit jours avant la fin de la guerre en Europe."] },
+    launay: { figure: ["De Napoléon III à 1945", "92 ans. Née sous Napoléon III, elle meurt le 30 avril 1945, huit jours avant la fin de la guerre en Europe."] },
     christophe2: { figure: ["Le bâtisseur", "Né de père inconnu dans un hameau de la Creuse, il meurt à Paris entrepreneur, décoré, à la tête d'une fortune de 738 026 francs."],
       trouvePlus: [["En 1891, les maçons venus du Limousin logent surtout dans les 4e et 5e arrondissements de Paris. Le 15e, le sien, vient ensuite, avec le 17e.", "faure"],
         ["En 1912, 11 des 25 entrepreneurs de maçonnerie de la liste consulaire viennent de la Creuse ou de la Haute-Vienne.", "faure"],

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.34.0
+  Version 1.35.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.35.0 (27/12/2026) : TOUTES LES FICHES REPASSÉES (demande de Seb). Ligne « Reste à trouver » dans la fiche d'une personne décédée (fonction manque()) ; dates vérifiées dans le fichier des décès ; 12 figures de plus et 3 refaites. Dépôt privé : base/ et scripts/refaire.py refont tout.
    • v1.34.0 (27/12/2026) : LE DEUXIÈME ENVOI DE L'ONCLE (demande de Seb). Neuf photos de plus (équipage du B-26, maison des Meilleux, testament de Philippe Ceccaldi, Jane en Côte d'Ivoire, Edgard Domissy) ; les légendes des photos de groupe disent enfin qui est qui ; la cousine Livia et sa famille.
    • v1.33.0 (27/12/2026) : LA FICHE S'ÉTIRE, LE FILTRE SE LÈVE, TOUTES LES PIÈCES (demande de Seb). Grand écran : on tire le bord gauche, le bas ou le coin de la fiche, taille gardée (« arbre.taille »), double-clic = taille d'origine ; téléphone : la fiche reste à la hauteur où on la lâche (« arbre.hauteur »). Choisir quelqu'un d'une famille filtrée lève le filtre (leverFiltre, petit mot #avis avec « Remettre le filtre »). nommes.js : 343 actes ajoutés aux fiches de ceux qu'ils nomment (rattacher) ; « Chez ses proches » (chezSesProches) : photos, récits et actes des parents, conjoints, enfants, frères et sœurs.
    • v1.32.0 (27/12/2026) : LES CECCALDI DE PIANA (demande de Seb). Trois générations de plus en Corse, lues dans les registres : Eugenio (vers 1712-1769), le capitaine Saverio (vers 1696-1756) et Jean Thomas. Sept fiches nouvelles, huit actes.
@@ -850,18 +851,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.34.0&d=20261227-1148"></script>
-  <script src="racines.js?v=1.34.0"></script>
-  <script src="recits.js?v=1.34.0&d=20261227-1148"></script>
-  <script src="famille.js?v=1.34.0&d=20261227-1148"></script>
-  <script src="nommes.js?v=1.34.0&d=20261227-1148"></script>
-  <script src="extraits.js?v=1.34.0&d=20261227-1148"></script>
-  <script src="actes-lus.js?v=1.34.0&d=20261227-1148"></script>
-  <script src="visionneuse.js?v=1.34.0"></script>
-  <script src="lieux.js?v=1.34.0&d=20261227-1148"></script>
+  <script src="ancetres.js?v=1.35.0&d=20261227-1201"></script>
+  <script src="racines.js?v=1.35.0"></script>
+  <script src="recits.js?v=1.35.0&d=20261227-1201"></script>
+  <script src="famille.js?v=1.35.0&d=20261227-1201"></script>
+  <script src="nommes.js?v=1.35.0&d=20261227-1201"></script>
+  <script src="extraits.js?v=1.35.0&d=20261227-1201"></script>
+  <script src="actes-lus.js?v=1.35.0&d=20261227-1201"></script>
+  <script src="visionneuse.js?v=1.35.0"></script>
+  <script src="lieux.js?v=1.35.0&d=20261227-1201"></script>
   <script>
 "use strict";
-const VERSION = "1.34.0";
+const VERSION = "1.35.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -978,6 +979,16 @@ function epoque(p) {
 }
 // Sa place dans la lignée directe : les rangées sont des générations, il suffit de les compter
 function lignee(id) { return foyer && foyer.id !== id ? parente(foyer.id, id) : ""; }
+// Ce qui manque encore sur la fiche d'une personne décédée, dit en une ligne (v1.35.0)
+function manque(p, parents) {
+  if (p.vivant || p.sansDate || p.fantome || (!p.d && p.r >= 6)) return "";
+  const exact = (x) => x && /^\d+\/\d+\/\d{4}$/.test(x[0]), l = [], dit = p.doute || "";
+  if (!p.n) l.push("sa naissance"); else if (!exact(p.n)) l.push("le jour de sa naissance");
+  if (!p.d) { if (!/ mort|devenu/.test(dit)) l.push("sa mort"); } else if (!exact(p.d)) l.push("le jour de sa mort");
+  if (!parents) l.push("ses parents");
+  if (!(p.actes || []).length) l.push("un acte à son nom");
+  return l.length > 1 ? l.slice(0, -1).join(", ") + " et " + l[l.length - 1] : l.join("");
+}
 // D'où vient ce qu'on sait de cette personne
 function origine(id, p) {
   if (p.src) return `Source : ${refs(p.src)}.`;
@@ -2446,6 +2457,7 @@ function fiche(id) {
     ${parents ? liste("Frères et sœurs", parents.enfants.filter((q) => q !== id)) : ""}
     ${lesProches}
     ${p.doute ? `<p class="doute">À vérifier : ${sur(p.doute)}.</p>` : ""}
+    ${manque(p, parents) ? `<p class="doute">Reste à trouver : ${manque(p, parents)}.</p>` : ""}
     <p class="src">${p.prive ? origine(id, p) : p.vivant ? "En vie : ses dates ne sont pas publiées." : p.sansDate ? "Ses dates ne sont pas publiées ici." : origine(id, p)}</p>
     ${p.prive || p.vivant || p.sansDate ? "" : `<button class="lien" data-act="partager" data-id="${id}">Partager cette fiche</button>`}`);
   if (!p.prive && !p.vivant && !p.sansDate) history.replaceState(history.state, "", "#qui=" + id);     // l'adresse mène droit à cette fiche
@@ -2964,8 +2976,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.34.0"></script>
-  <script src="export.js?v=1.34.0"></script>
-  <script src="film.js?v=1.34.0"></script>
+  <script src="carte.js?v=1.35.0"></script>
+  <script src="export.js?v=1.35.0"></script>
+  <script src="film.js?v=1.35.0"></script>
 </body>
 </html>
