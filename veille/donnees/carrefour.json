@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-26T22:51+00:00",
+ "maj": "2026-12-27T11:54+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,44 @@
   }
  ],
  "articles": [
+  {
+   "id": "ae1777e2239b",
+   "titre": "Radio J, ce lundi à 7h05. « L’Homme de l’année France-Israël : le PDG de Carrefour, Alexandre Bompard ».",
+   "lien": "https://israelvalley.com/2026/12/27/radio-j-ce-lundi-a-7h05-lhomme-de-lannee-france-israel-le-pdg-de-carrefour-alexandre-bompard/",
+   "source": "autres",
+   "media": "IsraelValley",
+   "site": "israelvalley.com",
+   "date": "2026-12-27T07:26+00:00",
+   "vu_le": "2026-12-27T11:54+00:00",
+   "resume": "EMISSION SPECIALE SUR RADIO J. Daniel Rouach a rencontré Alexandre Bompard lors de l’inauguration de Carrefour en Israël. Un souvenir inoubliable… Demain en exclusivité pour les auditeurs de Rdaio J, dans l’émission de Ilana Ferhadian, nous allons vous raconter « la magnifique et incroyable face cachée de l’alliance entre Carrefour et le hightech en Israël ». Le PDG …",
+   "enrichi": "2026-12-27",
+   "image": "https://israelvalley.com/wp-content/uploads/2026/12/top-management-debat-avec-alexandre-bompard.jpg"
+  },
+  {
+   "id": "efb776d4adef",
+   "titre": "Comment opérer la réduction des emballages",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/comment-operer-la-reduction-des-emballages.H77UIC6HEZKUTF3VFCJLNDPWA4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-27T07:14+00:00",
+   "vu_le": "2026-12-27T11:54+00:00",
+   "resume": "",
+   "enrichi": "2026-12-27"
+  },
+  {
+   "id": "12642c25c3df",
+   "titre": "L214 à Chartres : action contre le gavage des canards devant Carrefour pour Noël",
+   "lien": "https://www.lechorepublicain.fr/chartres-28000/loisirs/l214-a-chartres-action-contre-le-gavage-des-canards-devant-carrefour-pour-noel_15118346/",
+   "source": "autres",
+   "media": "L’Écho Républicain",
+   "site": "lechorepublicain.fr",
+   "date": "2026-12-27T05:20+00:00",
+   "vu_le": "2026-12-27T11:54+00:00",
+   "resume": "",
+   "enrichi": "2026-12-27",
+   "image": "https://img.centrefrance.com/fccaVo7Syv_9FGHoDDYjXvfD57RP6OGtfEOA0AeUcH4/rs:fill:1200:800:1:0/g:sm/bG9jYWw6Ly8vMDAvMDAvMDcvODkvMjcvMjAwMDAwNzg5Mjc5Nw.jpg"
+  },
   {
    "id": "90aae3e3d7bf",
    "titre": "Alexandre Bompard, patron de Carrefour : \"Ce qui va continuer à augmenter, c’est l’eau, c’est les sodas, c’est les produits d’hygiène, d’entretien\"",
@@ -9687,55 +9725,6 @@
    "vu_le": "2026-11-26T15:27+00:00",
    "resume": "",
    "enrichi": "2026-11-26"
-  },
-  {
-   "id": "59f71bf8d634",
-   "titre": "Toc toc, y’a quelqu’un chez Carrefour ?",
-   "lien": "https://www.olivierdauvers.fr/2026/10/28/toc-toc-ya-quelquun-chez-carrefour-4/",
-   "source": "dauvers",
-   "date": "2026-10-28T07:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Toc toc, y’a quelqu’un chez Carrefour ? Parce que je suis chez à vous, à Évry. Et j’ai une question sur votre promo sur les boîtes de rangement. Y’en a combien au juste ? 100 ou plutôt 50 ? Parce que ça fait quand même 2 fois moins qu’annoncé (et vous en devenez complice du …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/10/OD-Toc-toc-Carrefour-Evry-Boites-x-100-1024x603.png"
-  },
-  {
-   "id": "64ea79861a31",
-   "titre": "Grande distribution : Carrefour, Intermarché, E. Leclerc... Surveillance par l’IA, jusqu’où les enseignes peuvent-elles aller ?",
-   "lien": "https://www.lsa-conso.fr/metiers/intelligence-artificielle/grande-distribution-carrefour-intermarche-e-leclerc-surveillance-par-lia-jusquou-les-enseignes-peuvent-elles-aller.5ZFVAYUE2ZO6RHDVE7PXFPBWZY.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-10-28T07:00+00:00",
-   "vu_le": "2026-11-23T16:09+00:00",
-   "resume": "",
-   "enrichi": "2026-11-23"
-  },
-  {
-   "id": "c3c3f9d1e619",
-   "titre": "Carrefour, Lidl, E.Leclerc, Monoprix... Comment la grande distribution se mobilise du 6 au 8 novembre pour la collecte nationale des Banques Alimentaires",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/lidl-eleclerc-monoprix-comment-la-grande-distribution-se-mobilise-du-6-au-8-novembre-pour-la-collecte-nationale-des-banques-alimentaires.OC2J7YUMHNFF7EBIC2YTMYUY4E.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-10-28T07:00+00:00",
-   "vu_le": "2026-11-23T16:09+00:00",
-   "resume": "",
-   "enrichi": "2026-11-23"
-  },
-  {
-   "id": "8b0e6972d484",
-   "titre": "Trappes : «Il y a eu de l'instrumentalisation par LFI», dénonce Bruno Retailleau",
-   "lien": "https://www.europe1.fr/emissions/la-grande-interview-europe-1-cnews/trappes-il-y-a-eu-de-linstrumentalisation-par-lfi-denonce-bruno-retailleau-1188363",
-   "source": "autres",
-   "media": "Europe 1",
-   "site": "europe1.fr",
-   "date": "2026-10-28T07:00+00:00",
-   "vu_le": "2026-12-14T22:55+00:00",
-   "resume": "Bruno Retailleau, président des Républicains et candidat LR à la présidentielle, répond aux questions de Laurence Ferrari.",
-   "enrichi": "2026-12-14",
-   "image": "https://static.europe1.fr/var/europe1/storage/styles/image_750_422/public/media/image/2026/08/27/06/ferrari_0_6a8fbe9850a53.jpg?itok=MpvOz0nv"
   }
  ]
 }
