@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.43.0
+  Version 1.44.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.44.0 (27/12/2026) : le Cameroun de Philippe Mermet (1955) et de Louis Domissy (1959-1960), d'après le livre d'historiens de 2025 (dossier philippe-mermet/ v1.6.0).
    • v1.43.0 (27/12/2026) : Philippe Mermet : ses dix-huit jours au groupe « Bretagne », Roland Pré au Cameroun, sa mission de 1958 au « Journal officiel » ; Louis Domissy, préfet du Mungo en 1959 (dossier philippe-mermet/ v1.5.0).
    • v1.42.0 (27/12/2026) : dossiers détaillés : chapitre « Tous les documents » (chaque pièce et son original en ligne), liens des PDF réparés ; Philippe Mermet : la photo signée est sa classe de bombardiers de Big Spring.
    • v1.41.0 (27/12/2026) : tout ce qui est validé sur Philippe Mermet : six extraits officiels de 1951 à 1966, mémoires d'élèves, Sénat, Archives diplomatiques ; Louis Domissy au Cameroun (dossier philippe-mermet/ v1.3.0).
@@ -867,18 +868,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.43.0&d=20261227-2115"></script>
-  <script src="racines.js?v=1.43.0"></script>
-  <script src="recits.js?v=1.43.0&d=20261227-2115"></script>
-  <script src="famille.js?v=1.43.0&d=20261227-2115"></script>
-  <script src="nommes.js?v=1.43.0&d=20261227-2115"></script>
-  <script src="extraits.js?v=1.43.0&d=20261227-2115"></script>
-  <script src="actes-lus.js?v=1.43.0&d=20261227-2115"></script>
-  <script src="visionneuse.js?v=1.43.0"></script>
-  <script src="lieux.js?v=1.43.0&d=20261227-2115"></script>
+  <script src="ancetres.js?v=1.44.0&d=20261227-2133"></script>
+  <script src="racines.js?v=1.44.0"></script>
+  <script src="recits.js?v=1.44.0&d=20261227-2133"></script>
+  <script src="famille.js?v=1.44.0&d=20261227-2133"></script>
+  <script src="nommes.js?v=1.44.0&d=20261227-2133"></script>
+  <script src="extraits.js?v=1.44.0&d=20261227-2133"></script>
+  <script src="actes-lus.js?v=1.44.0&d=20261227-2133"></script>
+  <script src="visionneuse.js?v=1.44.0"></script>
+  <script src="lieux.js?v=1.44.0&d=20261227-2133"></script>
   <script>
 "use strict";
-const VERSION = "1.43.0";
+const VERSION = "1.44.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2993,8 +2994,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.43.0"></script>
-  <script src="export.js?v=1.43.0"></script>
-  <script src="film.js?v=1.43.0"></script>
+  <script src="carte.js?v=1.44.0"></script>
+  <script src="export.js?v=1.44.0"></script>
+  <script src="film.js?v=1.44.0"></script>
 </body>
 </html>
