@@ -43,7 +43,8 @@ window.NOMMES = {
 "Décès d'Alain Le Corre, Landudec, 23 août 1906|Archives départementales du Finistère, 3 E 131/24/18, vue 4, acte n° 20"
 ],
 "anmourrain": [
-"Décès de Marie Jeanne Le Calvez, Peumerit, 11 avril 1891|Archives départementales du Finistère, 3 E 198/28/4, vue 4, acte n° 22"
+"Décès de Marie Jeanne Le Calvez, Peumerit, 11 avril 1891|Archives départementales du Finistère, 3 E 198/28/4, vue 4, acte n° 22",
+"Décès de Jean Le Tanter, Loctudy, 1er novembre 1884|Archives départementales du Finistère, 3 E 165/35/1, vue 7, acte n° 35"
 ],
 "annette": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
@@ -316,6 +317,9 @@ window.NOMMES = {
 "gmain": [
 "Naissance de Georges Edmond Houët, Bolbec, 21 avril 1894|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 12331, naissances de 1894, acte n° 112"
 ],
+"goalanou": [
+"Mariage Brigant × Balouin, Tréogat, 30 décembre 1814|Archives départementales du Finistère, 3 E 372/20/2, vues 3 et 4"
+],
 "gosmont": [
 "Décès de Marie Catherine Lecourt, Yvetot, 15 juin 1811|Archives de la Seine-Maritime, état civil d'Yvetot, 1811"
 ],
@@ -573,9 +577,6 @@ window.NOMMES = {
 "ianblack": [
 "Succession de Doris Black, morte le 23 août 1927|FamilySearch, « England and Wales, National Index of Wills and Administrations », 24 novembre 1927, fiche QPLD-QB62"
 ],
-"ismourrain": [
-"Mariage Brigant × Le Calvez, Peumerit, 7 juillet 1878|Archives départementales du Finistère, 3 E 198/18, vue 64, acte n° 7"
-],
 "jacquesv2": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
 ],
@@ -602,11 +603,20 @@ window.NOMMES = {
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
 ],
+"jebalouinf": [
+"Décès de Guillaume Balouin, Tréogat, 7 juin 1820|Archives départementales du Finistère, 3 E 372/29/8, vue 2"
+],
+"jejaouenf": [
+"Décès de Louise Le Berre, Pouldreuzic, 28 février 1856|Archives départementales du Finistère, 3 E 268/21/4, vue 3, acte n° 13"
+],
 "jemourrain": [
 "Mariage Le Calvez × Mourrain, Pont-l'Abbé, 16 janvier 1858|Archives départementales du Finistère, 3 E 263/22/6, vue 2, acte n° 2"
 ],
 "jetanter": [
 "Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
+],
+"jleguellec": [
+"Décès de Jean Jolivet père, Plogastel-Saint-Germain, 7 décembre 1857|Archives départementales du Finistère, 3 E 206/24/5, vue 20, acte n° 147"
 ],
 "jlmassot": [
 "Mariage de Charles Antoine Massot et de Marie Marguerite Élisabeth Gossart à Pontruet, 27 janvier 1761|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 99 et 100",
@@ -618,6 +628,9 @@ window.NOMMES = {
 ],
 "jntarget": [
 "Mariage d'Eustache Decaudin et de Marie Françoise Target à Lehaucourt, 19 janvier 1745|Archives départementales de l'Aisne, 5Mi1502 (1668-1755), vue 172"
+],
+"jojolivetp": [
+"Mariage Jolivet × Le Hénaff, Plogastel-Saint-Germain, 6 novembre 1836|Archives départementales du Finistère, 3 E 206/15/4, vue 6, acte n° 10"
 ],
 "josm1": [
 "Naissance de Rose Mermet, Biol, 12 septembre 1828|Archives départementales de l'Isère, 9NUM/AC044/6 (1813-1842), vue 154, acte n° 35"
@@ -689,11 +702,15 @@ window.NOMMES = {
 "lusanson": [
 "Naissance d'Henriette Marie Suzanne Lion, Le Havre, 14 juillet 1885|Archives de la Seine-Maritime, état civil du Havre, 4 E 12444, naissances de 1885, acte n° 2090"
 ],
+"maalanou": [
+"Mariage Brigant × Christien, Peumerit, 10 février 1822|Archives départementales du Finistère, 3 E 198/13, vues 81 et 82"
+],
 "majouin": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
 ],
 "maleberre": [
-"Décès de René Le Calvez, Loctudy, 13 janvier 1865|Archives départementales du Finistère, 3 E 165/31/3, vue 2, acte n° 3"
+"Décès de René Le Calvez, Loctudy, 13 janvier 1865|Archives départementales du Finistère, 3 E 165/31/3, vue 2, acte n° 3",
+"Décès de René Le Calvez, Loctudy, 23 juin 1864|Archives départementales du Finistère, 3 E 165/31/2, vue 4, acte n° 19"
 ],
 "maried": [
 "Naissance de Maurice Gaujal, 14 juillet 1907, Paris 15e|Archives de Paris, 15N 187, vue 27, acte n° 1904"
@@ -706,6 +723,12 @@ window.NOMMES = {
 ],
 "mavermand0": [
 "Baptême de Marie Louise Target à Lehaucourt, 26 juillet 1757|Archives départementales de l'Aisne, 5Mi1502 (1756-1791), vue 13"
+],
+"mchristien": [
+"Décès de Guillaume Brigant, Peumerit, 19 avril 1875|Archives départementales du Finistère, 3 E 198/25, vue 46, acte n° 19"
+],
+"mcjacq": [
+"Décès de Corentin Le Pape, Landudec, 1er mars 1873|Archives départementales du Finistère, 3 E 131/22/4, vue 2, acte n° 11"
 ],
 "mcjaouen": [
 "Décès d'André Brigant, Peumerit, 29 mars 1916|Archives départementales du Finistère, 3 E 198/35/12, vue 3, acte n° 8",
@@ -781,9 +804,6 @@ window.NOMMES = {
 "pietri": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
 ],
-"pimourrain": [
-"Naissance de Marie Jeanne Le Calvez, Loctudy, 27 août 1860|Archives départementales du Finistère, 3 E 165/11/8, vue 10, acte n° 51"
-],
 "pivigouroux": [
 "Mariage Jolivet × Le Corre, Plogastel-Saint-Germain, 10 juillet 1887|Archives départementales du Finistère, 3 E 206/28/5, vues 6 et 7, acte n° 12",
 "Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26"
@@ -815,6 +835,9 @@ window.NOMMES = {
 ],
 "tisanne": [
 "Henri Blot sur la liste du recrutement, classe 1872|Archives de Paris, recrutement de la Seine, D4R1 129, n° 203"
+],
+"toguellec": [
+"Mariage Jolivet × Le Guellec, Plogastel-Saint-Germain, 17 janvier 1809|Archives départementales du Finistère, 3 E 206/13/13, vue 1, acte n° 1"
 ],
 "tpinault": [
 "Décès de François Louis Despond, Henrichemont, 13 août 1834|Archives départementales du Cher, 3E 2272, vue 37, acte n° 27",

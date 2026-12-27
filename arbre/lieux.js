@@ -182,6 +182,11 @@ window.LIEUX = {
   "Tréméoc (Finistère)": ["Tréméoc", "Finistère", 47.906, -4.216],
   "Tréogat (Finistère)": ["Tréogat", "Finistère", 47.908, -4.342],
   "Plonéour-Lanvern (Finistère)": ["Plonéour-Lanvern", "Finistère", 47.907, -4.268],
+  "Plobannalec (Finistère)": ["Plobannalec", "Finistère", 47.827, -4.233],
+  "Plovan (Finistère)": ["Plovan", "Finistère", 47.917, -4.364],
+  "Penmarc'h (Finistère)": ["Penmarc'h", "Finistère", 47.814, -4.337],
+  "Treffiagat (Finistère)": ["Treffiagat", "Finistère", 47.808, -4.263],
+  "Saint-Jean-Trolimon (Finistère)": ["Saint-Jean-Trolimon", "Finistère", 47.883, -4.283],
   "Pluguffan (Finistère)": ["Pluguffan", "Finistère", 47.967, -4.184],
   "Pont-l'Abbé (Finistère)": ["Pont-l'Abbé", "Finistère", 47.867, -4.223],
   "Ploaré (Finistère)": ["Douarnenez", "Finistère", 48.079, -4.324],
@@ -190,6 +195,6 @@ window.LIEUX = {
   "Plouha (Côtes-d'Armor)": ["Plouha", "Côtes-d'Armor", 48.685, -2.933],
   "Saint-Pierre-Quiberon (Morbihan)": ["Saint-Pierre-Quiberon", "Morbihan", 47.533, -3.146],
   "Tourteron (Ardennes)": ["Tourteron", "Ardennes", 49.543, 4.64],
-  "Poincy (Seine-et-Marne)": ["Poincy", "Seine-et-Marne", 48.974, 2.924],
+  "Coincy (Aisne)": ["Coincy", "Aisne", 49.158, 3.422],
   "Bastia": ["Bastia", "Haute-Corse", 42.686, 9.424]
 };
