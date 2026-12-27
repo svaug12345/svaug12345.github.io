@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.41.0
+  Version 1.42.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.42.0 (27/12/2026) : dossiers détaillés : chapitre « Tous les documents » (chaque pièce et son original en ligne), liens des PDF réparés ; Philippe Mermet : la photo signée est sa classe de bombardiers de Big Spring.
    • v1.41.0 (27/12/2026) : tout ce qui est validé sur Philippe Mermet : six extraits officiels de 1951 à 1966, mémoires d'élèves, Sénat, Archives diplomatiques ; Louis Domissy au Cameroun (dossier philippe-mermet/ v1.3.0).
    • v1.40.1 (27/12/2026) : annuaire officiel de 1950 : Philippe Mermet à Dabou, Louis Domissy à Odienné (dossier philippe-mermet/ v1.2.1).
    • v1.40.0 (27/12/2026) : recherches sur Philippe Mermet dans les Journaux officiels, les revues et les livres (dossier philippe-mermet/ v1.2.0) :
@@ -865,18 +866,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.41.0&d=20261227-1900"></script>
-  <script src="racines.js?v=1.41.0"></script>
-  <script src="recits.js?v=1.41.0&d=20261227-1900"></script>
-  <script src="famille.js?v=1.41.0&d=20261227-1900"></script>
-  <script src="nommes.js?v=1.41.0&d=20261227-1900"></script>
-  <script src="extraits.js?v=1.41.0&d=20261227-1900"></script>
-  <script src="actes-lus.js?v=1.41.0&d=20261227-1900"></script>
-  <script src="visionneuse.js?v=1.41.0"></script>
-  <script src="lieux.js?v=1.41.0&d=20261227-1900"></script>
+  <script src="ancetres.js?v=1.42.0&d=20261227-1950"></script>
+  <script src="racines.js?v=1.42.0"></script>
+  <script src="recits.js?v=1.42.0&d=20261227-1950"></script>
+  <script src="famille.js?v=1.42.0&d=20261227-1950"></script>
+  <script src="nommes.js?v=1.42.0&d=20261227-1950"></script>
+  <script src="extraits.js?v=1.42.0&d=20261227-1950"></script>
+  <script src="actes-lus.js?v=1.42.0&d=20261227-1950"></script>
+  <script src="visionneuse.js?v=1.42.0"></script>
+  <script src="lieux.js?v=1.42.0&d=20261227-1950"></script>
   <script>
 "use strict";
-const VERSION = "1.41.0";
+const VERSION = "1.42.0";
 const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2991,8 +2992,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.41.0"></script>
-  <script src="export.js?v=1.41.0"></script>
-  <script src="film.js?v=1.41.0"></script>
+  <script src="carte.js?v=1.42.0"></script>
+  <script src="export.js?v=1.42.0"></script>
+  <script src="film.js?v=1.42.0"></script>
 </body>
 </html>
