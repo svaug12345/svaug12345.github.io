@@ -880,6 +880,9 @@ window.NOMMES = {
 "Décès de François Louis Despond, Henrichemont, 13 août 1834|Archives départementales du Cher, 3E 2272, vue 37, acte n° 27",
 "Mariage Gaucher × Pinault, Henrichemont, 29 avril 1765|Archives départementales du Cher, 3E 942, vue 89"
 ],
+"tpjs1886": [
+"Décès de Charles Albert Bal, Hauteluce, 15 mai 1916|Archives départementales de la Savoie, 3E 4939 (3E_4939_025), vue 4, acte n° 10"
+],
 "umassif": [
 "Décès de Catherine Aglaé Frémont, Bolbec, 3 mars 1854|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 8065, décès de 1854, acte n° 57",
 "Décès d'Aglaé Cœlina Massif, Bolbec, 19 janvier 1912|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 19557, décès de 1912, acte n° 18"
