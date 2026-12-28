@@ -780,6 +780,9 @@ window.NOMMES = {
 "mlbrigant": [
 "Recensement de 1886, Peumerit, Kergonnec : la famille Brigant|Archives départementales du Finistère, 6 M 499/1, vue 15"
 ],
+"mmcdomissy": [
+"Baptêmes de Christine et Pélagie Hennesen, Vermand, 1774 et 1777|Archives départementales de l'Aisne, 5Mi1298 (1770-1790), vue 46 et 66"
+],
 "mnbeaucourt": [
 "Mort de Charles Louis François Frizon à Vermand, 20 juillet 1781|Archives départementales de l'Aisne, 5Mi1298 (1747-1789, sépultures), vue 210"
 ],
@@ -837,6 +840,9 @@ window.NOMMES = {
 ],
 "plarive": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
+],
+"pmbabeuf": [
+"Mariage Domissy × Morand, Vermand, 1er juin 1836|Archives départementales de l'Aisne, 5Mi1299 (1835-1842), vue 52"
 ],
 "rduvau": [
 "Décès d'Alexandre Courtillat, Neuvy-sur-Barangeon, 13 décembre 1928|Archives départementales du Cher, 3E 6563, vue 282, acte n° 26",
