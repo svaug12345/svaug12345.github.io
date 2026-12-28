@@ -119,6 +119,7 @@ window.LIEUX = {
   "Neuville-lès-Dieppe (Seine-Maritime)": ["Neuville-lès-Dieppe", "Seine-Maritime", 49.928, 1.106],
   "Neuvy-sur-Barangeon (Cher)": ["Neuvy-sur-Barangeon", "Cher", 47.326, 2.256],
   "New York (États-Unis)": ["New York", "États-Unis", 40.713, -74.006],
+  "Le Cannet (Alpes-Maritimes)": ["Le Cannet", "Alpes-Maritimes", 43.575, 7.001],
   "Nice": ["Nice", "Alpes-Maritimes", 43.703, 7.253],
   "Norbiton (Surrey, Angleterre)": ["Kingston upon Thames", "Angleterre", 51.41, -0.3],
   "Oxford (Royaume-Uni)": ["Oxford", "Angleterre", 51.752, -1.258],
