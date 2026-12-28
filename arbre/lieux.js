@@ -15,6 +15,8 @@ window.LIEUX = {
   "Marseille (Bouches-du-Rhône)": ["Marseille", "Bouches-du-Rhône", 43.297, 5.381],
   "Bourg-en-Bresse (Ain)": ["Bourg-en-Bresse", "Ain", 46.203, 5.247],
   "Castelnau-le-Lez (Hérault)": ["Castelnau-le-Lez", "Hérault", 43.637, 3.911],
+  "Calvi (Haute-Corse)": ["Calvi", "Haute-Corse", 42.567, 8.757],
+  "Rancourt (Somme)": ["Rancourt", "Somme", 49.988, 2.911],
   "Albi (Tarn)": ["Albi", "Tarn", 43.929, 2.132],
   "Angerville-l'Orcher (Seine-Maritime)": ["Angerville-l'Orcher", "Seine-Maritime", 49.585, 0.295],
   "Angleterre": ["Angleterre", "Angleterre", 52.5, -1.4, 1],
