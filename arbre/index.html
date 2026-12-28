@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.56.1
+  Version 1.57.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.57.0 (28/12/2026) : la famille d'Elsie Franchi (Scolca, Ajaccio, Courtrai, Marseille), sept lieux et la Belgique sur la carte.
    • v1.56.1 (28/12/2026) : souvenirs de Pauline sur ses grands-parents Accelio, Brigant et Franchi.
    • v1.56.0 (28/12/2026) : presque tous les lieux de l'arbre ont leur point sur la carte (98 de plus), l'Irlande est dessinée quand elle sert, et la branche italienne de Pauline remonte jusqu'aux années 1660.
    • v1.55.1 (28/12/2026) : la carte dessine l'Italie, et un pays voisin (Italie, Angleterre et Écosse) n'apparaît que si quelqu'un de la carte y a vécu (remarque de Seb sur la carte de Pauline).
@@ -884,18 +885,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.56.1&d=20261228-0818"></script>
-  <script src="racines.js?v=1.56.1"></script>
-  <script src="recits.js?v=1.56.1&d=20261228-0818"></script>
-  <script src="famille.js?v=1.56.1&d=20261228-0818"></script>
-  <script src="nommes.js?v=1.56.1&d=20261228-0818"></script>
-  <script src="extraits.js?v=1.56.1&d=20261228-0818"></script>
-  <script src="actes-lus.js?v=1.56.1&d=20261228-0818"></script>
-  <script src="visionneuse.js?v=1.56.1"></script>
-  <script src="lieux.js?v=1.56.1&d=20261228-0818"></script>
+  <script src="ancetres.js?v=1.57.0&d=20261228-0904"></script>
+  <script src="racines.js?v=1.57.0"></script>
+  <script src="recits.js?v=1.57.0&d=20261228-0904"></script>
+  <script src="famille.js?v=1.57.0&d=20261228-0904"></script>
+  <script src="nommes.js?v=1.57.0&d=20261228-0904"></script>
+  <script src="extraits.js?v=1.57.0&d=20261228-0904"></script>
+  <script src="actes-lus.js?v=1.57.0&d=20261228-0904"></script>
+  <script src="visionneuse.js?v=1.57.0"></script>
+  <script src="lieux.js?v=1.57.0&d=20261228-0904"></script>
   <script>
 "use strict";
-const VERSION = "1.56.1";
+const VERSION = "1.57.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3020,8 +3021,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.56.1"></script>
-  <script src="export.js?v=1.56.1"></script>
-  <script src="film.js?v=1.56.1"></script>
+  <script src="carte.js?v=1.57.0"></script>
+  <script src="export.js?v=1.57.0"></script>
+  <script src="film.js?v=1.57.0"></script>
 </body>
 </html>
