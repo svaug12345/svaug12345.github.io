@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.61.0
+  Version 1.62.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,8 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.62.0 (28/12/2026) : choisir quelqu'un élargit le filtre à TOUTES les familles et branches que ses ascendants traversent (elargir()),
+     d'où qu'on le choisisse : toucher, fiche, vues, carte. L'arbre ouvert d'office n'élargit rien (dOffice).
    • v1.61.0 (28/12/2026) : L'INCERTAIN À PART (demande de Seb) : cadre en pointillé et étiquette pour les pistes (champ « pistes », sa propre partie
      de la fiche), les rapprochements (motif DOUTEUX) et « À vérifier ». Les divorces, remariages et naissances hors mariage des personnes mortes sont dits.
    • v1.60.0 (28/12/2026) : LA FICHE RÉORGANISÉE (demandes de Seb). Quatre gestes sous le nom (gestes()) : Roue, Figures de sa branche
@@ -916,18 +918,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.61.0&d=20261228-1033"></script>
-  <script src="racines.js?v=1.61.0"></script>
-  <script src="recits.js?v=1.61.0&d=20261228-1033"></script>
-  <script src="famille.js?v=1.61.0&d=20261228-1033"></script>
-  <script src="nommes.js?v=1.61.0&d=20261228-1033"></script>
-  <script src="extraits.js?v=1.61.0&d=20261228-1033"></script>
-  <script src="actes-lus.js?v=1.61.0&d=20261228-1033"></script>
-  <script src="visionneuse.js?v=1.61.0"></script>
-  <script src="lieux.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="ancetres.js?v=1.62.0&d=20261228-1033"></script>
+  <script src="racines.js?v=1.62.0"></script>
+  <script src="recits.js?v=1.62.0&d=20261228-1033"></script>
+  <script src="famille.js?v=1.62.0&d=20261228-1033"></script>
+  <script src="nommes.js?v=1.62.0&d=20261228-1033"></script>
+  <script src="extraits.js?v=1.62.0&d=20261228-1033"></script>
+  <script src="actes-lus.js?v=1.62.0&d=20261228-1033"></script>
+  <script src="visionneuse.js?v=1.62.0"></script>
+  <script src="lieux.js?v=1.62.0&d=20261228-1033"></script>
   <script>
 "use strict";
-const VERSION = "1.61.0";
+const VERSION = "1.62.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1324,15 +1326,27 @@ function famillePres(id) {
 }
 const garderFamilles = () => { try { localStorage.setItem("arbre.familles", JSON.stringify(mesFamilles)); localStorage.setItem("arbre.branches", JSON.stringify(mesBranches)); } catch (e) { /* mémoire bloquée : le choix vaut pour cette visite */ } };
 let minuterieAvis = 0;
+// Les ascendants que le choix des familles cache : quelqu'un qu'on choisit doit les voir tous (demande de Seb, v1.62.0)
+const cachesDe = (id, s = famSet) => (s && A.personnes[id] && !A.personnes[id].fantome ? Object.keys(montee(id)).filter((q) => q !== id && A.personnes[q] && !A.personnes[q].fantome && !s.has(q)) : []);
+const aElargir = (id) => autreFamille(id) || cachesDe(id).length > 0;
+// Ce qu'il faut ajouter au choix : la famille de la personne, celles que ses ascendants traversent, et sa branche si cela ne suffit pas
+function elargir(id) {
+  const c = new Set(mesFamilles), avant = mesFamilles, f = autreFamille(id) && famillePres(id); let br = mesBranches;
+  if (f) c.add(f.id);
+  const pour = () => { const s = calculerFamilles([...c]); for (const b of br) if (A.personnes[b]) for (const q of [...Object.keys(montee(b)), ...descente(b)]) if (A.personnes[q]) s.add(q); return s; };
+  for (const q of cachesDe(id, pour())) { const g = familleDe(q); if (g) c.add(g.id); }
+  if (c.size === FAMILLES.length) return { familles: [], branches: [], plus: FAMILLES.filter((x) => !avant.includes(x.id)), branche: false };
+  const s = pour(), branche = cachesDe(id, s).length > 0 || (!s.has(id) && !fratrie(id).some((q) => s.has(q)));
+  if (branche && !br.includes(id)) br = [...br, id];
+  return { familles: FAMILLES.map((x) => x.id).filter((x) => c.has(x)), branches: br, plus: FAMILLES.filter((x) => c.has(x.id) && !avant.includes(x.id)), branche };
+}
 function completerFiltre(id) {
-  const P = A.personnes, avant = [mesFamilles, mesBranches], vu = foyer && [foyer.id, modeFoyer()], chemin = trace.slice(), f = famillePres(id), neuve = f && !mesFamilles.includes(f.id);
-  if (neuve) { const c = [...mesFamilles, f.id]; mesFamilles = c.length === FAMILLES.length ? [] : FAMILLES.map((x) => x.id).filter((x) => c.includes(x)); if (!mesFamilles.length) mesBranches = []; }
-  // Toujours pas là, ni lui ni un frère ou une sœur : c'est sa branche qu'on ajoute
-  if (mesFamilles.length) { const s = calculerFamilles(mesFamilles); if (!s.has(id) && !fratrie(id).some((q) => s.has(q))) mesBranches = [...mesBranches, id]; }
-  const branche = mesBranches.includes(id);
+  const avant = [mesFamilles, mesBranches], vu = foyer && [foyer.id, modeFoyer()], chemin = trace.slice(), { familles, branches, plus, branche } = elargir(id);
+  mesFamilles = familles; mesBranches = branches;
   poserFamilles(); garderFamilles();
   if (vu) { focaliser(vu[0], vu[1], true); trace = chemin; }       // on reste dans l'arbre qu'on regardait, complété
-  const a = $("avis"); a.innerHTML = `<span><b>${branche ? `La branche ${deQui(sur(nomEntier(id)))} est ajoutée` : `${sur(f.nom)} : famille ajoutée`}</b>${branche ? "Elle s'affiche avec vos familles." : `Pour montrer l'arbre ${deQui(sur(nomEntier(id)))}.`}</span><button>Annuler</button><button aria-label="Fermer ce message">×</button>`;
+  const noms = [...plus.map((f) => sur(f.nom)), ...(branche ? [`la branche ${deQui(sur(nomEntier(id)))}`] : [])], n = noms.length;
+  const a = $("avis"); a.innerHTML = `<span><b>${cap(n > 1 ? noms.slice(0, -1).join(", ") + " et " + noms[n - 1] : noms[0] || "Familles")} : ajout au filtre</b>Pour voir tous les ascendants ${deQui(sur(nomEntier(id)))}.</span><button>Annuler</button><button aria-label="Fermer ce message">×</button>`;
   const [annuler, fin] = a.querySelectorAll("button");
   annuler.onclick = () => { a.hidden = true; if (!panneau.hidden) fermer(); [mesFamilles, mesBranches] = avant; garderFamilles(); poserFamilles(); ouvrirArbre(700); };
   fin.onclick = () => { a.hidden = true; };
@@ -1386,9 +1400,11 @@ function demanderEntree(perime) {
   });
 }
 // Ce qu'on voit en arrivant. Un choix de familles : leur feuille entière, sauf si l'appareil a son propre point de départ.
+let dOffice = false;                         // l'arbre qui s'ouvre tout seul n'est pas un choix : il n'élargit pas le filtre, sinon on ne pourrait plus retirer une famille
 function ouvrirArbre(duree = 0) {
-  const dep = maison();
+  const dep = maison(); dOffice = true;
   if (dep && !/[?&]tout\b/.test(location.search) && (!famSet || memoire("arbre.maison") === dep)) focaliser(dep, "proche"); else toutVoir(duree);
+  dOffice = false;
 }
 
 /* ============================================================
@@ -1744,6 +1760,7 @@ function toucher(id) {
   if (!etroit() && fichee) return ouvrir(() => fiche(id));        // grand écran, une fiche est déjà ouverte : on feuillette
   if (!panneau.hidden && etroit()) fermer();
   if (foyer) return ouvrir(() => fiche(id));                      // v1.16.1 : dans l'arbre de quelqu'un, toucher un autre ouvre sa fiche SANS quitter cet arbre ; « Le mettre au centre » est dans la fiche
+  if (aElargir(id)) { const k = vue.k, sx = vue.x + A.personnes[id].x * k; completerFiltre(id); vue.x = sx - A.personnes[id].x * k; appliquer(); }      // l'arbre se redessine plus large : lui ne bouge pas à l'écran
   pointe = id; majBarre(); choisir([id]);                         // ailleurs : on le désigne, la carte propose « Son arbre » et « Sa fiche »
 }
 
@@ -2058,7 +2075,7 @@ function grappe(id, vus = new Set(), reste = Infinity, plus) {
 const deQui = (qui) => (/^[aeiouyhéèêâîô]/i.test(qui) ? "d'" : "de ") + qui;      // « de Louise », « d'Edmond »
 function focaliser(id, mode, discret) {
   const P = A.personnes, p = P[id]; if (!p || p.fantome) return;
-  if (autreFamille(id)) completerFiltre(id);                     // quelqu'un d'une autre famille : elle s'ajoute au choix
+  if (autreFamille(id) || (!discret && !dOffice && aElargir(id))) completerFiltre(id);      // le choix s'élargit jusqu'à montrer tous ses ascendants
   suspendu = !!famSet && !famSet.has(id);                        // le frère d'un ancêtre affiché : son arbre se montre entier
   const aParents = A.unions.some((u) => u.enfants.includes(id)), aSuite = A.unions.some((u) => u.parents.includes(id));
   if (VUES[mode] && (mode === "frise" || aParents)) {            // une vue spéciale : plus aucune étiquette, dessiner() fait le reste
@@ -2482,7 +2499,7 @@ panneau.addEventListener("toggle", (e) => { const d = e.target; if (d.className 
 function fiche(id) {
   etape = -1;
   const p = A.personnes[id];
-  if (autreFamille(id)) completerFiltre(id);
+  if (aElargir(id)) completerFiltre(id);
   // Quelqu'un qui n'est pas à l'écran : hors de la lignée affichée, on revient à tout l'arbre ;
   // s'il n'a pas de place sur la grande feuille (« annexe »), on affiche sa lignée
   const ici = foyer && foyer.ou && foyer.ou[id];               // déjà dessiné dans la roue, l'éventail ou la frise : on y reste
@@ -3099,9 +3116,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.61.0"></script>
-  <script src="pdf.js?v=1.61.0"></script>
-  <script src="export.js?v=1.61.0"></script>
-  <script src="film.js?v=1.61.0"></script>
+  <script src="carte.js?v=1.62.0"></script>
+  <script src="pdf.js?v=1.62.0"></script>
+  <script src="export.js?v=1.62.0"></script>
+  <script src="film.js?v=1.62.0"></script>
 </body>
 </html>

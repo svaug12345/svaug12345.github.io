@@ -111,6 +111,7 @@ function ouvrirCarte(id) {
   const P = A.personnes;
   if (!id) id = (foyer && foyer.id) || elu || null;
   if (id && !P[id]) id = null;
+  if (id && aElargir(id)) completerFiltre(id);                    // la carte de quelqu'un : tous ses ascendants
   const retour = document.activeElement;
   CA = { k: 1, cx: 0, cy: 0, mode: "lieux", lecture: 0, vitesse: 1, retour };
   chargerCarte(id);
