@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.60.0
+  Version 1.61.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,8 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.61.0 (28/12/2026) : L'INCERTAIN À PART (demande de Seb) : cadre en pointillé et étiquette pour les pistes (champ « pistes », sa propre partie
+     de la fiche), les rapprochements (motif DOUTEUX) et « À vérifier ». Les divorces, remariages et naissances hors mariage des personnes mortes sont dits.
    • v1.60.0 (28/12/2026) : LA FICHE RÉORGANISÉE (demandes de Seb). Quatre gestes sous le nom (gestes()) : Roue, Figures de sa branche
      (figuresDe()), Carte, Ses proches ; la carte du bas propose aussi Roue et Figures dès qu'on touche un nom. Un plan qui reste en haut
      (Sa vie, Récits, Actes, Famille, Repères, À trouver). « Voir la fratrie » remplace le long libellé. Retirés : « Masquer sa branche »
@@ -581,6 +583,10 @@
     #panneau dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 12px 0 0; }
     #panneau dt { color: var(--gris); }  #panneau dd { margin: 0; font-weight: 800; font-size: 18px; font-variant-numeric: lining-nums; }
     #panneau .doute { color: var(--gris); font-size: 16px; }
+    /* L'incertain : même cadre en pointillé partout, avec son étiquette, pour ne jamais le confondre avec un fait prouvé */
+    #panneau .incertain { margin: 8px 0; padding: 10px 12px; border: 2px dashed #a9b3c9; border-radius: 6px; background: #f6f7fb; color: var(--toile); }
+    #panneau .trouve li.incertain { border: 2px dashed #a9b3c9; padding: 10px 12px; }
+    #panneau .incertain > em { display: block; margin-bottom: 2px; font-style: normal; font-size: 14px; font-weight: 800; color: #5b6480; }
     #panneau table { width: 100%; border-collapse: collapse; font-size: 16px; }
     #panneau td { padding: 6px 10px 6px 0; border-top: 1px solid var(--carreau); vertical-align: top; }
     #panneau td:last-child { text-align: right; padding-right: 0; white-space: nowrap; font-weight: 700; }
@@ -910,18 +916,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.60.0&d=20261228-0954"></script>
-  <script src="racines.js?v=1.60.0"></script>
-  <script src="recits.js?v=1.60.0&d=20261228-0954"></script>
-  <script src="famille.js?v=1.60.0&d=20261228-0954"></script>
-  <script src="nommes.js?v=1.60.0&d=20261228-0954"></script>
-  <script src="extraits.js?v=1.60.0&d=20261228-0954"></script>
-  <script src="actes-lus.js?v=1.60.0&d=20261228-0954"></script>
-  <script src="visionneuse.js?v=1.60.0"></script>
-  <script src="lieux.js?v=1.60.0&d=20261228-0954"></script>
+  <script src="ancetres.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="racines.js?v=1.61.0"></script>
+  <script src="recits.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="famille.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="nommes.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="extraits.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="actes-lus.js?v=1.61.0&d=20261228-1033"></script>
+  <script src="visionneuse.js?v=1.61.0"></script>
+  <script src="lieux.js?v=1.61.0&d=20261228-1033"></script>
   <script>
 "use strict";
-const VERSION = "1.60.0";
+const VERSION = "1.61.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2517,7 +2523,9 @@ function fiche(id) {
     const n = x.im.length, quoi = a[0].startsWith("Article") ? "l'article" : "l'acte";
     return `<details class="acte-lu"><summary>${n ? "Voir " + quoi + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit " + quoi}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
       x.im.map(([f, l, h, z], i) => `<a class="acte-image" href="actes/${f}" target="_blank" rel="noopener" data-titre="${sur(a[0])}"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy">${(z || []).map(([g, t, d, b]) => `<i style="left:${g}%;top:${t}%;width:${+(d - g).toFixed(1)}%;height:${+(b - t).toFixed(1)}%"></i>`).join("")}</a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. ${x.im.some((m) => m[3]) ? "En jaune, le passage qui parle de la famille. " : ""}Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
-  const trouvaille = (t, de) => `<li>${sur(t[0])}${extrait(t[0], false, de)}${extrait(t[0], false, de) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
+  // Une phrase qui rapproche deux personnes sans preuve (« c'est sans doute lui ») prend le cadre en pointillé de l'incertain
+  const DOUTEUX = /probablement|(?:c'est|ce sont|est) (?:sans doute|peut-être)|(?:sans doute|peut-être) (?:lui|elle)\b|reste à (?:prouver|vérifier|confirmer)|pas (?:prouvé|sûr)\b|est un rapprochement/i;
+  const trouvaille = (t, de, piste) => `<li${piste || DOUTEUX.test(t[0]) ? ` class="incertain"><em>${piste ? "Piste, pas prouvée" : "Probable, pas prouvé"}</em>` : ">"}${sur(t[0])}${extrait(t[0], false, de)}${extrait(t[0], false, de) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
   // Un acte = [titre, référence, adresse de l'image (facultative)]. L'image vient du serveur de l'archive : on ne la charge
   // qu'au toucher du bouton. L'adresse de la double page entière se déduit de celle de la page recadrée.
   const acte = (a) => `<li><b>${sur(a[0])}</b><span class="cote">${sur(a[1])}</span>${a.nomme ? `<span class="nomme">Il y est question de ${sur(p.prenom)}</span>` : ""}${extrait(a[0], true)}${enEntier(a)}${a[2]
@@ -2541,7 +2549,8 @@ function fiche(id) {
     ["actes", "Actes", "Les actes", actes.length, actes.length ? `<ul class="actes">${actes.map(acte).join("")}</ul>` : ""],
     ["famille", "Famille", "", 0, `${parents ? liste("Frères et sœurs", parents.enfants.filter((q) => q !== id)) : ""}${lesProches}`],
     ["reperes", "Repères", "", 0, `${temps ? `<h3>Son époque</h3><p class="epoque">${temps}</p>` : ""}${place ? `<h3>Sa place dans la lignée</h3><p class="epoque">${place}</p>` : ""}${reperes(id)}`],
-    ["trouver", "À trouver", "Ce qu'il reste à trouver", 0, `${piste(id) ? `<p class="doute">Ses parents ne sont pas connus. Piste : ${sur(piste(id))}.</p>` : ""}${parents && parents.parents.some((q) => (A.personnes[q] || {}).fantome) ? `<p class="doute">Père inconnu.</p>` : ""}${p.doute ? `<p class="doute">À vérifier : ${sur(p.doute)}.</p>` : ""}${manques ? `<p class="doute">Reste à trouver : ${manques}.</p>` : ""}`],
+    ["pistes", "Pistes", "Pistes à vérifier", (p.pistes || []).length, p.pistes ? `<ul class="trouve">${p.pistes.map((t) => trouvaille(t, id, true)).join("")}</ul>` : ""],
+    ["trouver", "À trouver", "Ce qu'il reste à trouver", 0, `${piste(id) ? `<p class="doute">Ses parents ne sont pas connus. Piste : ${sur(piste(id))}.</p>` : ""}${parents && parents.parents.some((q) => (A.personnes[q] || {}).fantome) ? `<p class="doute">Père inconnu.</p>` : ""}${p.doute ? `<div class="incertain"><em>À vérifier</em>${sur(p.doute.charAt(0).toUpperCase() + p.doute.slice(1))}.</div>` : ""}${manques ? `<p class="doute">Reste à trouver : ${manques}.</p>` : ""}`],
   ].filter(([, , , , html]) => html.trim());
   const sommaireFiche = parties.length > 2 ? `<nav class="plan defile" aria-label="Les parties de la fiche">${parties.map(([cle, court, , n]) => `<button data-act="aller" data-ou="f-${cle}">${court}${n ? ` <small>${n}</small>` : ""}</button>`).join("")}</nav>` : "";
   montrer(`${CROIX}${lienRetour()}<div class="nom" style="color:var(--${p.fil}-encre)">${sur(p.nom)}</div><h2>${sur(p.complet || p.prenom)}</h2>
@@ -3090,9 +3099,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.60.0"></script>
-  <script src="pdf.js?v=1.60.0"></script>
-  <script src="export.js?v=1.60.0"></script>
-  <script src="film.js?v=1.60.0"></script>
+  <script src="carte.js?v=1.61.0"></script>
+  <script src="pdf.js?v=1.61.0"></script>
+  <script src="export.js?v=1.61.0"></script>
+  <script src="film.js?v=1.61.0"></script>
 </body>
 </html>

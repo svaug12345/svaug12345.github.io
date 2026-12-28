@@ -464,6 +464,9 @@ window.NOMMES = {
 "gujlepage": [
 "Décès de Jean Beuvain, Flamets, 25 mai 1740|Archives de la Seine-Maritime, registre paroissial de Flamets, 1740"
 ],
+"gulaforce": [
+"Baptême de Marie Madeleine Petit, Richemont, 1er août 1774|Archives de la Seine-Maritime, registre paroissial de Richemont, 1770-1774, fichier AD76_EC_8Mi0301_01_0269"
+],
 "gulaloue": [
 "Décès de Marie Marguerite Dellienne, Fourcigny, 12 février 1876|Archives de la Somme, état civil de Fourcigny, 5 MI_D699, registre de 1876, acte n° 1"
 ],
@@ -712,6 +715,9 @@ window.NOMMES = {
 "maried": [
 "Naissance de Maurice Gaujal, 14 juillet 1907, Paris 15e|Archives de Paris, 15N 187, vue 27, acte n° 1904"
 ],
+"marverwee": [
+"Mariage de Joseph Chiarisolo et de Germaine Péro, Paris 16e, 25 octobre 1920|Archives de Paris, 16M 222, vue 6, acte n° 2474"
+],
 "masanson": [
 "Mariage d'Edgard Domissy et Yvonne Sanson, Dieppe, 14 mai 1919|Archives de la Seine-Maritime, état civil de Dieppe, mariages de 1919, 4 E 18874, vue 60, acte n° 105"
 ],
@@ -761,6 +767,9 @@ window.NOMMES = {
 ],
 "mjlehenaff": [
 "Décès de Pierre Jolivet, Plogastel-Saint-Germain, 14 août 1931|Archives départementales du Finistère, 3 E 206/40/9, vue 5, acte n° 21"
+],
+"mlbrigant": [
+"Recensement de 1886, Peumerit, Kergonnec : la famille Brigant|Archives départementales du Finistère, 6 M 499/1, vue 15"
 ],
 "mnbeaucourt": [
 "Mort de Charles Louis François Frizon à Vermand, 20 juillet 1781|Archives départementales de l'Aisne, 5Mi1298 (1747-1789, sépultures), vue 210"
@@ -826,6 +835,10 @@ window.NOMMES = {
 ],
 "revigouroux": [
 "Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6"
+],
+"rodebonne": [
+"Mariage de Joseph Chiarisolo et de Marguerite Verwée, Maisons-Alfort, 18 mars 1903|Archives départementales du Val-de-Marne, état civil de Maisons-Alfort, 4E 2908, vues 14 et 15, acte n° 18",
+"Mariage de Joseph Chiarisolo et de Germaine Péro, Paris 16e, 25 octobre 1920|Archives de Paris, 16M 222, vue 6, acte n° 2474"
 ],
 "seignot": [
 "Mariage Malherbaud × Granger, 11 janvier 1898, Paris 14e|Archives de Paris, V4E 9722, vue 18, acte n° 30",
