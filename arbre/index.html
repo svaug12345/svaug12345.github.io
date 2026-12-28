@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.72.0
+  Version 1.73.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.73.0 (28/12/2026) : la famille de Cathy : les cousins du tableau de famille avec leurs métiers, le frère de Gaston mort en 2007, la médaille d'or de Mathilde au Journal officiel, et des pistes trouvées dans les journaux ;
    • v1.72.0 (28/12/2026) : la branche Domissy : Claire et Véronique, filles de Louis, visibles par tous ; une sœur d'Edgard, les deux mariages d'Antoni, et dix-sept actes de 1694 à 1945 ;
   • v1.71.0 (28/12/2026) : la famille de Cathy : dates exactes de six ancêtres et 36 frères et sœurs, d'après un tableau de famille ;
    • v1.70.0 (28/12/2026) : la famille de Cathy, suite : 23 actes et 6 fiches de soldats de plus, 21 ancêtres nouveaux, lignée prouvée jusqu'à Louis Pichol, mort avant 1690 ;
@@ -927,18 +928,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.72.0&d=20261228-2144"></script>
-  <script src="racines.js?v=1.72.0"></script>
-  <script src="recits.js?v=1.72.0&d=20261228-2144"></script>
-  <script src="famille.js?v=1.72.0&d=20261228-2144"></script>
-  <script src="nommes.js?v=1.72.0&d=20261228-2144"></script>
-  <script src="extraits.js?v=1.72.0&d=20261228-2144"></script>
-  <script src="actes-lus.js?v=1.72.0&d=20261228-2144"></script>
-  <script src="visionneuse.js?v=1.72.0"></script>
-  <script src="lieux.js?v=1.72.0&d=20261228-2144"></script>
+  <script src="ancetres.js?v=1.73.0&d=20261228-2201"></script>
+  <script src="racines.js?v=1.73.0"></script>
+  <script src="recits.js?v=1.73.0&d=20261228-2201"></script>
+  <script src="famille.js?v=1.73.0&d=20261228-2201"></script>
+  <script src="nommes.js?v=1.73.0&d=20261228-2201"></script>
+  <script src="extraits.js?v=1.73.0&d=20261228-2201"></script>
+  <script src="actes-lus.js?v=1.73.0&d=20261228-2201"></script>
+  <script src="visionneuse.js?v=1.73.0"></script>
+  <script src="lieux.js?v=1.73.0&d=20261228-2201"></script>
   <script>
 "use strict";
-const VERSION = "1.72.0";
+const VERSION = "1.73.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3092,9 +3093,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.72.0"></script>
-  <script src="pdf.js?v=1.72.0"></script>
-  <script src="export.js?v=1.72.0"></script>
-  <script src="film.js?v=1.72.0"></script>
+  <script src="carte.js?v=1.73.0"></script>
+  <script src="pdf.js?v=1.73.0"></script>
+  <script src="export.js?v=1.73.0"></script>
+  <script src="film.js?v=1.73.0"></script>
 </body>
 </html>
