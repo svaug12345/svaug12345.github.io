@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-27T18:30+00:00",
+ "maj": "2026-12-28T14:32+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,67 @@
   }
  ],
  "articles": [
+  {
+   "id": "8de401e0528e",
+   "titre": "Carrefour va avoir de la concurrence : un nouveau supermarché ouvre dans cette ville au sud de Toulouse",
+   "lien": "https://actu.fr/occitanie/frouzins_31203/carrefour-va-avoir-de-la-concurrence-un-nouveau-supermarche-ouvre-dans-cette-ville-au-sud-de-toulouse_65225149.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-28T11:20+00:00",
+   "vu_le": "2026-12-28T14:32+00:00",
+   "resume": "Au sud de Toulouse, à Frouzins, un second supermarché va ouvrir ses portes au deuxième trimestre de 2027. Il sera un concurrent direct du Carrefour Market installé depuis 2009.",
+   "enrichi": "2026-12-28",
+   "image": "https://static.actu.fr/uploads/2026/12/938746435-122121638103514131-2709857390237449137-n.jpg"
+  },
+  {
+   "id": "2ea75db48e2c",
+   "titre": "Solidarité : Franprix, Kiabi, Ikea et Carrefour... Leurs actions pour aider les populations précaires",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/solidarite-franprix-kiabi-ikea-et-carrefour-leurs-actions-pour-aider-les-populations-precaires.Y6O6L7LYRNMCHCA6OBW5R4WJH4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-28T08:29+00:00",
+   "vu_le": "2026-12-28T14:32+00:00",
+   "resume": "",
+   "enrichi": "2026-12-28"
+  },
+  {
+   "id": "683a3d8796f1",
+   "titre": "Commerce à Paris : recul des locaux vacants, offensive des enseignes étrangères, envolée des concepts alimentaires… Ce que révèle le bilan 2026",
+   "lien": "https://www.lsa-conso.fr/immobilier-commercial/commerce-a-paris-recul-des-locaux-vacants-offensive-des-enseignes-etrangeres-envolee-des-concepts-alimentaires-ce-que-revele-le-bilan-2026.MH6F7BT4HFCU5A5DSQZUZQBSOA.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-28T07:36+00:00",
+   "vu_le": "2026-12-28T14:32+00:00",
+   "resume": "",
+   "enrichi": "2026-12-28"
+  },
+  {
+   "id": "58145944a026",
+   "titre": "Construire un dispositif national harmonisé pour le réemploi",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/construire-un-dispositif-national-harmonise-pour-le-reemploi.IBBUQKUGUNOIRCB6WMDZ6S62AY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-28T07:16+00:00",
+   "vu_le": "2026-12-28T14:32+00:00",
+   "resume": "",
+   "enrichi": "2026-12-28"
+  },
+  {
+   "id": "2c79dd9420bb",
+   "titre": "[Le chiffre du jour] Grande distribution : les produits frais traditionnels pèsent 40 milliards d’euros dans les dépenses des Français et sont plébiscités par les seniors",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/le-chiffre-du-jour-grande-distribution-les-produits-frais-traditionnels-pesent-40-milliards-deuros-dans-les-depenses-des-francais-et-sont-plebiscites-par-les-seniors.S77M6JHME5BJFHEGEBU4DNJXDM.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-28T04:49+00:00",
+   "vu_le": "2026-12-28T14:32+00:00",
+   "resume": "",
+   "enrichi": "2026-12-28"
+  },
   {
    "id": "e3c02936b55e",
    "titre": "« la magnifique et incroyable face cachée de l’alliance entre Carrefour et le hightech en Israël ».",
@@ -402,6 +463,18 @@
    "vu_le": "2026-12-24T12:36+00:00",
    "resume": "",
    "enrichi": "2026-12-24"
+  },
+  {
+   "id": "7b1d3b5f831e",
+   "titre": "Grande distribution : le géant suisse Migros change de dirigeants pour accélérer sa transformation",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-le-geant-suisse-migros-change-de-dirigeants-pour-accelerer-sa-transformation.SW2MJLZS4NCPVOGME4DSGCXK4E.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-24T05:00+00:00",
+   "vu_le": "2026-12-28T14:32+00:00",
+   "resume": "",
+   "enrichi": "2026-12-28"
   },
   {
    "id": "fa7bdfab9c49",
@@ -9726,31 +9799,6 @@
    "vu_le": "2026-11-24T15:58+00:00",
    "resume": "",
    "enrichi": "2026-11-24"
-  },
-  {
-   "id": "4d87a63da55b",
-   "titre": "Un individu encagoulé et armé braque seul un supermarché Carrefour près de Grenoble",
-   "lien": "https://actu.fr/auvergne-rhone-alpes/saint-martin-d-heres_38421/un-individu-encagoule-et-arme-braque-seul-un-supermarche-carrefour-pres-de-grenoble_64988567.html",
-   "source": "autres",
-   "media": "Actu.fr",
-   "site": "actu.fr",
-   "date": "2026-10-29T07:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Un homme a braqué deux caissières du Carrefour Market de Saint-Martin-d'Hères, près de Grenoble, mercredi 28 octobre. Il a été interpellé avec, sur lui, la somme d'argent dérobée.",
-   "enrichi": "2026-11-24",
-   "image": "https://static.actu.fr/uploads/2026/10/carrefour-market-saint-martin-dheres.png"
-  },
-  {
-   "id": "f11e11c1d3e9",
-   "titre": "Carrefour rappelle des bonbons qui contiennent des sulfites non indiqués sur l’emballage, pouvant causer des allergies",
-   "lien": "https://www.ouest-france.fr/economie/consommation/rappel-produit/carrefour-rappelle-des-bonbons-qui-contiennent-des-sulfites-non-indiques-sur-lemballage-pouvant-causer-des-allergies-9819d35a-d38b-11f1-807c-c0c44a88b55f",
-   "source": "autres",
-   "media": "Ouest-France",
-   "site": "ouest-france.fr",
-   "date": "2026-10-29T07:00+00:00",
-   "vu_le": "2026-11-26T15:27+00:00",
-   "resume": "",
-   "enrichi": "2026-11-26"
   }
  ]
 }
