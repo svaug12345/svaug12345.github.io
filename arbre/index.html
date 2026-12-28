@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.53.0
+  Version 1.54.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.54.0 (28/12/2026) : branche de Pauline, nouvelle série : les parents et grands-parents d'Irma (registres d'Aisone, dépôt « italie », texte seul), l'enfance d'Henri à Paris, les Balouin et les Nicolas avant 1760.
    • v1.53.0 (28/12/2026) : le complément chiffré (vivants.json) peut aussi porter un fait sur une personne décédée (« trouveCode », ajouté à sa fiche par fusionner()).
      EXPORT PLUS NET (demande de Seb) : la roue et l'éventail exportés ont des anneaux plus larges (dessinerRoue(…, grand)) ; le PNG
      est fabriqué bande par bande (export.js, ecrirePng), donc bien plus grand, même sur un téléphone. Famille ACCELIO dans le choix des familles.
@@ -879,18 +880,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.53.0&d=20261228-0151"></script>
-  <script src="racines.js?v=1.53.0"></script>
-  <script src="recits.js?v=1.53.0&d=20261228-0151"></script>
-  <script src="famille.js?v=1.53.0&d=20261228-0151"></script>
-  <script src="nommes.js?v=1.53.0&d=20261228-0151"></script>
-  <script src="extraits.js?v=1.53.0&d=20261228-0151"></script>
-  <script src="actes-lus.js?v=1.53.0&d=20261228-0151"></script>
-  <script src="visionneuse.js?v=1.53.0"></script>
-  <script src="lieux.js?v=1.53.0&d=20261228-0151"></script>
+  <script src="ancetres.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="racines.js?v=1.54.0"></script>
+  <script src="recits.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="famille.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="nommes.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="extraits.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="actes-lus.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="visionneuse.js?v=1.54.0"></script>
+  <script src="lieux.js?v=1.54.0&d=20261228-0210"></script>
   <script>
 "use strict";
-const VERSION = "1.53.0";
+const VERSION = "1.54.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3010,8 +3011,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.53.0"></script>
-  <script src="export.js?v=1.53.0"></script>
-  <script src="film.js?v=1.53.0"></script>
+  <script src="carte.js?v=1.54.0"></script>
+  <script src="export.js?v=1.54.0"></script>
+  <script src="film.js?v=1.54.0"></script>
 </body>
 </html>

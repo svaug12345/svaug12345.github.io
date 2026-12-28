@@ -603,9 +603,6 @@ window.NOMMES = {
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
 ],
-"jebalouinf": [
-"Décès de Guillaume Balouin, Tréogat, 7 juin 1820|Archives départementales du Finistère, 3 E 372/29/8, vue 2"
-],
 "jemourrain": [
 "Mariage Le Calvez × Mourrain, Pont-l'Abbé, 16 janvier 1858|Archives départementales du Finistère, 3 E 263/22/6, vue 2, acte n° 2"
 ],
@@ -820,6 +817,9 @@ window.NOMMES = {
 "rduvau": [
 "Décès d'Alexandre Courtillat, Neuvy-sur-Barangeon, 13 décembre 1928|Archives départementales du Cher, 3E 6563, vue 282, acte n° 26",
 "Décès de Jean-Baptiste Courtillat, Neuvy-sur-Barangeon, 10 juin 1896|Archives départementales du Cher, 3E 5602, vue 278, acte n° 6"
+],
+"realanou": [
+"Baptême de Pierre Alanou, Plovan, 19 octobre 1726|Archives départementales du Finistère, 3 E 254/1, vue 141"
 ],
 "revigouroux": [
 "Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6"

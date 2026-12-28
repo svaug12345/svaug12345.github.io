@@ -5,6 +5,8 @@
    Un lieu absent d'ici n'est pas dessiné : la carte dit combien il en manque. Volontairement absents :
    « Brémont » et « Cérilly » (plusieurs endroits possibles). Rien ici sur les personnes en vie. */
 window.LIEUX = {
+  "Aisone (Italie)": ["Aisone", "Italie", 44.314, 7.220],
+  "Salon-de-Provence (Bouches-du-Rhône)": ["Salon-de-Provence", "Bouches-du-Rhône", 43.640, 5.097],
   "Albi (Tarn)": ["Albi", "Tarn", 43.929, 2.132],
   "Angerville-l'Orcher (Seine-Maritime)": ["Angerville-l'Orcher", "Seine-Maritime", 49.585, 0.295],
   "Angleterre": ["Angleterre", "Angleterre", 52.5, -1.4, 1],
