@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — page « Financier »
-  Version 1.17.0 – 19/12/2026   (même numéro que le site : voir index.html)
+  Version 1.18.0 – 28/12/2026   (même numéro que le site : voir index.html)
   En ligne : https://baiji.fr/villa-marces/finances.html
   ------------------------------------------------------------
   COMMENT C'EST FAIT : page autonome, sœur de plans.html (mêmes couleurs, même barre).
@@ -13,7 +13,9 @@
   mêmes valeurs que l'attestation de surface habitable du 18/11/2020) ;
   taxe foncière = montant donné par Seb ; cave = cotes du plan de la copropriété ;
   carte « Diagnostics » = dossier de diagnostic technique du 17/12/2026 et DPE du 18/12/2026
-  (documents privés : ils portent le nom et l'adresse du propriétaire, ne pas les publier).
+  (les ORIGINAUX sont privés : ils portent le nom et l'adresse du propriétaire).
+  documents/*.pdf = copies à publier : pages utiles seulement, nom, adresse et signature retirés ;
+  répartition des lots sans les plans ni les surfaces des appartements voisins (demande de Seb).
   RÈGLE : uniquement des valeurs mesurées ou certaines, jamais de « environ ».
   À COMPLÉTER : surface loi Carrez, nouveaux diagnostics, charges de copropriété, prix.
   ============================================================
@@ -185,7 +187,6 @@
           <p>Vendus avec l'appartement.</p>
           <ul>
             <li><b>Double box fermé</b><span class="v">2 places</span><small>Au 1ᵉʳ sous-sol, accès par l'ascenseur</small></li>
-            <li><b>Place de parking supplémentaire</b><span class="v">En option</span><small>En sous-sol : elle peut être acquise en plus, elle n'est pas comprise avec l'appartement</small></li>
             <li><b>Cave</b><span class="v">18,20 m²</span><small>Au 2ᵉ sous-sol (3,50 m × 5,20 m sur le plan de la copropriété)</small></li>
           </ul>
         </section>
@@ -199,7 +200,7 @@
           </ul>
         </section>
         <!-- Diagnostics : résultats du dossier de diagnostic technique du 17/12/2026 et du DPE
-             du 18/12/2026 (documents privés, ne pas les publier : nom et adresse du propriétaire).
+             du 18/12/2026 (originaux privés ; seules les copies masquées de documents/ sont publiées).
              Durées de validité : DPE 10 ans, électricité 3 ans, état des risques 6 mois
              (à refaire après le 17/06/2027), amiante sans limite quand rien n'est repéré. -->
         <section class="carte-info">
@@ -212,6 +213,15 @@
             <li><b>Amiante (parties privatives)</b><span class="v">Absence</span><small>Aucun matériau ni produit contenant de l'amiante repéré (listes A et B)</small></li>
             <li><b>Installation électrique</b><span class="v">3 anomalies</span><small>Dont deux appliques à refixer dans une chambre. Protection différentielle 30 mA sur toute l'installation.</small></li>
             <li><b>État des risques</b><span class="v">Hors plan de prévention</span><small>Immeuble hors périmètre d'un plan de prévention des risques naturels, miniers ou technologiques, et hors plan d'exposition au bruit des aéroports. Sismicité très faible (zone 1). Sols argileux : exposition moyenne au retrait-gonflement.</small></li>
+          </ul>
+        </section>
+        <!-- Documents à télécharger : copies sans le nom ni l'adresse du propriétaire (dossier documents/) -->
+        <section class="carte-info" id="documents">
+          <h2>Documents à télécharger</h2>
+          <ul>
+            <li><b><a href="documents/dpe.pdf" target="_blank" rel="noopener">Diagnostic de performance énergétique (DPE)</a></b><span class="v">PDF</span><small>Rapport complet du 18 décembre 2026, 16 pages</small></li>
+            <li><b><a href="documents/surfaces-loi-carrez.pdf" target="_blank" rel="noopener">Surfaces loi Carrez</a></b><span class="v">PDF</span><small>Certificat du 17 décembre 2026, pièce par pièce, 3 pages</small></li>
+            <li><b><a href="documents/repartition-des-lots.pdf" target="_blank" rel="noopener">Répartition des lots</a></b><span class="v">PDF</span><small>Plan de division de la copropriété de juillet 1992, 7 pages (extrait, sans les autres appartements) : appartement lot 28, double box lot 4, cave lot 19. Pour la surface de l'appartement, c'est le certificat loi Carrez qui fait référence.</small></li>
           </ul>
         </section>
         <section class="carte-info">
@@ -257,7 +267,7 @@
 
   <script>
     "use strict";
-    const VERSION = "1.17.0";   // même numéro que index.html
+    const VERSION = "1.18.0";   // même numéro que index.html
     document.getElementById("version").textContent = "Version " + VERSION;
     // Même appli installable que la page principale (service worker partagé)
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
