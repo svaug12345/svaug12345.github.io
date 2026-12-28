@@ -131,6 +131,9 @@ window.NOMMES = {
 "fraahgreboval": [
 "Article : Vente aux enchères des biens Gréboval|La Vigie de Dieppe, 21 juillet 1843, page 4 (Réseau des bibliothèques-ludothèques de Dieppe)"
 ],
+"fragnello": [
+"Décès de Battista Agnello, Aisone, 8 février 1905|Antenati, archives de l'État italien (Archivio di Stato di Cuneo), état civil d'Aisone, registre des décès 1905, vue 2, n° 1"
+],
 "frbagranger": [
 "Décès de Céleste Lenoble, 25 août 1877, Paris 14e|Archives de Paris, V4E 4436, vue 4, acte n° 2085"
 ],
