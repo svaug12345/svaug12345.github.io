@@ -21,17 +21,26 @@ const CONTOURS = {
   corse: [[9.35,43],[9.45,42.6],[9.55,42.1],[9.25,41.4],[8.8,41.55],[8.6,41.9],[8.57,42.25],[8.75,42.57],[9.2,42.72]],
   angleterre: [[-5.7,50.07],[-5.05,50.0],[-4.2,50.33],[-3.65,50.23],[-3.45,50.62],[-2.95,50.71],[-2.45,50.53],[-1.95,50.6],[-1.3,50.77],[-.75,50.73],[.25,50.74],[.95,50.92],[1.4,51.15],[1.4,51.37],[.7,51.46],[.95,51.75],[1.6,52.1],[1.75,52.6],[1.3,52.93],[.5,52.95],[.2,52.85],[.35,53.2],[-.1,53.6],[-.2,54.1],[-.6,54.5],[-1.2,54.65],[-1.5,55.2],[-2.03,55.8],
     [-3.1,54.95],[-3.6,54.5],[-2.85,54.1],[-3.05,53.4],[-4.2,53.3],[-4.6,52.85],[-4.1,52.4],[-5.2,51.85],[-4.2,51.6],[-3,51.4],[-3.2,51.2],[-4.2,51.2],[-4.6,50.75]],
-  ecosse: [[-2.03,55.8],[-2.6,56.05],[-3.3,56],[-2.8,56.3],[-2.45,56.75],[-2.05,57.2],[-1.8,57.55],[-2.1,57.7],[-3.3,57.72],[-4.1,57.55],[-3.85,57.85],[-3.1,58.4],[-3.05,58.65],[-5,58.6],[-5.35,58.2],[-5.8,57.6],[-5.6,57.2],[-6.2,56.7],[-5.5,56.3],[-5.75,55.35],[-5.35,55.45],[-4.85,55.95],[-4.7,55.4],[-5.1,54.85],[-4.4,54.7],[-3.6,54.88],[-3.1,54.95]]
+  ecosse: [[-2.03,55.8],[-2.6,56.05],[-3.3,56],[-2.8,56.3],[-2.45,56.75],[-2.05,57.2],[-1.8,57.55],[-2.1,57.7],[-3.3,57.72],[-4.1,57.55],[-3.85,57.85],[-3.1,58.4],[-3.05,58.65],[-5,58.6],[-5.35,58.2],[-5.8,57.6],[-5.6,57.2],[-6.2,56.7],[-5.5,56.3],[-5.75,55.35],[-5.35,55.45],[-4.85,55.95],[-4.7,55.4],[-5.1,54.85],[-4.4,54.7],[-3.6,54.88],[-3.1,54.95]],
+  // L'Italie reprend, du mont Blanc à la mer, les mêmes points de frontière que la France : les deux tracés se touchent
+  italie: [[7.53,43.78],[8.1,43.9],[8.45,44.3],[8.9,44.41],[9.5,44.2],[10.1,44.02],[10.3,43.55],[10.53,43],[11.1,42.4],[11.75,42.1],[12.23,41.74],[12.9,41.28],[13.55,41.22],[14.05,40.8],[14.45,40.7],[14.9,40.65],[15,40.2],[15.65,40],[15.85,39.5],[16.1,38.9],[15.85,38.6],[15.65,38.2],[15.7,37.93],[16.1,37.95],[16.55,38.4],[16.6,38.8],[17.1,39],[17.1,39.4],[16.55,39.7],[16.6,40.1],[16.95,40.5],[17.3,40.4],[18,39.95],[18.35,39.8],[18.5,40.15],[18,40.65],[17,41.1],[16,41.45],[16.15,41.8],[15.4,41.92],[14.7,42.15],[14.2,42.5],[13.9,42.9],[13.55,43.55],[12.9,43.93],[12.35,44.25],[12.25,44.6],[12.5,44.95],[12.25,45.25],[12.9,45.6],[13.6,45.75],
+    [13.6,46],[13.7,46.5],[12.4,46.75],[12.15,47.05],[11.1,46.95],[10.45,46.85],[10.1,46.3],[9.3,46.45],[9,45.85],[8.45,46.4],[7.9,45.95],[7.04,45.92],[6.8,45.85],[7.1,45.45],[6.65,45.1],[7,45],[6.9,44.65],[6.95,44.3],[7.65,44.15]],
+  sardaigne: [[9.2,41.25],[9.6,40.9],[9.8,40.5],[9.6,39.2],[9,38.95],[8.4,39],[8.4,39.9],[8.15,40.6],[8.3,40.9],[8.8,40.95]],
+  sicile: [[15.6,38.25],[15.1,37.5],[15.3,37.05],[15.1,36.65],[14.4,36.8],[13.5,37.3],[12.5,37.6],[12.5,38.05],[13.3,38.2],[14.5,38.05]]
 };
+// Les pays voisins : un pays n'est dessiné (et nommé) que si la carte y montre au moins un lieu.
+// Un nom écrit deux fois = une seconde place, essayée si la première est prise. La clé est le pays écrit dans lieux.js. L'Angleterre et l'Écosse vont ensemble : c'est la même île.
+const GRANDE_BRETAGNE = { contours: ["angleterre", "ecosse"], noms: [["ANGLETERRE", -1.6, 52.2], ["ÉCOSSE", -4.2, 56.8]] };
+const VOISINS = { "Angleterre": GRANDE_BRETAGNE, "Écosse": GRANDE_BRETAGNE, "Italie": { contours: ["italie", "sardaigne", "sicile"], noms: [["ITALIE", 9.8, 45.3], ["ITALIE", 11.6, 43.3]] } };
 const FLEUVES = [
   ["la Seine", [[4.7,47.5],[4.1,48.3],[3.4,48.5],[2.65,48.5],[2.4,48.8],[2.35,48.86],[2.2,48.84],[2.1,48.97],[1.6,49.05],[1.3,49.2],[1.09,49.42],[.8,49.4],[.5,49.48],[.12,49.45]]],
   ["la Loire", [[4.2,44.85],[4.2,45.4],[4.05,46],[3.95,46.5],[3.15,47],[2.9,47.5],[1.9,47.89],[.7,47.4],[-.55,47.42],[-1.55,47.2],[-2.15,47.27]]],
   ["le Rhône", [[6.15,46.2],[5.7,45.7],[4.84,45.75],[4.83,45],[4.75,44.2],[4.65,43.7],[4.8,43.35]]],
   ["la Garonne", [[.7,42.9],[1.44,43.6],[.6,44.2],[-.57,44.84],[-1,45.5]]]
 ];
-const REGIONS = [["NORMANDIE", .3, 49.12], ["PICARDIE", 2.75, 49.98], ["CREUSE", 2.25, 45.93], ["DAUPHINÉ", 5.75, 45.0], ["BRETAGNE", -3, 48.15], ["ANGLETERRE", -1.6, 52.2], ["ÉCOSSE", -4.2, 56.8], ["ALBIGEOIS", 2.55, 43.8]];
-// Les pays lointains sont posés en mer, au bord de la carte, avec leur nom : [longitude, latitude] pour le DESSIN seulement
-const AU_LOIN = { "États-Unis": [-7.6, 47.4], "République dominicaine": [-7.6, 46.3], "Colombie": [-7.6, 45.2], "Côte d'Ivoire": [-4.2, 42.2], "Inde": [10.2, 44.6] };
+const REGIONS = [["NORMANDIE", .3, 49.12], ["PICARDIE", 2.75, 49.98], ["CREUSE", 2.25, 45.93], ["DAUPHINÉ", 5.75, 45.0], ["BRETAGNE", -3, 48.15], ["ALBIGEOIS", 2.55, 43.8]];
+// Les pays lointains sont posés au bord de la carte, hors des pays dessinés, avec leur nom : [longitude, latitude] pour le DESSIN seulement
+const AU_LOIN = { "États-Unis": [-7.6, 47.4], "République dominicaine": [-7.6, 46.3], "Colombie": [-7.6, 45.2], "Côte d'Ivoire": [-4.2, 42.2], "Inde": [10.5, 48.2] };
 const PALETTE = { v: "#f6bd3a", m: "#ea4a3d", g: "#4fc08d", b: "#c4a3ff", l: "#6fd6ea", x: "#ffffff" };
 
 /* ---------- Des fiches aux lieux et aux déplacements (sert aussi à export.js) ---------- */
@@ -90,6 +99,7 @@ function chargerCarte(id) {
     return { q, e: e.filter((x) => x.lieu), fin: fin || (e.length ? e[e.length - 1].an + 10 : 0) }; }).filter((v) => v.e.length);
   const moves = deplacements(ids), ans = vies.flatMap((v) => v.e.map((e) => e.an));
   Object.assign(CA, { id, ids, lieux: Object.values(lieux).sort((a, b) => b.ids.size - a.ids.size), vies, moves, sans, choix: null, grappes: null,
+    voisins: [...new Set(Object.values(lieux).map((l) => VOISINS[l.region]).filter(Boolean))],
     a0: ans.length ? Math.min(...ans) : 1700, a1: ans.length ? Math.max(...ans) : 1950 });
   CA.an = CA.a0; CA.vu = null;
 }
@@ -188,7 +198,7 @@ function dessinerCarte() {
   const s = $("carte-svg"), [w, h] = tailleCarte(), G = grappes(), temps = CA.mode === "temps", an = CA.an;
   const px = (x) => (x - CA.cx) * CA.k + w / 2, py = (y) => (y - CA.cy) * CA.k + h / 2, r1 = (v) => Math.round(v * 10) / 10;
   const trace = (l) => l.map(([lon, lat], i) => `${i ? "L" : "M"}${r1(px(enX(lon)))} ${r1(py(enY(lat)))}`).join("");
-  let o = `<path class="terre voisine" d="${trace(CONTOURS.angleterre)}Z"/><path class="terre voisine" d="${trace(CONTOURS.ecosse)}Z"/><path class="terre" d="${trace(CONTOURS.france)}Z"/><path class="terre" d="${trace(CONTOURS.corse)}Z"/>`;
+  let o = CA.voisins.flatMap((v) => v.contours).map((c) => `<path class="terre voisine" d="${trace(CONTOURS[c])}Z"/>`).join("") + `<path class="terre" d="${trace(CONTOURS.france)}Z"/><path class="terre" d="${trace(CONTOURS.corse)}Z"/>`;
   for (const [, l] of FLEUVES) o += `<path class="fleuve" d="${trace(l)}"/>`;
   const pris = [], libre = (b) => b[0] > 2 && b[2] < w - 2 && b[1] > 2 && b[3] < h - 2 && !pris.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1]);
   // Un trajet : une courbe qui « pend » un peu. Rend le point à la fraction t, et le tracé jusque-là.
@@ -235,8 +245,8 @@ function dessinerCarte() {
     pts += `<g data-lieu="${sur(g.cle)}" role="button" tabindex="0" aria-label="${sur(dit)}"><title>${sur(dit)}</title><circle cx="${r1(x)}" cy="${r1(y)}" r="${Math.max(18, r + 4)}" fill="transparent"/><circle class="pt ${ids.length ? filDe(ids) : "vide"}${g === choisi ? " choisi" : ""}" cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}"/>${r > 10 ? `<text class="nb" x="${r1(x)}" y="${r1(y + 4.5)}" text-anchor="middle">${ids.length}</text>` : ""}</g>`;
     if (p) { pris.push([p[3], p[1] - 13, p[3] + l, p[1] + 4]); noms += `<text class="ville${ids.length ? "" : " pale"}" x="${r1(p[0])}" y="${r1(p[1])}" text-anchor="${p[2]}" pointer-events="none">${sur(t)}</text>`; }
   }
-  let fond = "";
-  for (const [n, lon, lat] of REGIONS) { const x = px(enX(lon)), y = py(enY(lat)), l = n.length * 9.5; if (libre([x - l / 2, y - 12, x + l / 2, y + 4])) { pris.push([x - l / 2, y - 12, x + l / 2, y + 4]); fond += `<text class="dep" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${n}</text>`; } }
+  let fond = ""; const nommes = new Set();
+  for (const [n, lon, lat] of [...CA.voisins.flatMap((v) => v.noms), ...REGIONS]) { const x = px(enX(lon)), y = py(enY(lat)), l = n.length * 9.5; if (!nommes.has(n) && libre([x - l / 2, y - 12, x + l / 2, y + 4])) { nommes.add(n); pris.push([x - l / 2, y - 12, x + l / 2, y + 4]); fond += `<text class="dep" x="${r1(x)}" y="${r1(y)}" text-anchor="middle">${n}</text>`; } }
   for (const [n, c] of FLEUVES) { const [lon, lat] = c[Math.floor(c.length / 2)], x = px(enX(lon)) + 7, y = py(enY(lat)) - 5, l = n.length * 6.5; if (libre([x, y - 11, x + l, y + 3])) fond += `<text class="nom-fleuve" x="${r1(x)}" y="${r1(y)}">${n}</text>`; }
   if (temps) noms += `<text class="an-carte" x="16" y="${h - 18}">${Math.floor(an)}</text>`;
   const actif = document.activeElement && document.activeElement.dataset && s.contains(document.activeElement) ? document.activeElement.dataset.lieu : null;
