@@ -861,6 +861,9 @@ window.NOMMES = {
 "ssiberot": [
 "Naissance de Charles Théodore Picat, Vinay, 1er septembre 1851|Archives départementales de l'Isère, 9NUM/5E563/12 (1843-1856), vue 189, acte n° 52"
 ],
+"svjmtantet": [
+"Mariage d'André Cornu et de Lucie Glatigny, Valezan, 22 juillet 1863|Archives départementales de la Savoie, 3E 2246 (3E_2246_031), vue 6, acte n° 5"
+],
 "tisanne": [
 "Henri Blot sur la liste du recrutement, classe 1872|Archives de Paris, recrutement de la Seine, D4R1 129, n° 203"
 ],

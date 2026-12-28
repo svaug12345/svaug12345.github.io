@@ -5,6 +5,17 @@
    Un lieu absent d'ici n'est pas dessiné : la carte dit combien il en manque. Volontairement absents :
    « Brémont » et « Cérilly » (plusieurs endroits possibles), « France » (trop vague). Rien ici sur les personnes en vie. */
 window.LIEUX = {
+  "Hauteluce (Savoie)": ["Hauteluce", "Savoie", 45.766, 6.604],
+  "Beaufort (Savoie)": ["Beaufort", "Savoie", 45.687, 6.602],
+  "Arêches (Savoie)": ["Beaufort", "Savoie", 45.687, 6.602],
+  "Albertville (Savoie)": ["Albertville", "Savoie", 45.665, 6.410],
+  "Chambéry (Savoie)": ["Chambéry", "Savoie", 45.582, 5.906],
+  "Valezan (Savoie)": ["Valezan", "Savoie", 45.587, 6.699, 1],
+  "Villard-sur-Doron (Savoie)": ["Villard-sur-Doron", "Savoie", 45.722, 6.518],
+  "Queige (Savoie)": ["Queige", "Savoie", 45.709, 6.466],
+  "Cohennoz (Savoie)": ["Cohennoz", "Savoie", 45.763, 6.494],
+  "Ugine (Savoie)": ["Ugine", "Savoie", 45.780, 6.425],
+  "Bourg-Saint-Maurice (Savoie)": ["Bourg-Saint-Maurice", "Savoie", 45.664, 6.761],
   "Aisone (Italie)": ["Aisone", "Italie", 44.314, 7.220],
   "Salon-de-Provence (Bouches-du-Rhône)": ["Salon-de-Provence", "Bouches-du-Rhône", 43.640, 5.097],
   "Demonte (Italie)": ["Demonte", "Italie", 44.316, 7.296],

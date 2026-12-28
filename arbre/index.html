@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.68.0
+  Version 1.69.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,8 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.69.0 (28/12/2026) : la famille de Cathy, en Savoie : 22 actes de Hauteluce, Beaufort et Valezan (en texte), lignée au menu, famille PICHOL-THIEVEND à cocher ;
+     « Frères et sœurs » ne déplie que ceux de la même rangée (memesParents() donne toute la fratrie)
    • v1.68.0 (28/12/2026) : Charles Scannagatti et sa femme Joséphine Adde : mariage à Bobigny (1930), mort à Paris 10e (1933), tombe à Pantin ;
      premières images des archives de la Seine-Saint-Denis.
    • v1.67.0 (28/12/2026) : branche d'Irma Meiranesio. Teresa Degioanni, morte à Salon-de-Provence en 1938 ; ses six frères et sœurs, ses grands-parents ;
@@ -922,18 +924,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.68.0&d=20261228-1438"></script>
-  <script src="racines.js?v=1.68.0"></script>
-  <script src="recits.js?v=1.68.0&d=20261228-1438"></script>
-  <script src="famille.js?v=1.68.0&d=20261228-1438"></script>
-  <script src="nommes.js?v=1.68.0&d=20261228-1438"></script>
-  <script src="extraits.js?v=1.68.0&d=20261228-1438"></script>
-  <script src="actes-lus.js?v=1.68.0&d=20261228-1438"></script>
-  <script src="visionneuse.js?v=1.68.0"></script>
-  <script src="lieux.js?v=1.68.0&d=20261228-1438"></script>
+  <script src="ancetres.js?v=1.69.0&d=20261228-1528"></script>
+  <script src="racines.js?v=1.69.0"></script>
+  <script src="recits.js?v=1.69.0&d=20261228-1528"></script>
+  <script src="famille.js?v=1.69.0&d=20261228-1528"></script>
+  <script src="nommes.js?v=1.69.0&d=20261228-1528"></script>
+  <script src="extraits.js?v=1.69.0&d=20261228-1528"></script>
+  <script src="actes-lus.js?v=1.69.0&d=20261228-1528"></script>
+  <script src="visionneuse.js?v=1.69.0"></script>
+  <script src="lieux.js?v=1.69.0&d=20261228-1528"></script>
   <script>
 "use strict";
-const VERSION = "1.68.0";
+const VERSION = "1.69.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1103,7 +1105,10 @@ let partout = false;                        // tout le monde à la fois
 let venus = new Map();                      // les frères et sœurs dépliés de l'arbre à l'écran : { lui : celui dont il est le frère }
 let ligne = {};                             // les ancêtres de la personne du centre : ils ont déjà leur place, on ne les pose pas deux fois
 let perimee = false;                        // on a déplié quelqu'un dans un arbre : la grande feuille sera à refaire en y revenant
-const fratrie = (id) => { const u = A.unions.find((k) => k.enfants.includes(id)); return u ? u.enfants.filter((q) => q !== id && A.personnes[q] && !A.personnes[q].fantome) : []; };
+const memesParents = (id) => { const u = A.unions.find((k) => k.enfants.includes(id)); return u ? u.enfants.filter((q) => q !== id && A.personnes[q] && !A.personnes[q].fantome) : []; };
+// Ceux qu'on peut déplier à côté de lui : sur la même rangée que lui. (André et Félicité Cornu n'y sont pas : leurs descendants
+// se sont mariés avec une génération d'écart. Posé là quand même, l'un tomberait sur l'étiquette d'un autre.)
+const fratrie = (id) => memesParents(id).filter((q) => A.personnes[q].r === A.personnes[id].r);
 const deplie = (id) => partout || fratries.has(id);
 // Ceux qu'il faut encore poser à côté de lui (« la » = ceux qui ont déjà une place) ; ils sont notés dans « venus »
 function aPoser(id, la) {
@@ -1160,7 +1165,8 @@ const FAMILLES = [
   { id: "mermet", nom: "Mermet", noms: ["Mermet"], fil: "b", depart: "florence" },
   { id: "lemiere", nom: "Le Mière", noms: ["Le Mière", "Lemière"], fil: "l", depart: "louise" },
   { id: "gaujal", nom: "Gaujal / Cossard", noms: ["Gaujal", "Cossard"], fil: "g", depart: "catherine" },
-  { id: "accelio", nom: "Accelio", noms: ["Accelio"], fil: "l", depart: "pauline" }
+  { id: "accelio", nom: "Accelio", noms: ["Accelio"], fil: "l", depart: "pauline" },
+  { id: "pichol", nom: "Pichol-Thievend", noms: ["Pichol-Thievend"], fil: "l", depart: "cathy" }
 ];
 let mesFamilles = [];                       // les identifiants choisis ; vide = toutes
 let mesBranches = [];                       // en plus : des personnes d'aucune famille de la liste, avec leurs ancêtres et leurs descendants
@@ -1990,7 +1996,7 @@ function figuresBranche(id) {
   const P = A.personnes, m = montee(id), vus = new Set([id]);
   const t = (ids) => ids.filter((q) => P[q] && P[q].figure && !vus.has(q) && vus.add(q)).sort((a, b) => P[b].r - P[a].r || P[a].x - P[b].x);
   const haut = Object.keys(m).sort((a, b) => m[a] - m[b]), bas = [...descente(id)];
-  return [["Ses ancêtres", t(haut)], ["Sa descendance", t(bas)], ["Frères, sœurs, oncles et tantes", t(haut.flatMap(fratrie))]];
+  return [["Ses ancêtres", t(haut)], ["Sa descendance", t(bas)], ["Frères, sœurs, oncles et tantes", t(haut.flatMap(memesParents))]];
 }
 const combienFigures = (id) => figuresBranche(id).reduce((n, [, l]) => n + l.length, 0);
 const carteFigure = (id) => { const p = A.personnes[id]; return `<li><button data-act="gens" data-id="${id}"><em>★ ${sur(p.figure[0])}</em><b>${sur(p.prenom)} ${sur(p.nom)} <span>${annees(p).replace(/~/g, "vers ")}</span></b>${sur(p.figure[1])}</button></li>`; };
@@ -3083,9 +3089,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.68.0"></script>
-  <script src="pdf.js?v=1.68.0"></script>
-  <script src="export.js?v=1.68.0"></script>
-  <script src="film.js?v=1.68.0"></script>
+  <script src="carte.js?v=1.69.0"></script>
+  <script src="pdf.js?v=1.69.0"></script>
+  <script src="export.js?v=1.69.0"></script>
+  <script src="film.js?v=1.69.0"></script>
 </body>
 </html>
