@@ -81,6 +81,9 @@ window.NOMMES = {
 "chauvin": [
 "Naissance de Léonie Maria Alleaume, Rouen, 8 décembre 1839|Archives de la Seine-Maritime, état civil de Rouen, 5 MI 2591, naissances du 2e semestre 1839, acte n° 2609"
 ],
+"chjscannagatti": [
+"Inhumation de Joséphine Adde, femme Scannagatti, cimetière parisien de Pantin, 7 octobre 1933|Archives de Paris, registre journalier d'inhumation de Pantin, n° 961"
+],
 "christophe2": [
 "Mariage Malherbaud × Granger, 11 janvier 1898, Paris 14e|Archives de Paris, V4E 9722, vue 18, acte n° 30",
 "Naissance d'Annette Malherbaud, 10 octobre 1901, Paris 15e|Archives de Paris, V4E 9957, vue 31, acte n° 2977",
