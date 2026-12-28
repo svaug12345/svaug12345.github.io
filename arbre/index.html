@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.54.0
+  Version 1.55.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.55.0 (28/12/2026) : dans la roue et l'éventail, les noms des anneaux larges suivent la courbe du cercle (demande de Seb), à l'écran et à l'export.
    • v1.54.0 (28/12/2026) : branche de Pauline, nouvelle série : les parents et grands-parents d'Irma (registres d'Aisone, dépôt « italie », texte seul), l'enfance d'Henri à Paris, les Balouin et les Nicolas avant 1760.
    • v1.53.0 (28/12/2026) : le complément chiffré (vivants.json) peut aussi porter un fait sur une personne décédée (« trouveCode », ajouté à sa fiche par fusionner()).
      EXPORT PLUS NET (demande de Seb) : la roue et l'éventail exportés ont des anneaux plus larges (dessinerRoue(…, grand)) ; le PNG
@@ -880,18 +881,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.54.0&d=20261228-0210"></script>
-  <script src="racines.js?v=1.54.0"></script>
-  <script src="recits.js?v=1.54.0&d=20261228-0210"></script>
-  <script src="famille.js?v=1.54.0&d=20261228-0210"></script>
-  <script src="nommes.js?v=1.54.0&d=20261228-0210"></script>
-  <script src="extraits.js?v=1.54.0&d=20261228-0210"></script>
-  <script src="actes-lus.js?v=1.54.0&d=20261228-0210"></script>
-  <script src="visionneuse.js?v=1.54.0"></script>
-  <script src="lieux.js?v=1.54.0&d=20261228-0210"></script>
+  <script src="ancetres.js?v=1.55.0&d=20261228-0210"></script>
+  <script src="racines.js?v=1.55.0"></script>
+  <script src="recits.js?v=1.55.0&d=20261228-0210"></script>
+  <script src="famille.js?v=1.55.0&d=20261228-0210"></script>
+  <script src="nommes.js?v=1.55.0&d=20261228-0210"></script>
+  <script src="extraits.js?v=1.55.0&d=20261228-0210"></script>
+  <script src="actes-lus.js?v=1.55.0&d=20261228-0210"></script>
+  <script src="visionneuse.js?v=1.55.0"></script>
+  <script src="lieux.js?v=1.55.0&d=20261228-0210"></script>
   <script>
 "use strict";
-const VERSION = "1.54.0";
+const VERSION = "1.55.0";
 const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2539,7 +2540,7 @@ function tenir(txt, larg, taille, mini) {
 /* ---------- La roue (360°) et l'éventail (180°) ----------
    La personne est au centre ; chaque anneau est une génération. Une case occupe
    toujours la même place : la moitié gauche pour le côté du parent n° 2, la droite pour le n° 3.
-   Près du centre les cases sont larges, le texte est couché ; plus loin elles sont
+   Près du centre les cases sont larges, le texte suit la courbe de l'anneau (textPath) ; plus loin elles sont
    étroites, le texte est debout, le long du rayon. Une case en pointillé = des parents inconnus. */
 // grand = pour l'image exportée : anneaux plus larges, et pas de case où le nom serait trop petit pour être lu.
 function dessinerRoue(id, ouverture, grand) {
@@ -2557,12 +2558,17 @@ function dessinerRoue(id, ouverture, grand) {
     const [x0, y0] = pt(r0, f0), [x1, y1] = pt(r1, f0), [x2, y2] = pt(r1, f1), [x3, y3] = pt(r0, f1);
     return { f: (f0 + f1) / 2, a, r0, r1, d: `M${x0} ${y0}L${x1} ${y1}A${r1} ${r1} 0 ${grand} 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 ${grand} 0 ${x0} ${y0}Z` };
   };
-  const texte = (s, p) => {
+  const texte = (s, p, k) => {
     const etoile = p.figure ? "★ " : "", an = annees(p).replace(/~/g, "v. "), deg = s.f * 180 / Math.PI;
-    if (s.r1 - s.r0 < 100 * Z) {                 // anneau large : prénom, nom, années, couchés le long de l'arc
-      const arc = s.a * (s.r0 + s.r1) / 2 / Z - 16, [x, y] = pt((s.r0 + s.r1) / 2, s.f);
+    if (s.r1 - s.r0 < 100 * Z) {                 // anneau large : prénom, nom, années, courbés le long de l'anneau
+      const arc = s.a * (s.r0 + s.r1) / 2 / Z - 16;
       const [t1, s1] = tenir(etoile + p.prenom, arc, 17, 10), [t2, s2] = tenir(p.nom.toUpperCase(), arc, 12, 8.5);
-      return `<g text-anchor="middle" transform="translate(${x} ${y}) rotate(${Math.round((Math.abs(deg) > 90 ? deg + 180 : deg) * 10) / 10})${grand ? ` scale(${Z})` : ""}"><text class="pr" y="-13" font-size="${s1}">${t1}</text><text class="no" y="4" font-size="${s2}">${t2}</text><text class="an" y="22">${an}</text></g>`;
+      // Chaque ligne suit son propre arc de cercle. Dans la moitié du bas, l'arc part dans l'autre sens : jamais la tête en bas.
+      const bas = Math.abs(deg) > 90.01, demi = Math.min(s.a * .65, 3);           // l'arc déborde un peu de la case : un texte au bord ne perd pas de lettre
+      const ligne = (cl, dy, taille, txt) => { if (!txt) return "";
+        const r = Math.round(((s.r0 + s.r1) / 2 + (bas ? dy : -dy) * Z) * 10) / 10, [xa, ya] = pt(r, s.f + (bas ? demi : -demi)), [xb, yb] = pt(r, s.f + (bas ? -demi : demi)), nom = `arc${k}${cl}`;
+        return `<path id="${nom}" d="M${xa} ${ya}A${r} ${r} 0 ${2 * demi > Math.PI ? 1 : 0} ${bas ? 0 : 1} ${xb} ${yb}" fill="none" style="fill:none;pointer-events:none"/><text class="${cl}" text-anchor="middle" style="font-size:${taille * Z}px"><textPath href="#${nom}" startOffset="50%">${txt}</textPath></text>`; };
+      return `<g>${ligne("pr", -13, s1, t1)}${ligne("no", 4, s2, t2)}${ligne("an", 22, 13, an)}</g>`;
     }
     // anneau haut : le texte suit le rayon. À droite il se lit vers l'extérieur, à gauche vers le centre (jamais la tête en bas).
     const arc = s.a * (s.r0 + 20), gauche = deg < 0, [x, y] = pt(s.r0 + 9, s.f), long = s.r1 - s.r0 - 18;
@@ -2584,7 +2590,7 @@ function dessinerRoue(id, ouverture, grand) {
     const s = secteur(g, k - 2 ** g), [x, y] = pt((s.r0 + s.r1) / 2, s.f);
     if (p.fantome) { svg += `<path class="sec vide" d="${s.d}"/>` + (s.a * s.r0 > 90 ? `<text class="q" text-anchor="middle" x="${x}" y="${y + 5}">père inconnu</text>` : ""); continue; }
     ou[t[k]] = { x, y };
-    svg += `<path class="sec ${p.fil}" data-id="${t[k]}" d="${s.d}"/>` + texte(s, p);
+    svg += `<path class="sec ${p.fil}" data-id="${t[k]}" d="${s.d}"/>` + texte(s, p, k);
     // Ses parents ne sont pas connus : deux cases vides, pour voir d'un coup d'œil où l'arbre s'arrête
     if (g < gmax && !coupesRoue.has(k)) for (const j of [2 * k, 2 * k + 1]) if (!t[j]) {
       const v = secteur(g + 1, j - 2 ** (g + 1)), [vx, vy] = pt((v.r0 + v.r1) / 2, v.f);
@@ -3011,8 +3017,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.54.0"></script>
-  <script src="export.js?v=1.54.0"></script>
-  <script src="film.js?v=1.54.0"></script>
+  <script src="carte.js?v=1.55.0"></script>
+  <script src="export.js?v=1.55.0"></script>
+  <script src="film.js?v=1.55.0"></script>
 </body>
 </html>
