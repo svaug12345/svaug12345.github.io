@@ -606,6 +606,9 @@ window.NOMMES = {
 "Mariage Vaugoude × Malherbaud, 19 avril 1921, Paris 15e|Archives de Paris, 15M 295, vue 19, acte n° 1034",
 "Naissance d'Annette Malherbaud, 10 octobre 1901, Paris 15e|Archives de Paris, V4E 9957, vue 31, acte n° 2977"
 ],
+"jbthouvex": [
+"Décès de Josephte Constantin, Hauteluce, 6 juillet 1880|Archives départementales de la Savoie, 3E 2710, vue 5, acte n° 14"
+],
 "jdubosc": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
 ],
@@ -815,6 +818,9 @@ window.NOMMES = {
 ],
 "phouet": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
+],
+"pibochet": [
+"Mariage de Jean Baptiste Duc et de Marie Marguerite Bochet, Hauteluce, 26 octobre 1871|Archives départementales de la Savoie, 3E 1844, vues 254-255, acte n° 7"
 ],
 "pietri": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
