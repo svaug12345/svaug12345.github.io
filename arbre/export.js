@@ -1,5 +1,5 @@
 /* ============================================================
-   export.js — EXPORTER LA VUE (v1.17.0, 26/12/2026)
+   export.js — EXPORTER LA VUE (v1.17.0, 26/12/2026 ; image plus nette : v1.53.0, 28/12/2026)
    • Image : ce qu'on voit (arbre, roue, frise ou carte), redessiné en SVG avec les polices dedans, puis en PNG.
    • Code  : un fichier JSON qui se suffit à lui-même : personnes, liens, lieux avec leurs coordonnées, déplacements,
      contours de la carte, couleurs. Il est fait pour être redessiné ailleurs (une affiche, une autre appli).
@@ -115,6 +115,10 @@ async function enSvg(c, dates) {
   let d;
   if (c.type === "carte") { const s = $("carte-svg"); d = { o: figer(s), x: 0, y: 0, w: s.clientWidth, h: s.clientHeight }; }
   else if (c.type === "arbre") d = dessinArbre(dates);
+  else if (foyer.mode !== "frise") {               // roue et éventail : redessinés plus larges que sur l'écran, le temps de les recopier
+    const v = dessinerRoue(foyer.id, foyer.mode === "roue" ? 360 : 180, true), b = v.b, ecran = [...special.childNodes];
+    try { special.innerHTML = v.svg; d = { o: figer(special), x: b.x0 - 30, y: b.y0 - 30, w: b.x1 - b.x0 + 60, h: b.y1 - b.y0 + 60 }; } finally { special.replaceChildren(...ecran); }
+  }
   else { const b = foyer.b; d = { o: figer(special), x: b.x0 - 30, y: b.y0 - 30, w: b.x1 - b.x0 + 60, h: b.y1 - b.y0 + 60 }; }
   const e = Math.max(1, Math.min(5, d.w / 1000)), haut = 62 * e, bas = 34 * e, titre = titreExport(c);          // le titre grandit avec la feuille, pour rester lisible
   let leg = "";
@@ -125,14 +129,45 @@ async function enSvg(c, dates) {
     + `<text x="${x + 24 * e}" y="${y + 41 * e}" font-family='${MAIN}' font-size="${tenirDans(titre, MAIN, 22 * e, w - 48 * e)}" fill="#fff">${sur(titre)}</text><text x="${x + 24 * e}" y="${y + h - 13 * e}" font-family='${SANS}' font-size="${13 * e}" fill="#c9d6f7">L'arbre de famille · ${new Date().toLocaleDateString("fr-FR")}</text></svg>`;
   return { svg, w, h };
 }
-async function enPng({ svg, w, h }) {
+/* Un très grand PNG, sans grande toile : un téléphone refuse une toile de plus de 16 millions de points. On dessine donc
+   le SVG par bandes de 256 lignes, qu'on écrit l'une après l'autre dans le fichier (format PNG : RVB, filtre « haut »). */
+const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function morceau(nom, donnees) {
+  const o = new Uint8Array(donnees.length + 12), v = new DataView(o.buffer); v.setUint32(0, donnees.length);
+  for (let i = 0; i < 4; i++) o[4 + i] = nom.charCodeAt(i);
+  o.set(donnees, 8); let c = 0xffffffff; for (let i = 4; i < o.length - 4; i++) c = CRC[(c ^ o[i]) & 255] ^ (c >>> 8);
+  v.setUint32(o.length - 4, (c ^ 0xffffffff) >>> 0); return o;
+}
+async function ecrirePng(img, w, h, e, avance) {
+  const W = Math.round(w * e), H = Math.round(h * e), B = 256, t = document.createElement("canvas"); t.width = W; t.height = B;
+  const g = t.getContext("2d", { willReadFrequently: true }); if (!g) throw new Error("mémoire");
+  const zip = new CompressionStream("deflate"), sortie = zip.writable.getWriter(), fichier = [];
+  const lire = (async () => { const l = zip.readable.getReader(); for (;;) { const { done, value } = await l.read(); if (done) return; fichier.push(morceau("IDAT", value)); } })();
+  lire.catch(() => {});
+  let haut = new Uint8Array(W * 3);
+  for (let y = 0; y < H; y += B) {
+    const n = Math.min(B, H - y); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, B);
+    g.setTransform(W / w, 0, 0, H / h, 0, -y); g.drawImage(img, 0, 0, w, h);
+    const p = g.getImageData(0, 0, W, n).data, o = new Uint8Array(n * (W * 3 + 1));
+    let i = 0, j = 0;
+    for (let l = 0; l < n; l++) { o[j++] = 2; for (let k = 0; k < W * 3; k += 3, i += 4) for (let q = 0; q < 3; q++) { const v = p[i + q]; o[j++] = v - haut[k + q]; haut[k + q] = v; } }
+    if (!y && !p[3]) throw new Error("toile vide");
+    await sortie.write(o); avance((y + n) / H); await new Promise((ok) => setTimeout(ok));        // la page reste vivante
+  }
+  await sortie.close(); await lire;
+  const tete = new Uint8Array(13), v = new DataView(tete.buffer); v.setUint32(0, W); v.setUint32(4, H); tete.set([8, 2, 0, 0, 0], 8);
+  return { blob: new Blob([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), morceau("IHDR", tete), ...fichier, morceau("IEND", new Uint8Array(0))], { type: "image/png" }), w: W, h: H };
+}
+async function enPng({ svg, w, h }, avance = () => {}) {
   const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   try {
     const img = new Image(); await new Promise((ok, non) => { img.onload = ok; img.onerror = () => non(new Error("dessin illisible")); img.src = url; });
     await new Promise((ok) => setTimeout(ok, 150));                              // Safari : les polices du dessin arrivent un instant après lui
-    // Le plus grand possible ; si l'appareil refuse (téléphones), on réduit et on recommence
+    const taille = (mp, cote) => Math.min(Math.max(3, 6000 / Math.max(w, h)), cote / w, cote / h, Math.sqrt(mp / (w * h)));
+    if (window.CompressionStream) for (const mp of [120e6, 60e6]) try { return await ecrirePng(img, w, h, taille(mp, 30000), avance); } catch (x) { /* plus petit, puis l'ancienne façon */ }
+    // Vieux navigateurs : une seule toile, la plus grande possible ; si l'appareil refuse, on réduit et on recommence
     for (let mp = 40e6; mp > 2e6; mp /= 2.4) {
-      const e = Math.min(3, 12000 / w, 12000 / h, Math.sqrt(mp / (w * h))), t = document.createElement("canvas"); t.width = Math.round(w * e); t.height = Math.round(h * e);
+      const e = taille(mp, 12000), t = document.createElement("canvas"); t.width = Math.round(w * e); t.height = Math.round(h * e);
       const g = t.getContext("2d"); if (!g) continue; g.drawImage(img, 0, 0, t.width, t.height);
       const b = await new Promise((ok) => t.toBlob(ok, "image/png")); if (b && b.size > 5000) return { blob: b, w: t.width, h: t.height };
     }
@@ -169,7 +204,7 @@ function ouvrirExport() {
         if (prive && !dates && c.type !== "arbre") { dit("Le code famille est ouvert : cette vue peut montrer des dates de personnes en vie. Cochez la case ci-dessus pour l'exporter quand même."); return; }
         const s = await enSvg(c, dates);
         if (quoi === "svg") { telecharger(new Blob([s.svg], { type: "image/svg+xml" }), nomFichier + ".svg"); dit("Image SVG enregistrée."); }
-        else { const p = await enPng(s); telecharger(p.blob, nomFichier + ".png"); dit(`Image enregistrée : ${p.w} × ${p.h} pixels.`); }
+        else { const p = await enPng(s, (n) => dit(`Préparation… ${Math.round(n * 100)} %`)); telecharger(p.blob, nomFichier + ".png"); dit(`Image enregistrée : ${p.w} × ${p.h} pixels, ${Math.max(1, Math.round(p.blob.size / 1e6))} Mo. Pour l'envoyer sans perte, joignez-la comme document : les messageries réduisent les photos.`); }
       }
     } catch (x) { dit(quoi === "copier" ? "Copie refusée par le navigateur : prenez plutôt le fichier." : `L'export n'a pas marché (${x.message}).`); }
     finally { b.disabled = false; }
