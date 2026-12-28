@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.51.0
+  Version 1.52.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -27,6 +27,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.52.0 (28/12/2026) : neuf photos de famille (Louis Domissy, Édith, Max et Léontine Sanson, Jane, tante Didie), trois personnes de plus ; dossier louis-domissy/ v1.2.0, avec son portrait.
    • v1.51.0 (28/12/2026) : Louis Domissy (dossier louis-domissy/ v1.1.0) : la libération de Vicovaro en juin 1944, Conakry de 1946 à 1948, Yaoundé jusqu'en 1967 et non 1965, Ouagadougou en 1973.
    • v1.50.0 (28/12/2026) : branche de Pauline, troisième passe : 19 actes des registres des curés et de la mairie, de 1761 à 1814, lus et surlignés ; 38 personnes de plus ; naissances de René Brigant, Marie Alanou, André Jaouen, Louise Le Berre et Jean Jolivet corrigées d'après leurs baptêmes.
    • v1.49.0 (28/12/2026) : branche de Pauline, deuxième passe : 41 actes lus et surlignés, 52 personnes de plus, jusqu'aux parents nés vers 1740 ; trois fiches de Mémoire des hommes, dont un résistant ; mort de Guillaume Brigant corrigée (4 octobre 1918, Coincy).
@@ -875,19 +876,19 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.51.0&d=20261228-0112"></script>
-  <script src="racines.js?v=1.51.0"></script>
-  <script src="recits.js?v=1.51.0&d=20261228-0112"></script>
-  <script src="famille.js?v=1.51.0&d=20261228-0112"></script>
-  <script src="nommes.js?v=1.51.0&d=20261228-0112"></script>
-  <script src="extraits.js?v=1.51.0&d=20261228-0112"></script>
-  <script src="actes-lus.js?v=1.51.0&d=20261228-0112"></script>
-  <script src="visionneuse.js?v=1.51.0"></script>
-  <script src="lieux.js?v=1.51.0&d=20261228-0112"></script>
+  <script src="ancetres.js?v=1.52.0&d=20261228-0132"></script>
+  <script src="racines.js?v=1.52.0"></script>
+  <script src="recits.js?v=1.52.0&d=20261228-0132"></script>
+  <script src="famille.js?v=1.52.0&d=20261228-0132"></script>
+  <script src="nommes.js?v=1.52.0&d=20261228-0132"></script>
+  <script src="extraits.js?v=1.52.0&d=20261228-0132"></script>
+  <script src="actes-lus.js?v=1.52.0&d=20261228-0132"></script>
+  <script src="visionneuse.js?v=1.52.0"></script>
+  <script src="lieux.js?v=1.52.0&d=20261228-0132"></script>
   <script>
 "use strict";
-const VERSION = "1.51.0";
-const DATE_VERSION = "27 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
+const VERSION = "1.52.0";
+const DATE_VERSION = "28 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
 // Les vues spéciales dessinées dans la toile : [nom court (bouton de la barre), début du titre de la barre]
@@ -3001,8 +3002,8 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.51.0"></script>
-  <script src="export.js?v=1.51.0"></script>
-  <script src="film.js?v=1.51.0"></script>
+  <script src="carte.js?v=1.52.0"></script>
+  <script src="export.js?v=1.52.0"></script>
+  <script src="film.js?v=1.52.0"></script>
 </body>
 </html>
