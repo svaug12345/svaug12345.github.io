@@ -705,6 +705,9 @@ window.NOMMES = {
 "maalanou": [
 "Mariage Brigant × Christien, Peumerit, 10 février 1822|Archives départementales du Finistère, 3 E 198/13, vues 81 et 82"
 ],
+"madegioanni": [
+"Décès de Giuseppe Degioanni, Aisone, 22 juin 1902|Antenati, archives de l'État italien (Archivio di Stato di Cuneo), état civil d'Aisone, registre des décès 1902, vue 9, n° 15"
+],
 "majouin": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
 ],
