@@ -1,10 +1,12 @@
 /* ============================================================
-   export.js — EXPORTER LA VUE (v1.17.0, 26/12/2026 ; image plus nette : v1.53.0, 28/12/2026)
+   export.js — EXPORTER LA VUE (v1.17.0, 26/12/2026 ; PDF : v1.58.0, 28/12/2026)
+   • PDF   : le même dessin, en traits et en lettres (pdf.js) : net à tous les zooms.
    • Image : ce qu'on voit (arbre, roue, frise ou carte), redessiné en SVG avec les polices dedans, puis en PNG.
    • Code  : un fichier JSON qui se suffit à lui-même : personnes, liens, lieux avec leurs coordonnées, déplacements,
      contours de la carte, couleurs. Il est fait pour être redessiné ailleurs (une affiche, une autre appli).
      Le champ « aide » du fichier explique les autres.
-   PERSONNES EN VIE : sauf case cochée exprès, on n'écrit que leur nom, même si le code famille a été tapé.
+   PERSONNES EN VIE : avec le code famille, leurs dates sont dans l'export comme à l'écran (demande de Seb, v1.58.0) ;
+   sans le code, la page ne les connaît pas. La boîte rappelle de ne pas le publier.
    ============================================================ */
 "use strict";
 const enVie = (p) => !!(p.vivant || p.prive || p.sansDate);
@@ -96,10 +98,10 @@ const tenirDans = (texte, police, taille, large, graisse = "") => { regle.font =
 const MAIN = '"Playwrite FR", cursive', SANS = '"Alegreya Sans", sans-serif';
 function dessinArbre(dates) {
   const P = A.personnes, C = { v: "#966400", m: "#c22d21", g: "#1b7a50", b: "#6a3fc0", l: "#0d6c84" }, q = Object.keys(P).filter((k) => !P[k].cache);
-  let o = figer(fils);
+  let o = figer(fils), noeuds = "";
   // Les mariages de personnes en vie : le nœud reste, son année non
   const muets = new Set(dates ? [] : A.unions.filter((u) => u.parents.some((k) => P[k] && !P[k].fantome && enVie(P[k]))).map((u) => { const v = u.parents.map((k) => P[k]).filter((p) => p && !p.cache), [a, b = a] = v; return a ? (a.x + b.x) / 2 + "|" + a.r : ""; }));
-  for (const n of monde.querySelectorAll(".noeud")) { const x = parseFloat(n.style.left), y = parseFloat(n.style.top), t = muets.has(x + "|" + Math.floor((y - 40) / 238)) ? "" : n.textContent; o += t ? `<rect x="${x - 26}" y="${y - 13}" width="52" height="26" rx="13" fill="#fff" stroke="#142a68" stroke-width="3"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family='${SANS}' font-weight="800" font-size="17" fill="#1a2447">${sur(t)}</text>` : `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#142a68" stroke-width="3"/>`; }
+  for (const n of monde.querySelectorAll(".noeud")) { const x = parseFloat(n.style.left), y = parseFloat(n.style.top), t = muets.has(x + "|" + Math.floor((y - 40) / 238)) ? "" : n.textContent; noeuds += t ? `<rect x="${x - 26}" y="${y - 13}" width="52" height="26" rx="13" fill="#fff" stroke="#142a68" stroke-width="3"/><text x="${x}" y="${y + 6}" text-anchor="middle" font-family='${SANS}' font-weight="800" font-size="17" fill="#1a2447">${sur(t)}</text>` : `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#142a68" stroke-width="3"/>`; }
   for (const k of q) {
     const p = P[k], x = p.x - L / 2, y = Y(p.r), c = C[p.fil] || "#505c80", an = enVie(p) && !dates ? "" : annees(p), f = p.fantome, nom = p.nom.toUpperCase();
     o += `<g>${f ? "" : `<rect x="${x}" y="${y + 3}" width="${L}" height="${H}" rx="4" fill="#142a68"/><rect x="${x}" y="${y}" width="${L}" height="${H}" rx="4" fill="#fbfcff"${p.or ? ' stroke="#ffd45c" stroke-width="5"' : ""}/>`}<rect x="${x + 6}" y="${y + 6}" width="${L - 12}" height="${H - 12}" rx="2" fill="none" stroke="${f ? "#a9bdf0" : c}" stroke-width="2" stroke-dasharray="6 4"/>`
@@ -109,7 +111,7 @@ function dessinArbre(dates) {
       + (p.figure ? `<circle cx="${x + L - 3}" cy="${y + 3}" r="14" fill="#ffd45c" stroke="#142a68" stroke-width="3"/><text x="${x + L - 3}" y="${y + 9}" text-anchor="middle" font-size="16" fill="#1a2447">★</text>` : "") + "</g>";
   }
   const xs = q.map((k) => P[k].x), ys = q.map((k) => Y(P[k].r));
-  return { o, x: Math.min(...xs) - L / 2 - 50, y: Math.min(...ys) - 50, w: Math.max(...xs) - Math.min(...xs) + L + 100, h: Math.max(...ys) - Math.min(...ys) + H + 100 };
+  return { o: o + noeuds, x: Math.min(...xs) - L / 2 - 50, y: Math.min(...ys) - 50, w: Math.max(...xs) - Math.min(...xs) + L + 100, h: Math.max(...ys) - Math.min(...ys) + H + 100 };
 }
 async function enSvg(c, dates) {
   let d;
@@ -182,17 +184,20 @@ function ouvrirExport() {
   const nomFichier = simple(titreExport(c)).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
   const portees = [["vue", "Ce qui est affiché"], ...(c.id && c.type !== "carte" ? [["ancetres", `${quiEst(c.id)} et tous ses ancêtres`]] : []), ["tout", famSet ? "Toutes les familles choisies" : "Tout l'arbre"]];
   d.innerHTML = `<h2 id="de-titre">Exporter</h2><p>${sur(titreExport(c))}</p>
-    <fieldset><legend>En image</legend><p class="src">La vue affichée, avec son titre. Le SVG reste net à toutes les tailles.</p><div class="boutons"><button class="bouton plein" data-e="png">Image PNG</button><button class="bouton" data-e="svg">Image SVG</button></div></fieldset>
-    <fieldset><legend>En code</legend><p class="src">Un fichier JSON : personnes, liens, lieux avec leurs coordonnées et déplacements.</p>
+    <div class="boutons"><button class="bouton plein" data-e="pdf">PDF</button><button class="bouton" data-e="png">Image</button></div>
+    <p class="src">Le PDF reste net quand on zoome et à l'impression. L'image s'ouvre partout, mais un téléphone peut la réduire.</p>
+    ${prive ? `<p class="src">Contient les dates de personnes en vie : à garder dans la famille.</p>` : ""}
+    <p class="etat" role="status"></p>
+    <details><summary>Autres formats</summary><div class="boutons"><button class="bouton" data-e="svg">Image SVG</button></div>
+      <fieldset><legend>En code (JSON)</legend><p class="src">Personnes, liens, lieux avec leurs coordonnées et déplacements.</p>
       ${portees.map(([v, t], i) => `<label class="choix"><input type="radio" name="portee" value="${v}"${i ? "" : " checked"}><span>${sur(t)} <small>${quiExporter(c, v).length} personnes</small></span></label>`).join("")}
-      <div class="boutons"><button class="bouton plein" data-e="json">Fichier JSON</button><button class="bouton" data-e="copier">Copier le code</button></div></fieldset>
-    ${prive ? `<fieldset><label class="choix"><input type="checkbox" id="de-dates"><span>Inclure les dates des personnes en vie <small>À ne pas publier ni envoyer hors de la famille</small></span></label></fieldset>` : ""}
-    <p class="etat" role="status"></p><div class="boutons"><button class="bouton" data-e="fermer">Fermer</button></div>`;
+      <div class="boutons"><button class="bouton" data-e="json">Fichier JSON</button><button class="bouton" data-e="copier">Copier le code</button></div></fieldset></details>
+    <div class="boutons"><button class="bouton" data-e="fermer">Fermer</button></div>`;
   const dit = (t) => { d.querySelector(".etat").textContent = t; };
   d.onclick = async (e) => {
     const b = e.target.closest("button[data-e]"); if (!b) return;
     const quoi = b.dataset.e; if (quoi === "fermer") { d.close(); return; }
-    const dates = !!(d.querySelector("#de-dates") || {}).checked, portee = d.querySelector('[name="portee"]:checked').value;
+    const dates = prive, portee = d.querySelector('[name="portee"]:checked').value;
     b.disabled = true; dit("Préparation…");
     try {
       if (quoi === "json" || quoi === "copier") {
@@ -200,10 +205,9 @@ function ouvrirExport() {
         if (quoi === "copier") { await navigator.clipboard.writeText(t); dit(`Code copié : ${bilan}.`); }
         else { telecharger(new Blob([t], { type: "application/json" }), nomFichier + ".json"); dit(`Fichier enregistré : ${bilan}.`); }
       } else {
-        // La frise montre les dates des personnes en vie quand le code est ouvert : on ne l'exporte telle quelle que si c'est voulu
-        if (prive && !dates && c.type !== "arbre") { dit("Le code famille est ouvert : cette vue peut montrer des dates de personnes en vie. Cochez la case ci-dessus pour l'exporter quand même."); return; }
         const s = await enSvg(c, dates);
         if (quoi === "svg") { telecharger(new Blob([s.svg], { type: "image/svg+xml" }), nomFichier + ".svg"); dit("Image SVG enregistrée."); }
+        else if (quoi === "pdf") { const b = await enPdf({ ...s, titre: titreExport(c) }); telecharger(b, nomFichier + ".pdf"); dit("PDF enregistré dans vos téléchargements."); }
         else { const p = await enPng(s, (n) => dit(`Préparation… ${Math.round(n * 100)} %`)); telecharger(p.blob, nomFichier + ".png"); dit(`Image enregistrée : ${p.w} × ${p.h} pixels, ${Math.max(1, Math.round(p.blob.size / 1e6))} Mo. Pour l'envoyer sans perte, joignez-la comme document : les messageries réduisent les photos.`); }
       }
     } catch (x) { dit(quoi === "copier" ? "Copie refusée par le navigateur : prenez plutôt le fichier." : `L'export n'a pas marché (${x.message}).`); }
