@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.92.0
+  Version 1.93.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.93.0 (30/12/2026) : Carole et Laura, les sœurs de Cathy ;
    • v1.92.0 (30/12/2026) : Blois de 1737 à 1740 : Denis Cormier et Marie Chavigny, ancêtres par deux de leurs fils, et Michel Baron, le père de Marguerite ; sept actes ;
    • v1.91.0 (29/12/2026) : Saint-Paul-en-Jarez jusqu'en 1622, et Rive-de-Gier : quatre-vingt-neuf actes et trente-sept ancêtres, les Savoye, Tixier, Maniquet, Montaland, Barrier, Bonnard, Dumayne, Delafont, Montellier et Sibert ;
    • v1.90.0 (29/12/2026) : Blois en 1755 : le mariage de Joseph Ferrand et de Marguerite Bouché, et leurs quatre parents, vignerons aux Granges ;
@@ -946,18 +947,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.92.0&d=20261230-0005"></script>
-  <script src="racines.js?v=1.92.0"></script>
-  <script src="recits.js?v=1.92.0&d=20261230-0005"></script>
-  <script src="famille.js?v=1.92.0&d=20261230-0005"></script>
-  <script src="nommes.js?v=1.92.0&d=20261230-0005"></script>
-  <script src="extraits.js?v=1.92.0&d=20261230-0005"></script>
-  <script src="actes-lus.js?v=1.92.0&d=20261230-0005"></script>
-  <script src="visionneuse.js?v=1.92.0"></script>
-  <script src="lieux.js?v=1.92.0&d=20261230-0005"></script>
+  <script src="ancetres.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="racines.js?v=1.93.0"></script>
+  <script src="recits.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="famille.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="nommes.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="extraits.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="actes-lus.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="visionneuse.js?v=1.93.0"></script>
+  <script src="lieux.js?v=1.93.0&d=20261230-0033"></script>
   <script>
 "use strict";
-const VERSION = "1.92.0";
+const VERSION = "1.93.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3119,9 +3120,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.92.0"></script>
-  <script src="pdf.js?v=1.92.0"></script>
-  <script src="export.js?v=1.92.0"></script>
-  <script src="film.js?v=1.92.0"></script>
+  <script src="carte.js?v=1.93.0"></script>
+  <script src="pdf.js?v=1.93.0"></script>
+  <script src="export.js?v=1.93.0"></script>
+  <script src="film.js?v=1.93.0"></script>
 </body>
 </html>
