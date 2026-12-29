@@ -35,6 +35,10 @@ window.NOMMES = {
 "amgoguet": [
 "Naissance de Thérèse Pierrette Marguerite Mermet, Romans, 10 février 1917|Archives & Patrimoine, Valence Romans Agglo, VR-E 141, vue 16, acte n° 29"
 ],
+"anbarrier": [
+"Baptême de Gaspard Antoine Poidebard, Saint-Paul-en-Jarez, 15 janvier 1779|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_45, vue 44",
+"Baptême de Marie Antoinette Poidebard, sœur de Gaspard Antoine, Saint-Paul-en-Jarez, 16 février 1776|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_44, vue 23"
+],
 "angossart": [
 "Mariage de Jean Louis Massot et de Marie Madeleine Gossart à Pontruet, 30 avril 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 89"
 ],
@@ -97,6 +101,10 @@ window.NOMMES = {
 "Mariage Malherbaud × Granger, 11 janvier 1898, Paris 14e|Archives de Paris, V4E 9722, vue 18, acte n° 30",
 "Naissance d'Annette Malherbaud, 10 octobre 1901, Paris 15e|Archives de Paris, V4E 9957, vue 31, acte n° 2977",
 "Mariage Gaujal × Ducoin, 7 octobre 1905, Paris 15e|Archives de Paris, 15M 188, vue 15, acte n° 1254"
+],
+"clmontellier": [
+"Baptême de Jean Claude Savoye, fils de Jean Claude, Saint-Paul-en-Jarez, 21 octobre 1773|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_43, vue 18",
+"Baptême de Claude Victor Amédée Savoye, frère d'Amélie, Saint-Paul-en-Jarez, 23 octobre 1774|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_43, vue 44"
 ],
 "colepape": [
 "Décès d'Anne Le Pape, Landudec, 13 juillet 1875|Archives départementales du Finistère, 3 E 131/22/6, vue 4, acte n° 26"
