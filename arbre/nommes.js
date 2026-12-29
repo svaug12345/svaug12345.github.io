@@ -646,7 +646,8 @@ window.NOMMES = {
 "Naissance de Jean Louis Marie Brigant, Plogastel-Saint-Germain, 23 avril 1912|Archives départementales du Finistère, 3 E 206/32/7, vue 7, acte n° 33"
 ],
 "jrimette": [
-"Double mariage Domissy × Clérot, Vermand, 6 février 1759|Archives départementales de l'Aisne, 5Mi1298 (1747-1769), vue 116 et 117"
+"Double mariage Domissy × Clérot, Vermand, 6 février 1759|Archives départementales de l'Aisne, 5Mi1298 (1747-1769), vue 116 et 117",
+"Recensement de Vermand, janvier 1796 : Marie Louise Domissy et les Rimette|Archives départementales de l'Aisne, L 737 (Vermand, recensement des habitants de plus de douze ans, an IV), vue 23"
 ],
 "jthomas": [
 "Fiche matricule de Philippe Antoine Ceccaldi, classe 1909|Archives de Paris, recrutement de la Seine, D4R1 1504, matricule n° 2611"
