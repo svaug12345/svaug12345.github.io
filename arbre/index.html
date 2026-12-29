@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.76.0
+  Version 1.78.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.78.0 (29/12/2026) : les Seignot de Saulxures-lès-Vannes, en Lorraine : cinq actes lus, quatre ancêtres nouveaux ; Jean Seignot était polonais ; dates de Nicolas Seignot et de Catherine Labé corrigées ;
    • v1.76.0 (29/12/2026) : branche Domissy, les Massot et les Allongé de Pontruet : treize actes lus dans l'Aisne, dix personnes de plus, dont deux couples d'ancêtres (Lécuyer et Delval, Barbare et Devillers) ; cinq lieux sur la carte.
    • v1.75.0 (29/12/2026) : branche Vaugoude, les sous-branches courtes : onze actes lus (Blois, Biesles, Neuilly, Puteaux, Breuilpont, Breistroff-la-Grande), seize ancêtres nouveaux, des Main et des Ferrand de Blois aux Seignot de Lorraine ; dates de Victor, Marguerite Fendt et Gabrielle Delfosse corrigées ;
    • v1.74.0 (29/12/2026) : branche Domissy : les listes d'habitants de janvier 1796 à Vermand, Maissemy, Vendelles, Nauroy et Lehaucourt (âges et métiers de vingt-sept ancêtres et proches), trois articles de La Vigie de Dieppe et des extraits du Journal officiel ;
@@ -931,18 +932,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.76.0&d=20261229-0800"></script>
-  <script src="racines.js?v=1.76.0"></script>
-  <script src="recits.js?v=1.76.0&d=20261229-0800"></script>
-  <script src="famille.js?v=1.76.0&d=20261229-0800"></script>
-  <script src="nommes.js?v=1.76.0&d=20261229-0800"></script>
-  <script src="extraits.js?v=1.76.0&d=20261229-0800"></script>
-  <script src="actes-lus.js?v=1.76.0&d=20261229-0800"></script>
-  <script src="visionneuse.js?v=1.76.0"></script>
-  <script src="lieux.js?v=1.76.0&d=20261229-0800"></script>
+  <script src="ancetres.js?v=1.78.0&d=20261229-0846"></script>
+  <script src="racines.js?v=1.78.0"></script>
+  <script src="recits.js?v=1.78.0&d=20261229-0846"></script>
+  <script src="famille.js?v=1.78.0&d=20261229-0846"></script>
+  <script src="nommes.js?v=1.78.0&d=20261229-0846"></script>
+  <script src="extraits.js?v=1.78.0&d=20261229-0846"></script>
+  <script src="actes-lus.js?v=1.78.0&d=20261229-0846"></script>
+  <script src="visionneuse.js?v=1.78.0"></script>
+  <script src="lieux.js?v=1.78.0&d=20261229-0846"></script>
   <script>
 "use strict";
-const VERSION = "1.76.0";
+const VERSION = "1.78.0";
 const DATE_VERSION = "29 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3096,9 +3097,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.76.0"></script>
-  <script src="pdf.js?v=1.76.0"></script>
-  <script src="export.js?v=1.76.0"></script>
-  <script src="film.js?v=1.76.0"></script>
+  <script src="carte.js?v=1.78.0"></script>
+  <script src="pdf.js?v=1.78.0"></script>
+  <script src="export.js?v=1.78.0"></script>
+  <script src="film.js?v=1.78.0"></script>
 </body>
 </html>
