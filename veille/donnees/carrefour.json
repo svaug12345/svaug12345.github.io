@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-28T14:32+00:00",
+ "maj": "2026-12-29T00:14+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,56 @@
   }
  ],
  "articles": [
+  {
+   "id": "5b4a201271d4",
+   "titre": "À Meknès, le Groupe LabelVie inaugure un nouvel hypermarché Carrefour",
+   "lien": "https://telquel.ma/2026/12/28/a-meknes-le-groupe-labelvie-inaugure-un-nouvel-hypermarche-carrefour_2025075",
+   "source": "autres",
+   "media": "Telquel.ma",
+   "site": "telquel.ma",
+   "date": "2026-12-28T16:18+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "Le Groupe LabelVie accélère le déploiement de son réseau à travers le Royaume, avec l’inauguration officielle de son nouvel hypermarché Carrefour dans la ville de Meknès.",
+   "enrichi": "2026-12-29",
+   "image": "https://cdn.telquel.ma/content/uploads/2026/12/d81a1b7c99667b9b9afdbaa206a68687.jpeg"
+  },
+  {
+   "id": "881571b300cb",
+   "titre": "Grande distribution : les murs de quatre Carrefour Market pesant quelque 50 millions d’euros de chiffre d’affaires changent de mains",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-les-murs-de-quatre-carrefour-market-pesant-quelque-50-millions-deuros-de-chiffre-daffaires-changent-de-mains.PEZGJT77SRFSVP2EXNX4Y5ZN5E.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-28T15:39+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "",
+   "enrichi": "2026-12-29"
+  },
+  {
+   "id": "f486939ddc63",
+   "titre": "Concept non alimentaire : Grain de Malice innove avec sa boutique de mode itinérante",
+   "lien": "https://www.lsa-conso.fr/metiers/concepts-de-magasins/concept-non-alimentaire-grain-de-malice-innove-avec-sa-boutique-de-mode-itinerante.FLMTPCSEH5J7HNYNLFRPJFIY3E.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-28T15:20+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "",
+   "enrichi": "2026-12-29"
+  },
+  {
+   "id": "3e01c86ebe02",
+   "titre": "Bonnes idées / Bonnes pratiques (124) : Informer simplement mais efficacement, exemple à Auchan Illkirch (67)",
+   "lien": "https://www.olivierdauvers.fr/2026/12/28/bonnes-idees-bonnes-pratiques-124-informer-simplement-mais-efficacement-exemple-a-auchan-illkirch-67/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-28T13:45+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "Suite de ma série d’inspirations “bonnes idées / bonnes pratiques” dans le prolongement de mes ouvrages sur l’IMAGE-PRIX, le PENSER-CLIENT et la PRÉFÉRENCE (disponibles ici). Aujourd’hui, direction Auchan Illkirch dans la périphérie de Strasbourg. Trop souvent, l’info sur les produits est longue, illisible car trop complète. L’essentiel en matière d’information (et comme c’est un peu …",
+   "enrichi": "2026-12-29",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/IMG_3785-scaled.jpeg"
+  },
   {
    "id": "8de401e0528e",
    "titre": "Carrefour va avoir de la concurrence : un nouveau supermarché ouvre dans cette ville au sud de Toulouse",
@@ -339,6 +389,18 @@
    "enrichi": "2026-12-25"
   },
   {
+   "id": "cb6e24d31a94",
+   "titre": "Grande distribution : Daniel Kretinsky va détenir plus de 90 % de Plesio (ex-groupe Casino) et envisage de retirer le groupe de la Bourse",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-daniel-kretinsky-va-detenir-plus-de-90-de-plesio-ex-groupe-casino-et-envisage-de-retirer-le-groupe-de-la-bourse.WBIJANTA4VAPFM3U4CPJCRRJRE.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-24T16:25+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "",
+   "enrichi": "2026-12-29"
+  },
+  {
    "id": "c80b09d5f2dc",
    "titre": "Metz : quels commerces seront ouverts ce samedi 26 décembre, malgré le jour férié ?",
    "lien": "https://actu.fr/grand-est/metz_57463/metz-quels-commerces-seront-ouverts-ce-samedi-26-decembre-malgre-le-jour-ferie_65221743.html",
@@ -439,6 +501,19 @@
    "resume": "“Les vêtements de fête achetés avant le 25 décembre ne sont ni repris ni échangés à partir du 26 décembre“. “Les vêtements de fête achetés entre le 26 décembre et le 1er janvier ne sont ni repris ni échangés à partir du 2 janvier“. Bref, Leclerc n’est pas prêteur (de vêtements). Ni très direct. “Les vêtements de …",
    "enrichi": "2026-12-24",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-1-40-scaled.jpg"
+  },
+  {
+   "id": "c5655d05de2d",
+   "titre": "Via la centrale Everest, Intermarché sanctionne déjà ses fournisseurs ! La preuve en infographies...",
+   "lien": "https://www.olivierdauvers.fr/2026/12/23/via-la-centrale-everest-intermarche-sanctionne-deja-ses-fournisseurs-la-preuve-en-infographies/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-24T09:34+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "C’est une information de La Lettre : Intermarché sanctionne (déjà !) plusieurs fournisseurs, parmi lesquels Mondelez, Danone, Kronenbourg et Magnum. À l’appui de l’information, La Lettre assure avoir lu une note interne, signée de Christophe Chineau, le président de l’enseigne Intermarché (Thierry Cotillard est patron de l’étage au-dessus : Les Mousquetaires). Dans cette note, il …",
+   "enrichi": "2026-12-29",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/Mise-en-page-1_Page-3-scaled.jpg"
   },
   {
    "id": "17df907f0bb0",
@@ -3651,6 +3726,19 @@
    "vu_le": "2026-12-08T19:37+00:00",
    "resume": "",
    "enrichi": "2026-12-08"
+  },
+  {
+   "id": "9ec96b2f786c",
+   "titre": "Carrefour ouvre ses propres restaurants au sein de ses supermarchés",
+   "lien": "https://www.franceinfo.fr/replay-radio/le-decryptage-eco/carrefour-ouvre-ses-propres-restaurants-au-sein-de-ses-supermarches_8296941.html",
+   "source": "autres",
+   "media": "Franceinfo",
+   "site": "franceinfo.fr",
+   "date": "2026-12-08T08:00+00:00",
+   "vu_le": "2026-12-29T00:14+00:00",
+   "resume": "À l'instar de ses concurrents, le groupe vient de lancer une nouvelle enseigne Gus & Mia : une offre de prêt à consommer sur place.",
+   "enrichi": "2026-12-29",
+   "image": "https://www.franceinfo.fr/pictures/fyaRib9PF-P-kaSYmJHph_qGsCQ/0x125:1200x800/1500x843/2026/12/08/6b17c14a41716798330510.jpg"
   },
   {
    "id": "206b9af49f6e",
