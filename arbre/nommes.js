@@ -20,6 +20,9 @@ window.NOMMES = {
 "Décès de Juliette Léonie Dubosc, 21 novembre 1949, Paris 17e|Archives de Paris, 17D 285, vue 10, acte n° 2286",
 "Décès de Sénateur Médé Alcindor Dubosc, Rouen, 11 septembre 1873|Archives de la Seine-Maritime, état civil de Rouen, 5 MI 2421, décès de juillet-septembre 1873, acte n° 2148"
 ],
+"aldelafont": [
+"Baptême de Françoise Dumayne, sœur de Marie, Saint-Paul-en-Jarez, 23 octobre 1670|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_15, vue 46"
+],
 "alevesque": [
 "Mariage Le Mière × Blot, 21 avril 1908, Paris 17e|Archives de Paris, 17M 303, vue 29, acte n° 768"
 ],
@@ -38,6 +41,11 @@ window.NOMMES = {
 "anbarrier": [
 "Baptême de Gaspard Antoine Poidebard, Saint-Paul-en-Jarez, 15 janvier 1779|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_45, vue 44",
 "Baptême de Marie Antoinette Poidebard, sœur de Gaspard Antoine, Saint-Paul-en-Jarez, 16 février 1776|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_44, vue 23"
+],
+"anbonnard": [
+"Baptême de Jeanne Bonnard, Saint-Paul-en-Jarez, 17 juillet 1701|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_25, vue 25",
+"Sépulture de Claudine Cluzel, Saint-Paul-en-Jarez, 14 octobre 1704|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_25, vue 65",
+"Sépulture de Magdelaine Montellier, Saint-Paul-en-Jarez, 27 avril 1715|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_28, vue 19"
 ],
 "angossart": [
 "Mariage de Jean Louis Massot et de Marie Madeleine Gossart à Pontruet, 30 avril 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 89"
@@ -144,6 +152,9 @@ window.NOMMES = {
 ],
 "fendt": [
 "Louis Vaugoude sur la liste du contingent, classe 1870|Archives de Paris, recrutement de la Seine, D4R1 98, n° 7718"
+],
+"flbarrier": [
+"Baptême de Catherine Barrier, Saint-Paul-en-Jarez, 15 juillet 1665|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_14, vue 67"
 ],
 "fleveque": [
 "Décès de Modeste Lévêque, veuve Gaujal, 4 décembre 1932, Paris 15e|Archives de Paris, 15D 353, vue 7, acte n° 4997"
@@ -760,6 +771,9 @@ window.NOMMES = {
 "maleberre": [
 "Décès de René Le Calvez, Loctudy, 13 janvier 1865|Archives départementales du Finistère, 3 E 165/31/3, vue 2, acte n° 3",
 "Décès de René Le Calvez, Loctudy, 23 juin 1864|Archives départementales du Finistère, 3 E 165/31/2, vue 4, acte n° 19"
+],
+"mamontaland": [
+"Baptême de Marguerite Barrier, Saint-Paul-en-Jarez, 7 juin 1746|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_37, vue 10"
 ],
 "maried": [
 "Naissance de Maurice Gaujal, 14 juillet 1907, Paris 15e|Archives de Paris, 15N 187, vue 27, acte n° 1904"
