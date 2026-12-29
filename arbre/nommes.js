@@ -593,6 +593,9 @@ window.NOMMES = {
 "ianblack": [
 "Succession de Doris Black, morte le 23 août 1927|FamilySearch, « England and Wales, National Index of Wills and Administrations », 24 novembre 1927, fiche QPLD-QB62"
 ],
+"jabourdonneau": [
+"Mariage Gaultier × Chabault, Blois, 23 juillet 1776|Archives départementales de Loir-et-Cher, 4 E 018/41, vue 25 (paroisse Saint-Honoré)"
+],
 "jacquesv2": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
 ],
@@ -636,9 +639,6 @@ window.NOMMES = {
 ],
 "jetanter": [
 "Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
-],
-"jfcormier": [
-"Mariage Ferrand × Cormier, Blois, 22 mai 1822|Archives départementales de Loir-et-Cher, 5MI18/R81, vue 190, acte n° 44"
 ],
 "jleguellec": [
 "Décès de Jean Jolivet père, Plogastel-Saint-Germain, 7 décembre 1857|Archives départementales du Finistère, 3 E 206/24/5, vue 20, acte n° 147"
