@@ -72,6 +72,14 @@ window.NOMMES = {
 "Mariage Granger × Seignot, 10 juillet 1869, Paris 20e|Archives de Paris, V4E 2467, vue 28, acte n° 493",
 "Décès de Joséphine Seignot, 2 décembre 1909, Paris 14e|Archives de Paris, 14D 242, vue 9, acte n° 5659"
 ],
+"camregnault": [
+"Mariage d'Étienne Gibert de Chazotte et de Catherine Regnault, Sainte-Sigolène, 23 septembre 1783|Archives départementales de la Haute-Loire, Sainte-Sigolène, E-dépôt 119/4, vue 61",
+"Mariage de Claude Fournas et de Françoise Regnault, Saint-Chamond, 12 avril 1785|Archives départementales de la Loire, Saint-Chamond Saint-Pierre, 2NUM9_208_113, vues 12 et 13",
+"Baptême de Catherine Regnault, Saint-Chamond, 5 mars 1761|Archives départementales de la Loire, Saint-Chamond Saint-Pierre, 2NUM9_208_90, vue 40",
+"Mariage de Fleury Grangier et d'Élisabeth Regnault, Saint-Chamond, 13 janvier 1784|Archives départementales de la Loire, Saint-Chamond Saint-Pierre, 2NUM9_208_111, vue 63",
+"Mariage de Jean Louis Regnault et de Jeanne Louise Dugas, Saint-Chamond, 20 mai 1760|Archives départementales de la Loire, Saint-Chamond Saint-Pierre, 2NUM9_208_90, vue 12",
+"Mariage de Claude Antoine Regnault et de Françoise Regnault, Saint-Chamond, 10 juin 1760|Archives départementales de la Loire, Saint-Chamond Saint-Pierre, 2NUM9_208_90, vue 14"
+],
 "cduvalet": [
 "Baptême de Nicolas Wandrille Frémont, 10 août 1772, Yvetot|Archives de la Seine-Maritime, registres paroissiaux d'Yvetot, 4 E 3375, 1772, vue 56"
 ],
