@@ -584,6 +584,9 @@ window.NOMMES = {
 "Naissance de Julien Étienne Sanson, Dieppe, 17 mars 1890|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 11615, acte n° 165",
 "Naissance de Max Robert Sanson, Dieppe, 8 mai 1896|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 12877, acte n° 245"
 ],
+"hocormier": [
+"Baptême de Jean Honoré Chabault, Blois, 26 février 1773|Archives départementales de Loir-et-Cher, 4 E 018/38, vue 18 (paroisse Saint-Honoré)"
+],
 "honjumeau": [
 "Mariage Jumeau × Daigneau, 25 janvier 1906, Paris 17e|Archives de Paris, 17M 281, vue 14, acte n° 149"
 ],
@@ -592,6 +595,9 @@ window.NOMMES = {
 ],
 "jacquesv2": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
+],
+"jasureau": [
+"Mariage Ferrand × Robert, Blois, 13 février 1795|Archives départementales de Loir-et-Cher, 5MI18/R65, vue 286, acte n° 79"
 ],
 "jbceccaldi": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"

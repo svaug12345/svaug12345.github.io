@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.83.0
+  Version 1.84.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.84.0 (29/12/2026) : Blois avant 1793 : dix-sept actes des paroisses Saint-Honoré et Saint-Nicolas, huit ancêtres nouveaux ;
    • v1.83.0 (29/12/2026) : Louis Claude Massot, soldat de Bonaparte en Égypte : son registre au 13e de ligne, son portrait, ses campagnes ;
    • v1.82.0 (29/12/2026) : les Gibert de Chazotte, Figon, Robert du Gardier et Neyrand : vingt-six actes, dix-sept ancêtres de plus ;
    • v1.81.0 (29/12/2026) : branche Vaugoude : vingt actes lus à Blois, Vesly, Corny et Saint-Étienne-du-Vauvray, trente-sept ancêtres de plus (Ferrand, Robert, Cormier, Sureau, Bachignon, Levay, Chabault ; Féret, Chaumont, Amaury ; Mesnier) ;
@@ -937,18 +938,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.83.0&d=20261229-1216"></script>
-  <script src="racines.js?v=1.83.0"></script>
-  <script src="recits.js?v=1.83.0&d=20261229-1216"></script>
-  <script src="famille.js?v=1.83.0&d=20261229-1216"></script>
-  <script src="nommes.js?v=1.83.0&d=20261229-1216"></script>
-  <script src="extraits.js?v=1.83.0&d=20261229-1216"></script>
-  <script src="actes-lus.js?v=1.83.0&d=20261229-1216"></script>
-  <script src="visionneuse.js?v=1.83.0"></script>
-  <script src="lieux.js?v=1.83.0&d=20261229-1216"></script>
+  <script src="ancetres.js?v=1.84.0&d=20261229-1326"></script>
+  <script src="racines.js?v=1.84.0"></script>
+  <script src="recits.js?v=1.84.0&d=20261229-1326"></script>
+  <script src="famille.js?v=1.84.0&d=20261229-1326"></script>
+  <script src="nommes.js?v=1.84.0&d=20261229-1326"></script>
+  <script src="extraits.js?v=1.84.0&d=20261229-1326"></script>
+  <script src="actes-lus.js?v=1.84.0&d=20261229-1326"></script>
+  <script src="visionneuse.js?v=1.84.0"></script>
+  <script src="lieux.js?v=1.84.0&d=20261229-1326"></script>
   <script>
 "use strict";
-const VERSION = "1.83.0";
+const VERSION = "1.84.0";
 const DATE_VERSION = "29 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3102,9 +3103,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.83.0"></script>
-  <script src="pdf.js?v=1.83.0"></script>
-  <script src="export.js?v=1.83.0"></script>
-  <script src="film.js?v=1.83.0"></script>
+  <script src="carte.js?v=1.84.0"></script>
+  <script src="pdf.js?v=1.84.0"></script>
+  <script src="export.js?v=1.84.0"></script>
+  <script src="film.js?v=1.84.0"></script>
 </body>
 </html>
