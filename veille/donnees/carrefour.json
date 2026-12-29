@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-29T13:42+00:00",
+ "maj": "2026-12-29T21:51+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,43 @@
  ],
  "articles": [
   {
+   "id": "0b647c6b28ce",
+   "titre": "Saumon fumé : pourquoi faire simple quand on peut faire compliqué ? Hein… pourquoi ?",
+   "lien": "https://www.olivierdauvers.fr/2026/12/29/saumon-fume-pourquoi-faire-simple-quand-on-peut-faire-complique-hein-pourquoi/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-29T17:51+00:00",
+   "vu_le": "2026-12-29T21:51+00:00",
+   "resume": "Aujourd’hui, une pensée pour les clients qui achèteront leur saumon fumé Labeyrie du réveillon chez Auchan… Et notamment dans la gamme premium de la marque. Deux axes de segmentation : l’origine (la baie de Bristol, les highlands d’Écosse, le cercle polaire ou les fjords d’Islande) et la nature bois pour le fumage (chêne français et …",
+   "enrichi": "2026-12-29",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/1-5-scaled.jpg"
+  },
+  {
+   "id": "6bf606a80722",
+   "titre": "Bricolage et outillage : le groupe Cofaq (Bricopro, Pro BigMat…), qui fédère 850 points de vente, renforce son équipe de direction",
+   "lien": "https://www.lsa-conso.fr/distributeurs-non-alimentaires/bricolage-et-outillage-le-groupe-cofaq-bricopro-pro-bigmat-qui-federe-850-points-de-vente-renforce-son-equipe-de-direction.ER7ZZAMTBRCAZNRGXHZPINYA3Y.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-29T16:23+00:00",
+   "vu_le": "2026-12-29T21:51+00:00",
+   "resume": "",
+   "enrichi": "2026-12-29"
+  },
+  {
+   "id": "ba72fdd0a6a2",
+   "titre": "L’enseigne de parfumerie Adopt déménage de Lens vers Carrefour Liévin",
+   "lien": "https://www.lavoixdunord.fr/1767528/article/2026-12-29/l-enseigne-de-parfumerie-adopt-demenage-de-lens-vers-carrefour-lievin",
+   "source": "autres",
+   "media": "La Voix du Nord",
+   "site": "lavoixdunord.fr",
+   "date": "2026-12-29T14:47+00:00",
+   "vu_le": "2026-12-29T21:51+00:00",
+   "resume": "",
+   "enrichi": "2026-12-29"
+  },
+  {
    "id": "9c70727f0c87",
    "titre": "Carrefour Tunisie Élu Service Client de l’Année 2027pour la 7èmeannéeconsécutive",
    "lien": "https://africanmanager.com/carrefour-tunisie-elu-service-client-de-lannee-2027pour-la-7emeanneeconsecutive/",
@@ -61,6 +98,18 @@
    "resume": "Distingué dans la catégorie Grande Distribution, Carrefour Tunisie confirme son engagement durable en faveur de la satisfaction client. Cette nouvelle",
    "enrichi": "2026-12-29",
    "image": "https://cdnfr.africanmanager.com/wp-content/uploads/2026/12/carr.jpg"
+  },
+  {
+   "id": "243f592aba32",
+   "titre": "Traiteur : Madrange réduit de 20 % l’empreinte carbone de son jambon",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/traiteur-madrange-reduit-de-20-lempreinte-carbone-de-son-jambon.3T2TRZPOXBNB7L2H7Q5DPXHWL4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-29T13:06+00:00",
+   "vu_le": "2026-12-29T21:51+00:00",
+   "resume": "",
+   "enrichi": "2026-12-29"
   },
   {
    "id": "dd77bf9ee0c2",
