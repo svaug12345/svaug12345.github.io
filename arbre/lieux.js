@@ -298,6 +298,7 @@ window.LIEUX = {
   "Passy": ["Paris", "Paris", 48.857, 2.352],
   "Pierrefitte-sur-Sauldre (Loir-et-Cher)": ["Pierrefitte-sur-Sauldre", "Loir-et-Cher", 47.532, 2.131],
   "Poliénas (Isère)": ["Poliénas", "Isère", 45.247, 5.482],
+  "Villeret (Aisne)": ["Villeret", "Aisne", 49.950, 3.186],
   "Pontruet (Aisne)": ["Pontruet", "Aisne", 49.919, 3.233],
   "Rieux (Seine-Maritime)": ["Rieux", "Seine-Maritime", 49.923, 1.581],
   "Ronchois": ["Ronchois", "Seine-Maritime", 49.724, 1.623],

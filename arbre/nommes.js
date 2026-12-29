@@ -619,6 +619,9 @@ window.NOMMES = {
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
 ],
+"jemassot": [
+"Décès d'Adrienne Pinchon à Pontruet, 10 janvier 1829|Archives départementales de l'Aisne, 5Mi1325 (1813-1832), vue 210"
+],
 "jemourrain": [
 "Mariage Le Calvez × Mourrain, Pont-l'Abbé, 16 janvier 1858|Archives départementales du Finistère, 3 E 263/22/6, vue 2, acte n° 2"
 ],
@@ -648,6 +651,9 @@ window.NOMMES = {
 "jpjolivet": [
 "Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6",
 "Naissance de Jean Louis Marie Brigant, Plogastel-Saint-Germain, 23 avril 1912|Archives départementales du Finistère, 3 E 206/32/7, vue 7, acte n° 33"
+],
+"jpmassot": [
+"Mariage Massot × Lécuyer, Pontruet, 18 brumaire an IV (9 novembre 1795)|Archives départementales de l'Aisne, 5Mi1324 (1770-an X), vues 159 et 160"
 ],
 "jrimette": [
 "Double mariage Domissy × Clérot, Vermand, 6 février 1759|Archives départementales de l'Aisne, 5Mi1298 (1747-1769), vue 116 et 117",
