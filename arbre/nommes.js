@@ -638,6 +638,7 @@ window.NOMMES = {
 "Décès de Jean Jolivet père, Plogastel-Saint-Germain, 7 décembre 1857|Archives départementales du Finistère, 3 E 206/24/5, vue 20, acte n° 147"
 ],
 "jlmassot": [
+"Louis Claude Massot au registre du 13e de ligne, 1794 à 1807|Mémoire des hommes (ministère des Armées), registre matricule du 13e d'infanterie de ligne, GR 21 YC 113 (an X), vue 122",
 "Mariage de Charles Antoine Massot et de Marie Marguerite Élisabeth Gossart à Pontruet, 27 janvier 1761|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 99 et 100",
 "Mariage de Mathieu Henry Gossart et de Marguerite Boucher à Pontruet, 11 septembre 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 90",
 "Mort de Madeleine Pengnier à Pontruet, 27 avril 1770|Archives départementales de l'Aisne, 5Mi1324 (1770-an X), vue 4"
@@ -799,6 +800,9 @@ window.NOMMES = {
 ],
 "mmcdomissy": [
 "Baptêmes de Christine et Pélagie Hennesen, Vermand, 1774 et 1777|Archives départementales de l'Aisne, 5Mi1298 (1770-1790), vue 46 et 66"
+],
+"mmgossart": [
+"Louis Claude Massot au registre du 13e de ligne, 1794 à 1807|Mémoire des hommes (ministère des Armées), registre matricule du 13e d'infanterie de ligne, GR 21 YC 113 (an X), vue 122"
 ],
 "mnbeaucourt": [
 "Mort de Charles Louis François Frizon à Vermand, 20 juillet 1781|Archives départementales de l'Aisne, 5Mi1298 (1747-1789, sépultures), vue 210"
