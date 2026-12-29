@@ -1,6 +1,10 @@
 /* nommes.js — FABRIQUÉ par scripts/nommes.py (dépôt privé), ne pas modifier ici.
    identifiant -> actes « titre|référence » rangés chez un proche, et où cette personne est nommée. */
 window.NOMMES = {
+"aalequiller": [
+"Décès d'Ambroisine Cordier, Abbeville, 22 août 1892|Archives départementales de la Somme, 2E1/356, vue 106, acte n° 418",
+"Naissance de Jules Isidore Delgorgue, Cahon, 30 avril 1818|Archives départementales de la Somme, 5MI_D1068, vue 49, acte n° 2"
+],
 "acourtillat": [
 "Décès de Cécile Dépêche, Neuvy-sur-Barangeon, 13 décembre 1918|Archives départementales du Cher, 3E 6563, vue 17, acte n° 31",
 "Naissance de Lucie Marie Courtillat, 24 décembre 1865, Neuvy-sur-Barangeon|Archives départementales du Cher, naissances de Neuvy-sur-Barangeon 1863-1872, vue 29, acte n° 28 de 1865",
@@ -800,7 +804,8 @@ window.NOMMES = {
 "Décès de Jean Baptiste Jolivard, Menetou-Salon, 15 novembre 1849|Archives départementales du Cher, 3E 2703, vue 176, acte n° 74"
 ],
 "nlequiller": [
-"Fiche matricule d'Alphonse Henri Gaston Léquiller, classe 1889, n° 556|Archives départementales de la Somme, 1R798, bureau de recrutement d'Abbeville"
+"Fiche matricule d'Alphonse Henri Gaston Léquiller, classe 1889, n° 556|Archives départementales de la Somme, 1R798, bureau de recrutement d'Abbeville",
+"Décès d'Alexandre Alphonse Lequiller, Grand-Laviers, 31 mai 1884|Archives départementales de la Somme, 2E385/6, vues 92 et 93, acte n° 4"
 ],
 "nseignot": [
 "Mariage Granger × Seignot, 10 juillet 1869, Paris 20e|Archives de Paris, V4E 2467, vue 28, acte n° 493",
