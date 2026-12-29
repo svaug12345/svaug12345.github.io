@@ -5,6 +5,8 @@
    Un lieu absent d'ici n'est pas dessiné : la carte dit combien il en manque. Volontairement absents :
    « Brémont » et « Cérilly » (plusieurs endroits possibles), « France » (trop vague). Rien ici sur les personnes en vie. */
 window.LIEUX = {
+  "Saulxures-lès-Vannes (Meurthe-et-Moselle)": ["Saulxures-lès-Vannes", "Meurthe-et-Moselle", 48.519, 5.799],
+  "Langres (Haute-Marne)": ["Langres", "Haute-Marne", 47.86, 5.34],
   "Hauteluce (Savoie)": ["Hauteluce", "Savoie", 45.766, 6.604],
   "Beaufort (Savoie)": ["Beaufort", "Savoie", 45.687, 6.602],
   "Arêches (Savoie)": ["Beaufort", "Savoie", 45.687, 6.602],

@@ -30,7 +30,6 @@ window.RECITS = {
     voise2: ["Geneanet, arbre « gillesvoise9 »", "https://gw.geneanet.org/gillesvoise9?lang=fr&m=N&v=vaugoude"],
     danieled: ["Geneanet, arbre « danieled1 »", "https://www.geneanet.org/fonds/individus/?go=1&nom=vaugoude&prenom=jean"],
     geneastar: ["Geneastar, arbre de Maurice Schilles", "https://www.geneastar.org/celebrite/schillesmau/maurice-schilles"],
-    ad92: ["Archives des Hauts-de-Seine, état civil de Neuilly-sur-Seine, cote E_NUM_NEU176, vue 37 (citée par Geneastar)", "https://www.geneastar.org/celebrite/schillesmau/maurice-schilles"],
     ad23: ["Archives de la Creuse, inventaire des archives de Saint-Silvain-Montaigut", "https://archives.creuse.fr/fichier/329628/25669"],
     leonore: ["Archives nationales, base Léonore (recherche du 25 décembre 2026)", "https://www.leonore.archives-nationales.culture.gouv.fr/ui/"],
     ia: ["Revues et livres numérisés, Internet Archive", "https://archive.org/search?query=Malherbaud&sin=TXT"],
@@ -60,6 +59,8 @@ window.RECITS = {
     filaeM: ["Filae, le nom Malherbaud", "https://www.filae.com/nom-de-famille/MALHERBAUD.html"],
     village: ["Insee, populations de référence au 1er janvier 2023, Saint-Silvain-Montaigut", "https://www.insee.fr/fr/statistiques/8643952?geo=COM-23242"],
     adCreuse: ["Archives de la Creuse, registres en ligne", "https://archives.creuse.fr/r/1/archives-numerises/"],
+    adEure2: ["Archives départementales de l'Eure, registres de Breuilpont", "https://archives.eure.fr/"],
+    ad92b: ["Archives départementales des Hauts-de-Seine, état civil", "https://archives.hauts-de-seine.fr/"],
     adEure: ["Archives de l'Eure, état civil en ligne", "https://archives.eure.fr/page/etat-civil-et-autres-documents-en-ligne"]
   },
 
@@ -89,7 +90,15 @@ window.RECITS = {
     c31: { notesPlus: ["Elle meurt le 8 juin 1789, cinq semaines avant la prise de la Bastille."] },
     a92: { figure: ["Deux fois notre ancêtre", "Avec sa femme Marguerite Fournier, il apparaît deux fois dans l'arbre : deux de leurs enfants sont nos ancêtres. Les généalogistes appellent cela un implexe."],
       doute: "qu'il s'agit bien du même couple aux deux endroits de l'arbre" },
-    v4: { trouvePlus: [["Vaugoude est un nom rarissime : 21 naissances en France entre 1891 et 1990.", "filaeV"]] },
+    v2: { actesPlus: [["Baptême de Jean Baptiste Vaugoude, Breuilpont, 28 décembre 1765", "Archives départementales de l'Eure, 8 Mi 837, vue 181"], ["Mariage de Claude Vaugoude, frère de Jean Baptiste, Breuilpont, 30 janvier 1769", "Archives départementales de l'Eure, 8 Mi 837, vue 210"], ["Mariage Vaugoude × Nols, dite Delfosse, Breuilpont, 21 janvier 1810", "Archives départementales de l'Eure, 8 Mi 838, vues 335 et 336"]],
+      trouvePlus: [["Jardinier à Breuilpont. Les actes de 1765 et de 1810 prouvent qu'il est le père du maître d'école ; il est mort quand son fils se marie.", "adEure2"]] },
+    v3: { actesPlus: [["Baptême de Jean Baptiste Vaugoude, Breuilpont, 28 décembre 1765", "Archives départementales de l'Eure, 8 Mi 837, vue 181"], ["Mariage Vaugoude × Nols, dite Delfosse, Breuilpont, 21 janvier 1810", "Archives départementales de l'Eure, 8 Mi 838, vues 335 et 336"]],
+      trouvePlus: [["En janvier 1810, veuve, elle vient au mariage de son fils, à Breuilpont, et signe.", "adEure2"]] },
+    v5: { actesPlus: [["Mariage de Claude Vaugoude, frère de Jean Baptiste, Breuilpont, 30 janvier 1769", "Archives départementales de l'Eure, 8 Mi 837, vue 210"]] },
+    v6: { actesPlus: [["Baptême de Jean Baptiste Vaugoude, Breuilpont, 28 décembre 1765", "Archives départementales de l'Eure, 8 Mi 837, vue 181"]],
+      trouvePlus: [["En 1765, sa fille Marie Madeleine est la marraine du petit Jean Baptiste.", "adEure2"]] },
+    delfosse: { figure: ["L'enfant de la Maternité", "Née à Paris et abandonnée par ses parents, domestique sans toit fixe autour de Pacy, elle épouse le maître d'école à vingt-neuf ans."] },
+    v4: { actesPlus: [["Baptême de Jean Baptiste Vaugoude, Breuilpont, 28 décembre 1765", "Archives départementales de l'Eure, 8 Mi 837, vue 181"], ["Mariage de Claude Vaugoude, frère de Jean Baptiste, Breuilpont, 30 janvier 1769", "Archives départementales de l'Eure, 8 Mi 837, vue 210"]], trouvePlus: [["Le mariage de Claude, en 1769, et le baptême de 1765 le nomment. Il vit alors à Mercey, tout près de Breuilpont.", "adEure2"], ["Vaugoude est un nom rarissime : 21 naissances en France entre 1891 et 1990.", "filaeV"]] },
 
     /* === La feuille de la famille === */
     christophe1: { notesPlus: ["Le 23 novembre 1794 s'écrit alors « 3 frimaire an III » : on est en pleine Révolution.", "Il se marie à 18 ans. Léonarde en a 22."],
@@ -99,10 +108,9 @@ window.RECITS = {
       trouvePlus: [["Dans la seconde moitié du XVIIIe siècle, la grande majorité des villages ont une école. Les notables du village choisissent le maître, et l'assemblée des habitants approuve. Son revenu reste proche de celui des pauvres.", "ecole"],
         ["On disait « maître d'école » ou « régent ». Le mot « instituteur » arrive avec la Révolution : l'arbre qui le cite lui donne les deux titres.", "instit"],
         ["Il meurt en 1829, quatre ans avant la loi Guizot, qui oblige chaque commune, seule ou avec ses voisines, à entretenir au moins une école primaire.", "guizot"],
-        ["Attention : le lien avec notre Jean Baptiste est un rapprochement. Même épouse, Gabrielle Delfosse, et même décès en mars 1829 dans l'Eure, à un jour près. Il reste à vérifier dans les registres de Bueil.", "voise"]] },
+        ["C'est bien le père de notre Jacques : l'acte de mariage de celui-ci, en 1848, nomme Jean Baptiste, mort en mars 1829, et Gabrielle Delfosse.", "ad92b"]] },
     jacquesv1: { figure: ["De journalier à propriétaire", "Fils du maître d'école, il quitte l'Eure pour Puteaux. Journalier dans les actes, propriétaire à sa mort."],
-      trouvePlus: [["Son mariage, le 2 mai 1848 à Neuilly-sur-Seine, est le seul acte de l'arbre cité avec sa cote d'archives.", "ad92"],
-        ["Il voit la ville changer d'échelle : 4 346 habitants en 1851, 9 594 en 1872, 24 341 en 1901.", "puteaux"]] },
+      trouvePlus: [["Il voit la ville changer d'échelle : 4 346 habitants en 1851, 9 594 en 1872, 24 341 en 1901.", "puteaux"]] },
     victor: { figure: ["Un cultivateur parmi les usines", "Cultivateur à Puteaux, rue des Coutures, il voit son bourg de 4 346 habitants devenir une ville d'usines. L'armée ne le lâche qu'à quarante-six ans."],
       trouvePlus: [["Il naît dans un bourg de 4 346 habitants. En 1906, Puteaux en compte 29 131 : ateliers et usines se sont installés le long de la Seine.", "puteaux"]] },
     launay: { figure: ["De Napoléon III à 1945", "92 ans. Née sous Napoléon III, elle meurt le 30 avril 1945, huit jours avant la fin de la guerre en Europe."] },
@@ -168,8 +176,8 @@ window.RECITS = {
   lieux: [
     { id: "creuse", nom: "Creuse", lat: 46.14, lon: 1.75, fil: "m", place: [11, 4, "start"], re: "Creuse|Faye|Jarousses|Montaigut|Brionne|Saint-Victor|Grand-Bourg|Larpent|Monteillard|Gartempe|Genouillac|Favalier|Prunieux|Pradeau", titre: "La Creuse, de 1618 à 1885", texte: "Le berceau des Malherbaud, des Fourgeau et des Lascour-Giraud : une poignée de hameaux à l'ouest de Guéret, La Faye, Larpent, les Jarousses. On y est laboureur, meunier, puis maçon." },
     { id: "eure", nom: "Eure", lat: 48.96, lon: 1.43, fil: "v", place: [-7, 19, "end"], re: "Eure|Breuilpont|Bueil|Hécourt|Pacy|Merey", titre: "La vallée de l'Eure", texte: "Breuilpont, Bueil, Hécourt, Pacy : les villages des Vaugoude, jardinier puis maître d'école, avant le départ pour Puteaux vers 1850." },
-    { id: "moselle", nom: "Moselle", lat: 49.46, lon: 6.22, fil: "v", place: [0, -11, "middle"], re: "Moselle|Breistroff", titre: "Breistroff-la-Grande, en Moselle", texte: "Marguerite Fendt serait née ici en 1824, tout près du Luxembourg. Elle épouse Jacques Vaugoude à Neuilly en 1848." },
-    { id: "orne", nom: "Orne", lat: 48.64, lon: -0.63, fil: "v", place: [-10, 4, "end"], re: "Orne|Saint-Bômer", titre: "Saint-Bômer, dans l'Orne", texte: "Le village normand de Marceline Launay, la doyenne de l'arbre. La lecture de la feuille reste à confirmer." },
+    { id: "moselle", nom: "Moselle", lat: 49.46, lon: 6.22, fil: "v", place: [0, -11, "middle"], re: "Moselle|Breistroff", titre: "Breistroff-la-Grande, en Moselle", texte: "Marguerite Fendt naît ici en 1824, tout près du Luxembourg. Elle épouse Jacques Vaugoude à Neuilly en 1848." },
+    { id: "orne", nom: "Orne", lat: 48.64, lon: -0.63, fil: "v", place: [-10, 4, "end"], re: "Orne|Saint-Bômer", titre: "Saint-Bômer, dans l'Orne", texte: "Le village normand de Marceline Launay, la doyenne de l'arbre. Son acte de mariage, en 1889, le confirme." },
     { id: "paris", nom: "Paris · Puteaux", lat: 48.87, lon: 2.28, fil: "x", place: [10, 4, "start"], re: "Paris|Puteaux|Neuilly|Courbevoie", titre: "Paris et Puteaux", texte: "Tous les chemins y mènent entre 1850 et 1880 : les Vaugoude à Puteaux, les Malherbaud rue Plumet puis rue d'Alleray. Les deux familles s'y unissent en 1921." },
     { id: "londres", nom: "Londres 1908", lat: 51.51, lon: -0.22, fil: "or", place: [10, 4, "start"], gens: ["maurices"], titre: "Londres, juillet 1908", texte: "Au stade de White City, Maurice Schilles devient champion olympique de tandem." },
     { id: "nice", nom: "Nice", lat: 43.70, lon: 7.27, fil: "g", place: [-10, 4, "end"], gens: ["henrylouis", "maried"], titre: "Nice", texte: "Henry-Louis Gaujal, le mari de Marie Ducoin, y est avocat." }
@@ -183,17 +191,15 @@ window.RECITS = {
   groupes: [
     { titre: "Le point de départ", intro: "Tout part d'une grande feuille à carreaux, écrite à la main dans la famille. Elle couvre les générations de 1794 à aujourd'hui. Les lectures incertaines sont signalées « À vérifier » dans chaque fiche.", cles: ["feuille"] },
     { titre: "Les arbres en ligne", intro: "Les ancêtres d'avant 1794 viennent d'arbres publiés par d'autres généalogistes. Ils donnent des dates et des lieux précis, mais nous n'avons pas vérifié les actes un par un.", cles: ["cousin", "arbre2", "voise", "voise2", "danieled", "geneastar"] },
-    { titre: "Archives et documents officiels", intro: "", cles: ["ad92", "ad23", "leonore", "jo", "societe", "alleray", "village", "guizot"] },
+    { titre: "Archives et documents officiels", intro: "", cles: ["ad92b", "adEure2", "ad23", "leonore", "jo", "societe", "alleray", "village", "guizot"] },
     { titre: "Le champion olympique", intro: "", cles: ["olympedia", "tandem", "sprint"] },
     { titre: "Pour comprendre l'époque", intro: "Des travaux d'historiens et des dossiers d'archives, pour replacer chaque vie dans son temps.", cles: ["faure", "moulin", "macons23", "ecole", "instit", "hiver", "meteo", "puteaux", "usines", "auto", "paris15", "procession", "traversiere", "palmes", "noces", "filaeM", "filaeV"] },
     { titre: "Pour vérifier vous-même", intro: "Les registres paroissiaux et l'état civil sont en ligne, gratuitement, sur les sites des archives départementales.", cles: ["adCreuse", "adEure"] }
   ],
   limites: [
-    "Les ancêtres d'avant 1794 n'ont pas été vérifiés dans les registres : ils viennent d'arbres en ligne.",
-    "Le lien entre Jean Baptiste Vaugoude et le maître d'école de Bueil est un rapprochement, solide mais pas prouvé.",
+    "Presque tous les ancêtres d'avant 1794 viennent d'arbres en ligne et n'ont pas été vérifiés dans les registres. Les parents de Jean Baptiste Vaugoude, eux, sont prouvés par des actes.",
     "La Légion d'honneur de Jean-Baptiste Malherbaud et son château de La Hallotière viennent d'un arbre en ligne. La base Léonore n'a pas de dossier à son nom.",
-    "Côté Ducoin, les actes remontent jusqu'à Pierre, né vers 1784 : à sa mort, les témoins ne savaient plus le nom de ses parents. Rien de plus ancien n'a été trouvé pour la famille Launay, ni pour les Fendt au-delà des parents de Marguerite.",
-    "Le mariage de Jacques Vaugoude et de Marguerite Fendt est daté de 1849 sur la feuille de famille, et du 2 mai 1848 dans l'état civil relevé en ligne : l'arbre retient 1848, l'acte reste à lire.",
+    "Côté Ducoin, les actes remontent jusqu'à Pierre, né vers 1784 : à sa mort, les témoins ne savaient plus le nom de ses parents. Rien de plus ancien n'a été trouvé pour les Launay, dont les registres, dans l'Orne, ne sont plus en ligne jusqu'en mars 2027, ni pour les Fendt au-delà des parents de Marguerite.",
     "La presse ancienne de la Bibliothèque nationale (Gallica) n'a pas pu être consultée."
   ]
 };

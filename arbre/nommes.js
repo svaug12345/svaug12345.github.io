@@ -609,6 +609,9 @@ window.NOMMES = {
 "jbthouvex": [
 "Décès de Josephte Constantin, Hauteluce, 6 juillet 1880|Archives départementales de la Savoie, 3E 2710, vue 5, acte n° 14"
 ],
+"jbv": [
+"Mariage Vaugoude × Fendt, Neuilly-sur-Seine, 2 mai 1848|Archives départementales des Hauts-de-Seine, E_NUM_NEU176, vue 37, acte n° 43"
+],
 "jdubosc": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
 ],

@@ -131,7 +131,7 @@ window.RACINES = {
       [2, "Vaugoude", "Jean Baptiste", "vers 1727", "", "17/05/1807", "Breuilpont (Eure)", "Jardinier. Sa fille Julie se marie en 1785 avec Jean Blanchard."],
       [3, "Lamy", "Marie Anne", "1746", "", "25/07/1816", "Breuilpont (Eure)", "Marie Anne Thérèse de ses prénoms complets."],
       [4, "Vaugoude", "Jean", "vers 1703", "", "31/07/1785", "Chanu", "Le plus ancien Vaugoude retrouvé. Un autre fils, Claude, se marie en 1769 avec Marie-Anne Terrier. Le Chanu de son décès est sans doute celui de l'Eure, tout près de Breuilpont, et non celui de l'Orne."],
-      [5, "Menier", "Geneviève"], [6, "Lamy", "Pierre"], [7, "Le Blanc", "Marie"]
+      [5, "Menier", "Geneviève", "", "", "", "", "Son nom est difficile à lire dans l'acte de mariage de son fils Claude, en 1769."], [6, "Lamy", "Pierre"], [7, "Le Blanc", "Marie"]
     ],
     mariages: { 2: ["26/12/1761", "Merey (Eure)"], 4: ["1728"] }
   }
