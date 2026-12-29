@@ -222,6 +222,9 @@ window.NOMMES = {
 "frjffrizon": [
 "Baptême de Jean Baptiste Frizon à Vermand, 21 juin 1781|Archives départementales de l'Aisne, 5Mi1298 (1770-1790), vue 107"
 ],
+"frjlchauvin": [
+"Décès de Marie Françoise Chaumont, Vesly, 27 juin 1831|Archives départementales de l'Eure, 8 Mi 4512, vue 184, acte n° 20"
+],
 "frjlcroquet": [
 "Mariage de Jean Louis Lemire et de Marie Louise Croquet à Maissemy, 2 mars 1767|Archives départementales de l'Aisne, 5Mi1321 (1754-1774), vue 111",
 "Mort de Nicolas Croquet à Maissemy, 6 octobre 1765|Archives départementales de l'Aisne, 5Mi1321 (1754-1774), vue 97"
@@ -627,6 +630,9 @@ window.NOMMES = {
 ],
 "jetanter": [
 "Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
+],
+"jfcormier": [
+"Mariage Ferrand × Cormier, Blois, 22 mai 1822|Archives départementales de Loir-et-Cher, 5MI18/R81, vue 190, acte n° 44"
 ],
 "jleguellec": [
 "Décès de Jean Jolivet père, Plogastel-Saint-Germain, 7 décembre 1857|Archives départementales du Finistère, 3 E 206/24/5, vue 20, acte n° 147"
