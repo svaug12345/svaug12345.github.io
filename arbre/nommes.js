@@ -68,9 +68,6 @@ window.NOMMES = {
 "Mariage Granger × Seignot, 10 juillet 1869, Paris 20e|Archives de Paris, V4E 2467, vue 28, acte n° 493",
 "Décès de Joséphine Seignot, 2 décembre 1909, Paris 14e|Archives de Paris, 14D 242, vue 9, acte n° 5659"
 ],
-"caallonge": [
-"Décès de Marie Élisabeth Monique Ducoin, Pontruet, novembre 1870|Archives départementales de l'Aisne, 5Mi1325 (1853-1872), vue 346"
-],
 "cduvalet": [
 "Baptême de Nicolas Wandrille Frémont, 10 août 1772, Yvetot|Archives de la Seine-Maritime, registres paroissiaux d'Yvetot, 4 E 3375, 1772, vue 56"
 ],
@@ -823,6 +820,9 @@ window.NOMMES = {
 "Naissance d'Édouard Auguste Courtillat, Neuvy-sur-Barangeon, 3 octobre 1869|Archives départementales du Cher, 3E 4125, vue 75, acte n° 27",
 "Décès de Silvain Dépêche, Neuvy-sur-Barangeon, 2 avril 1840|Archives départementales du Cher, 3E 2730, vue 369, acte n° 16"
 ],
+"pfdomissy": [
+"Décès de Célestine Barbare à Soyécourt, 19 février 1839|Archives départementales de l'Aisne, 5Mi1299 (1835-1842), vue 167"
+],
 "phouet": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
 ],
@@ -900,6 +900,9 @@ window.NOMMES = {
 "varin": [
 "Décès d'Henri Arcade Joutel, Bolbec, 18 juillet 1903|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 19535, décès de 1903, acte n° 147",
 "Décès de François Florence Joutel, Bolbec, 17 octobre 1905|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 19540, décès de 1905, acte n° 256"
+],
+"victor": [
+"Mariage Vaugoude × Launay, Puteaux, 8 mars 1889|Archives départementales des Hauts-de-Seine, E_NUM_PUT_M1889, vue 29, acte n° 33"
 ],
 "vvhouet": [
 "Décès de Pierre Gustave Houët, Neuilly-sur-Seine, 12 février 1919|Archives des Hauts-de-Seine, état civil de Neuilly-sur-Seine, 1 E_NUM_NEU_D1919, image 35, acte n° 99"
