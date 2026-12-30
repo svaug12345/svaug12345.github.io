@@ -119,7 +119,8 @@ async function enSvg(c, dates) {
   else if (c.type === "arbre") d = dessinArbre(dates);
   else if (foyer.mode !== "frise") {               // roue et éventail : redessinés plus larges que sur l'écran, le temps de les recopier
     const v = dessinerRoue(foyer.id, foyer.mode === "roue" ? 360 : 180, true), b = v.b, ecran = [...special.childNodes];
-    try { special.innerHTML = v.svg; d = { o: figer(special), x: b.x0 - 30, y: b.y0 - 30, w: b.x1 - b.x0 + 60, h: b.y1 - b.y0 + 60 }; } finally { special.replaceChildren(...ecran); }
+    const trait = special.style.getPropertyValue("--trait"); special.style.removeProperty("--trait");      // les traits ont pu être affinés par le zoom
+    try { special.innerHTML = v.svg; d = { o: figer(special), x: b.x0 - 30, y: b.y0 - 30, w: b.x1 - b.x0 + 60, h: b.y1 - b.y0 + 60 }; } finally { special.replaceChildren(...ecran); special.style.setProperty("--trait", trait || 1); }
   }
   else { const b = foyer.b; d = { o: figer(special), x: b.x0 - 30, y: b.y0 - 30, w: b.x1 - b.x0 + 60, h: b.y1 - b.y0 + 60 }; }
   const e = Math.max(1, Math.min(5, d.w / 1000)), haut = 62 * e, bas = 34 * e, titre = titreExport(c);          // le titre grandit avec la feuille, pour rester lisible

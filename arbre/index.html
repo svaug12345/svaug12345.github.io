@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.96.0
+  Version 1.97.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.97.0 (30/12/2026) : roue et éventail : au bord, un bloc doré par génération qui reste ; en zoomant, ils deviennent les vrais ancêtres, puis chaque case dit naissance, mariage, décès et métier ; les toucher fait repartir la roue de là ;
    • v1.96.0 (30/12/2026) : quelqu'un est choisi : le menu donne les chiffres de SON arbre ; page « Les vues » réparée (style perdu en v1.63.0) ;
    • v1.95.0 (30/12/2026) : branche Vaugoude : dix-neuf actes de l'Eure, six ancêtres de plus (Vaugoude et Deschamps, près de Falaise ; Lamy, Cresté, Le Blanc, Harasse) ; le mariage de 1761 est du 26 octobre, pas du 26 décembre ;
    • v1.94.0 (30/12/2026) : une nuit de recherches : 931 actes et 607 personnes nouvelles, surtout en Seine-Maritime, dans la Somme, en Savoie, en Isère et dans la Drôme ; une branche corse remonte à Malte ; correction : « après le 28/04/1829 » s'écrivait « NaN avril 1829 » ;
@@ -477,14 +478,19 @@
     /* ---------- Les vues spéciales : roue, éventail, frise (dessinées dans la toile, à la place des étiquettes) ---------- */
     #special { position: absolute; overflow: visible; font-family: var(--sans); }
     #special text { pointer-events: none; fill: var(--encre); }
-    #special .sec { fill: var(--papier); stroke: var(--toile-ombre); stroke-width: 2; cursor: pointer; }
+    #special .sec { fill: var(--papier); stroke: var(--toile-ombre); stroke-width: calc(var(--trait, 1) * 2px); cursor: pointer; }      /* --trait : les traits s'affinent quand on zoome */
     #special .sec.v { fill: #fdeec0; }  #special .sec.m { fill: #fbd5d0; }  #special .sec.g { fill: #d3f0e1; }  #special .sec.b { fill: #e9dcff; }  #special .sec.l { fill: #d2f1f8; }
     #special .sec.vide { fill: rgba(255, 255, 255, .06); stroke: rgba(255, 255, 255, .4); stroke-width: 1.2; stroke-dasharray: 5 6; cursor: default; }
     #special .sec.centre { stroke: #fff; stroke-width: 5; }
-    #special .sec.choisie { fill: #fff; stroke: var(--m); stroke-width: 5; }
+    #special .sec.choisie { fill: #fff; stroke: var(--m); stroke-width: calc(var(--trait, 1) * 5px) !important; }
+    /* Au bord de la roue (v1.97.0) : un bloc doré par génération qu'on ne voit pas, là où l'arbre continue */
+    #special .suite { cursor: pointer; }  #special .suite path { fill: var(--v); stroke: var(--toile-ombre); stroke-width: 1.5; }  #special .suite text { font-weight: 800; font-variant-numeric: lining-nums; }
+    #special .suite:hover path { fill: #ffdb82; }
+    #qc-nom .venu { width: 100%; margin-top: 6px; }
     #special .pr { font-weight: 800; }
     #special .no { font-weight: 700; letter-spacing: .04em; fill: #3a4672; }
     #special .an { font-size: 13px; fill: #3a4672; font-variant-numeric: lining-nums; }
+    #special .de { fill: #2b3868; font-variant-numeric: lining-nums; }
     #special .q { fill: rgba(255, 255, 255, .62); font-size: 15px; font-style: italic; }
     #special .legende { fill: #fff; font-size: 23px; font-weight: 800; }
     #special .legende.fin { fill: #c9d6f7; font-size: 17px; font-weight: 400; }
@@ -954,18 +960,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.96.0&d=20261230-0548"></script>
-  <script src="racines.js?v=1.96.0"></script>
-  <script src="recits.js?v=1.96.0&d=20261230-0548"></script>
-  <script src="famille.js?v=1.96.0&d=20261230-0548"></script>
-  <script src="nommes.js?v=1.96.0&d=20261230-0548"></script>
-  <script src="extraits.js?v=1.96.0&d=20261230-0548"></script>
-  <script src="actes-lus.js?v=1.96.0&d=20261230-0548"></script>
-  <script src="visionneuse.js?v=1.96.0"></script>
-  <script src="lieux.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="ancetres.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="racines.js?v=1.97.0"></script>
+  <script src="recits.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="famille.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="nommes.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="extraits.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="actes-lus.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="visionneuse.js?v=1.97.0"></script>
+  <script src="lieux.js?v=1.97.0&d=20261230-0548"></script>
   <script>
 "use strict";
-const VERSION = "1.96.0";
+const VERSION = "1.97.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1541,7 +1547,7 @@ function dessiner() {
   const v = foyer && VUES[foyer.mode] ? (foyer.mode === "frise" ? dessinerFrise(foyer.id) : dessinerRoue(foyer.id, foyer.mode === "roue" ? 360 : 180)) : null;
   special.innerHTML = v ? v.svg : ""; special.style.display = v ? "" : "none";
   if (v) {
-    foyer.b = v.b; foyer.b0 = v.b0; foyer.ou = v.ou;             // son cadre, le premier cadrage, et où est chacun (pour y voler)
+    foyer.b = v.b; foyer.b0 = v.b0; foyer.ou = v.ou; foyer.lim = v.lim; foyer.loin = v.loin; foyer.zmax = v.zmax; foyer.nLoin = -1; Object.assign(foyer, { cases: v.cases, detail: v.detail, seuilDe: v.seuilDe });             // son cadre, le premier cadrage, et où est chacun (pour y voler)
     const w = v.b.x1 - v.b.x0, h = v.b.y1 - v.b.y0;
     special.setAttribute("viewBox", `${v.b.x0} ${v.b.y0} ${w} ${h}`);
     Object.assign(special.style, { left: v.b.x0 + "px", top: v.b.y0 + "px", width: w + "px", height: h + "px" });
@@ -1554,13 +1560,15 @@ function dessiner() {
    3. LA CAMÉRA : vue = {x, y, k}  (décalage en pixels, zoom)
    ============================================================ */
 const vue = { x: 0, y: 0, k: .3 };
-const K_MAX = 2;
+const K_MAX = 2;                            // (dans une roue : foyer.zmax, assez pour lire les ancêtres les plus lointains)
+let attenteDetail = 0;                      // les détails de la roue s'écrivent un instant après le geste (detaillerRoue)
+const zoomMax = () => (foyer && foyer.zmax) || K_MAX;
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 let vol = 0;                                // numéro de l'animation en cours
 
 // Le cadre de tout ce qui existe, racines comprises : la caméra ne peut pas en sortir
 const visibles = () => Object.values(A.personnes).filter((p) => !p.cache);
-const limites = () => { if (foyer && foyer.b) return foyer.b; const g = visibles(); return {
+const limites = () => { if (foyer && foyer.b) return foyer.lim || foyer.b; const g = visibles(); return {
   x0: Math.min(...g.map((p) => p.x)) - L, x1: Math.max(...g.map((p) => p.x)) + L, y0: Y(Math.min(...g.map((p) => p.r))) - 20, y1: boite().y1 }; };
 let bord = null;                            // limites(), calculé à chaque dessin et non à chaque image
 // La feuille de la famille : ce que montre « Tout voir »
@@ -1592,6 +1600,7 @@ function appliquer() {
   vue.y = Math.min(h - m - b.y0 * vue.k, Math.max(m - b.y1 * vue.k, vue.y));
   monde.style.transform = `translate(${vue.x}px, ${vue.y}px) scale(${vue.k})`;
   monde.classList.toggle("loin", vue.k < .5);
+  if (foyer && foyer.cases) { if (foyer.loin.length) niveauRoue(); clearTimeout(attenteDetail); attenteDetail = setTimeout(detaillerRoue, 140); }
   const motif = 120 * Math.max(.45, Math.min(1.2, vue.k * 1.1));      // la toile suit
   scene.style.backgroundSize = `${motif}px ${motif}px`;
   scene.style.backgroundPosition = `${vue.x}px ${vue.y}px`;
@@ -1604,7 +1613,7 @@ function appliquer() {
   }
   // Plus aucune étiquette à l'écran ? On propose de revenir à l'arbre
   const lx = L * vue.k, ly = H * vue.k;
-  if (foyer && foyer.b) { const c = foyer.b; $("b-ici").hidden = vue.x + c.x1 * vue.k > 0 && vue.x + c.x0 * vue.k < w && vue.y + c.y1 * vue.k > 0 && vue.y + c.y0 * vue.k < h - pied; return; }
+  if (foyer && foyer.b) { const c = foyer.lim || foyer.b; $("b-ici").hidden = vue.x + c.x1 * vue.k > 0 && vue.x + c.x0 * vue.k < w && vue.y + c.y1 * vue.k > 0 && vue.y + c.y0 * vue.k < h - pied; return; }
   $("b-ici").hidden = Object.values(A.personnes).some((p) => { const x = vue.x + p.x * vue.k, y = vue.y + Y(p.r) * vue.k; return x > -lx && x < w + lx && y > -ly && y < h - pied; });
 }
 
@@ -1658,7 +1667,7 @@ function cadrerGens(ids, kmin = .1, duree) {
            y0: Math.min(...g.map((p) => Y(p.r))), y1: Math.max(...g.map((p) => Y(p.r))) + H }, kmin, 1.15, duree);
 }
 function zoomer(f, cx = innerWidth / 2, cy = innerHeight / 2) {
-  const k = Math.min(K_MAX, Math.max(.05, vue.k * f)), q = k / vue.k;
+  const k = Math.min(zoomMax(), Math.max(.05, vue.k * f)), q = k / vue.k;
   vue.x = cx - (cx - vue.x) * q; vue.y = cy - (cy - vue.y) * q; vue.k = k; appliquer();
 }
 
@@ -1712,7 +1721,7 @@ function glisser() {
 // Deux appuis rapides au même endroit : on s'approche de cet endroit
 let dernierAppui = { t: 0, x: 0, y: 0 };
 function approcher(cx, cy) {
-  const k = Math.min(K_MAX, vue.k * 2), q = k / vue.k;
+  const k = Math.min(zoomMax(), vue.k * 2), q = k / vue.k;
   voler({ k, x: cx - (cx - vue.x) * q, y: cy - (cy - vue.y) * q }, 280);
 }
 addEventListener("pointerup", lever); addEventListener("pointercancel", lever);
@@ -1725,6 +1734,7 @@ scene.addEventListener("click", (e) => {
   const d = e.target.closest("[data-descend]");
   const f = e.target.closest("[data-fratrie]");
   if (f) basculerFratrie(f.dataset.fratrie);   // la pastille des frères et sœurs
+  else if (e.target.closest("[data-suite]")) { fermer(); focaliser(e.target.closest("[data-suite]").dataset.suite, foyer.mode); }      // les blocs dorés au bord de la roue
   else if (m) monter(m.dataset.monte);            // la pastille ▲ : on remonte cette branche
   else if (d) descendre(d.dataset.descend);  // la pastille ▼ : on descend celle-là
   // Une étiquette : sur grand écran sa fiche ; sur téléphone son arbre (voir toucher())
@@ -1785,7 +1795,7 @@ const gardeArbre = () => etroit() && !!foyer;
 let trace = [], enArriere = false;
 function arriere() {
   const q = trace.pop();
-  if (q && A.personnes[q]) { enArriere = true; focaliser(q, "proche"); enArriere = false; } else toutLeMonde();
+  if (q && A.personnes[q]) { enArriere = true; focaliser(q, roues[q] || "proche"); enArriere = false; } else toutLeMonde();
 }
 // Toucher une étiquette sur téléphone : son arbre. La personne dont c'est déjà l'arbre (ou une case de la roue, de la frise) : sa fiche.
 function toucher(id) {
@@ -2155,7 +2165,8 @@ function focaliser(id, mode, discret) {
   if (etroit()) garder();                                         // le bouton retour du téléphone ramènera à la personne d'avant
 }
 // On note d'où l'on vient, pour le bouton retour du téléphone (sauf quand c'est justement lui qui nous ramène)
-function suivre(id) { if (foyer && foyer.id !== id && !enArriere) { trace.push(foyer.id); if (trace.length > 30) trace.shift(); } }
+const roues = {};                            // qui on regardait en roue ou en éventail : le retour rend la même vue (v1.97.0)
+function suivre(id) { if (foyer) roues[foyer.id] = VUES[foyer.mode] && foyer.mode !== "frise" ? foyer.mode : ""; if (foyer && foyer.id !== id && !enArriere) { trace.push(foyer.id); if (trace.length > 30) trace.shift(); } }
 const modeFoyer = () => (foyer.pres ? "proche" : foyer.mode);      // le mode à redemander pour redessiner le même arbre
 function defocaliser() {
   pointe = null;
@@ -2184,6 +2195,8 @@ function majBarre() {
   if (c) { const v = !montre && foyer && VUES[foyer.mode], an = [annee(c.n), annee(c.d)].filter(Boolean).join(" – ");
     $("qui-carte").style.setProperty("--c", `var(--${c.fil})`);
     $("qc-nom").innerHTML = `<b>${sur(c.prenom)} ${sur(c.nom)}</b><small>${[montre ? "" : v ? v[0] : foyer ? (foyer.pres ? "Famille proche" : "Son arbre") : "", an].filter(Boolean).join(" · ")}</small>`;
+    // Venu d'une autre roue : un lien pour y revenir (sur téléphone, le bouton « retour » fait la même chose)
+    const venu = v && trace[trace.length - 1]; if (venu && roues[venu] && A.personnes[venu]) { $("qc-nom").insertAdjacentHTML("beforeend", `<button class="venu">‹ Revenir à ${sur(A.personnes[venu].prenom)}</button>`); $("qc-nom").lastElementChild.onclick = () => { fermer(); arriere(); }; }
     $("qc-arbre").hidden = !montre && !!foyer; $("qc-vue").hidden = !!montre || !foyer;
     const q = montre || id; $("qc-roue").hidden = !A.unions.some((u) => u.enfants.includes(q)) || !!(!montre && foyer && foyer.mode === "roue"); $("qc-figures").hidden = !combienFigures(q); }
   if (!p) return;
@@ -2603,7 +2616,7 @@ function fiche(id) {
   if (etroit() && posee) poserHauteur();                        // la hauteur choisie au doigt vaut pour toutes les fiches
   choisir([id]);
   // On vole vers son étiquette, ou vers sa case dans la roue ou la frise
-  const lieu = (foyer && foyer.ou && foyer.ou[id]) || { x: p.x, y: Y(p.r) + H / 2 }, k = Math.max(vue.k, ici ? .55 : .75), l = libre();
+  const lieu = (foyer && foyer.ou && foyer.ou[id]) || { x: p.x, y: Y(p.r) + H / 2 }, k = Math.max(vue.k, ici ? lieu.k || .55 : .75), l = libre();
   voler({ k, x: l.x + l.w / 2 - lieu.x * k, y: l.y + l.h / 2 - lieu.y * k }, 700);
 }
 
@@ -2625,7 +2638,7 @@ let coupesRoue = new Set();                  // les cases dont les parents exist
 function sosa(id) {
   const P = A.personnes, t = { 1: id }; coupesRoue = new Set();
   (function monte(n, q) {
-    const u = A.unions.find((k) => k.enfants.includes(q)); if (!u || n > 4095) return;
+    const u = A.unions.find((k) => k.enfants.includes(q)); if (!u || n > 65535) return;
     const ps = u.parents.filter((x) => P[x]); if (ps.some(horsFamilles)) { coupesRoue.add(n); return; }      // une famille pas choisie : on s'arrête là
     if (ps.length === 2 && !P[ps[0]].fantome && (P[ps[1]].fantome || (P[ps[1]].nom === P[q].nom && P[ps[0]].nom !== P[q].nom))) ps.reverse();
     ps.forEach((x, i) => { t[2 * n + i] = x; if (!P[x].fantome) monte(2 * n + i, x); });
@@ -2658,7 +2671,7 @@ function ajuster(txt, gras, larg, maxi, mini) {
 // grand = pour l'image exportée : anneaux plus larges, et pas de case où le nom serait trop petit pour être lu.
 function dessinerRoue(id, ouverture, grand) {
   const P = A.personnes, t = sosa(id), CX = 2000, CY = 1300, th = ouverture * Math.PI / 180;
-  const pt = (r, f) => [CX + r * Math.sin(f), CY - r * Math.cos(f)].map((v) => Math.round(v * 10) / 10);   // f = 0 en haut, puis dans le sens des aiguilles
+  const pt = (r, f) => [CX + r * Math.sin(f), CY - r * Math.cos(f)].map((v) => Math.round(v * 100) / 100);   // f = 0 en haut, puis dans le sens des aiguilles
   const nums = Object.keys(t).map(Number).sort((a, b) => a - b), G = Math.floor(Math.log2(nums[nums.length - 1]));
   // Les rayons des anneaux. On s'arrête quand une case devient trop étroite pour un nom.
   const Z = grand ? 1.5 : 1, R = [78 * Z]; let gmax = 0;           // Z = combien on grossit le milieu de l'image exportée
@@ -2666,6 +2679,9 @@ function dessinerRoue(id, ouverture, grand) {
     if (th / 2 ** g * (R[g - 1] + (grand ? 20 : 75)) < (grand ? 12.5 : 10.5)) break;
     R[g] = R[g - 1] + (th / 2 ** g * (R[g - 1] + 46) >= 128 * Z ? 92 * Z : grand ? 230 : 150); gmax = g;
   }
+  // Plus loin, les cases deviennent minuscules : ces anneaux-là sont dessinés à leur échelle, cachés, et le zoom les révèle (voir niveauRoue)
+  const larg = (g) => th / 2 ** g * R[g - 1], petit = (g) => (g > gmax ? Math.min(1, larg(g) / 10.5) : 1);     // largeur d'une case ; de combien on y réduit tout
+  const gfin = grand ? gmax : G; for (let g = gmax + 1; g <= gfin; g++) R[g] = R[g - 1] + 150 * petit(g);
   const secteur = (g, i) => {
     const a = th / 2 ** g, f0 = -th / 2 + i * a, f1 = f0 + a, r0 = R[g - 1], r1 = R[g], grand = a > Math.PI ? 1 : 0;
     const [x0, y0] = pt(r0, f0), [x1, y1] = pt(r1, f0), [x2, y2] = pt(r1, f1), [x3, y3] = pt(r0, f1);
@@ -2673,7 +2689,7 @@ function dessinerRoue(id, ouverture, grand) {
   };
   const texte = (s, p, k) => {
     const etoile = p.figure ? "★ " : "", an = annees(p).replace(/~/g, "v. "), deg = s.f * 180 / Math.PI;
-    if (s.r1 - s.r0 < 100 * Z) {                 // anneau large : prénom, nom, années, courbés le long de l'anneau
+    if (s.r1 - s.r0 < 100 * Z && k < 2 ** (gmax + 1)) {                 // anneau large : prénom, nom, années, courbés le long de l'anneau
       const arc = s.a * (s.r0 + s.r1) / 2 / Z - 16;
       const [t1, s1] = ajuster(etoile + p.prenom, 800, arc, 22, 10), [t2, s2] = ajuster(p.nom.toUpperCase(), 700, arc, 15, 8.5), [t3, s3] = ajuster(an, 400, arc, 15, 8);
       // Chaque ligne suit son propre arc de cercle. Dans la moitié du bas, l'arc part dans l'autre sens : jamais la tête en bas.
@@ -2681,11 +2697,12 @@ function dessinerRoue(id, ouverture, grand) {
       const ligne = (cl, dy, taille, txt) => { if (!txt) return "";
         const r = Math.round(((s.r0 + s.r1) / 2 + (bas ? dy : -dy) * Z) * 10) / 10, [xa, ya] = pt(r, s.f + (bas ? demi : -demi)), [xb, yb] = pt(r, s.f + (bas ? -demi : demi)), nom = `arc${k}${cl}`;
         return `<path id="${nom}" d="M${xa} ${ya}A${r} ${r} 0 ${2 * demi > Math.PI ? 1 : 0} ${bas ? 0 : 1} ${xb} ${yb}" fill="none" style="fill:none;pointer-events:none"/><text class="${cl}" text-anchor="middle" style="font-size:${taille * Z}px"><textPath href="#${nom}" startOffset="50%">${txt}</textPath></text>`; };
-      return `<g>${ligne("pr", bas ? -12 : -14, s1, t1)}${ligne("no", 5, s2, t2)}${an ? ligne("an", bas ? 24 : 23, s3, t3) : ""}</g>`;
+      return `<g data-t="${k}">${ligne("pr", bas ? -12 : -14, s1, t1)}${ligne("no", 5, s2, t2)}${an ? ligne("an", bas ? 24 : 23, s3, t3) : ""}</g>`;
     }
     // anneau haut : le texte suit le rayon. À droite il se lit vers l'extérieur, à gauche vers le centre (jamais la tête en bas).
-    const arc = s.a * (s.r0 + 20), gauche = deg < 0, [x, y] = pt(s.r0 + 9, s.f), long = s.r1 - s.r0 - 18, maxi = Math.min(grand ? 32 : 18, Math.max(10, arc * .56));      // sans années, un nom n'est pas deux fois plus gros que ses voisins
-    const tr = `text-anchor="${gauche ? "end" : "start"}" transform="translate(${x} ${y}) rotate(${Math.round((gauche ? deg + 90 : deg - 90) * 10) / 10})"`;
+    const e0 = petit(Math.floor(Math.log2(k)));                     // 1, sauf dans un anneau lointain : on calcule comme si la case était de taille normale, puis on réduit
+    const arc = s.a * (s.r0 + 20 * e0) / e0, gauche = deg < 0, [x, y] = pt(s.r0 + 9 * e0, s.f), long = (s.r1 - s.r0) / e0 - 18, maxi = Math.min(grand ? 32 : 18, Math.max(10, arc * .56));      // sans années, un nom n'est pas deux fois plus gros que ses voisins
+    const tr = `text-anchor="${gauche ? "end" : "start"}" transform="translate(${x} ${y}) rotate(${Math.round((gauche ? deg + 90 : deg - 90) * 100) / 100})${e0 < 1 ? ` scale(${Math.round(e0 * 1e4) / 1e4})` : ""}"`;
     // Trois façons d'écrire : prénom / nom / années, ou nom entier / années, ou tout sur une ligne. On garde celle qui donne les plus grandes lettres.
     const nom = `${etoile}${p.prenom} ${p.nom}`, fin = an ? [["an", 400, an]] : [];
     let choix = null;
@@ -2694,16 +2711,51 @@ function dessinerRoue(id, ouverture, grand) {
       if (!choix || t > choix.t * 1.04) choix = { l, haut, t };
     }
     const T = Math.max(choix.t, Math.min(7, arc - 1)); let yl = -choix.haut * T / 2;
-    return `<g ${tr}>${choix.l.map(([cl, gr, q]) => { const e = cl === "an" ? .82 : 1, [q2, s2] = ajuster(q, gr, long, T * e, T * e * .999); yl += T * (cl === "an" ? .88 : 1.04); return `<text class="${cl}" y="${Math.round((yl - T * .26) * 10) / 10}" style="font-size:${s2}px">${q2}</text>`; }).join("")}</g>`;
+    return `<g data-t="${k}" ${tr}>${choix.l.map(([cl, gr, q]) => { const e = cl === "an" ? .82 : 1, [q2, s2] = ajuster(q, gr, long, T * e, T * e * .999); yl += T * (cl === "an" ? .88 : 1.04); return `<text class="${cl}" y="${Math.round((yl - T * .26) * 10) / 10}" style="font-size:${s2}px">${q2}</text>`; }).join("")}</g>`;
   };
 
-  let svg = "", hors = 0, connus = 0; const ou = {};
+  /* De tout près, une case dit plus : naissance, mariage, décès, et le surnom ou le métier (demande de Seb, v1.97.0).
+     « seuil » = le zoom à partir duquel ces petites lignes se lisent ; detaillerRoue() les écrit seulement pour les cases à l'écran. */
+  const cases = {}, seuils = {};
+  const seuilDe = (g) => seuils[g] || (seuils[g] = R[g] - R[g - 1] < 100 * Z && g <= gmax ? 1.25 : 9 / Math.min(larg(g) / 5.7, (R[g] - R[g - 1] - 18 * petit(g)) / 19));
+  const vise = (s) => { const l = libre(), z = vue.k; if ((s.r1 - s.r0) * z < Math.min(l.w, l.h) * .8) return 0;       // la case tient à l'écran : le texte reste à sa place
+    return ((l.x + l.w / 2 - vue.x) / z - CX) * Math.sin(s.f) - ((l.y + l.h / 2 - vue.y) / z - CY) * Math.cos(s.f); };
+  const detail = (k) => {
+    const g = Math.floor(Math.log2(k)), q = t[k], p = P[q], s = secteur(g, k - 2 ** g), e0 = petit(g), deg = s.f * 180 / Math.PI;
+    const u = A.unions.find((x) => x.parents.includes(q) && x.parents.includes(t[k ^ 1])), dit = (mot, d) => (d && (d[0] || d[1]) ? `${mot} : ${[d[0] && enLettres(d[0]), d[1] && d[1].replace(/ \([^)]*\)$/, "")].filter(Boolean).join(", ")}` : "");
+    const metier = p.vivant ? null : (p.notes || []).map((x) => METIER.exec(x)).find(Boolean);
+    const lignes = [dit("Naissance", p.n), dit("Mariage", u && u.m), dit("Décès", p.d), p.figure ? "★ " + p.figure[0] : metier ? cap(metier[1]) : ""].filter(Boolean);
+    if (!lignes.length) return "";
+    const nom = `${p.prenom} ${p.nom}`;
+    if (s.r1 - s.r0 < 100 * Z && g <= gmax) {                       // les anneaux du milieu : des lignes courbes
+      const bas = Math.abs(deg) > 90.01, demi = Math.min(s.a * .65, 3), n = lignes.length + 1, pas = Math.min(17, 82 / n);
+      return `<g data-d="${k}">` + [nom, ...lignes].map((txt, i) => {
+        const dy = (i - (n - 1) / 2) * pas + 4, r = (s.r0 + s.r1) / 2 + (bas ? dy : -dy), arc = s.a * (s.r0 + s.r1) / 2 - 14, [q2, s2] = ajuster(txt, i ? 400 : 800, arc, i ? 11 : 14, 5);
+        const [xa, ya] = pt(r, s.f + (bas ? demi : -demi)), [xb, yb] = pt(r, s.f + (bas ? -demi : demi));
+        return `<path id="det${k}-${i}" d="M${xa} ${ya}A${r} ${r} 0 ${2 * demi > Math.PI ? 1 : 0} ${bas ? 0 : 1} ${xb} ${yb}" style="fill:none;pointer-events:none"/><text class="${i ? "de" : "pr"}" text-anchor="middle" style="font-size:${s2}px"><textPath href="#det${k}-${i}" startOffset="50%">${q2}</textPath></text>`; }).join("") + "</g>";
+    }
+    // plus loin : des lignes le long du rayon, l'une sous l'autre. On calcule à l'échelle 20 : le navigateur dessine mal les lettres d'un pixel
+    const E = 20, arc = s.a * (s.r0 + 6 * e0) * E, long = (s.r1 - s.r0 - 18 * e0) * E, gauche = deg < 0, n = lignes.length + 1.25;
+    const T = Math.min(arc * .94 / (n * 1.12), 9 * E, ...lignes.map((l) => long / large(l, 400)), long / large(nom, 800) / 1.2); let yl = -n * T * 1.12 / 2;
+    // La case est plus longue que l'écran ? Le texte glisse vers la partie qu'on regarde (« vise » = le rayon au milieu de l'écran), sans sortir de sa case
+    const lt = Math.max(large(nom, 800) * 1.2, ...lignes.map((l) => large(l, 400))) * T / E, place = Math.max(0, Math.min(s.r1 - s.r0 - 18 * e0 - lt, vise(s) - s.r0 - 9 * e0 - lt / 2)), [x, y] = pt(s.r0 + 9 * e0 + place, s.f);
+    return `<g data-d="${k}" text-anchor="${gauche ? "end" : "start"}" transform="translate(${x} ${y}) rotate(${Math.round((gauche ? deg + 90 : deg - 90) * 1000) / 1000}) scale(${1 / E})">` + [nom, ...lignes].map((txt, i) => {
+      const c = i ? T : T * 1.2; yl += c * 1.12; return `<text class="${i ? "de" : "pr"}" y="${Math.round((yl - c * .3) * 10) / 10}" style="font-size:${Math.round(c * 10) / 10}px">${sur(txt)}</text>`; }).join("") + "</g>";
+  };
+
+  let svg = "", connus = 0; const ou = {}, anneaux = {};           // anneaux = les cases des anneaux lointains, rangées par génération
   for (const k of nums) {
     if (k === 1) continue;
     const g = Math.floor(Math.log2(k)), p = P[t[k]];
     if (!p.fantome) connus++;
-    if (g > gmax) { if (!p.fantome) hors++; continue; }
+    if (g > gfin) continue;
     const s = secteur(g, k - 2 ** g), [x, y] = pt((s.r0 + s.r1) / 2, s.f);
+    if (!p.fantome) cases[k] = { x, y, g, m: (s.r1 - s.r0) / 2 + s.a * s.r1 / 2 };      // m = jusqu'où la case s'étend autour de son milieu
+    if (g > gmax) {
+      if (p.fantome) continue;
+      if (!ou[t[k]]) ou[t[k]] = { x, y, k: 9 / larg(g) };            // k = le zoom qu'il faut pour le lire
+      anneaux[g] = (anneaux[g] || "") + `<path class="sec ${p.fil}" data-id="${t[k]}" style="stroke-width:calc(var(--trait, 1) * ${Math.round(160 * Math.sqrt(petit(g))) / 100}px)" d="${s.d}"/>` + texte(s, p, k); continue;
+    }
     if (p.fantome) { svg += `<path class="sec vide" d="${s.d}"/>` + (s.a * s.r0 > 90 ? `<text class="q" text-anchor="middle" x="${x}" y="${y + 5}">père inconnu</text>` : ""); continue; }
     ou[t[k]] = { x, y };
     svg += `<path class="sec ${p.fil}" data-id="${t[k]}" d="${s.d}"/>` + texte(s, p, k);
@@ -2713,19 +2765,64 @@ function dessinerRoue(id, ouverture, grand) {
       svg += `<path class="sec vide" d="${v.d}"/>` + (v.a * v.r0 > 26 ? `<text class="q" text-anchor="middle" x="${vx}" y="${vy + 6}">?</text>` : "");
     }
   }
+  // Le bord de la roue n'est pas la fin de l'arbre : derrière chaque ancêtre du dernier anneau qui a encore des parents connus, on empile
+  // un petit bloc doré PAR GÉNÉRATION qui reste, avec le nombre d'ancêtres connus à cette génération (demande de Seb, v1.97.0).
+  // Plus la pile est haute, plus l'arbre remonte loin. Toucher la pile fait repartir la roue de cet ancêtre.
+  let suites = 0;                                                  // la pile la plus haute, au premier bord
+  const piles = (bout) => { let html = "";                         // bout = le dernier anneau montré : gmax au départ, plus loin quand on zoome
+  const ech = petit(bout), HS = 27 * Z * ech;                      // la hauteur d'un bloc
+  // On lit la table une seule fois : l'ancêtre n° j est derrière la case n° j divisé par 2 autant de fois qu'il y a d'anneaux entre eux
+  const derriere = {}, vus = {};
+  for (const j of nums) { const d = Math.floor(Math.log2(j)) - bout; if (d < 1 || P[t[j]].fantome) continue; const k = j >> d;
+    if ((vus[k] = vus[k] || new Set([t[k]])).has(t[j])) continue; vus[k].add(t[j]); const l = derriere[k] = derriere[k] || []; l[d - 1] = (l[d - 1] || 0) + 1; }
+  for (const k of nums) {
+    if (Math.floor(Math.log2(k)) !== bout || P[t[k]].fantome || coupesRoue.has(k)) continue;
+    const par = derriere[k]; if (!par) continue;                   // par[0] = combien de parents, par[1] = de grands-parents…
+    if (bout === gmax) suites = Math.max(suites, par.length);
+    const a = th / 2 ** bout, i = k - 2 ** bout, f0 = -th / 2 + (i + .06) * a, f1 = -th / 2 + (i + .94) * a, f = (f0 + f1) / 2, deg = f * 180 / Math.PI, n = par.reduce((x, y) => x + (y || 0), 0);
+    html += `<g class="suite" data-suite="${t[k]}"><title>${n} ancêtre${n > 1 ? "s" : ""} de plus sur ${par.length} génération${par.length > 1 ? "s" : ""} : voir la roue ${deQui(sur(nomEntier(t[k])))}</title>` + Array.from(par, (c, e) => {
+      const r0 = R[bout] + 3 * ech + e * HS, r1 = r0 + HS - 3 * Z * ech, [x0, y0] = pt(r0, f0), [x1, y1] = pt(r1, f0), [x2, y2] = pt(r1, f1), [x3, y3] = pt(r0, f1), [x, y] = pt((r0 + r1) / 2, f);
+      const droit = a * r0 > 44 * ech, tourne = droit ? (Math.abs(deg) > 90 ? deg + 180 : deg) : deg < 0 ? deg + 90 : deg - 90, T = droit ? 16 * Z : Math.min(16 * Z, a * r0 * .8);      // bloc large : le nombre est posé à plat ; étroit : le long du rayon
+      return `<path style="stroke-width:${Math.round(150 * ech) / 100}px" d="M${x0} ${y0}L${x1} ${y1}A${r1} ${r1} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r0} ${r0} 0 0 0 ${x0} ${y0}Z"/><text text-anchor="middle" transform="translate(${x} ${y}) rotate(${Math.round(tourne * 100) / 100})" y="${Math.round(T * 33) / 100}" style="font-size:${Math.round(T * 100) / 100}px">${c || "?"}</text>`; }).join("") + "</g>";
+  }
+  return html; };
+  svg += `<g class="pile-0">${piles(gmax)}</g>`;
+  const loin = [];                                                 // le zoom à partir duquel chaque anneau lointain se montre
+  for (let g = gmax + 1; g <= gfin; g++) { loin.push(7.5 / larg(g)); svg += `<g class="anneau-${g - gmax}" style="display:none">${anneaux[g] || ""}</g><g class="pile-${g - gmax}" style="display:none">${piles(g)}</g>`; }
   // Le centre : la personne de départ
   const c = P[id], [tc, sc] = tenir(c.prenom, 128, 19, 10), [tn, sn] = tenir(c.nom.toUpperCase(), 124, 12, 8.5);
   svg += `<circle class="sec centre ${c.fil}" data-id="${id}" cx="${CX}" cy="${CY}" r="${R[0]}"/><g text-anchor="middle" transform="translate(${CX} ${CY})${grand ? ` scale(${Z})` : ""}"><text class="pr" y="-10" font-size="${sc}">${tc}</text><text class="no" y="8" font-size="${sn}">${tn}</text><text class="an" y="27">${annees(c)}</text></g>`;
   ou[id] = { x: CX, y: CY };
-  const Rm = R[gmax] + 26, bas = ouverture > 200 ? CY + Rm : CY + R[0] + 26;
-  svg += `<text class="legende" text-anchor="middle" x="${CX}" y="${bas + 34}">${connus} ancêtre${connus > 1 ? "s" : ""} connu${connus > 1 ? "s" : ""} · ${G} génération${G > 1 ? "s" : ""}</text>`
-    + (hors ? `<text class="legende fin" text-anchor="middle" x="${CX}" y="${bas + 64}">${hors} autre${hors > 1 ? "s" : ""} plus haut${grand ? "" : " : touchez un ancêtre du bord, puis « Recentrer »"}</text>` : "");
-  const b = { x0: CX - Rm, x1: CX + Rm, y0: CY - Rm, y1: bas + (hors ? 84 : 52) };
+  const Rm = R[gmax] + (suites ? suites * 27 * Z + 14 : 26), bas = ouverture > 200 ? CY + Rm : CY + R[0] + 26;
+  svg += `<g class="legendes"><text class="legende" text-anchor="middle" x="${CX}" y="${bas + 34}">${connus} ancêtre${connus > 1 ? "s" : ""} connu${connus > 1 ? "s" : ""} · ${G} génération${G > 1 ? "s" : ""}</text>`
+    + (suites ? `<text class="legende fin" text-anchor="middle" x="${CX}" y="${bas + 64}">Un bloc doré = une génération de plus${grand ? "" : " : zoomez pour les lire"}</text>` : "") + "</g>";
+  const b = { x0: CX - Rm, x1: CX + Rm, y0: CY - Rm, y1: bas + (suites ? 84 : 52) };
   // Le premier cadrage : toute la roue serait illisible sur un téléphone, on montre les anneaux qu'on peut lire (on dézoome pour le reste)
   const l = libre(), cote = ouverture > 200 ? Math.min(l.w, l.h) : Math.min(l.w, l.h * 1.7);
   let g0 = Math.min(3, gmax); while (g0 < gmax && 2 * R[g0 + 1] * .55 <= cote - 40) g0++;
   const r0 = R[g0] + 8;
-  return { svg, ou, b, b0: g0 === gmax ? b : { x0: CX - r0, x1: CX + r0, y0: CY - r0, y1: ouverture > 200 ? CY + r0 : CY + R[0] + 16 } };
+  const Rf = Math.max(Rm, R[gfin] + 20), lim = { x0: CX - Rf, x1: CX + Rf, y0: CY - Rf, y1: ouverture > 200 ? Math.max(b.y1, CY + Rf) : b.y1 };      // jusqu'où on peut se promener en zoomant
+  return { svg, ou, b, lim, loin, zmax: loin.length ? Math.min(60, 1.5 * seuilDe(gfin)) : Math.max(K_MAX, 1.5 * seuilDe(gmax)), cases, detail, seuilDe, b0: g0 === gmax ? b : { x0: CX - r0, x1: CX + r0, y0: CY - r0, y1: ouverture > 200 ? CY + r0 : CY + R[0] + 16 } };
+}
+
+/* Le zoom sur la roue (demande de Seb, v1.97.0) : dès que les noms d'un anneau lointain deviennent lisibles à l'écran, il se montre et les
+   blocs dorés reculent d'autant. Tout est dessiné d'avance : on ne fait qu'afficher ou cacher, donc un doigt posé dessus n'est jamais perdu. */
+function niveauRoue() {
+  const n = foyer.loin.filter((z) => vue.k >= z).length; if (n === foyer.nLoin) return;
+  foyer.nLoin = n; const voir = (cl, oui) => { const e = special.querySelector("." + cl); if (e) e.style.display = oui ? "" : "none"; };
+  for (let i = 0; i <= foyer.loin.length; i++) { if (i) voir("anneau-" + i, i <= n); voir("pile-" + i, i === n); }
+  voir("legendes", !n);                                            // les anneaux lointains passent là où elles sont écrites
+}
+
+// Les détails, seulement pour les cases qu'on voit et qu'on voit d'assez près : elles sont peu nombreuses, l'écran reste fluide
+function detaillerRoue() {
+  attenteDetail = 0; if (!foyer || !foyer.cases) return;
+  const w = innerWidth, h = innerHeight, z = vue.k, garde = new Set();
+  for (const k in foyer.cases) { const c = foyer.cases[k]; if (z < foyer.seuilDe(c.g)) continue;
+    const x = vue.x + c.x * z, y = vue.y + c.y * z, m = c.m * z; if (x > -m && x < w + m && y > -m && y < h + m) garde.add(k); }
+  special.style.setProperty("--trait", z > 1.5 ? Math.round(1500 / z) / 1000 : 1);
+  for (const e of [...special.querySelectorAll("[data-d]")]) { if (!garde.has(e.dataset.d)) special.querySelector(`[data-t="${e.dataset.d}"]`).style.display = ""; e.remove(); }      // réécrits à chaque pause : le texte suit ce qu'on regarde
+  for (const k of garde) { const e = special.querySelector(`[data-t="${k}"]`), html = foyer.detail(+k); if (!e || !html) continue; e.insertAdjacentHTML("afterend", html); e.style.display = "none"; }
 }
 
 /* ---------- La frise des vies ----------
@@ -2824,7 +2921,7 @@ function vues(id) {
       ${b("descendance", "", "La descendance en liste", "Enfants, petits-enfants… un retrait par génération", aSuite)}
     </div>
     <p><button class="lien" data-act="fratries">${partout ? "Ne plus montrer les frères et sœurs partout" : "Montrer les frères et sœurs partout dans l'arbre"}</button></p>
-    <p class="src">Dans la roue et l'éventail, une case en pointillé marque des parents qu'on ne connaît pas encore. Toucher une case ouvre la fiche ; « Recentrer » fait repartir la roue de cet ancêtre.</p>
+    <p class="src">Dans la roue et l'éventail, une case en pointillé marque des parents qu'on ne connaît pas encore. Toucher une case ouvre la fiche. Au bord, chaque bloc doré est une génération de plus, avec le nombre d'ancêtres connus : zoomez pour les lire (de tout près, chaque case donne aussi les dates et les lieux), ou touchez un bloc pour faire repartir la roue de là.</p>
     ${foyer ? `<div class="boutons"><button class="bouton plein" data-act="tout">Revoir tout l'arbre</button><button class="bouton" data-act="exporter">Exporter cette vue</button></div>` : ""}`);
 }
 
@@ -3133,9 +3230,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.96.0"></script>
-  <script src="pdf.js?v=1.96.0"></script>
-  <script src="export.js?v=1.96.0"></script>
-  <script src="film.js?v=1.96.0"></script>
+  <script src="carte.js?v=1.97.0"></script>
+  <script src="pdf.js?v=1.97.0"></script>
+  <script src="export.js?v=1.97.0"></script>
+  <script src="film.js?v=1.97.0"></script>
 </body>
 </html>
