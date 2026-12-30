@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.99.0
+  Version 1.100.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.100.0 (30/12/2026) : un écran d'attente à l'ouverture (#attente, un petit arbre qui pousse, finAttente()) ; ouverture plus rapide : la place de chacun est gardée sur l'appareil (placer(), « arbre.places »), fusionner() et disposer() relisent moins de listes.
    • v1.99.0 (30/12/2026) : premières images libres de droits des bibliothèques (accord de Seb) : Maurice Schilles (quatre photos, BnF) et Joseph Chiarisolo (deux dessins de presse de 1896), avec leur portrait dans la roue ; le journaliste de l'affaire Lebaudy est bien Joseph ;
    • v1.98.0 (30/12/2026) : roue et éventail : toucher un ancêtre allume tout le chemin qui mène à lui, avec les prénoms dans la carte du bas (allumer(), voirChemin()) ; de tout près, le portrait de ceux dont on a la photo (PORTRAITS) ; une phrase d'aide, une seule fois ; « Quel lien entre eux ? » (lienEntre(), montrerLien()) : l'ancêtre commun de deux personnes et les deux chemins ; actes-lus.js se charge après l'affichage (chargerActes()).
    • v1.97.0 (30/12/2026) : roue et éventail : au bord, un bloc doré par génération qui reste ; en zoomant, ils deviennent les vrais ancêtres, puis chaque case dit naissance, mariage, décès et métier ; les toucher fait repartir la roue de là ;
@@ -912,9 +913,33 @@
     .film .etiquette.ne.mort { opacity: .5; }
     .film .noeud.ne, .film #fils path.ne { opacity: 1; }  .film #fils path.ombre.ne { opacity: .55; }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    /* ---------- L'écran d'attente (demande de Seb, v1.100.0) ----------
+       Pendant qu'il se montre, la page calcule : seuls « transform », « opacity » (et « scale », « translate ») bougent, car le téléphone
+       les anime à part. Un trait dessiné par stroke-dashoffset se figerait. */
+    #attente { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, #2a4da8, var(--toile) 60%, var(--toile-ombre)); color: #fff; text-align: center;
+      transition: opacity .45s, scale .45s; animation: attente-secours 0s 30s forwards; }
+    #attente.part { opacity: 0; scale: 1.06; pointer-events: none; }
+    #attente .pousse { position: relative; width: 280px; height: 250px; }
+    #attente .fil { position: absolute; height: 3px; margin-top: -1.5px; transform-origin: 0 50%; border-radius: 2px; overflow: hidden; }
+    #attente .fil::before, #attente .fil::after { content: ""; position: absolute; inset: 0; border-radius: 2px; transform-origin: 0 50%; }
+    #attente .fil::before { background: var(--c); animation: attente-fil .5s var(--t) cubic-bezier(.3, .7, .3, 1) both; }
+    #attente .fil::after { background: linear-gradient(90deg, transparent 55%, #fff); animation: attente-seve 2.4s calc(1.9s + var(--e) * .4s) linear infinite both; }
+    #attente b { position: absolute; border-radius: 4px; background: linear-gradient(#b9c6e8, #b9c6e8) 50% 58% / 56% 3px no-repeat var(--papier); border-top: 4px solid var(--c); box-shadow: 0 3px 0 var(--toile-ombre); animation: attente-carte .5s var(--t) cubic-bezier(.3, 1.6, .5, 1) both, attente-souffle 2.4s calc(1.9s + var(--t)) ease-in-out infinite; }
+    #attente strong { margin-top: 14px; font: 400 26px/1.4 var(--main); }
+    #attente p { position: relative; width: 100%; height: 26px; margin: 6px 0 0; font-size: 17px; color: #dbe4f7; }
+    #attente span { position: absolute; inset: 0; opacity: 0; animation: attente-mot 8.8s calc(var(--n) * 2.2s) infinite; }
+    @keyframes attente-fil { from { transform: scaleX(0); } }
+    @keyframes attente-carte { from { transform: scale(0); opacity: 0; } }
+    @keyframes attente-souffle { 50% { translate: 0 -3px; } }
+    @keyframes attente-seve { from { transform: translateX(-100%); } 35%, to { transform: translateX(100%); } }
+    @keyframes attente-mot { 0% { opacity: 0; transform: translateY(6px); } 3%, 22% { opacity: 1; transform: none; } 25%, 100% { opacity: 0; transform: translateY(-6px); } }
+    @keyframes attente-secours { to { visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) { #attente * , #attente *::before, #attente *::after { animation: none !important; }  #attente .fil::after { display: none; }  #attente span:first-child { opacity: 1; } }
   </style>
 </head>
 <body>
+  <!-- L'écran d'attente (v1.100.0) : visible tout de suite, avant les données ; finAttente() le retire quand l'arbre est dessiné -->
+  <div id="attente" role="status"><div class="pousse" aria-hidden="true"><i class="fil" style="left:140px;top:222px;width:91px;rotate:-139.0deg;--c:var(--v);--t:0.15s;--e:0"></i><i class="fil" style="left:140px;top:222px;width:91px;rotate:-41.0deg;--c:var(--l);--t:0.15s;--e:0"></i><i class="fil" style="left:71px;top:162px;width:71px;rotate:-118.7deg;--c:var(--v);--t:0.60s;--e:1"></i><i class="fil" style="left:71px;top:162px;width:71px;rotate:-61.3deg;--c:var(--b);--t:0.60s;--e:1"></i><i class="fil" style="left:209px;top:162px;width:71px;rotate:-118.7deg;--c:var(--g);--t:0.60s;--e:1"></i><i class="fil" style="left:209px;top:162px;width:71px;rotate:-61.3deg;--c:var(--l);--t:0.60s;--e:1"></i><i class="fil" style="left:37px;top:100px;width:64px;rotate:-105.3deg;--c:var(--v);--t:1.05s;--e:2"></i><i class="fil" style="left:37px;top:100px;width:64px;rotate:-74.7deg;--c:var(--b);--t:1.05s;--e:2"></i><i class="fil" style="left:105px;top:100px;width:64px;rotate:-105.3deg;--c:var(--g);--t:1.05s;--e:2"></i><i class="fil" style="left:105px;top:100px;width:64px;rotate:-74.7deg;--c:var(--l);--t:1.05s;--e:2"></i><i class="fil" style="left:175px;top:100px;width:64px;rotate:-105.3deg;--c:var(--m);--t:1.05s;--e:2"></i><i class="fil" style="left:175px;top:100px;width:64px;rotate:-74.7deg;--c:var(--v);--t:1.05s;--e:2"></i><i class="fil" style="left:243px;top:100px;width:64px;rotate:-105.3deg;--c:var(--l);--t:1.05s;--e:2"></i><i class="fil" style="left:243px;top:100px;width:64px;rotate:-74.7deg;--c:var(--b);--t:1.05s;--e:2"></i><b style="left:108px;top:202.8px;width:64px;height:38.4px;--c:var(--v);--t:0.00s"></b><b style="left:47px;top:147.6px;width:48px;height:28.8px;--c:var(--v);--t:0.45s"></b><b style="left:185px;top:147.6px;width:48px;height:28.8px;--c:var(--l);--t:0.49s"></b><b style="left:19px;top:89.2px;width:36px;height:21.6px;--c:var(--v);--t:0.90s"></b><b style="left:87px;top:89.2px;width:36px;height:21.6px;--c:var(--b);--t:0.94s"></b><b style="left:157px;top:89.2px;width:36px;height:21.6px;--c:var(--g);--t:0.98s"></b><b style="left:225px;top:89.2px;width:36px;height:21.6px;--c:var(--l);--t:1.02s"></b><b style="left:10px;top:32px;width:20px;height:12px;--c:var(--v);--t:1.35s"></b><b style="left:44px;top:32px;width:20px;height:12px;--c:var(--b);--t:1.39s"></b><b style="left:78px;top:32px;width:20px;height:12px;--c:var(--g);--t:1.43s"></b><b style="left:112px;top:32px;width:20px;height:12px;--c:var(--l);--t:1.47s"></b><b style="left:148px;top:32px;width:20px;height:12px;--c:var(--m);--t:1.51s"></b><b style="left:182px;top:32px;width:20px;height:12px;--c:var(--v);--t:1.55s"></b><b style="left:216px;top:32px;width:20px;height:12px;--c:var(--l);--t:1.59s"></b><b style="left:250px;top:32px;width:20px;height:12px;--c:var(--b);--t:1.63s"></b></div><strong>L'arbre de famille</strong><p><span style="--n:0">On réveille les ancêtres…</span><span style="--n:1">On recoud les branches…</span><span style="--n:2">On dépoussière les registres…</span><span style="--n:3">On rassemble tout le monde…</span></p></div>
   <main id="scene" aria-label="Arbre de famille : glisser pour se déplacer, pincer pour zoomer">
     <div id="monde"><svg id="fils" viewBox="0 0 3620 2160" aria-hidden="true"></svg><svg id="special" role="group" aria-label="Vue spéciale : toucher une case ouvre la fiche"></svg></div>
     <div id="frise" aria-hidden="true"></div>
@@ -973,17 +998,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.99.0&d=20261230-1310"></script>
-  <script src="racines.js?v=1.99.0"></script>
-  <script src="recits.js?v=1.99.0&d=20261230-1310"></script>
-  <script src="famille.js?v=1.99.0&d=20261230-1310"></script>
-  <script src="nommes.js?v=1.99.0&d=20261230-1310"></script>
-  <script src="extraits.js?v=1.99.0&d=20261230-1310"></script>
-  <script src="visionneuse.js?v=1.99.0"></script>
-  <script src="lieux.js?v=1.99.0&d=20261230-1310"></script>
+  <script src="ancetres.js?v=1.100.0&d=20261230-1310"></script>
+  <script src="racines.js?v=1.100.0"></script>
+  <script src="recits.js?v=1.100.0&d=20261230-1310"></script>
+  <script src="famille.js?v=1.100.0&d=20261230-1310"></script>
+  <script src="nommes.js?v=1.100.0&d=20261230-1310"></script>
+  <script src="extraits.js?v=1.100.0&d=20261230-1310"></script>
+  <script src="visionneuse.js?v=1.100.0"></script>
+  <script src="lieux.js?v=1.100.0&d=20261230-1310"></script>
   <script>
 "use strict";
-const VERSION = "1.99.0";
+const VERSION = "1.100.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1025,9 +1050,10 @@ function fusionner(v, prive) {
     const q = A.personnes[id] = Object.assign(A.personnes[id] || {}, p);
     if (q.annexe && !(foyer && !q.cache)) { q.cache = true; q.x = q.x || 0; }   // sans place sur la grande feuille
   }
+  const couples = new Map(); for (const k of A.unions) { const c = k.parents.join(); if (!couples.has(c)) couples.set(c, k); }      // un répertoire, au lieu de relire toute la liste pour chaque couple
   for (const u of v.unions) {
-    const deja = A.unions.find((k) => k.parents.join() === u.parents.join());
-    if (!deja) { A.unions.push({ ...u, enfants: u.enfants || u.ajout || [] }); continue; }
+    const deja = couples.get(u.parents.join());
+    if (!deja) { const k = { ...u, enfants: u.enfants || u.ajout || [] }; A.unions.push(k); couples.set(k.parents.join(), k); continue; }
     if (u.m) deja.m = u.m;
     deja.enfants.push(...(u.ajout || u.enfants || []).filter((e) => !deja.enfants.includes(e)));
   }
@@ -1036,7 +1062,7 @@ function fusionner(v, prive) {
   R.lieux.push(...(v.lieux || [])); R.trajets.push(...(v.trajets || []));
   R.groupes.push(...(v.groupes || [])); R.limites.push(...(v.limites || []));
   R.noms = Object.assign(R.noms || {}, v.noms || {});          // d'où viennent les noms de famille
-  ouvert = true;
+  ouvert = true; berceaux = null;
 }
 
 /* ---------- Les récits (recits.js) ----------
@@ -1133,6 +1159,7 @@ function planterRacines() {
         n: ne || ou ? [ne || "", ou || ""] : undefined, d: mort || oum ? [mort || "", oum || ""] : undefined, notes: note ? [note] : [] };
       // Le père (n° pair) crée l'union ; la mère s'y ajoute si on la connaît
       if (n % 2 === 0) A.unions.push({ parents: connus.has(n + 1) ? [id(n), id(n + 1)] : [id(n)], m: b.mariages[n], enfants: [id(n / 2)] });
+      berceaux = null;
     }
   }
 }
@@ -1237,51 +1264,82 @@ function calculerFamilles(choix) {
 }
 /* Le meilleur ordre de gauche à droite. On part d'un couple et on s'en éloigne des deux côtés : ses ancêtres, puis ceux des
    conjoints de ses enfants, toujours vers l'extérieur. On essaie chaque couple comme centre, on garde l'essai où les fils
-   se croisent le moins, puis on l'améliore en échangeant des voisins. */
+   se croisent le moins, puis on l'améliore en échangeant des voisins.
+   v1.100.0 : même résultat, bien plus vite. Chacun devient un numéro, et ce qui ne change pas d'un essai à l'autre n'est calculé qu'une fois ;
+   pour une retouche, on ne recompte que les fils des personnes déplacées. */
 function ordonner(ids, unions, depart) {
-  const P = A.personnes, haut = {}, bas = {};
-  unions.forEach((u) => { u.enfants.forEach((q) => { haut[q] = haut[q] || u; }); u.parents.forEach((q) => (bas[q] = bas[q] || []).push(u)); });
+  const P = A.personnes, liste = [...ids], num = new Map(liste.map((q, i) => [q, i])), N = liste.length, rang = liste.map((q) => P[q].r);
+  const U = unions.map((u) => ({ p: u.parents.map((q) => num.get(q)), e: u.enfants.map((q) => num.get(q)) }));
+  const haut = new Array(N), bas = liste.map(() => []);
+  U.forEach((u) => { u.e.forEach((q) => { haut[q] = haut[q] || u; }); u.p.forEach((q) => bas[q].push(u)); });
+  // Un enfant dont le conjoint a lui-même des ancêtres : il va au bord, pour que ces ancêtres ne passent pas par-dessus ses frères
+  const poids = new Array(N), lourd = (q) => (poids[q] !== undefined ? poids[q] : (poids[q] = bas[q].some((u) => u.p.some((s) => s !== q && haut[s]) || u.e.some(lourd))));
+  U.forEach((u, i) => { u.i = i; u.legers = u.e.filter((q) => !lourd(q)); u.lourds = u.e.filter(lourd); u.ranges = u.legers.concat(u.lourds); u.envers = u.ranges.slice().reverse(); });
+  // Un essai : « pos » = la place de chacun dans sa rangée. Chaque rangée s'allonge par la gauche ou par la droite.
+  const rs = [...new Set(rang)], ri = rang.map((r) => rs.indexOf(r)), R0 = rs.length, pos = new Float64Array(N), vu = new Int32Array(N), fait = new Int32Array(U.length);
+  let tour = 0, gauche, droite, ordreRangs;
+  const met = (q, dir) => { if (vu[q] === tour) return; vu[q] = tour; const r = ri[q]; if (!gauche[r].length && !droite[r].length) ordreRangs.push(r); (dir > 0 ? droite : gauche)[r].push(q); };
+  const mariages = (q, dir) => { for (const u of bas[q]) if (fait[u.i] !== tour) { fait[u.i] = tour;
+    const s = u.p.filter((x) => x !== q && vu[x] !== tour); s.forEach((x) => met(x, dir)); for (const x of u.legers) descend(x, dir); s.forEach((x) => monte(x, dir)); for (const x of u.lourds) descend(x, dir); } };
+  const descend = (q, dir) => { if (vu[q] === tour) return; met(q, dir); mariages(q, dir); };
+  const parents = (u, dir) => { fait[u.i] = tour; const n = u.p.length; if (n > 1) { pres(u.p[dir > 0 ? 0 : n - 1], dir); loin(u.p[dir > 0 ? 1 : n - 2], dir); } else if (n) loin(u.p[0], dir); };
+  const monte = (q, dir) => { const u = haut[q]; if (u && fait[u.i] !== tour) { parents(u, dir); for (const x of u.ranges) descend(x, dir); } mariages(q, dir); };
+  const loin = (q, dir) => { met(q, dir); monte(q, dir); };
+  const pres = (q, dir) => { const u = haut[q]; if (u && fait[u.i] !== tour) { for (const x of u.envers) if (x !== q) descend(x, dir); parents(u, dir); } met(q, dir); mariages(q, dir); };
   const essai = (racine, variante) => {
-    const rangs = {}, vu = new Set(), fait = new Set();
-    const met = (q, dir) => { if (vu.has(q)) return; vu.add(q); const l = rangs[P[q].r] = rangs[P[q].r] || []; if (dir > 0) l.push(q); else l.unshift(q); };
-    // Un enfant dont le conjoint a lui-même des ancêtres : il va au bord, pour que ces ancêtres ne passent pas par-dessus ses frères
-    const lourd = (q) => (bas[q] || []).some((u) => u.parents.some((s) => s !== q && haut[s]) || u.enfants.some(lourd));
-    const range = (l) => l.filter((q) => !lourd(q)).concat(l.filter(lourd));
-    const mariages = (q, dir) => { for (const u of bas[q] || []) if (!fait.has(u)) { fait.add(u); const e = range(u.enfants);
-      const s = u.parents.filter((x) => x !== q && !vu.has(x)); s.forEach((x) => met(x, dir)); e.filter((x) => !lourd(x)).forEach((x) => descend(x, dir)); s.forEach((x) => monte(x, dir)); e.filter(lourd).forEach((x) => descend(x, dir)); } };
-    const descend = (q, dir) => { if (vu.has(q)) return; met(q, dir); mariages(q, dir); };
-    const parents = (u, dir) => { fait.add(u); const l = dir > 0 ? u.parents : u.parents.slice().reverse(); if (l[1]) { pres(l[0], dir); loin(l[1], dir); } else if (l[0]) loin(l[0], dir); };
-    const monte = (q, dir) => { const u = haut[q]; if (u && !fait.has(u)) { parents(u, dir); range(u.enfants).forEach((x) => descend(x, dir)); } mariages(q, dir); };
-    const loin = (q, dir) => { met(q, dir); monte(q, dir); };
-    const pres = (q, dir) => { const u = haut[q]; if (u && !fait.has(u)) { range(u.enfants).reverse().forEach((x) => { if (x !== q) descend(x, dir); }); parents(u, dir); } met(q, dir); mariages(q, dir); };
-    fait.add(racine); const e = range(racine.enfants), [a, b] = racine.parents;
-    const legers = e.filter((x) => !lourd(x)), lourds = e.filter(lourd);
-    if (a) met(a, -1); if (b) met(b, 1);
+    tour++; gauche = rs.map(() => []); droite = rs.map(() => []); ordreRangs = [];
+    fait[racine.i] = tour; const [a, b] = racine.p, { legers, lourds } = racine;
+    if (a !== undefined) met(a, -1); if (b !== undefined) met(b, 1);
     legers.forEach((x) => descend(x, 1)); if (variante & 1) lourds.forEach((x, i) => met(x, (i + (variante >> 1)) % 2 ? -1 : 1));
-    if (a) monte(a, -1); if (b) monte(b, 1);
+    if (a !== undefined) monte(a, -1); if (b !== undefined) monte(b, 1);
     lourds.forEach((x, i) => { const d = (i + (variante >> 1)) % 2 ? -1 : 1; met(x, d); mariages(x, d); });
-    for (const q of ids) if (!vu.has(q)) loin(q, 1);
-    return rangs;
+    for (let q = 0; q < N; q++) if (vu[q] !== tour) loin(q, 1);
+    for (let r = 0; r < R0; r++) { const g = gauche[r], d = droite[r], n = g.length; for (let i = 0; i < n; i++) pos[g[i]] = n - 1 - i; for (let i = 0; i < d.length; i++) pos[d[i]] = n + i; }
   };
   // Combien de fils se croisent ? Un fil va du milieu d'un couple à un enfant ; deux époux séparés comptent aussi.
-  const etages = {}; unions.forEach((u) => { if (u.parents.length) (etages[P[u.parents[0]].r] = etages[P[u.parents[0]].r] || []).push(u); });
-  const cout = (rangs, r, max = Infinity) => {
-    const i = {}; for (const k of r === undefined ? Object.keys(rangs) : [r - 1, r, r + 1]) (rangs[k] || []).forEach((q, n) => { i[q] = n; });
-    let c = 0;
-    for (const k of r === undefined ? Object.keys(etages) : [r - 1, r]) { const f = [];
-      for (const u of etages[k] || []) { const p = u.parents.map((q) => i[q]), m = p.reduce((a, b) => a + b, 0) / p.length; if (p.length > 1) c += (Math.abs(p[0] - p[1]) - 1) * 1.5; for (const e of u.enfants) f.push(m, i[e]); }
-      for (let a = 0; a < f.length; a += 2) { if (c >= max) return c; for (let b = a + 2; b < f.length; b += 2) if ((f[a] - f[b]) * (f[a + 1] - f[b + 1]) < 0) c++; } }
+  // Un étage = les couples d'une rangée : u = leurs fils (couple, enfant), M et E = les deux bouts de chaque fil
+  const etages = {}; U.forEach((u) => { if (u.p.length) { const k = rang[u.p[0]], t = etages[k] = etages[k] || { k, c: [], de: [], a: [] }; t.c.push(u); u.t = t; u.f0 = t.a.length; for (const e of u.e) { t.de.push(u); t.a.push(e); } } });
+  const lesEtages = Object.values(etages); for (const t of lesEtages) { t.M = new Float64Array(t.a.length); t.E = new Float64Array(t.a.length); t.vu = new Int32Array(t.a.length); t.ou = {}; t.a.forEach((q, i) => (t.ou[q] = t.ou[q] || []).push(i)); }
+  const milieu = (u) => { let s = 0; for (const q of u.p) s += pos[q]; return s / u.p.length; }, ecart = (u) => (u.p.length > 1 ? (Math.abs(pos[u.p[0]] - pos[u.p[1]]) - 1) * 1.5 : 0);
+  const tendre = (t) => { for (const u of t.c) { const m = milieu(u); for (let i = 0; i < u.e.length; i++) t.M[u.f0 + i] = m; } for (let i = 0; i < t.a.length; i++) t.E[i] = pos[t.a[i]]; };
+  const cout = (tt, max) => { let c = 0;
+    for (const t of tt) for (const u of t.c) c += ecart(u);
+    for (const t of tt) { if (c >= max) return c; tendre(t); const { M, E } = t, n = E.length; for (let a = 0; a < n; a++) { const m = M[a], e = E[a]; let s = 0; for (let b = a + 1; b < n; b++) if ((m - M[b]) * (e - E[b]) < 0) s++; c += s; if (c >= max) return c; } }
     return c;
   };
-  let mieux = depart, note = cout(depart);
-  for (const u of unions) if (u.parents.length) for (let v = 0; v < 4; v++) { const o = essai(u, v), c = cout(o, undefined, note); if (c < note) { mieux = o; note = c; } }
+  const poser = (l) => { for (let i = 0; i < l.length; i++) pos[l[i]] = i; };
+  let mieux = {}, cles = Object.keys(depart).map(Number); for (const r of cles) { mieux[r] = depart[r].map((q) => num.get(q)); poser(mieux[r]); }
+  let note = cout(lesEtages, Infinity);
+  for (const u of U) if (u.p.length) for (let v = 0; v < 4; v++) { essai(u, v); const c = cout(lesEtages, note);
+    if (c < note) { note = c; mieux = {}; ordreRangs.forEach((r) => { mieux[rs[r]] = gauche[r].slice().reverse().concat(droite[r]); }); cles = Object.keys(mieux).map(Number); } }
+  for (const r of cles) poser(mieux[r]);
   // Retouches : échanger deux voisins, retourner un petit groupe, déplacer quelqu'un un peu plus loin
-  const rs = Object.keys(mieux).map(Number);
+  const gestes = [(m) => m.reverse(), (m) => m.slice(1).concat(m[0]), (m) => m.slice(-1).concat(m.slice(0, -1)), (m) => m.slice(2).concat(m.slice(0, 2))];
+  let marque = 0;
   for (let t = 0, bouge = true; t < 12 && bouge; t++) { bouge = false;
-    for (const r of rs) { const l = mieux[r]; let c = cout(mieux, r); if (!c) continue;
-      for (let n = 2; n <= 6; n++) for (let i = 0; i + n <= l.length; i++) for (const f of [(m) => m.reverse(), (m) => m.slice(1).concat(m[0]), (m) => m.slice(-1).concat(m.slice(0, -1)), (m) => m.slice(2).concat(m.slice(0, 2))]) {
-        const av = l.slice(i, i + n); l.splice(i, n, ...f(av.slice())); const d = cout(mieux, r); if (d < c - 1e-9) { c = d; bouge = true; } else l.splice(i, n, ...av); } } }
-  return mieux;
+    for (const r of cles) { const l = mieux[r], pr = (q) => Math.abs(rang[q] - r) <= 1, deux = [etages[r - 1], etages[r]].filter(Boolean);
+      if (deux.some((x) => x.c.some((u) => u.p.length > 1 && !u.p.every(pr)))) continue;      // un couple à cheval sur des rangées éloignées : on n'y touche pas
+      for (const x of deux) if (!x.a.every(pr)) x.tri = x.a.map(pr); else x.tri = null;      // un enfant né plus d'une rangée plus bas ne compte pas ici
+      if (!coutPres()) continue;
+      for (let n = 2; n <= 6; n++) for (let i = 0; i + n <= l.length; i++) {
+        let touche = null, avant = 0;
+        for (const f of gestes) {
+          if (!touche) { touche = concernes(l, i, n); avant = part(touche); }
+          const av = l.slice(i, i + n), ap = f(av.slice()); for (let k = 0; k < n; k++) pos[l[i + k] = ap[k]] = i + k;
+          bouger(touche);
+          if (part(touche) < avant - 1e-9) { bouge = true; touche = null; } else { for (let k = 0; k < n; k++) pos[l[i + k] = av[k]] = i + k; bouger(touche); }
+        } }
+      function coutPres() { let c = 0; for (const x of deux) { tendre(x); for (const u of x.c) c += ecart(u); const { M, E, tri } = x; for (let a = 0; a < E.length; a++) if (!tri || tri[a]) for (let b = a + 1; b < E.length; b++) if ((!tri || tri[b]) && (M[a] - M[b]) * (E[a] - E[b]) < 0) c++; } return c; }
+      // Les couples et les fils que touche un groupe de voisins
+      function concernes(l, i, n) { marque++; const cs = new Set(), fs = deux.map(() => []);
+        for (let k = i; k < i + n; k++) { const q = l[k]; for (const u of bas[q]) if (deux.includes(u.t)) cs.add(u); for (const x of deux) for (const a of x.ou[q] || []) if (x.vu[a] !== marque) { x.vu[a] = marque; fs[deux.indexOf(x)].push(a); } }
+        for (const u of cs) { const j = deux.indexOf(u.t); for (let a = u.f0; a < u.f0 + u.e.length; a++) if (u.t.vu[a] !== marque) { u.t.vu[a] = marque; fs[j].push(a); } }
+        return { cs: [...cs], fs, marque }; }
+      function bouger({ cs, fs }) { for (const u of cs) { const m = milieu(u); for (let a = u.f0; a < u.f0 + u.e.length; a++) u.t.M[a] = m; } fs.forEach((f, j) => { const x = deux[j]; for (const a of f) x.E[a] = pos[x.a[a]]; }); }
+      function part({ cs, fs, marque }) { let c = 0; for (const u of cs) c += ecart(u);
+        fs.forEach((f, j) => { const { M, E, tri, vu } = deux[j], nb = E.length; for (const a of f) { if (tri && !tri[a]) continue; const m = M[a], e = E[a]; for (let b = 0; b < nb; b++) if ((vu[b] !== marque || b > a) && (m - M[b]) * (e - E[b]) < 0 && (!tri || tri[b])) c++; } }); return c; }
+    } }
+  const o = {}; for (const r of cles) o[r] = mieux[r].map((i) => liste[i]); return o;
 }
 /* La feuille d'un choix de familles : il ne suffit pas de cacher les autres, il resterait des trous, et les personnes
    « annexe » n'ont pas de place. Chacun garde sa rangée et l'ordre de la grande feuille ; une annexe se glisse à côté
@@ -1308,9 +1366,10 @@ function disposer(ids) {
   const place = {}; Object.assign(rangs, ordonner(ids, unions, rangs));
   for (const r in rangs) rangs[r].forEach((q, i) => { place[q] = i; });
   for (const u of unions) u.enfants.sort((a, b) => place[a] - place[b]);      // copies : les données ne changent pas
+  const siennes = {}; for (const u of unions) for (const q of new Set([...u.enfants, ...u.parents])) (siennes[q] = siennes[q] || []).push(u);      // les unions de chacun, dans le même ordre
   const x = {}, voulu = (q) => {
     const v = [];
-    for (const u of unions) {
+    for (const u of siennes[q] || []) {
       const i = u.enfants.indexOf(q);
       if (i >= 0 && u.parents.length) v.push(milieu(u.parents.map((p) => x[p])) + (i - (u.enfants.length - 1) / 2) * PAS * .6);
       if (u.parents.includes(q)) {
@@ -1333,6 +1392,22 @@ function disposer(ids) {
   for (let t = 0; t < 120; t++) for (const r of t % 2 ? ordre : ordre.slice().reverse()) serrer(rangs[r], rangs[r].map(voulu));
   return x;
 }
+/* La place de chacun sur la grande feuille demande un gros calcul (une seconde sur un téléphone) et ne change que si les données changent.
+   L'appareil garde donc les trois derniers résultats (v1.100.0), sous une empreinte de tout ce qui entre dans le calcul : la moindre
+   différence donne une autre empreinte, et on recalcule. */
+function placer(ids) {
+  const P = A.personnes; let a = 0x811c9dc5, b = 5381, n = 0;
+  const mele = (t) => { t = String(t); n += t.length; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b, 33) + c | 0; } a = Math.imul(a ^ 31, 16777619); b = Math.imul(b, 33) + 31 | 0; };
+  mele(VERSION); for (const q of ids) { mele(q); mele(P[q].r); mele(P[q].annexe ? "a" : feuille[q]); }
+  for (const u of A.unions) { mele(u.parents); mele(u.enfants); }
+  const cle = `${n}.${a >>> 0}.${b >>> 0}`; let garde = [];
+  try { garde = JSON.parse(localStorage.getItem("arbre.places") || "[]"); if (!Array.isArray(garde)) garde = []; } catch (e) { garde = []; }
+  const su = garde.find((g) => g && g[0] === cle), l = [...ids];
+  if (su && Array.isArray(su[1]) && su[1].length === l.length) return Object.fromEntries(l.map((q, i) => [q, su[1][i]]));
+  const x = disposer(ids);
+  try { localStorage.setItem("arbre.places", JSON.stringify([[cle, l.map((q) => Math.round(x[q]))], ...garde.filter((g) => g && g[0] !== cle)].slice(0, 3))); } catch (e) { /* mémoire pleine ou bloquée : on recalculera */ }
+  return x;
+}
 // On retient la place d'origine de chacun, une fois ; les nouveaux venus du complément s'y ajoutent
 const relever = () => { for (const q in A.personnes) if (!(q in feuille)) feuille[q] = A.personnes[q].x || 0; };
 // Poser le choix sur l'arbre : qui est visible, et où
@@ -1345,7 +1420,7 @@ function ranger() {
   // Toutes les familles : les « annexe » n'ont pas de place sur la grande feuille, qui reste celle des données, mais mieux rangée
   const qui = famSet || new Set(Object.keys(P).filter((q) => !P[q].annexe));
   for (const q of [...qui]) if (deplie(q)) for (const s of fratrie(q)) if (!qui.has(s)) { qui.add(s); enPlus.add(s); }
-  const x = disposer(qui);
+  const x = placer(qui);
   for (const q in P) { P[q].x = Math.round(q in x ? x[q] : feuille[q] || 0); }
   const masq = masques();
   for (const q in P) P[q].cache = horsFeuille(q, masq);
@@ -2329,10 +2404,16 @@ function descente(id, s = new Set()) {
 /* ---------- Le lien de parenté ----------
    montee(id) = tous les ancêtres de quelqu'un, avec le nombre de générations qui les sépare.
    Deux personnes sont parentes si elles ont un ancêtre en commun : on prend le plus proche. */
+// Le couple dont quelqu'un est l'enfant : un répertoire, refait dès que la liste des unions a changé (fusionner(), planterRacines())
+let berceaux = null;
+function naissance(id) {
+  if (!berceaux) { berceaux = new Map(); for (const u of A.unions) for (const e of u.enfants) if (!berceaux.has(e)) berceaux.set(e, u); }
+  return berceaux.get(id);
+}
 function montee(id, n = 0, vu = {}) {
   if (id in vu && vu[id] <= n) return vu;
   vu[id] = n;
-  const u = A.unions.find((k) => k.enfants.includes(id));
+  const u = naissance(id);
   if (u) u.parents.forEach((q) => montee(q, n + 1, vu));
   return vu;
 }
@@ -3187,7 +3268,7 @@ function demanderCode() {
 
 /* Le texte des actes (v1.98.0) pèse presque la moitié du site et ne sert que dans les fiches : il se charge une fois l'arbre affiché.
    Une fiche ouverte avant garde des places vides (.lu-attend), remplies dès qu'il arrive. Sans réseau, la fiche suivante réessaie. */
-const ADRESSE_ACTES = "actes-lus.js?v=1.99.0&d=20261230-1310";      // publier.py en change le « &d= » à chaque publication
+const ADRESSE_ACTES = "actes-lus.js?v=1.100.0&d=20261230-1310";      // publier.py en change le « &d= » à chaque publication
 let actesEnRoute = false;
 function chargerActes() {
   if (window.ACTES_LUS || actesEnRoute) return; actesEnRoute = true;
@@ -3347,6 +3428,11 @@ addEventListener("keydown", (e) => {
 });
 addEventListener("resize", appliquer);
 
+// L'arbre est dessiné : l'écran d'attente s'efface, une fois l'image vraiment à l'écran (deux images plus tard)
+function finAttente() {
+  const e = $("attente"); if (!e) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { e.classList.add("part"); setTimeout(() => e.remove(), 500); }));
+}
 (async function demarrer() {
   // Lien partagé « …/arbre/#code=xxxx » : ce qui suit le # n'est jamais envoyé
   // au serveur. On l'efface aussitôt de la barre d'adresse.
@@ -3367,6 +3453,7 @@ addEventListener("resize", appliquer);
   // v1.16.0 : on arrive sur la famille proche du point de départ (toute la famille reste à un bouton)
   // v1.17.0 : avec un choix de familles, on arrive sur leur feuille (voir ouvrirArbre)
   if (voulu) toutVoir(0); else ouvrirArbre();
+  finAttente();
   let r = code ? await dechiffrer(code) : "";
   // Pas de code gardé, ou un code qui n'est plus le bon : on le demande (même en arrivant par le lien d'une fiche).
   // Sans réseau, on ne demande rien : le code gardé est peut-être bon.
@@ -3382,9 +3469,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.99.0"></script>
-  <script src="pdf.js?v=1.99.0"></script>
-  <script src="export.js?v=1.99.0"></script>
-  <script src="film.js?v=1.99.0"></script>
+  <script src="carte.js?v=1.100.0"></script>
+  <script src="pdf.js?v=1.100.0"></script>
+  <script src="export.js?v=1.100.0"></script>
+  <script src="film.js?v=1.100.0"></script>
 </body>
 </html>
