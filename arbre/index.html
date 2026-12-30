@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.97.0
+  Version 1.98.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.98.0 (30/12/2026) : roue et éventail : toucher un ancêtre allume tout le chemin qui mène à lui, avec les prénoms dans la carte du bas (allumer(), voirChemin()) ; de tout près, le portrait de ceux dont on a la photo (PORTRAITS) ; une phrase d'aide, une seule fois ; « Quel lien entre eux ? » (lienEntre(), montrerLien()) : l'ancêtre commun de deux personnes et les deux chemins ; actes-lus.js se charge après l'affichage (chargerActes()).
    • v1.97.0 (30/12/2026) : roue et éventail : au bord, un bloc doré par génération qui reste ; en zoomant, ils deviennent les vrais ancêtres, puis chaque case dit naissance, mariage, décès et métier ; les toucher fait repartir la roue de là ;
    • v1.96.0 (30/12/2026) : quelqu'un est choisi : le menu donne les chiffres de SON arbre ; page « Les vues » réparée (style perdu en v1.63.0) ;
    • v1.95.0 (30/12/2026) : branche Vaugoude : dix-neuf actes de l'Eure, six ancêtres de plus (Vaugoude et Deschamps, près de Falaise ; Lamy, Cresté, Le Blanc, Harasse) ; le mariage de 1761 est du 26 octobre, pas du 26 décembre ;
@@ -487,6 +488,17 @@
     #special .suite { cursor: pointer; }  #special .suite path { fill: var(--v); stroke: var(--toile-ombre); stroke-width: 1.5; }  #special .suite text { font-weight: 800; font-variant-numeric: lining-nums; }
     #special .suite:hover path { fill: #ffdb82; }
     #qc-nom .venu { width: 100%; margin-top: 6px; }
+    /* Le chemin (v1.98.0) : l'ancêtre touché, et tous ceux qui mènent à lui ; le reste pâlit. fill-opacity et non opacity : rien à recomposer, l'écran reste fluide */
+    #special.chemin .sec:not(.centre) { fill-opacity: .3; }  #special.chemin [data-t], #special.chemin [data-d], #special.chemin .suite { fill-opacity: .4; }  #special.chemin .portrait { opacity: .4; }
+    #special.chemin .sec.allume, #special.chemin .allume { fill-opacity: 1; }  #special.chemin .sec.allume { fill: var(--v); }  #special.chemin .allume .portrait, #special.chemin .portrait.fixe { opacity: 1; }
+    #special .portrait { pointer-events: none; }
+    /* Le lien entre deux personnes : l'ancêtre commun, puis un chemin par colonne */
+    .commun { display: flex; gap: 8px; margin-top: 14px; } .commun > * { flex: 1; }  .echelle { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: start; }  .echelle.seule { grid-template-columns: 1fr; }
+    .echelle + .commun { margin-top: 16px; }  p + .echelle .pas:first-child::before { display: none; }
+    .pas { position: relative; display: block; width: 100%; min-width: 0; min-height: 48px; padding: 8px 10px; border: 1px solid #b9c6e8; border-left: 5px solid var(--c, #b9c6e8); border-radius: 6px; background: #fff; color: var(--encre); font: inherit; font-size: 15px; line-height: 1.2; text-align: left; overflow-wrap: anywhere; }
+    .pas b { display: block; }  .pas small { color: var(--gris); font-size: 14px; }  .pas i { display: block; color: var(--gris); font-size: 13.5px; }  .pas.bout { background: var(--v); }  .pas.bout small, .pas.bout i { color: var(--encre); }
+    .echelle .pas { margin-top: 16px; }  .echelle .pas::before { content: ""; position: absolute; left: 50%; top: -17px; height: 16px; border-left: 2px solid #8fa0cc; }
+    #qc-nom .par { width: 100%; height: auto; margin-top: 6px; padding: 9px 12px; white-space: normal; line-height: 1.35; text-align: left; background: var(--v); color: var(--encre); }
     #special .pr { font-weight: 800; }
     #special .no { font-weight: 700; letter-spacing: .04em; fill: #3a4672; }
     #special .an { font-size: 13px; fill: #3a4672; font-variant-numeric: lining-nums; }
@@ -960,18 +972,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.97.0&d=20261230-0548"></script>
-  <script src="racines.js?v=1.97.0"></script>
-  <script src="recits.js?v=1.97.0&d=20261230-0548"></script>
-  <script src="famille.js?v=1.97.0&d=20261230-0548"></script>
-  <script src="nommes.js?v=1.97.0&d=20261230-0548"></script>
-  <script src="extraits.js?v=1.97.0&d=20261230-0548"></script>
-  <script src="actes-lus.js?v=1.97.0&d=20261230-0548"></script>
-  <script src="visionneuse.js?v=1.97.0"></script>
-  <script src="lieux.js?v=1.97.0&d=20261230-0548"></script>
+  <script src="ancetres.js?v=1.98.0&d=20261230-0548"></script>
+  <script src="racines.js?v=1.98.0"></script>
+  <script src="recits.js?v=1.98.0&d=20261230-0548"></script>
+  <script src="famille.js?v=1.98.0&d=20261230-0548"></script>
+  <script src="nommes.js?v=1.98.0&d=20261230-0548"></script>
+  <script src="extraits.js?v=1.98.0&d=20261230-0548"></script>
+  <script src="visionneuse.js?v=1.98.0"></script>
+  <script src="lieux.js?v=1.98.0&d=20261230-0548"></script>
   <script>
 "use strict";
-const VERSION = "1.97.0";
+const VERSION = "1.98.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1547,11 +1558,15 @@ function dessiner() {
   const v = foyer && VUES[foyer.mode] ? (foyer.mode === "frise" ? dessinerFrise(foyer.id) : dessinerRoue(foyer.id, foyer.mode === "roue" ? 360 : 180)) : null;
   special.innerHTML = v ? v.svg : ""; special.style.display = v ? "" : "none";
   if (v) {
-    foyer.b = v.b; foyer.b0 = v.b0; foyer.ou = v.ou; foyer.lim = v.lim; foyer.loin = v.loin; foyer.zmax = v.zmax; foyer.nLoin = -1; Object.assign(foyer, { cases: v.cases, detail: v.detail, seuilDe: v.seuilDe });             // son cadre, le premier cadrage, et où est chacun (pour y voler)
+    foyer.b = v.b; foyer.b0 = v.b0; foyer.ou = v.ou; foyer.lim = v.lim; foyer.loin = v.loin; foyer.zmax = v.zmax; foyer.nLoin = -1; Object.assign(foyer, { t: v.t, cases: v.cases, detail: v.detail, seuilDe: v.seuilDe, ecrits: {} });             // son cadre, le premier cadrage, et où est chacun (pour y voler)
     const w = v.b.x1 - v.b.x0, h = v.b.y1 - v.b.y0;
     special.setAttribute("viewBox", `${v.b.x0} ${v.b.y0} ${w} ${h}`);
     Object.assign(special.style, { left: v.b.x0 + "px", top: v.b.y0 + "px", width: w + "px", height: h + "px" });
   }
+  if (foyer && foyer.cases) { allumer(foyer.chemin);
+    // La première fois qu'on ouvre une roue qui continue plus loin : une phrase, une seule fois (v1.98.0)
+    if (foyer.loin.length && !memoire("arbre.astuce-roue") && !document.body.classList.contains("filme")) { $("astuce").textContent = "Zoomez pour voir plus loin : les blocs dorés deviennent des ancêtres."; $("astuce").hidden = false;
+      try { localStorage.setItem("arbre.astuce-roue", "1"); } catch (e) { /* mémoire bloquée */ } setTimeout(() => { $("astuce").hidden = true; }, 9000); } }
   bord = null;
   graduer();
 }
@@ -1743,7 +1758,7 @@ scene.addEventListener("click", (e) => {
   else {
     const t = performance.now(), deux = t - dernierAppui.t < 330 && Math.hypot(e.clientX - dernierAppui.x, e.clientY - dernierAppui.y) < 34;
     dernierAppui = { t: deux ? 0 : t, x: e.clientX, y: e.clientY };
-    if (deux) approcher(e.clientX, e.clientY);
+    if (deux) approcher(e.clientX, e.clientY); else if (foyer && foyer.chemin) allumer(null);      // toucher le fond éteint le chemin
   }
 });
 // Au clavier (touche Tab) : la caméra suit l'étiquette sélectionnée
@@ -1976,6 +1991,7 @@ function accueil(voulu) {
       <button data-act="manques"><strong>Parents inconnus</strong>Où l'arbre s'arrête, et où chercher</button>
       <button data-act="noms"><strong>Les noms</strong>${new Set(gens().map(([, x]) => x.nom)).size} noms de famille</button>
       <button data-act="sources"><strong>Les sources</strong>Et ce qui reste à prouver</button>
+      <button class="large" data-act="lien"><strong>Quel lien entre eux ?</strong>Deux personnes, leur ancêtre commun et le chemin de l'une à l'autre</button>
     </div>
     ${ephemeride()}
     ${complet ? "" : `<p class="src">Les personnes en vie n'ont ici ni date ni lieu. <button class="lien" data-act="code">J'ai le code famille</button></p>`}
@@ -2023,8 +2039,9 @@ function chercher(texte) {
 }
 panneau.addEventListener("input", (e) => {
   if (e.target.id === "cherche") chercher(e.target.value);
+  if (e.target.id === "cherche-lien") proposer(e.target.value);
 });
-panneau.addEventListener("keydown", (e) => { if (e.target.id === "cherche" && e.key === "Enter") e.target.blur(); });   // « OK » du clavier : on le range
+panneau.addEventListener("keydown", (e) => { if (e.target.id.startsWith("cherche") && e.key === "Enter") e.target.blur(); });   // « OK » du clavier : on le range
 
 /* ---------- La visite guidée et son sommaire ---------- */
 function visite(n) {
@@ -2197,10 +2214,12 @@ function majBarre() {
     $("qc-nom").innerHTML = `<b>${sur(c.prenom)} ${sur(c.nom)}</b><small>${[montre ? "" : v ? v[0] : foyer ? (foyer.pres ? "Famille proche" : "Son arbre") : "", an].filter(Boolean).join(" · ")}</small>`;
     // Venu d'une autre roue : un lien pour y revenir (sur téléphone, le bouton « retour » fait la même chose)
     const venu = v && trace[trace.length - 1]; if (venu && roues[venu] && A.personnes[venu]) { $("qc-nom").insertAdjacentHTML("beforeend", `<button class="venu">‹ Revenir à ${sur(A.personnes[venu].prenom)}</button>`); $("qc-nom").lastElementChild.onclick = () => { fermer(); arriere(); }; }
+    if (v && foyer.chemin) { const bt = document.createElement("button"); bt.className = "par"; bt.textContent = foyer.route.map((q) => A.personnes[q].prenom).join(" › ") + " " + A.personnes[foyer.chemin].nom;
+      bt.title = "Voir tout le chemin"; bt.onclick = voirChemin; $("qc-nom").append(bt); }
     $("qc-arbre").hidden = !montre && !!foyer; $("qc-vue").hidden = !!montre || !foyer;
     const q = montre || id; $("qc-roue").hidden = !A.unions.some((u) => u.enfants.includes(q)) || !!(!montre && foyer && foyer.mode === "roue"); $("qc-figures").hidden = !combienFigures(q); }
   if (!p) return;
-  $("astuce").hidden = true;                                     // le mode d'emploi du départ gênerait la barre
+  if (!(foyer && foyer.cases)) $("astuce").hidden = true;          // le mode d'emploi du départ gênerait la barre (celui de la roue reste)
   const sp = foyer && VUES[foyer.mode];                          // une vue spéciale est à l'écran ?
   $("foyer-qui").textContent = `${sp ? sp[1] : foyer && foyer.pres ? "Famille proche" : foyer && foyer.mode === "anc" ? "Ancêtres" : foyer && foyer.mode === "desc" ? "Descendants" : "Lignée"} ${deQui(p.prenom + " " + p.nom)}`;
   // Le nombre de générations : seulement quand des ancêtres sont dessinés en étiquettes
@@ -2339,6 +2358,78 @@ function parente(a, b) {
   for (const c of conjoints(b)) if ((s = sang(a, c))) return `${de}conjoint de ${pre(c)} (${s}).`;       // par alliance
   for (const c of conjoints(a)) if ((s = sang(c, b))) return `${de}${s} de son conjoint, ${pre(c)}.`;
   return "";
+}
+
+/* ---------- Le lien entre deux personnes (demande de Seb, v1.98.0) ----------
+   Dans l'ordre : un ancêtre commun ; mariés ; parents par le mariage de l'un ou de l'autre ; sinon un descendant commun (deux ancêtres
+   de la même personne, venus de familles différentes). On montre les deux chemins, l'un à côté de l'autre. */
+function lienEntre(a, b) {
+  const P = A.personnes, parents = {}, enfants = {}, ici = new Set([maison(), elu, foyer && foyer.id]);
+  for (const u of A.unions) { for (const e of u.enfants) if (!parents[e]) parents[e] = u.parents; for (const q of u.parents) (enfants[q] = enfants[q] || []).push(...u.enfants); }
+  const marche = (de, ou) => { const v = { [de]: { n: 0 } }, f = [de]; for (const q of f) for (const s of ou[q] || []) if (P[s] && !v[s]) { v[s] = { n: v[q].n + 1, par: q }; f.push(s); } return v; };      // le plus court chemin vers chacun
+  const route = (v, q) => { const l = []; for (q = v[q].par; q; q = v[q].par) l.push(q); return l; };      // de juste après le bout commun jusqu'à la personne
+  const croise = (x, y, ou) => { const vx = marche(x, ou), vy = marche(y, ou); let m = null;
+    for (const q in vx) if (vy[q]) { const n = vx[q].n + vy[q].n + (P[q].fantome ? .5 : 0) - (ici.has(q) ? .1 : 0);      // à égalité : jamais un inconnu, et plutôt celui dont on regarde l'arbre que son frère
+      if (!m || n < m.n) m = { n, q, x: vx[q].n, y: vy[q].n }; }
+    return m && { ...m, g: route(vx, m.q), d: route(vy, m.q) }; };
+  let r = croise(a, b, parents); if (r) return { type: "sang", ...r, ca: a, cb: b };
+  if (conjoints(a).includes(b)) return { type: "couple" };
+  let mieux = null;
+  for (const ca of [a, ...conjoints(a)]) for (const cb of [b, ...conjoints(b)]) if (ca !== a || cb !== b) {
+    const c = croise(ca, cb, parents), n = c && c.n + (ca !== a) + (cb !== b); if (c && (!mieux || n < mieux.t)) mieux = { type: "alliance", ...c, t: n, ca, cb }; }
+  if (mieux) return mieux;
+  r = croise(a, b, enfants); if (r) return { type: "descendant", ...r, ca: a, cb: b };
+  // Sinon, de proche en proche : parent, enfant, conjoint, par le plus court chemin
+  const v = { [a]: null }, f = [a];
+  for (const q of f) { if (q === b) break;
+    for (const [mot, l] of [["son parent", parents[q] || []], ["son enfant", enfants[q] || []], ["conjoint", conjoints(q)]]) for (const s of l) if (!(s in v) && P[s] && !P[s].fantome) { v[s] = [q, mot]; f.push(s); } }
+  if (!(b in v)) return null;
+  const pas = []; for (let q = b; v[q]; q = v[q][0]) pas.unshift([q, v[q][1] === "conjoint" ? `conjoint ${deQui(sur(P[v[q][0]].prenom))}` : v[q][1]]);
+  return { type: "chaine", pas };
+}
+const carteLien = (q, a, b, dit = "") => { const p = A.personnes[q]; return p.fantome ? `<div class="pas">Père inconnu</div>` : `<button class="pas${q === a || q === b ? " bout" : ""}" data-act="gens" data-id="${q}" style="--c:var(--${p.fil})">${dit ? `<i>${dit}</i>` : ""}<b>${sur(p.prenom)} ${sur(p.nom)}</b>${annees(p) ? `<small>${annees(p).replace(/~/g, "v. ")}</small>` : ""}</button>`; };
+function montrerLien(a, b) {
+  choisir(); etape = -1;
+  const P = A.personnes, nom = (q) => sur(nomEntier(q)), pre = (q) => (P[a].prenom === P[b].prenom ? nom(q) : sur(P[q].prenom)), l = lienEntre(a, b), c = (q, dit) => carteLien(q, a, b, dit), gen = (n) => `${n} génération${n > 1 ? "s" : ""}`;
+  let phrase = "", dessin = "";
+  if (!l) phrase = "Aucun lien connu entre ces deux personnes dans l'arbre.";
+  else if (l.type === "couple") { phrase = "Ils forment un couple."; dessin = `<div class="echelle"><div>${c(a)}</div><div>${c(b)}</div></div>`; }
+  else if (l.type === "chaine") { phrase = `Pas d'ancêtre commun connu, mais l'arbre les relie de proche en proche, en ${l.pas.length} pas.`;
+    dessin = `<div class="commun">${c(a)}</div><div class="echelle seule"><div>${l.pas.map(([q, mot]) => c(q, mot)).join("")}</div></div>`; }
+  else {
+    // Le bout commun : la personne, et son conjoint quand les deux chemins passent par le même couple
+    const u = l.type !== "descendant" && l.g.length && l.d.length && A.unions.find((k) => k.parents.includes(l.q) && k.enfants.includes(l.g[0]) && k.enfants.includes(l.d[0]));
+    const tete = u ? u.parents.filter((q) => P[q] && !P[q].fantome) : [l.q]; if (!tete.length) tete.push(l.q);
+    const bout = `<div class="commun">${tete.map((q) => c(q)).join("")}</div>`, desc = l.type === "descendant";
+    const col = (r, x, cx) => { const s = r.map((q) => c(q)); if (cx !== x) s.push(c(x, "conjoint " + deQui(sur(P[cx].prenom)))); return desc ? s.reverse() : s; };
+    const g = col(l.g, a, l.ca), d = col(l.d, b, l.cb), deux = g.length && d.length;
+    const cols = g.length || d.length ? `<div class="echelle${deux ? "" : " seule"}">${g.length ? `<div>${g.join("")}</div>` : ""}${d.length ? `<div>${d.join("")}</div>` : ""}</div>` : "";
+    dessin = desc ? cols + bout : bout + cols;
+    if (desc) phrase = `Pas d'ancêtre commun connu : leurs familles se sont rejointes plus tard. ${l.q === a || l.q === b ? "" : `${nom(l.q)} descend des deux : ${gen(l.x)} après ${pre(a)}, ${gen(l.y)} après ${pre(b)}.`}`;
+    else if (l.type === "sang") { const s = sang(a, b);
+      phrase = /éloignés/.test(s) ? `Cousins éloignés. ${tete.length > 1 ? "Leurs ancêtres communs les plus proches sont" : "Leur ancêtre commun le plus proche est"} ${tete.map(nom).join(" et ")} : ${gen(l.x)} avant ${pre(a)}, ${gen(l.y)} avant ${pre(b)}.` : `Pour ${pre(a)}, ${pre(b)} est : <b>${s}</b>.`; }
+    else { const s = l.ca === l.cb ? "" : sang(l.ca, l.cb); const p = (q) => sur(P[q].prenom), al = [[a, l.ca], [b, l.cb]].filter(([x, y]) => x !== y).map(([x, y]) => `le couple ${p(x)} et ${p(y)}`).join(" et par ");
+      phrase = `Un lien par alliance, par ${l.ca === l.cb ? `${p(l.ca)}, conjoint des deux.` : `${al}. Pour ${sur(P[l.ca].prenom)}, ${sur(P[l.cb].prenom)} est : <b>${s}</b>.`}`; }
+  }
+  const roue = l && l.type === "sang" && (l.q === b ? [a, b] : l.q === a ? [b, a] : null);      // l'un est l'ancêtre de l'autre : le chemin se voit aussi dans la roue
+  montrer(`${CROIX}${lienRetour()}<h2>${nom(a)} et ${nom(b)}</h2><p>${phrase}</p>${dessin}
+    <div class="liens">${roue ? `<button class="lien" data-act="cheminRoue" data-id="${roue[0]}" data-b="${roue[1]}">Voir ce chemin dans la roue</button>` : ""}<button class="lien" data-act="lien" data-id="${a}">Comparer ${sur(P[a].prenom)} avec quelqu'un d'autre</button></div>`);
+}
+// Choisir la ou les personnes à comparer
+let premier = null;
+function lienAvec(a) {
+  choisir(); etape = -1; premier = a && A.personnes[a] ? a : null;
+  const idees = [...new Set([maison(), foyer && foyer.id, elu, ...trace.slice(-4)])].filter((q) => q && q !== premier && A.personnes[q] && !A.personnes[q].fantome).slice(0, 4);
+  montrer(`${CROIX}${lienRetour()}<h2>${premier ? `Le lien ${deQui(sur(nomEntier(premier)))} avec…` : "Le lien entre deux personnes"}</h2>
+    <p>${premier ? "Choisissez la deuxième personne." : "Choisissez la première personne, puis la deuxième : l'arbre montre leur ancêtre commun et les deux chemins."}</p>
+    <input id="cherche-lien" type="search" enterkeyhint="search" placeholder="Un prénom, un nom, un village…" aria-label="Chercher une personne à comparer" autocomplete="off" spellcheck="false">
+    <ul id="trouves-lien" class="etapes trouves" aria-live="polite"></ul>`, "", true);
+  proposer("", idees);
+}
+function proposer(texte, idees = []) {
+  const l = simple(texte).trim() ? trouver(texte).filter(([q]) => q !== premier) : idees.map((q) => [q, A.personnes[q]]);
+  $("trouves-lien").innerHTML = l.slice(0, 30).map(([q, p]) => `<li><button data-act="${premier ? "lier" : "lien"}" data-id="${q}"><b>${annees(p) || "·"}</b><span>${sur(p.prenom)} ${sur(p.nom)}${p.n && p.n[1] ? `<small> · ${sur(p.n[1])}</small>` : ""}</span></button></li>`).join("")
+    + (l.length > 30 ? `<li class="src">Et ${l.length - 30} autres : précisez la recherche.</li>` : !l.length && texte.trim() ? `<li class="src">Personne ne correspond.</li>` : "");
 }
 
 /* ---------- Les noms de famille : combien de personnes les portent, et lesquelles ---------- */
@@ -2488,7 +2579,7 @@ function gestes(id, ici, parents) {
   const centre = foyer && foyer.id === id, n = combienFigures(id);
   const b = (act, plus, picto, titre, ok = true, la) => `<button data-act="${act}" data-id="${id}"${plus}${ok ? "" : " disabled"}${la ? ' aria-current="true"' : ""}>${picto}<span>${titre}</span></button>`;
   return `<div class="gestes">${b("vue", ' data-mode="roue"', PICTO.roue, "Roue", !!parents, centre && foyer.mode === "roue")}${b("figuresDe", "", ETOILE, `Figures${n ? ` <small>${n}</small>` : ""}`, !!n)}${b("carte", "", PICTO.carte, "Carte")}${centre ? b("foyer", "", PICTO.tout, "Tout l'arbre") : b("foyer", "", PICTO.proche, "Ses proches")}</div>
-    <div class="liens">${!ici && !partout && (fratries.has(id) || fratrie(id).some((q) => A.personnes[q].cache)) ? `<button class="lien" data-act="fratrie" data-id="${id}">${libelleFratrie(id)}</button>` : ""}<button class="lien" data-act="vues" data-id="${id}">Autres vues…</button>${ici && !centre && foyer.mode !== "roue" ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>`;
+    <div class="liens">${!ici && !partout && (fratries.has(id) || fratrie(id).some((q) => A.personnes[q].cache)) ? `<button class="lien" data-act="fratrie" data-id="${id}">${libelleFratrie(id)}</button>` : ""}<button class="lien" data-act="vues" data-id="${id}">Autres vues…</button><button class="lien" data-act="lien" data-id="${id}">Son lien avec…</button>${ici && !centre && foyer.mode !== "roue" ? `<button class="lien" data-act="vue" data-id="${id}" data-mode="${foyer.mode}">Recentrer ici</button>` : ""}</div>`;
 }
 /* Les actes où quelqu'un est nommé sans être celui de l'acte (nommes.js, fabriqué par scripts/nommes.py) rejoignent sa fiche,
    avec les siens. Jamais pour une personne en vie. */
@@ -2567,11 +2658,6 @@ function fiche(id) {
   // pour une trouvaille, ou par le titre de l'acte.
   const extrait = (texte, acte, de = id) => { const e = Object.entries(window.EXTRAITS || {}).find(([, x]) => x.ou.some((o) => acte ? o === texte : `${de}: ${texte}`.startsWith(o) && o.startsWith(`${de}: `)));
     return e ? `<figure class="extrait"><a href="extraits/${e[0]}.jpg" target="_blank" rel="noopener"><img src="extraits/${e[0]}.jpg" width="${e[1].l}" height="${e[1].h}" alt="Extrait du document, passage surligné" loading="lazy"></a><figcaption>« ${sur(e[1].lu)} »<br>${sur(e[1].ref)}.</figcaption></figure>` : ""; };
-  // Un acte en entier (actes-lus.js) : ce qu'il dit, puis ses images, qui ne se chargent qu'une fois la partie ouverte
-  const enEntier = (a) => { const x = (window.ACTES_LUS || {})[a[0] + "|" + a[1]]; if (!x) return "";
-    const n = x.im.length, quoi = a[0].startsWith("Article") ? "l'article" : "l'acte";
-    return `<details class="acte-lu"><summary>${n ? "Voir " + quoi + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit " + quoi}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
-      x.im.map(([f, l, h, z], i) => `<a class="acte-image" href="actes/${f}" target="_blank" rel="noopener" data-titre="${sur(a[0])}"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy">${(z || []).map(([g, t, d, b]) => `<i style="left:${g}%;top:${t}%;width:${+(d - g).toFixed(1)}%;height:${+(b - t).toFixed(1)}%"></i>`).join("")}</a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. ${x.im.some((m) => m[3]) ? "En jaune, le passage qui parle de la famille. " : ""}Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
   // Une phrase qui rapproche deux personnes sans preuve (« c'est sans doute lui ») prend le cadre en pointillé de l'incertain
   const DOUTEUX = /probablement|(?:c'est|ce sont|est) (?:sans doute|peut-être)|(?:sans doute|peut-être) (?:lui|elle)\b|reste à (?:prouver|vérifier|confirmer)|pas (?:prouvé|sûr)\b|est un rapprochement/i;
   const trouvaille = (t, de, piste) => `<li${piste || DOUTEUX.test(t[0]) ? ` class="incertain"><em>${piste ? "Piste, pas prouvée" : "Probable, pas prouvé"}</em>` : ">"}${sur(t[0])}${extrait(t[0], false, de)}${extrait(t[0], false, de) ? "" : "<br>"}${t.length === 2 ? refs([t[1]]) : `<a href="${sur(t[2])}" target="_blank" rel="noopener">${sur(t[1])}</a>`}</li>`;
@@ -2614,7 +2700,7 @@ function fiche(id) {
     <div class="liens">${maison() === id ? "" : `<button class="lien" data-act="maison" data-id="${id}">En faire mon point de départ</button>`}${p.prive || p.vivant || p.sansDate ? "" : `<button class="lien" data-act="partager" data-id="${id}">Partager cette fiche</button>`}</div>`);
   if (!p.prive && !p.vivant && !p.sansDate) history.replaceState(history.state, "", "#qui=" + id);     // l'adresse mène droit à cette fiche
   if (etroit() && posee) poserHauteur();                        // la hauteur choisie au doigt vaut pour toutes les fiches
-  choisir([id]);
+  choisir([id]); if (foyer && foyer.cases) allumer(id);            // dans une roue : le chemin jusqu'à lui
   // On vole vers son étiquette, ou vers sa case dans la roue ou la frise
   const lieu = (foyer && foyer.ou && foyer.ou[id]) || { x: p.x, y: Y(p.r) + H / 2 }, k = Math.max(vue.k, ici ? lieu.k || .55 : .75), l = libre();
   voler({ k, x: l.x + l.w / 2 - lieu.x * k, y: l.y + l.h / 2 - lieu.y * k }, 700);
@@ -2669,6 +2755,21 @@ function ajuster(txt, gras, larg, maxi, mini) {
    Près du centre les cases sont larges, le texte suit la courbe de l'anneau (textPath) ; plus loin elles sont
    étroites, le texte est debout, le long du rayon. Une case en pointillé = des parents inconnus. */
 // grand = pour l'image exportée : anneaux plus larges, et pas de case où le nom serait trop petit pour être lu.
+// Les portraits de la roue (v1.98.0) : [photo du dossier photos/, largeur, hauteur, centre du visage x, y, rayon]. Seulement des personnes mortes,
+// et des photos où la personne est seule : jamais un visage deviné dans un groupe.
+const PORTRAITS = {
+  philippem: ["philippe-mermet-20-ans", 480, 640, 250, 232, 165], jane: ["jane-planeur-1949", 480, 640, 172, 190, 82],
+  felixm: ["felix-mermet-restaure", 779, 1000, 405, 340, 245], livie: ["livie-jeune", 825, 1100, 425, 445, 250],
+  edgard: ["edgard-domissy", 480, 480, 303, 165, 130], yvonne: ["yvonne-sanson-1", 480, 548, 248, 200, 175],
+  louisd: ["louis-domissy", 474, 628, 237, 250, 215], felixeug: ["felix-eugene-mermet", 761, 1000, 384, 365, 225],
+  abbeeugene: ["abbe-ceccaldi-1", 705, 1100, 360, 400, 225], charlesm: ["charles-mermet-75e", 480, 557, 245, 210, 155],
+  philippecec: ["philippe-ceccaldi-uniforme", 565, 1200, 302, 185, 85], eugenecec: ["eugene-ceccaldi-1936", 255, 248, 128, 72, 70],
+  masanson: ["max-sanson-1949", 247, 500, 98, 165, 78] };
+// Un portrait rond, posé en (x, y), de rayon r : toujours droit, même quand le texte de la case penche
+function portrait(q, x, y, r, fixe) {
+  const [f, l, h, cx, cy, rayon] = PORTRAITS[q], e = Math.round(r / rayon * 1e4) / 1e4, n = `rond-${q}-${Math.round(x)}-${Math.round(y)}`;
+  return `<g class="portrait${fixe ? " fixe" : ""}" transform="translate(${x} ${y})"><clipPath id="${n}"><circle r="${r}"/></clipPath><g clip-path="url(#${n})"><image href="photos/${f}.jpg" width="${l}" height="${h}" transform="scale(${e}) translate(${-cx} ${-cy})"/></g><circle r="${r}" style="fill:none;stroke:var(--toile-ombre);stroke-width:1.5px"/></g>`;
+}
 function dessinerRoue(id, ouverture, grand) {
   const P = A.personnes, t = sosa(id), CX = 2000, CY = 1300, th = ouverture * Math.PI / 180;
   const pt = (r, f) => [CX + r * Math.sin(f), CY - r * Math.cos(f)].map((v) => Math.round(v * 100) / 100);   // f = 0 en haut, puis dans le sens des aiguilles
@@ -2726,20 +2827,22 @@ function dessinerRoue(id, ouverture, grand) {
     const metier = p.vivant ? null : (p.notes || []).map((x) => METIER.exec(x)).find(Boolean);
     const lignes = [dit("Naissance", p.n), dit("Mariage", u && u.m), dit("Décès", p.d), p.figure ? "★ " + p.figure[0] : metier ? cap(metier[1]) : ""].filter(Boolean);
     if (!lignes.length) return "";
-    const nom = `${p.prenom} ${p.nom}`;
+    const nom = `${p.prenom} ${p.nom}`, visage = PORTRAITS[q] && !p.vivant;
     if (s.r1 - s.r0 < 100 * Z && g <= gmax) {                       // les anneaux du milieu : des lignes courbes
       const bas = Math.abs(deg) > 90.01, demi = Math.min(s.a * .65, 3), n = lignes.length + 1, pas = Math.min(17, 82 / n);
-      return `<g data-d="${k}">` + [nom, ...lignes].map((txt, i) => {
-        const dy = (i - (n - 1) / 2) * pas + 4, r = (s.r0 + s.r1) / 2 + (bas ? dy : -dy), arc = s.a * (s.r0 + s.r1) / 2 - 14, [q2, s2] = ajuster(txt, i ? 400 : 800, arc, i ? 11 : 14, 5);
-        const [xa, ya] = pt(r, s.f + (bas ? demi : -demi)), [xb, yb] = pt(r, s.f + (bas ? -demi : demi));
+      // Le portrait se met à gauche du texte, qui se serre d'autant
+      const rm = (s.r0 + s.r1) / 2, rp = visage ? Math.min(34, s.a * rm * .17) : 0, sens = bas ? -1 : 1, fp = s.f - sens * (s.a / 2 - (rp + 8) / rm), ft = visage ? s.f + sens * (rp + 5) / rm : s.f;
+      return `<g data-d="${k}">` + (visage ? portrait(q, ...pt(rm, fp), Math.round(rp * 10) / 10) : "") + [nom, ...lignes].map((txt, i) => {
+        const dy = (i - (n - 1) / 2) * pas + 4, r = (s.r0 + s.r1) / 2 + (bas ? dy : -dy), arc = s.a * (s.r0 + s.r1) / 2 - 14 - (visage ? 2 * rp + 8 : 0), [q2, s2] = ajuster(txt, i ? 400 : 800, arc, i ? 11 : 14, 5);
+        const [xa, ya] = pt(r, ft + (bas ? demi : -demi)), [xb, yb] = pt(r, ft + (bas ? -demi : demi));
         return `<path id="det${k}-${i}" d="M${xa} ${ya}A${r} ${r} 0 ${2 * demi > Math.PI ? 1 : 0} ${bas ? 0 : 1} ${xb} ${yb}" style="fill:none;pointer-events:none"/><text class="${i ? "de" : "pr"}" text-anchor="middle" style="font-size:${s2}px"><textPath href="#det${k}-${i}" startOffset="50%">${q2}</textPath></text>`; }).join("") + "</g>";
     }
     // plus loin : des lignes le long du rayon, l'une sous l'autre. On calcule à l'échelle 20 : le navigateur dessine mal les lettres d'un pixel
-    const E = 20, arc = s.a * (s.r0 + 6 * e0) * E, long = (s.r1 - s.r0 - 18 * e0) * E, gauche = deg < 0, n = lignes.length + 1.25;
+    const E = 20, arc = s.a * (s.r0 + 6 * e0) * E, rp = visage ? Math.min(arc / E * .4, (s.r1 - s.r0) * .17) : 0, pris = visage ? 2 * rp + 5 : 0, long = (s.r1 - s.r0 - 18 * e0 - pris) * E, gauche = deg < 0, n = lignes.length + 1.25;
     const T = Math.min(arc * .94 / (n * 1.12), 9 * E, ...lignes.map((l) => long / large(l, 400)), long / large(nom, 800) / 1.2); let yl = -n * T * 1.12 / 2;
     // La case est plus longue que l'écran ? Le texte glisse vers la partie qu'on regarde (« vise » = le rayon au milieu de l'écran), sans sortir de sa case
-    const lt = Math.max(large(nom, 800) * 1.2, ...lignes.map((l) => large(l, 400))) * T / E, place = Math.max(0, Math.min(s.r1 - s.r0 - 18 * e0 - lt, vise(s) - s.r0 - 9 * e0 - lt / 2)), [x, y] = pt(s.r0 + 9 * e0 + place, s.f);
-    return `<g data-d="${k}" text-anchor="${gauche ? "end" : "start"}" transform="translate(${x} ${y}) rotate(${Math.round((gauche ? deg + 90 : deg - 90) * 1000) / 1000}) scale(${1 / E})">` + [nom, ...lignes].map((txt, i) => {
+    const lt = Math.max(large(nom, 800) * 1.2, ...lignes.map((l) => large(l, 400))) * T / E, place = Math.max(0, Math.min(s.r1 - s.r0 - 18 * e0 - lt - pris, vise(s) - s.r0 - 9 * e0 - lt / 2)), [x, y] = pt(s.r0 + 9 * e0 + place + (gauche ? 0 : pris), s.f);      // à gauche de la roue, le texte se lit vers le centre : le portrait est au bout, donc avant le nom
+    return (visage ? `<g data-d="${k}">${portrait(q, ...pt(gauche ? s.r1 - rp - 5 : s.r0 + 6 + rp, s.f), Math.round(rp * 10) / 10)}</g>` : "") + `<g data-d="${k}" text-anchor="${gauche ? "end" : "start"}" transform="translate(${x} ${y}) rotate(${Math.round((gauche ? deg + 90 : deg - 90) * 1000) / 1000}) scale(${1 / E})">` + [nom, ...lignes].map((txt, i) => {
       const c = i ? T : T * 1.2; yl += c * 1.12; return `<text class="${i ? "de" : "pr"}" y="${Math.round((yl - c * .3) * 10) / 10}" style="font-size:${Math.round(c * 10) / 10}px">${sur(txt)}</text>`; }).join("") + "</g>";
   };
 
@@ -2754,11 +2857,11 @@ function dessinerRoue(id, ouverture, grand) {
     if (g > gmax) {
       if (p.fantome) continue;
       if (!ou[t[k]]) ou[t[k]] = { x, y, k: 9 / larg(g) };            // k = le zoom qu'il faut pour le lire
-      anneaux[g] = (anneaux[g] || "") + `<path class="sec ${p.fil}" data-id="${t[k]}" style="stroke-width:calc(var(--trait, 1) * ${Math.round(160 * Math.sqrt(petit(g))) / 100}px)" d="${s.d}"/>` + texte(s, p, k); continue;
+      anneaux[g] = (anneaux[g] || "") + `<path class="sec ${p.fil}" data-id="${t[k]}" data-k="${k}" style="stroke-width:calc(var(--trait, 1) * ${Math.round(160 * Math.sqrt(petit(g))) / 100}px)" d="${s.d}"/>` + texte(s, p, k); continue;
     }
     if (p.fantome) { svg += `<path class="sec vide" d="${s.d}"/>` + (s.a * s.r0 > 90 ? `<text class="q" text-anchor="middle" x="${x}" y="${y + 5}">père inconnu</text>` : ""); continue; }
     ou[t[k]] = { x, y };
-    svg += `<path class="sec ${p.fil}" data-id="${t[k]}" d="${s.d}"/>` + texte(s, p, k);
+    svg += `<path class="sec ${p.fil}" data-id="${t[k]}" data-k="${k}" d="${s.d}"/>` + texte(s, p, k);
     // Ses parents ne sont pas connus : deux cases vides, pour voir d'un coup d'œil où l'arbre s'arrête
     if (g < gmax && !coupesRoue.has(k)) for (const j of [2 * k, 2 * k + 1]) if (!t[j]) {
       const v = secteur(g + 1, j - 2 ** (g + 1)), [vx, vy] = pt((v.r0 + v.r1) / 2, v.f);
@@ -2791,7 +2894,7 @@ function dessinerRoue(id, ouverture, grand) {
   for (let g = gmax + 1; g <= gfin; g++) { loin.push(7.5 / larg(g)); svg += `<g class="anneau-${g - gmax}" style="display:none">${anneaux[g] || ""}</g><g class="pile-${g - gmax}" style="display:none">${piles(g)}</g>`; }
   // Le centre : la personne de départ
   const c = P[id], [tc, sc] = tenir(c.prenom, 128, 19, 10), [tn, sn] = tenir(c.nom.toUpperCase(), 124, 12, 8.5);
-  svg += `<circle class="sec centre ${c.fil}" data-id="${id}" cx="${CX}" cy="${CY}" r="${R[0]}"/><g text-anchor="middle" transform="translate(${CX} ${CY})${grand ? ` scale(${Z})` : ""}"><text class="pr" y="-10" font-size="${sc}">${tc}</text><text class="no" y="8" font-size="${sn}">${tn}</text><text class="an" y="27">${annees(c)}</text></g>`;
+  svg += `<circle class="sec centre ${c.fil}" data-id="${id}" cx="${CX}" cy="${CY}" r="${R[0]}"/><g text-anchor="middle" transform="translate(${CX} ${CY})${grand ? ` scale(${Z})` : ""}">${PORTRAITS[id] && !c.vivant && !grand ? portrait(id, 0, -50, 21, true) : ""}<text class="pr" y="-10" font-size="${sc}">${tc}</text><text class="no" y="8" font-size="${sn}">${tn}</text><text class="an" y="27">${annees(c)}</text></g>`;
   ou[id] = { x: CX, y: CY };
   const Rm = R[gmax] + (suites ? suites * 27 * Z + 14 : 26), bas = ouverture > 200 ? CY + Rm : CY + R[0] + 26;
   svg += `<g class="legendes"><text class="legende" text-anchor="middle" x="${CX}" y="${bas + 34}">${connus} ancêtre${connus > 1 ? "s" : ""} connu${connus > 1 ? "s" : ""} · ${G} génération${G > 1 ? "s" : ""}</text>`
@@ -2802,16 +2905,37 @@ function dessinerRoue(id, ouverture, grand) {
   let g0 = Math.min(3, gmax); while (g0 < gmax && 2 * R[g0 + 1] * .55 <= cote - 40) g0++;
   const r0 = R[g0] + 8;
   const Rf = Math.max(Rm, R[gfin] + 20), lim = { x0: CX - Rf, x1: CX + Rf, y0: CY - Rf, y1: ouverture > 200 ? Math.max(b.y1, CY + Rf) : b.y1 };      // jusqu'où on peut se promener en zoomant
-  return { svg, ou, b, lim, loin, zmax: loin.length ? Math.min(60, 1.5 * seuilDe(gfin)) : Math.max(K_MAX, 1.5 * seuilDe(gmax)), cases, detail, seuilDe, b0: g0 === gmax ? b : { x0: CX - r0, x1: CX + r0, y0: CY - r0, y1: ouverture > 200 ? CY + r0 : CY + R[0] + 16 } };
+  return { svg, ou, b, lim, loin, zmax: loin.length ? Math.min(60, 1.5 * seuilDe(gfin)) : Math.max(K_MAX, 1.5 * seuilDe(gmax)), t, cases, detail, seuilDe, b0: g0 === gmax ? b : { x0: CX - r0, x1: CX + r0, y0: CY - r0, y1: ouverture > 200 ? CY + r0 : CY + R[0] + 16 } };
 }
 
 /* Le zoom sur la roue (demande de Seb, v1.97.0) : dès que les noms d'un anneau lointain deviennent lisibles à l'écran, il se montre et les
    blocs dorés reculent d'autant. Tout est dessiné d'avance : on ne fait qu'afficher ou cacher, donc un doigt posé dessus n'est jamais perdu. */
 function niveauRoue() {
   const n = foyer.loin.filter((z) => vue.k >= z).length; if (n === foyer.nLoin) return;
+  if (n) $("astuce").hidden = true;                               // il a zoomé : il a compris
   foyer.nLoin = n; const voir = (cl, oui) => { const e = special.querySelector("." + cl); if (e) e.style.display = oui ? "" : "none"; };
   for (let i = 0; i <= foyer.loin.length; i++) { if (i) voir("anneau-" + i, i <= n); voir("pile-" + i, i === n); }
   voir("legendes", !n);                                            // les anneaux lointains passent là où elles sont écrites
+}
+
+/* Le chemin (demande de Seb, v1.98.0) : on touche un ancêtre, toute la ligne qui mène à lui s'allume, le reste pâlit. Elle reste allumée une
+   fois la fiche fermée, avec les prénoms dans la carte du bas ; toucher le fond l'éteint. Un ancêtre présent à deux endroits a deux chemins. */
+function allumer(id) {
+  if (!foyer || !foyer.t) return;
+  const bouts = id && id !== foyer.id ? Object.keys(foyer.t).filter((k) => foyer.t[k] === id && foyer.cases[k]).map(Number) : [];
+  foyer.chemin = bouts.length ? id : null; foyer.ks = new Set(); foyer.route = [];
+  for (const b of bouts) for (let k = b; k > 1; k >>= 1) foyer.ks.add(String(k));
+  for (let k = bouts[0]; k >= 1; k >>= 1) foyer.route.unshift(foyer.t[k]);      // du centre jusqu'à lui, par le chemin le plus court
+  special.classList.toggle("chemin", !!bouts.length);
+  for (const e of special.querySelectorAll(".allume")) e.classList.remove("allume");
+  for (const k of foyer.ks) for (const e of special.querySelectorAll(`[data-k="${k}"], [data-t="${k}"], [data-d="${k}"]`)) e.classList.add("allume");
+  majBarre();
+}
+// Voir tout le chemin d'un coup, du centre jusqu'à l'ancêtre
+function voirChemin() {
+  const l = [...foyer.ks].map((k) => foyer.cases[k]).filter(Boolean), c = foyer.ou[foyer.id], xs = [c.x - 80, c.x + 80], ys = [c.y - 80, c.y + 80];
+  for (const q of l) { xs.push(q.x - 60, q.x + 60); ys.push(q.y - 60, q.y + 60); }
+  cadrer({ x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, .05, zoomMax(), 700);
 }
 
 // Les détails, seulement pour les cases qu'on voit et qu'on voit d'assez près : elles sont peu nombreuses, l'écran reste fluide
@@ -2821,8 +2945,12 @@ function detaillerRoue() {
   for (const k in foyer.cases) { const c = foyer.cases[k]; if (z < foyer.seuilDe(c.g)) continue;
     const x = vue.x + c.x * z, y = vue.y + c.y * z, m = c.m * z; if (x > -m && x < w + m && y > -m && y < h + m) garde.add(k); }
   special.style.setProperty("--trait", z > 1.5 ? Math.round(1500 / z) / 1000 : 1);
-  for (const e of [...special.querySelectorAll("[data-d]")]) { if (!garde.has(e.dataset.d)) special.querySelector(`[data-t="${e.dataset.d}"]`).style.display = ""; e.remove(); }      // réécrits à chaque pause : le texte suit ce qu'on regarde
-  for (const k of garde) { const e = special.querySelector(`[data-t="${k}"]`), html = foyer.detail(+k); if (!e || !html) continue; e.insertAdjacentHTML("afterend", html); e.style.display = "none"; }
+  // Réécrits à chaque pause seulement s'ils ont bougé : le texte suit ce qu'on regarde, et les photos ne clignotent pas
+  const ecrits = foyer.ecrits || (foyer.ecrits = {}), effacer = (k) => { special.querySelectorAll(`[data-d="${k}"]`).forEach((e) => e.remove()); delete ecrits[k]; };
+  for (const k in ecrits) if (!garde.has(k)) { effacer(k); special.querySelector(`[data-t="${k}"]`).style.display = ""; }
+  for (const k of garde) { const e = special.querySelector(`[data-t="${k}"]`), html = foyer.detail(+k); if (!e || !html || ecrits[k] === html) continue;
+    if (ecrits[k]) effacer(k); ecrits[k] = html; e.insertAdjacentHTML("afterend", html); e.style.display = "none";
+    if (foyer.ks && foyer.ks.has(k)) special.querySelectorAll(`[data-d="${k}"]`).forEach((x) => x.classList.add("allume")); }
 }
 
 /* ---------- La frise des vies ----------
@@ -3055,6 +3183,26 @@ function demanderCode() {
     <p id="erreur" role="alert"></p><button class="bouton plein">Ouvrir</button></form>`, "#code");
 }
 
+/* Le texte des actes (v1.98.0) pèse presque la moitié du site et ne sert que dans les fiches : il se charge une fois l'arbre affiché.
+   Une fiche ouverte avant garde des places vides (.lu-attend), remplies dès qu'il arrive. Sans réseau, la fiche suivante réessaie. */
+const ADRESSE_ACTES = "actes-lus.js?v=1.98.0&d=20261230-0548";      // publier.py en change le « &d= » à chaque publication
+let actesEnRoute = false;
+function chargerActes() {
+  if (window.ACTES_LUS || actesEnRoute) return; actesEnRoute = true;
+  const e = document.createElement("script"); e.src = ADRESSE_ACTES;
+  e.onerror = () => { actesEnRoute = false; e.remove(); };
+  e.onload = () => { for (const p of [...document.querySelectorAll(".lu-attend")]) p.outerHTML = enEntier([p.dataset.t, p.dataset.r]); };
+  document.head.append(e);
+}
+{ const vite = () => (window.requestIdleCallback ? requestIdleCallback(chargerActes, { timeout: 3000 }) : setTimeout(chargerActes, 1200)); if (document.readyState === "complete") vite(); else addEventListener("load", vite); }
+// Un acte en entier : ce qu'il dit, puis ses images, qui ne se chargent qu'une fois la partie ouverte
+function enEntier(a) {
+    if (!window.ACTES_LUS) { chargerActes(); return `<span class="lu-attend" data-t="${sur(a[0])}" data-r="${sur(a[1])}" hidden></span>`; }
+    const x = window.ACTES_LUS[a[0] + "|" + a[1]]; if (!x) return "";
+    const n = x.im.length, quoi = a[0].startsWith("Article") ? "l'article" : "l'acte";
+    return `<details class="acte-lu"><summary>${n ? "Voir " + quoi + (x.lu.length ? " et ce qu'il dit" : "") : "Ce que dit " + quoi}</summary>${x.lu.map((p) => `<p>${sur(p)}</p>`).join("")}${
+      x.im.map(([f, l, h, z], i) => `<a class="acte-image" href="actes/${f}" target="_blank" rel="noopener" data-titre="${sur(a[0])}"><img src="actes/${f}" width="${l}" height="${h}" alt="${sur(a[0])}, image ${i + 1} sur ${n}" loading="lazy">${(z || []).map(([g, t, d, b]) => `<i style="left:${g}%;top:${t}%;width:${+(d - g).toFixed(1)}%;height:${+(b - t).toFixed(1)}%"></i>`).join("")}</a>`).join("")}${n ? `<small>${sur(a[1])}. ${sur(x.lic)}. ${x.im.some((m) => m[3]) ? "En jaune, le passage qui parle de la famille. " : ""}Touchez une image pour l'agrandir.</small>` : x.pq ? `<small>${sur(x.pq)}</small>` : ""}</details>`; };
+
 /* Un seul écouteur pour tout le panneau : chaque bouton dit ce qu'il fait dans « data-act » */
 panneau.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]"); if (!b) return;
@@ -3073,6 +3221,8 @@ panneau.addEventListener("click", (e) => {
      sommaire: () => ouvrir(sommaire, true), etape: () => { const k = +b.dataset.n; ouvrir(() => visite(k), true); },
      aller: () => allerPartie($(b.dataset.ou)),
      gens: () => ouvrir(() => fiche(id)),
+     lien: () => ouvrir(() => lienAvec(id)), lier: () => { const a = premier; ouvrir(() => montrerLien(a, id)); },
+     cheminRoue: () => { fermer(); focaliser(id, "roue"); allumer(b.dataset.b); voirChemin(); },
      // « Voir l'acte » : on glisse l'image sous la ligne (un second appui la retire) ; toucher l'image l'ouvre en grand
      acte: () => { const li = b.closest("li"), f = li.querySelector("figure"); if (f) { f.remove(); b.textContent = "Voir l'acte"; return; }
        li.insertAdjacentHTML("beforeend", `<figure><a href="${sur(b.dataset.img.replace("/1400,/", "/full/"))}" target="_blank" rel="noopener"><img src="${sur(b.dataset.img)}" alt="Image de l'acte dans le registre"></a><figcaption>Image : ${b.dataset.img.includes("archives.paris.fr") ? "Archives de Paris" : "Mémoire des hommes, ministère des Armées"}. Touchez-la pour l'agrandir.</figcaption></figure>`);
@@ -3230,9 +3380,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.97.0"></script>
-  <script src="pdf.js?v=1.97.0"></script>
-  <script src="export.js?v=1.97.0"></script>
-  <script src="film.js?v=1.97.0"></script>
+  <script src="carte.js?v=1.98.0"></script>
+  <script src="pdf.js?v=1.98.0"></script>
+  <script src="export.js?v=1.98.0"></script>
+  <script src="film.js?v=1.98.0"></script>
 </body>
 </html>
