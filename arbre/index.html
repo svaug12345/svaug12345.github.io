@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.98.0
+  Version 1.99.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.99.0 (30/12/2026) : premières images libres de droits des bibliothèques (accord de Seb) : Maurice Schilles (quatre photos, BnF) et Joseph Chiarisolo (deux dessins de presse de 1896), avec leur portrait dans la roue ; le journaliste de l'affaire Lebaudy est bien Joseph ;
    • v1.98.0 (30/12/2026) : roue et éventail : toucher un ancêtre allume tout le chemin qui mène à lui, avec les prénoms dans la carte du bas (allumer(), voirChemin()) ; de tout près, le portrait de ceux dont on a la photo (PORTRAITS) ; une phrase d'aide, une seule fois ; « Quel lien entre eux ? » (lienEntre(), montrerLien()) : l'ancêtre commun de deux personnes et les deux chemins ; actes-lus.js se charge après l'affichage (chargerActes()).
    • v1.97.0 (30/12/2026) : roue et éventail : au bord, un bloc doré par génération qui reste ; en zoomant, ils deviennent les vrais ancêtres, puis chaque case dit naissance, mariage, décès et métier ; les toucher fait repartir la roue de là ;
    • v1.96.0 (30/12/2026) : quelqu'un est choisi : le menu donne les chiffres de SON arbre ; page « Les vues » réparée (style perdu en v1.63.0) ;
@@ -972,17 +973,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.98.0&d=20261230-0548"></script>
-  <script src="racines.js?v=1.98.0"></script>
-  <script src="recits.js?v=1.98.0&d=20261230-0548"></script>
-  <script src="famille.js?v=1.98.0&d=20261230-0548"></script>
-  <script src="nommes.js?v=1.98.0&d=20261230-0548"></script>
-  <script src="extraits.js?v=1.98.0&d=20261230-0548"></script>
-  <script src="visionneuse.js?v=1.98.0"></script>
-  <script src="lieux.js?v=1.98.0&d=20261230-0548"></script>
+  <script src="ancetres.js?v=1.99.0&d=20261230-1310"></script>
+  <script src="racines.js?v=1.99.0"></script>
+  <script src="recits.js?v=1.99.0&d=20261230-1310"></script>
+  <script src="famille.js?v=1.99.0&d=20261230-1310"></script>
+  <script src="nommes.js?v=1.99.0&d=20261230-1310"></script>
+  <script src="extraits.js?v=1.99.0&d=20261230-1310"></script>
+  <script src="visionneuse.js?v=1.99.0"></script>
+  <script src="lieux.js?v=1.99.0&d=20261230-1310"></script>
   <script>
 "use strict";
-const VERSION = "1.98.0";
+const VERSION = "1.99.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -2764,7 +2765,8 @@ const PORTRAITS = {
   louisd: ["louis-domissy", 474, 628, 237, 250, 215], felixeug: ["felix-eugene-mermet", 761, 1000, 384, 365, 225],
   abbeeugene: ["abbe-ceccaldi-1", 705, 1100, 360, 400, 225], charlesm: ["charles-mermet-75e", 480, 557, 245, 210, 155],
   philippecec: ["philippe-ceccaldi-uniforme", 565, 1200, 302, 185, 85], eugenecec: ["eugene-ceccaldi-1936", 255, 248, 128, 72, 70],
-  masanson: ["max-sanson-1949", 247, 500, 98, 165, 78] };
+  masanson: ["max-sanson-1949", 247, 500, 98, 165, 78],
+  maurices: ["schilles-1909", 500, 793, 228, 128, 70], jpchiarisolo: ["chiarisolo-1896-ralliement", 663, 874, 330, 320, 225] };
 // Un portrait rond, posé en (x, y), de rayon r : toujours droit, même quand le texte de la case penche
 function portrait(q, x, y, r, fixe) {
   const [f, l, h, cx, cy, rayon] = PORTRAITS[q], e = Math.round(r / rayon * 1e4) / 1e4, n = `rond-${q}-${Math.round(x)}-${Math.round(y)}`;
@@ -3185,7 +3187,7 @@ function demanderCode() {
 
 /* Le texte des actes (v1.98.0) pèse presque la moitié du site et ne sert que dans les fiches : il se charge une fois l'arbre affiché.
    Une fiche ouverte avant garde des places vides (.lu-attend), remplies dès qu'il arrive. Sans réseau, la fiche suivante réessaie. */
-const ADRESSE_ACTES = "actes-lus.js?v=1.98.0&d=20261230-0548";      // publier.py en change le « &d= » à chaque publication
+const ADRESSE_ACTES = "actes-lus.js?v=1.99.0&d=20261230-1310";      // publier.py en change le « &d= » à chaque publication
 let actesEnRoute = false;
 function chargerActes() {
   if (window.ACTES_LUS || actesEnRoute) return; actesEnRoute = true;
@@ -3380,9 +3382,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.98.0"></script>
-  <script src="pdf.js?v=1.98.0"></script>
-  <script src="export.js?v=1.98.0"></script>
-  <script src="film.js?v=1.98.0"></script>
+  <script src="carte.js?v=1.99.0"></script>
+  <script src="pdf.js?v=1.99.0"></script>
+  <script src="export.js?v=1.99.0"></script>
+  <script src="film.js?v=1.99.0"></script>
 </body>
 </html>
