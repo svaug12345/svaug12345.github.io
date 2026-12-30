@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.100.0
+  Version 1.101.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.101.0 (30/12/2026) : l'animation d'attente se voit à chaque ouverture ; en version courte (accélérée) quand la page est vite prête (finAttente()) ; si un fichier manque, l'écran le dit et propose « Réessayer ».
    • v1.100.0 (30/12/2026) : un écran d'attente à l'ouverture (#attente, un petit arbre qui pousse, finAttente()) ; ouverture plus rapide : la place de chacun est gardée sur l'appareil (placer(), « arbre.places »), fusionner() et disposer() relisent moins de listes.
    • v1.99.0 (30/12/2026) : premières images libres de droits des bibliothèques (accord de Seb) : Maurice Schilles (quatre photos, BnF) et Joseph Chiarisolo (deux dessins de presse de 1896), avec leur portrait dans la roue ; le journaliste de l'affaire Lebaudy est bien Joseph ;
    • v1.98.0 (30/12/2026) : roue et éventail : toucher un ancêtre allume tout le chemin qui mène à lui, avec les prénoms dans la carte du bas (allumer(), voirChemin()) ; de tout près, le portrait de ceux dont on a la photo (PORTRAITS) ; une phrase d'aide, une seule fois ; « Quel lien entre eux ? » (lienEntre(), montrerLien()) : l'ancêtre commun de deux personnes et les deux chemins ; actes-lus.js se charge après l'affichage (chargerActes()).
@@ -928,6 +929,7 @@
     #attente strong { margin-top: 14px; font: 400 26px/1.4 var(--main); }
     #attente p { position: relative; width: 100%; height: 26px; margin: 6px 0 0; font-size: 17px; color: #dbe4f7; }
     #attente span { position: absolute; inset: 0; opacity: 0; animation: attente-mot 8.8s calc(var(--n) * 2.2s) infinite; }
+    #attente.panne { animation: none; }  #attente.panne .fil::after { display: none; }  #attente-encore { margin-top: 14px; border-color: #fff; background: #fff; }
     @keyframes attente-fil { from { transform: scaleX(0); } }
     @keyframes attente-carte { from { transform: scale(0); opacity: 0; } }
     @keyframes attente-souffle { 50% { translate: 0 -3px; } }
@@ -939,7 +941,19 @@
 </head>
 <body>
   <!-- L'écran d'attente (v1.100.0) : visible tout de suite, avant les données ; finAttente() le retire quand l'arbre est dessiné -->
-  <div id="attente" role="status"><div class="pousse" aria-hidden="true"><i class="fil" style="left:140px;top:222px;width:91px;rotate:-139.0deg;--c:var(--v);--t:0.15s;--e:0"></i><i class="fil" style="left:140px;top:222px;width:91px;rotate:-41.0deg;--c:var(--l);--t:0.15s;--e:0"></i><i class="fil" style="left:71px;top:162px;width:71px;rotate:-118.7deg;--c:var(--v);--t:0.60s;--e:1"></i><i class="fil" style="left:71px;top:162px;width:71px;rotate:-61.3deg;--c:var(--b);--t:0.60s;--e:1"></i><i class="fil" style="left:209px;top:162px;width:71px;rotate:-118.7deg;--c:var(--g);--t:0.60s;--e:1"></i><i class="fil" style="left:209px;top:162px;width:71px;rotate:-61.3deg;--c:var(--l);--t:0.60s;--e:1"></i><i class="fil" style="left:37px;top:100px;width:64px;rotate:-105.3deg;--c:var(--v);--t:1.05s;--e:2"></i><i class="fil" style="left:37px;top:100px;width:64px;rotate:-74.7deg;--c:var(--b);--t:1.05s;--e:2"></i><i class="fil" style="left:105px;top:100px;width:64px;rotate:-105.3deg;--c:var(--g);--t:1.05s;--e:2"></i><i class="fil" style="left:105px;top:100px;width:64px;rotate:-74.7deg;--c:var(--l);--t:1.05s;--e:2"></i><i class="fil" style="left:175px;top:100px;width:64px;rotate:-105.3deg;--c:var(--m);--t:1.05s;--e:2"></i><i class="fil" style="left:175px;top:100px;width:64px;rotate:-74.7deg;--c:var(--v);--t:1.05s;--e:2"></i><i class="fil" style="left:243px;top:100px;width:64px;rotate:-105.3deg;--c:var(--l);--t:1.05s;--e:2"></i><i class="fil" style="left:243px;top:100px;width:64px;rotate:-74.7deg;--c:var(--b);--t:1.05s;--e:2"></i><b style="left:108px;top:202.8px;width:64px;height:38.4px;--c:var(--v);--t:0.00s"></b><b style="left:47px;top:147.6px;width:48px;height:28.8px;--c:var(--v);--t:0.45s"></b><b style="left:185px;top:147.6px;width:48px;height:28.8px;--c:var(--l);--t:0.49s"></b><b style="left:19px;top:89.2px;width:36px;height:21.6px;--c:var(--v);--t:0.90s"></b><b style="left:87px;top:89.2px;width:36px;height:21.6px;--c:var(--b);--t:0.94s"></b><b style="left:157px;top:89.2px;width:36px;height:21.6px;--c:var(--g);--t:0.98s"></b><b style="left:225px;top:89.2px;width:36px;height:21.6px;--c:var(--l);--t:1.02s"></b><b style="left:10px;top:32px;width:20px;height:12px;--c:var(--v);--t:1.35s"></b><b style="left:44px;top:32px;width:20px;height:12px;--c:var(--b);--t:1.39s"></b><b style="left:78px;top:32px;width:20px;height:12px;--c:var(--g);--t:1.43s"></b><b style="left:112px;top:32px;width:20px;height:12px;--c:var(--l);--t:1.47s"></b><b style="left:148px;top:32px;width:20px;height:12px;--c:var(--m);--t:1.51s"></b><b style="left:182px;top:32px;width:20px;height:12px;--c:var(--v);--t:1.55s"></b><b style="left:216px;top:32px;width:20px;height:12px;--c:var(--l);--t:1.59s"></b><b style="left:250px;top:32px;width:20px;height:12px;--c:var(--b);--t:1.63s"></b></div><strong>L'arbre de famille</strong><p><span style="--n:0">On réveille les ancêtres…</span><span style="--n:1">On recoud les branches…</span><span style="--n:2">On dépoussière les registres…</span><span style="--n:3">On rassemble tout le monde…</span></p></div>
+  <div id="attente" role="status"><div class="pousse" aria-hidden="true"><i class="fil" style="left:140px;top:222px;width:91px;rotate:-139.0deg;--c:var(--v);--t:0.15s;--e:0"></i><i class="fil" style="left:140px;top:222px;width:91px;rotate:-41.0deg;--c:var(--l);--t:0.15s;--e:0"></i><i class="fil" style="left:71px;top:162px;width:71px;rotate:-118.7deg;--c:var(--v);--t:0.60s;--e:1"></i><i class="fil" style="left:71px;top:162px;width:71px;rotate:-61.3deg;--c:var(--b);--t:0.60s;--e:1"></i><i class="fil" style="left:209px;top:162px;width:71px;rotate:-118.7deg;--c:var(--g);--t:0.60s;--e:1"></i><i class="fil" style="left:209px;top:162px;width:71px;rotate:-61.3deg;--c:var(--l);--t:0.60s;--e:1"></i><i class="fil" style="left:37px;top:100px;width:64px;rotate:-105.3deg;--c:var(--v);--t:1.05s;--e:2"></i><i class="fil" style="left:37px;top:100px;width:64px;rotate:-74.7deg;--c:var(--b);--t:1.05s;--e:2"></i><i class="fil" style="left:105px;top:100px;width:64px;rotate:-105.3deg;--c:var(--g);--t:1.05s;--e:2"></i><i class="fil" style="left:105px;top:100px;width:64px;rotate:-74.7deg;--c:var(--l);--t:1.05s;--e:2"></i><i class="fil" style="left:175px;top:100px;width:64px;rotate:-105.3deg;--c:var(--m);--t:1.05s;--e:2"></i><i class="fil" style="left:175px;top:100px;width:64px;rotate:-74.7deg;--c:var(--v);--t:1.05s;--e:2"></i><i class="fil" style="left:243px;top:100px;width:64px;rotate:-105.3deg;--c:var(--l);--t:1.05s;--e:2"></i><i class="fil" style="left:243px;top:100px;width:64px;rotate:-74.7deg;--c:var(--b);--t:1.05s;--e:2"></i><b style="left:108px;top:202.8px;width:64px;height:38.4px;--c:var(--v);--t:0.00s"></b><b style="left:47px;top:147.6px;width:48px;height:28.8px;--c:var(--v);--t:0.45s"></b><b style="left:185px;top:147.6px;width:48px;height:28.8px;--c:var(--l);--t:0.49s"></b><b style="left:19px;top:89.2px;width:36px;height:21.6px;--c:var(--v);--t:0.90s"></b><b style="left:87px;top:89.2px;width:36px;height:21.6px;--c:var(--b);--t:0.94s"></b><b style="left:157px;top:89.2px;width:36px;height:21.6px;--c:var(--g);--t:0.98s"></b><b style="left:225px;top:89.2px;width:36px;height:21.6px;--c:var(--l);--t:1.02s"></b><b style="left:10px;top:32px;width:20px;height:12px;--c:var(--v);--t:1.35s"></b><b style="left:44px;top:32px;width:20px;height:12px;--c:var(--b);--t:1.39s"></b><b style="left:78px;top:32px;width:20px;height:12px;--c:var(--g);--t:1.43s"></b><b style="left:112px;top:32px;width:20px;height:12px;--c:var(--l);--t:1.47s"></b><b style="left:148px;top:32px;width:20px;height:12px;--c:var(--m);--t:1.51s"></b><b style="left:182px;top:32px;width:20px;height:12px;--c:var(--v);--t:1.55s"></b><b style="left:216px;top:32px;width:20px;height:12px;--c:var(--l);--t:1.59s"></b><b style="left:250px;top:32px;width:20px;height:12px;--c:var(--b);--t:1.63s"></b></div><strong>L'arbre de famille</strong><p><span style="--n:0">On réveille les ancêtres…</span><span style="--n:1">On recoud les branches…</span><span style="--n:2">On dépoussière les registres…</span><span style="--n:3">On rassemble tout le monde…</span></p><button id="attente-encore" class="bouton" hidden>Réessayer</button></div>
+  <script>
+    /* Un fichier manque (réseau coupé en route) : la page s'arrête sur une erreur avant d'avoir dessiné l'arbre. Plutôt que d'animer pour rien,
+       on le dit et on propose de recharger (v1.101.0). Une fois l'écran d'attente parti, ceci ne fait plus rien. */
+    (() => {
+      const panne = () => {
+        const e = document.getElementById("attente"); if (!e || e.classList.contains("part") || e.classList.contains("panne")) return;
+        e.classList.add("panne"); e.querySelector("p").textContent = "Le chargement s'est arrêté en route.";
+        const b = document.getElementById("attente-encore"); b.hidden = false; b.onclick = () => location.reload();
+      };
+      addEventListener("error", (x) => { if (x instanceof ErrorEvent) panne(); }); addEventListener("unhandledrejection", panne);
+    })();
+  </script>
   <main id="scene" aria-label="Arbre de famille : glisser pour se déplacer, pincer pour zoomer">
     <div id="monde"><svg id="fils" viewBox="0 0 3620 2160" aria-hidden="true"></svg><svg id="special" role="group" aria-label="Vue spéciale : toucher une case ouvre la fiche"></svg></div>
     <div id="frise" aria-hidden="true"></div>
@@ -998,17 +1012,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.100.0&d=20261230-1310"></script>
-  <script src="racines.js?v=1.100.0"></script>
-  <script src="recits.js?v=1.100.0&d=20261230-1310"></script>
-  <script src="famille.js?v=1.100.0&d=20261230-1310"></script>
-  <script src="nommes.js?v=1.100.0&d=20261230-1310"></script>
-  <script src="extraits.js?v=1.100.0&d=20261230-1310"></script>
-  <script src="visionneuse.js?v=1.100.0"></script>
-  <script src="lieux.js?v=1.100.0&d=20261230-1310"></script>
+  <script src="ancetres.js?v=1.101.0&d=20261230-1310"></script>
+  <script src="racines.js?v=1.101.0"></script>
+  <script src="recits.js?v=1.101.0&d=20261230-1310"></script>
+  <script src="famille.js?v=1.101.0&d=20261230-1310"></script>
+  <script src="nommes.js?v=1.101.0&d=20261230-1310"></script>
+  <script src="extraits.js?v=1.101.0&d=20261230-1310"></script>
+  <script src="visionneuse.js?v=1.101.0"></script>
+  <script src="lieux.js?v=1.101.0&d=20261230-1310"></script>
   <script>
 "use strict";
-const VERSION = "1.100.0";
+const VERSION = "1.101.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3268,7 +3282,7 @@ function demanderCode() {
 
 /* Le texte des actes (v1.98.0) pèse presque la moitié du site et ne sert que dans les fiches : il se charge une fois l'arbre affiché.
    Une fiche ouverte avant garde des places vides (.lu-attend), remplies dès qu'il arrive. Sans réseau, la fiche suivante réessaie. */
-const ADRESSE_ACTES = "actes-lus.js?v=1.100.0&d=20261230-1310";      // publier.py en change le « &d= » à chaque publication
+const ADRESSE_ACTES = "actes-lus.js?v=1.101.0&d=20261230-1310";      // publier.py en change le « &d= » à chaque publication
 let actesEnRoute = false;
 function chargerActes() {
   if (window.ACTES_LUS || actesEnRoute) return; actesEnRoute = true;
@@ -3428,10 +3442,21 @@ addEventListener("keydown", (e) => {
 });
 addEventListener("resize", appliquer);
 
-// L'arbre est dessiné : l'écran d'attente s'efface, une fois l'image vraiment à l'écran (deux images plus tard)
+/* L'arbre est dessiné : l'écran d'attente s'efface, mais jamais avant que son petit arbre ait fini de pousser (demande de Seb, v1.101.0 :
+   l'animation se voit à chaque ouverture). Si la page est prête avant, la pousse accélère : c'est la version courte, un peu plus d'une seconde.
+   On compte à partir du moment où l'animation est vraiment à l'écran, pas du début du chargement. La promesse est tenue quand l'écran commence
+   à s'effacer : le code famille et le choix des familles attendent ce moment, sinon ils passeraient par-dessus. */
+const POUSSE = 2130, COURTE = 1200;          // la pousse à sa vitesse normale ; la même quand la page est prête tout de suite (millisecondes)
 function finAttente() {
-  const e = $("attente"); if (!e) return;
-  requestAnimationFrame(() => requestAnimationFrame(() => { e.classList.add("part"); setTimeout(() => e.remove(), 500); }));
+  const e = $("attente"); if (!e) return Promise.resolve();
+  return new Promise((suite) => requestAnimationFrame(() => requestAnimationFrame(() => {
+    const pousses = e.getAnimations({ subtree: true }).filter((a) => /^attente-(fil|carte)$/.test(a.animationName));
+    const vu = Math.max(0, ...pousses.map((a) => a.currentTime || 0)), reste = Math.max(0, POUSSE - vu);
+    let duree = pousses.length ? Math.min(reste, Math.max(450, COURTE - vu)) : 800;      // mouvement réduit : le petit arbre, immobile, un court instant
+    if (reste && pousses.length) for (const a of pousses) a.updatePlaybackRate(reste / duree);
+    if (duree) duree += 200;                                                              // le temps de le voir entier
+    setTimeout(() => { e.classList.add("part"); setTimeout(() => e.remove(), 500); suite(); }, duree);
+  })));
 }
 (async function demarrer() {
   // Lien partagé « …/arbre/#code=xxxx » : ce qui suit le # n'est jamais envoyé
@@ -3453,14 +3478,15 @@ function finAttente() {
   // v1.16.0 : on arrive sur la famille proche du point de départ (toute la famille reste à un bouton)
   // v1.17.0 : avec un choix de familles, on arrive sur leur feuille (voir ouvrirArbre)
   if (voulu) toutVoir(0); else ouvrirArbre();
-  finAttente();
+  const attendu = finAttente();
   let r = code ? await dechiffrer(code) : "";
   // Pas de code gardé, ou un code qui n'est plus le bon : on le demande (même en arrivant par le lien d'une fiche).
   // Sans réseau, on ne demande rien : le code gardé est peut-être bon.
-  if ((r === MAUVAIS_CODE || !code) && await demanderEntree(r === MAUVAIS_CODE)) r = "ok";
+  if (r === MAUVAIS_CODE || !code) { await attendu; if (await demanderEntree(r === MAUVAIS_CODE)) r = "ok"; }
   if (r === "ok") {
-    dessiner(); if (!etroit()) accueil(); if (!voulu) ouvrirArbre();
+    dessiner(); if (!etroit()) accueil(); if (!voulu) ouvrirArbre();      // le plus souvent encore caché sous l'écran d'attente
   }
+  await attendu;
   if (voulu && A.personnes[voulu] && !A.personnes[voulu].fantome) ouvrir(() => fiche(voulu));
   else if (lireFamilles() === null) demanderFamilles();                    // première visite (un lien vers une fiche, lui, s'ouvre sans question)
 })();
@@ -3469,9 +3495,9 @@ function finAttente() {
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.100.0"></script>
-  <script src="pdf.js?v=1.100.0"></script>
-  <script src="export.js?v=1.100.0"></script>
-  <script src="film.js?v=1.100.0"></script>
+  <script src="carte.js?v=1.101.0"></script>
+  <script src="pdf.js?v=1.101.0"></script>
+  <script src="export.js?v=1.101.0"></script>
+  <script src="film.js?v=1.101.0"></script>
 </body>
 </html>
