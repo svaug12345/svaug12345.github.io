@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.95.0
+  Version 1.96.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.96.0 (30/12/2026) : quelqu'un est choisi : le menu donne les chiffres de SON arbre ; page « Les vues » réparée (style perdu en v1.63.0) ;
    • v1.95.0 (30/12/2026) : branche Vaugoude : dix-neuf actes de l'Eure, six ancêtres de plus (Vaugoude et Deschamps, près de Falaise ; Lamy, Cresté, Le Blanc, Harasse) ; le mariage de 1761 est du 26 octobre, pas du 26 décembre ;
    • v1.94.0 (30/12/2026) : une nuit de recherches : 931 actes et 607 personnes nouvelles, surtout en Seine-Maritime, dans la Somme, en Savoie, en Isère et dans la Drôme ; une branche corse remonte à Malte ; correction : « après le 28/04/1829 » s'écrivait « NaN avril 1829 » ;
    • v1.93.0 (30/12/2026) : Carole et Laura, les sœurs de Cathy ;
@@ -498,6 +499,10 @@
     #special .vie.moi, #special .vie.choisie { stroke: #fff; stroke-width: 3.5; }
     #special .vn { fill: #fff; font-size: 15px; font-weight: 700; }  #special .vn tspan { font-weight: 400; fill: #c9d6f7; font-variant-numeric: lining-nums; }
     /* Dans le panneau : le choix d'une vue, les deux listes numérotées, les repères d'une fiche */
+    /* Le socle des boutons larges (page « Les vues ») : effacé par erreur en v1.63.0, remis en v1.96.0. Doit rester AVANT « .vues » */
+    .branches { display: grid; gap: 8px; margin-top: 14px; }
+    .branches button { width: 100%; min-height: 56px; padding: 9px 12px; border: 1px solid #b9c6e8; border-radius: 6px; background: #edf2fe; text-align: left; line-height: 1.25; font-size: 15px; color: var(--gris); }
+    .branches strong { display: block; font-size: 18px; font-weight: 800; color: var(--encre); }
     .vues button { display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; align-items: center; color: var(--gris); font-size: 15px; }
     .vues button:disabled { opacity: .45; }
     .vues button[aria-current] { border-color: var(--toile); box-shadow: inset 0 0 0 1px var(--toile); }
@@ -949,18 +954,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.95.0&d=20261230-0548"></script>
-  <script src="racines.js?v=1.95.0"></script>
-  <script src="recits.js?v=1.95.0&d=20261230-0548"></script>
-  <script src="famille.js?v=1.95.0&d=20261230-0548"></script>
-  <script src="nommes.js?v=1.95.0&d=20261230-0548"></script>
-  <script src="extraits.js?v=1.95.0&d=20261230-0548"></script>
-  <script src="actes-lus.js?v=1.95.0&d=20261230-0548"></script>
-  <script src="visionneuse.js?v=1.95.0"></script>
-  <script src="lieux.js?v=1.95.0&d=20261230-0548"></script>
+  <script src="ancetres.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="racines.js?v=1.96.0"></script>
+  <script src="recits.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="famille.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="nommes.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="extraits.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="actes-lus.js?v=1.96.0&d=20261230-0548"></script>
+  <script src="visionneuse.js?v=1.96.0"></script>
+  <script src="lieux.js?v=1.96.0&d=20261230-0548"></script>
   <script>
 "use strict";
-const VERSION = "1.95.0";
+const VERSION = "1.96.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -1933,18 +1938,24 @@ function fermer(parLeTelephone) {
 const tousGens = () => Object.entries(A.personnes).filter(([, p]) => !p.fantome);   // tout le monde, sauf le « père inconnu »
 const gens = () => (famSet ? tousGens().filter(([id]) => famSet.has(id)) : tousGens());   // ceux des familles choisies
 
-function accueil() {
+// Quelqu'un est choisi : le titre et les chiffres du menu sont ceux de son arbre (demande de Seb, v1.96.0) ; « tous » = les familles entières
+function accueil(voulu) {
   choisir(); etape = -1; pile = []; vueCourante = accueil;
-  const P = gens().map(([, p]) => p), rangs = P.map((p) => p.r);
-  montrer(`${CROIX}<h1>L'arbre de famille</h1>
-    <p class="chapo">${P.length} vies · ${Math.max(...rangs) - Math.min(...rangs) + 1} générations · de ${Math.min(...P.map((p) => (lire(p.n) || {}).a || 9999))} à aujourd'hui</p>
-    ${famSet ? `<p>Familles affichées : <b>${mesFamilles.map((k) => sur(FAMILLES.find((f) => f.id === k).nom)).concat(mesBranches.map((q) => "branche " + deQui(sur(nomEntier(q))))).join(", ")}</b>. <button class="lien" data-act="familles">Changer</button></p>` : ""}
-    <p>${famSet ? "" : "Un champion olympique, un enfant sans père devenu bâtisseur de Paris, une mariée de 14 ans… "}${etroit() ? "Touchez quelqu'un sur l'arbre pour voir le sien" : "Touchez une étiquette pour lire une vie"}, ou choisissez.</p>
+  const { id: sujet, gens: siens, dit } = deQuiOnParle(voulu);
+  const P = siens.map(([, x]) => x), rangs = P.map((x) => x.r), haut = sujet && Object.keys(montee(sujet)).length > 1;
+  const debut = Math.min(...P.map((x) => (lire(x.n) || {}).a || 9999)), nGen = Math.max(...rangs) - Math.min(...rangs) + 1;
+  const nb = sujet ? P.length - 1 : P.length, mot = !sujet ? "vies" : haut ? `ancêtre${nb > 1 ? "s" : ""}` : `proche${nb > 1 ? "s" : ""}`;
+  const etoiles = sujet ? combienFigures(sujet) : P.filter((x) => x.figure).length;
+  montrer(`${CROIX}<h1>${sujet ? `L'arbre ${deQui(sur(nomEntier(sujet)))}` : "L'arbre de famille"}</h1>
+    <p class="chapo">${nb.toLocaleString("fr-FR")} ${mot} · ${nGen} génération${nGen > 1 ? "s" : ""}${debut === 9999 ? "" : sujet ? ` · depuis ${debut}` : ` · de ${debut} à aujourd'hui`}</p>
+    ${sujet ? `<p class="de-qui"><button class="lien" data-act="accueil" data-id="tous">Voir toute la famille</button></p>` : dit("accueil")}
+    ${sujet ? "" : famSet ? `<p>Familles affichées : <b>${mesFamilles.map((k) => sur(FAMILLES.find((f) => f.id === k).nom)).concat(mesBranches.map((q) => "branche " + deQui(sur(nomEntier(q))))).join(", ")}</b>. <button class="lien" data-act="familles">Changer</button></p>` : ""}
+    <p>${famSet || sujet ? "" : "Un champion olympique, un enfant sans père devenu bâtisseur de Paris, une mariée de 14 ans… "}${etroit() ? "Touchez quelqu'un sur l'arbre pour voir le sien" : "Touchez une étiquette pour lire une vie"}, ou choisissez.</p>
     <button class="champ" data-act="cherche">${LOUPE} Chercher un prénom, un nom, un village…</button>
     <div class="menu">
       ${A.visite.length ? `<button class="fort" data-act="visite"><strong>La visite guidée</strong>${A.visite.length} étape${A.visite.length > 1 ? "s" : ""}, à partir de ${sur(A.visite[0].an)}</button>` : ""}
       <button data-act="film"><strong>▶ Le film</strong>L'arbre qui pousse, année après année</button>
-      <button data-act="figures"><strong>★ Les figures</strong>${P.filter((p) => p.figure).length} destins pas ordinaires</button>
+      <button data-act="${sujet && etoiles ? "figuresDe" : "figures"}" data-id="${sujet}"><strong>★ Les figures</strong>${sujet && !etoiles ? "Celles de toute la famille" : `${etoiles} destin${etoiles > 1 ? "s" : ""} pas ordinaire${etoiles > 1 ? "s" : ""}`}</button>
       <button data-act="vues"><strong>Les vues</strong>Roue, éventail, frise…</button>
       <button data-act="carte"><strong>La carte</strong>Leurs lieux, leurs déplacements</button>
       <button data-act="familles"><strong>Les familles</strong>Choisir celles qu'on affiche</button>
@@ -1953,7 +1964,7 @@ function accueil() {
       <button data-act="chiffres"><strong>En chiffres</strong>Records et curiosités</button>
       <button data-act="liste"><strong>La liste</strong>Tout le monde, par génération</button>
       <button data-act="manques"><strong>Parents inconnus</strong>Où l'arbre s'arrête, et où chercher</button>
-      <button data-act="noms"><strong>Les noms</strong>${new Set(P.map((p) => p.nom)).size} noms de famille</button>
+      <button data-act="noms"><strong>Les noms</strong>${new Set(gens().map(([, x]) => x.nom)).size} noms de famille</button>
       <button data-act="sources"><strong>Les sources</strong>Et ce qui reste à prouver</button>
     </div>
     ${ephemeride()}
@@ -2951,7 +2962,7 @@ function demanderCode() {
 panneau.addEventListener("click", (e) => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const id = b.dataset.id, n = etape;
-  ({ fermer, accueil, retour: () => reculer(),
+  ({ fermer, accueil: () => accueil(id), retour: () => reculer(),
      figures: () => ouvrir(figures), figuresDe: () => ouvrir(() => figuresDe(id)), noms: () => ouvrir(noms), nom: () => ouvrir(() => porteurs(id)),
      foyer: () => { const fin = foyer && foyer.id === id; fermer(); if (fin) toutLeMonde(); else voirDe(id); }, tout: () => { fermer(); toutLeMonde(); },
      fratrie: () => { if (etroit()) { fermer(); basculerFratrie(id); } else { basculerFratrie(id); b.textContent = libelleFratrie(id); } },
@@ -3122,9 +3133,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.95.0"></script>
-  <script src="pdf.js?v=1.95.0"></script>
-  <script src="export.js?v=1.95.0"></script>
-  <script src="film.js?v=1.95.0"></script>
+  <script src="carte.js?v=1.96.0"></script>
+  <script src="pdf.js?v=1.96.0"></script>
+  <script src="export.js?v=1.96.0"></script>
+  <script src="film.js?v=1.96.0"></script>
 </body>
 </html>
