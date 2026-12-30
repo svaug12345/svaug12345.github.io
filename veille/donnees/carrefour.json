@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-30T12:57+00:00",
+ "maj": "2026-12-30T20:18+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,18 @@
   }
  ],
  "articles": [
+  {
+   "id": "438481f4da1d",
+   "titre": "Colruyt, Carrefour, Delhaize… voici à quelle heure les magasins ferment ce jeudi 31 décembre",
+   "lien": "https://www.lesoir.be/790963/article/2026-12-30/colruyt-carrefour-delhaize-voici-quelle-heure-les-magasins-ferment-ce-jeudi-31",
+   "source": "autres",
+   "media": "Le Soir",
+   "site": "lesoir.be",
+   "date": "2026-12-30T15:53+00:00",
+   "vu_le": "2026-12-30T20:18+00:00",
+   "resume": "",
+   "enrichi": "2026-12-30"
+  },
   {
    "id": "e6afe688c68a",
    "titre": "Les 10 événements qui ont marqué 2026 dans la grande distribution",
