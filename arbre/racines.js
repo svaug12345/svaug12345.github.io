@@ -128,11 +128,13 @@ window.RACINES = {
     fil: "v",
     deja: { 1: "jbv" },
     gens: [
-      [2, "Vaugoude", "Jean Baptiste", "vers 1727", "", "17/05/1807", "Breuilpont (Eure)", "Jardinier. Sa fille Julie se marie en 1785 avec Jean Blanchard."],
-      [3, "Lamy", "Marie Anne", "1746", "", "25/07/1816", "Breuilpont (Eure)", "Marie Anne Thérèse de ses prénoms complets."],
-      [4, "Vaugoude", "Jean", "vers 1703", "", "31/07/1785", "Chanu", "Le plus ancien Vaugoude retrouvé. Un autre fils, Claude, se marie en 1769 avec Marie-Anne Terrier. Le Chanu de son décès est sans doute celui de l'Eure, tout près de Breuilpont, et non celui de l'Orne."],
-      [5, "Menier", "Geneviève", "", "", "", "", "Son nom est difficile à lire dans l'acte de mariage de son fils Claude, en 1769."], [6, "Lamy", "Pierre"], [7, "Le Blanc", "Marie"]
+      [2, "Vaugoude", "Jean Baptiste", "10/05/1729", "Saint-Étienne-du-Vauvray (Eure)", "17/05/1807", "Breuilpont (Eure)", "Jardinier. Sa fille Julie se marie en 1785 avec Jean Blanchard."],
+      [3, "Lamy", "Marie Anne", "19/02/1746", "Merey (Eure)", "25/07/1816", "Breuilpont (Eure)", "Marie Anne Thérèse de ses prénoms complets."],
+      [4, "Vaugoude", "Jean", "vers 1708", "Saint-Germain-Langot (Calvados)", "31/07/1785", "Chanu", "Un autre fils, Claude, se marie en 1769 avec Marie-Anne Terrier. Le Chanu de son décès est sans doute celui de l'Eure, tout près de Breuilpont, et non celui de l'Orne."],
+      [5, "Mesnier", "Geneviève", "15/02/1701", "Saint-Étienne-du-Vauvray (Eure)", "après octobre 1761", "", "Son nom s'écrit de bien des façons : Mainier, Maynier, Mesnier, Menier."],
+      [6, "Lamy", "Pierre", "mars 1714", "La Boissière (Eure)", "après octobre 1761", ""],
+      [7, "Le Blanc", "Marie", "vers 1708", "", "4/01/1747", "Merey (Eure)"]
     ],
-    mariages: { 2: ["26/12/1761", "Merey (Eure)"], 4: ["1728"] }
+    mariages: { 2: ["26/10/1761", "Merey (Eure)"], 4: ["3/02/1728", "Saint-Étienne-du-Vauvray (Eure)"], 6: ["21/11/1740", "Merey (Eure)"] }
   }
 };

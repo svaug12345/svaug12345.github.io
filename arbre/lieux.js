@@ -115,6 +115,8 @@ window.LIEUX = {
   "Médan (Yvelines)": ["Médan", "Yvelines", 48.956, 1.986],
   "Mélamare (Seine-Maritime)": ["Mélamare", "Seine-Maritime", 49.541, 0.44],
   "Merey (Eure)": ["Merey", "Eure", 48.959, 1.389],
+  "La Boissière (Eure)": ["La Boissière", "Eure", 48.951, 1.369],
+  "Saint-Germain-Langot (Calvados)": ["Saint-Germain-Langot", "Calvados", 48.922, -0.328],
   "Meulan": ["Meulan-en-Yvelines", "Yvelines", 49.005, 1.909],
   "Montaigut": ["Saint-Silvain-Montaigut", "Creuse", 46.142, 1.761],
   "Montaigut-le-Blanc": ["Montaigut-le-Blanc", "Creuse", 46.119, 1.731],
