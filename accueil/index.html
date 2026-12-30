@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.60.0
+  Version 1.61.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,8 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.61.0 : carte « GitHub et Claude » (github-claude/, guide des bases) dans « Formation »,
+     nouveau picto « branche »
    • v1.60.0 : carte « La famille de Monique » (famille-monique/) dans « Famille & amis »
    • v1.59.1 : description de « L'arbre de famille » : il remonte maintenant à 1618
    • v1.59.0 : carte « L'arbre de famille » (arbre/) dans « Famille & amis », nouveau picto « arbre »
@@ -822,6 +824,8 @@
       ============================================================
     */
     const PICTOS = {
+      // git-pull-request : la carte « GitHub et Claude »
+      branche: `<circle cx="18" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <path d="M13 6h3a2 2 0 0 1 2 2v7" /> <line x1="6" x2="6" y1="9" y2="21" />`,
       // bot : la carte « Nanoune AI » (le prof particulier IA de Nanon)
       robot: `<path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" />`,
       // list-checks : la carte « Qui fait quoi ? » (tâches des enfants)
@@ -1088,6 +1092,11 @@
         courte: "Six scénettes à observer",
         url: "fart/" },
 
+      { id: "github-claude", nom: "GitHub et Claude", icone: "branche",
+        desc: "Les bases de GitHub et de Claude, comment les brancher ensemble et en tirer le meilleur",
+        courte: "Les bases, pas à pas",
+        url: "github-claude/" },
+
       // Épuration : site pédagogique sur l'épuration biologique des eaux
       // (dépôt séparé svaug12345/epuration, servi sous baiji.fr/epuration/)
       { id: "epuration",   nom: "Épuration", icone: "gouttes",
@@ -1186,6 +1195,7 @@
       "table-negociation": "négociation appel d'offres nettoyage acheteuse fournisseurs échelle des prix démonstration écouter voix enregistrées situations scénarios club acheteur carrefour",
       "pochpoch":     "cost killer économies dépenses achats budget vocal carrefour",
       // Formation
+      "github-claude": "github git claude claude code ia dépôt commit branche pull request pages débuter guide tutoriel prompt",
       "epuration":    "eau eaux usées station d'épuration step boues biologique edeline docteur step calculs",
       "entretien-tuteur": "tuteur stagiaire élève professeur prof maths enseignant éducation nationale entretien vocal",
       "fart":         "fart tuteurs stagiaires élèves classe observation vidéos scénettes éducation nationale",
@@ -1227,7 +1237,7 @@
         { nom: "Outils", projets: ["qr", "pressoir", "mp3", "bande-son", "place-nette", "paraphe", "journal"] },
         { nom: "Carrefour · Achats", projets: ["veille", "magasin-3d", "table-negociation", "salle-negociation", "pochpoch"] },
         { nom: "Carrefour · Nexus & fournisseurs", projets: ["nexus", "equipe-nexus", "prospection-nexus", "fournisseurs"] },
-        { nom: "Formation", projets: ["epuration", "entretien-tuteur", "fart"] },
+        { nom: "Formation", projets: ["github-claude", "epuration", "entretien-tuteur", "fart"] },
         { nom: "Famille & amis", projets: ["arbre", "idees-voyage", "noel-murs", "monique", "famille-monique", "grand-verdict", "sos-amitie"] },
         { nom: "Sites & démos", projets: ["julien", "villa-marces", "location"] },
         { nom: "Jeux", projets: ["trois-lucioles", "undercover", "quiz-vacances", "en-route", "unknown-waters"] }

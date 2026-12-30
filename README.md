@@ -63,6 +63,7 @@ Ne pas supprimer ni modifier `CNAME` (sinon baiji.fr ne répond plus) ni `.well-
 | [`fart/`](https://baiji.fr/fart/) | FART · Séance d'observation |
 | [`fils-prefere/`](https://baiji.fr/fils-prefere/) | Le Grand Verdict |
 | [`foot-chats/`](https://baiji.fr/foot-chats/) | Max · Foot & Chats |
+| [`github-claude/`](https://baiji.fr/github-claude/) | GitHub et Claude, les bases |
 | [`journal/`](https://baiji.fr/journal/) | Journal |
 | [`juju/`](https://baiji.fr/juju/) | Julien · Mécanicien vélo |
 | [`julien/`](https://baiji.fr/julien/) | TAC Vélo |

@@ -1,0 +1,411 @@
+<!doctype html>
+<!--
+  Guide « GitHub et Claude, les bases »
+  Version 1.0.0 – 30/12/2026
+  En ligne : https://baiji.fr/github-claude/ (carte dans « Formation » sur l'accueil, en « noindex »)
+
+  Historique :
+   • 1.0.0 : première version (GitHub, Claude, les deux ensemble, bonnes habitudes, dépannage)
+
+  Une seule page autonome (HTML + CSS + un peu de JS), aux couleurs de la charte SV.
+  Page PUBLIQUE volontairement ANONYME : « ton-pseudo » et « mon-site » sont des exemples.
+  À RELIRE de temps en temps : les menus de GitHub et de Claude changent (sources en bas de page).
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub et Claude, les bases</title>
+  <!-- PWA = page installable. Fichiers fabriqués par outils/generer-pwa.py (manifeste, icônes, sw.js). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <meta name="theme-color" content="#0b4f55">
+  <meta name="description" content="Comprendre GitHub et Claude, les faire travailler ensemble et en tirer le meilleur.">
+  <!-- On demande aux moteurs de recherche de ne pas indexer la page. -->
+  <meta name="robots" content="noindex">
+
+  <!-- Polices de la charte SV : Manrope (texte) et JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Couleurs de la charte SV, écrites une seule fois en variables CSS ===== */
+    :root {
+      --surface: #f6f9f9;        /* fond de page */
+      --surface-raised: #ffffff; /* cartes */
+      --line: #d6e2e3;           /* bordures fines */
+      --ink: #102a2e;            /* texte principal */
+      --ink-muted: #4d6468;      /* texte secondaire */
+      --teal: #0f7c7b;           /* couleur de marque */
+      --on-teal: #ffffff;        /* texte posé sur du teal */
+      --teal-deep: #0b4f55;      /* bandeau du haut */
+      --teal-soft: #d4ecea;      /* zones mises en avant */
+      --accent: #20b2a6;         /* touche décorative uniquement */
+      --danger: #b23a34;         /* avertissements */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+    }
+    /* Thème sombre automatique si l'appareil est en mode sombre */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #0e1a1c; --surface-raised: #152427; --line: #26393c;
+        --ink: #e6f1f1; --ink-muted: #9db3b5;
+        --teal: #3cc2b8; --on-teal: #062022; --teal-deep: #123f44;
+        --teal-soft: #1c4245; --accent: #5fe0d2; --danger: #f0857f;
+      }
+    }
+
+    /* ===== Mise en page générale ===== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--surface); color: var(--ink);
+      font-family: Manrope, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px; line-height: 1.6;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+    header { background: var(--teal-deep); color: #fff; padding: 48px 0 40px; }
+    h1 { font-size: clamp(30px, 7vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; margin: 0 0 14px; text-wrap: balance; }
+    header p { margin: 0; font-size: 18px; max-width: 58ch; }
+
+    /* Sommaire : reste collé en haut, défile sur le côté sur un petit écran */
+    nav { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    nav a { flex: none; padding: 14px 12px; color: var(--ink-muted); font-size: 14px; font-weight: 700; text-decoration: none; }
+    nav a:hover { color: var(--teal); }
+
+    main.wrap { padding-top: 36px; padding-bottom: 48px; }
+    /* scroll-margin-top : le titre visé ne se cache pas sous le sommaire collé */
+    section { margin-bottom: 56px; scroll-margin-top: 72px; }
+    h2 { font-size: clamp(24px, 5vw, 30px); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 12px; }
+    h3 { font-size: 18px; line-height: 1.35; margin: 32px 0 10px; }
+    p { margin: 0 0 12px; max-width: 68ch; }
+    a { color: var(--teal); font-weight: 600; }
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    main ul:not(.cases) { padding-left: 20px; margin: 0 0 12px; }
+    main ul:not(.cases) li { margin-bottom: 8px; max-width: 66ch; }
+
+    .card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px; }
+    .note { border: 1px solid var(--danger); border-radius: var(--radius-md); padding: 14px 16px; background: var(--surface-raised); margin: 20px 0 0; }
+    .note b { color: var(--danger); }
+
+    /* Le vocabulaire : liste de définitions, mot à gauche dès qu'il y a la place */
+    dl { margin: 0; }
+    dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
+    dl > div:first-child { border-top: 0; padding-top: 0; }
+    dl > div:last-child { padding-bottom: 0; }
+    dt { font-weight: 800; color: var(--teal); }
+    dd { margin: 0; }
+
+    /* Le circuit : 5 étapes, l'une sous l'autre puis côte à côte */
+    ol.circuit { list-style: none; counter-reset: c; margin: 24px 0 0; padding: 0; display: grid; gap: 0; }
+    ol.circuit li { counter-increment: c; position: relative; padding: 0 0 20px 48px; }
+    ol.circuit li::before {
+      content: counter(c); position: absolute; left: 0; top: 0; z-index: 1;
+      width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--teal); color: var(--on-teal); font-weight: 800;
+    }
+    /* Le trait qui relie deux pastilles */
+    ol.circuit li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 32px; bottom: 0; width: 2px; background: var(--accent); }
+    ol.circuit b { display: block; line-height: 32px; }
+    ol.circuit span { color: var(--ink-muted); font-size: 15px; }
+
+    /* Étapes numérotées d'une marche à suivre */
+    ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+    ol.steps > li { counter-increment: step; position: relative; padding: 2px 0 16px 44px; min-height: 44px; }
+    ol.steps > li::before {
+      content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--teal-soft); color: var(--ink); font-weight: 800; display: grid; place-items: center;
+    }
+    ol.steps > li:last-child { padding-bottom: 0; }
+
+    /* Avant / après d'une demande */
+    .duo { display: grid; gap: 12px; margin: 16px 0; }
+    .duo .card p { margin: 6px 0 0; }
+    .duo .card strong { font-size: 14px; color: var(--ink-muted); }
+    .duo .mieux { background: var(--teal-soft); border-color: transparent; }
+    .duo .mieux strong { color: var(--ink); }
+
+    /* Code et textes à copier */
+    code { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 14px; background: var(--teal-soft); padding: 2px 6px; border-radius: var(--radius-sm); overflow-wrap: anywhere; }
+    .bloc { margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-raised); }
+    .bloc .barre { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+    .bloc button {
+      font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      min-height: 44px; padding: 8px 14px; border: 0; border-radius: var(--radius-sm); background: var(--teal); color: var(--on-teal); cursor: pointer;
+    }
+    .bloc pre { margin: 0; padding: 16px; white-space: pre-wrap; } /* pre-wrap : le texte revient à la ligne sur téléphone */
+    .bloc pre code { background: none; padding: 0; line-height: 1.6; }
+
+    /* Tableaux : défilent seuls sur un petit écran */
+    .table { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-raised); margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 16px; min-width: 140px; }
+    th { font-size: 14px; color: var(--ink-muted); }
+    tbody td { border-top: 1px solid var(--line); }
+
+    /* Questions dépliables */
+    details { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 0 16px; }
+    details + details { margin-top: 8px; }
+    summary { cursor: pointer; font-weight: 700; padding: 14px 0; }
+    details > p:last-child { padding-bottom: 14px; margin: 0; }
+
+    /* Liste à cocher : toute la ligne est cliquable */
+    ul.cases { list-style: none; margin: 0; padding: 0; }
+    ul.cases label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; cursor: pointer; }
+    ul.cases li + li { border-top: 1px solid var(--line); }
+    ul.cases input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); }
+    ul.cases input:checked + span { color: var(--ink-muted); text-decoration: line-through; }
+
+    footer { border-top: 1px solid var(--line); padding: 20px 0 32px; color: var(--ink-muted); font-size: 14px; }
+
+    /* ===== TABLETTE et ordinateur (le téléphone ne change pas) ===== */
+    @media (min-width: 760px) {
+      header { padding: 72px 0 56px; }
+      dl > div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; }
+      .duo { grid-template-columns: 1fr 1fr; }
+      ol.circuit { grid-template-columns: repeat(5, 1fr); }
+      ol.circuit li { padding: 44px 16px 0 0; }
+      ol.circuit li:not(:last-child)::after { left: 32px; right: 0; top: 15px; bottom: auto; width: auto; height: 2px; }
+      ol.circuit b { line-height: 1.35; margin-bottom: 4px; }
+    }
+  </style>
+  <!-- Compteur de visites de baiji.fr (voir /journal.js) -->
+  <script src="/journal.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>GitHub et Claude, les bases</h1>
+      <p>GitHub garde ton projet et toutes ses versions. Claude écrit, corrige et explique. Ensemble, ils permettent de créer un site ou une appli sans être développeur, en gardant la main sur ce qui est publié.</p>
+    </div>
+  </header>
+
+  <nav aria-label="Sommaire">
+    <div class="wrap">
+      <a href="#github">GitHub</a>
+      <a href="#claude">Claude</a>
+      <a href="#ensemble">Les deux ensemble</a>
+      <a href="#profit">En tirer profit</a>
+      <a href="#pepins">Dépannage</a>
+      <a href="#debut">Se lancer</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ==================== 1. GITHUB ==================== -->
+    <section id="github">
+      <h2>GitHub : la mémoire du projet</h2>
+      <p>Imagine un dossier partagé qui retient chaque modification, avec sa date, son auteur et sa raison. Tu peux comparer deux versions, revenir en arrière et essayer une idée sans abîmer ce qui marche.</p>
+
+      <h3>Les six mots à connaître</h3>
+      <div class="card">
+        <dl>
+          <div><dt>Dépôt (repository)</dt><dd>Le dossier du projet, avec tout son historique. Il est public ou privé.</dd></div>
+          <div><dt>Commit</dt><dd>Une modification enregistrée, avec une phrase qui dit ce qui change et pourquoi.</dd></div>
+          <div><dt>Branche</dt><dd>Une copie de travail pour essayer sans risque. La version de référence s'appelle <code>main</code>.</dd></div>
+          <div><dt>Pull request (PR)</dt><dd>La proposition d'intégrer une branche dans <code>main</code>. On y relit les changements avant d'accepter.</dd></div>
+          <div><dt>Merge (fusion)</dt><dd>Accepter la proposition : les changements entrent dans <code>main</code>.</dd></div>
+          <div><dt>README</dt><dd>La page d'accueil du dépôt : à quoi sert le projet et comment l'utiliser.</dd></div>
+        </dl>
+      </div>
+
+      <h3>Créer son premier dépôt</h3>
+      <div class="card">
+        <ol class="steps">
+          <li>Crée un compte sur <a href="https://github.com" rel="noopener">github.com</a> et active la double authentification dans les réglages.</li>
+          <li>En haut à droite, choisis <strong>+</strong> puis <strong>New repository</strong>.</li>
+          <li>Donne un nom court, sans espace ni accent, par exemple <code>mon-site</code>.</li>
+          <li>Choisis <strong>Private</strong> si tu hésites : tu pourras le rendre public plus tard.</li>
+          <li>Coche l'ajout d'un fichier README, puis crée le dépôt.</li>
+        </ol>
+      </div>
+
+      <h3>Mettre un site en ligne gratuitement</h3>
+      <p>GitHub Pages transforme un dépôt en site web. Avec un compte gratuit, le dépôt doit être public.</p>
+      <div class="card">
+        <ol class="steps">
+          <li>Place un fichier <code>index.html</code> à la racine du dépôt.</li>
+          <li>Ouvre <strong>Settings</strong>, puis <strong>Pages</strong>.</li>
+          <li>Choisis la publication depuis une branche, puis <code>main</code> et la racine.</li>
+          <li>Attends quelques minutes, dix au plus en général. Ton site est à l'adresse <code>ton-pseudo.github.io/mon-site</code>.</li>
+        </ol>
+      </div>
+      <div class="note" role="note"><b>Jamais dans un dépôt :</b> mot de passe, clé d'accès, donnée personnelle. Effacer le fichier ne suffit pas, il reste dans l'historique. Si une clé est partie, désactive-la tout de suite et crées-en une autre.</div>
+    </section>
+
+    <!-- ==================== 2. CLAUDE ==================== -->
+    <section id="claude">
+      <h2>Claude : le coéquipier</h2>
+      <p>Claude est un assistant à qui tu parles normalement. Il s'utilise sur <a href="https://claude.ai" rel="noopener">claude.ai</a>, sur téléphone ou sur ordinateur. Il faut avoir 18 ans pour ouvrir un compte.</p>
+
+      <div class="table"><table>
+        <thead><tr><th>Ton besoin</th><th>Ce que tu utilises</th></tr></thead>
+        <tbody>
+          <tr><td>Comprendre, rédiger, réfléchir, analyser un document</td><td>Une conversation classique</td></tr>
+          <tr><td>Revenir souvent sur le même sujet, avec les mêmes documents</td><td>Un projet Claude, où tu ranges documents et consignes</td></tr>
+          <tr><td>Créer ou modifier les fichiers d'un dépôt GitHub</td><td>Claude Code, sur <a href="https://claude.ai/code" rel="noopener">claude.ai/code</a> ou dans l'onglet Code de l'appli mobile (abonnement payant)</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Bien demander</h3>
+      <p>Claude ne devine pas ce que tu as en tête. Une bonne demande contient quatre choses : <strong>le but</strong>, <strong>le contexte</strong>, <strong>les limites</strong> et <strong>à quoi on verra que c'est réussi</strong>.</p>
+      <div class="duo">
+        <div class="card"><strong>Trop vague</strong><p>« Fais-moi un site pour mon club. »</p></div>
+        <div class="card mieux"><strong>Bien mieux</strong><p>« Fais une page pour un club de randonnée de 40 adhérents, surtout lue sur téléphone. Il faut les trois prochaines sorties, le tarif et un bouton pour nous écrire. Une seule page, sans inscription. On doit trouver la prochaine sortie en cinq secondes. »</p></div>
+      </div>
+      <p>Si ton idée est encore floue, laisse Claude t'interroger :</p>
+      <div class="bloc"><div class="barre"><span>Pour clarifier une idée</span><button type="button" class="copier">Copier</button></div><pre><code>J'ai une idée de projet : [ton idée en une phrase].
+Elle n'est pas encore claire. Pose-moi tes questions une par une, jusqu'à pouvoir écrire un cahier des charges d'une page.
+Ne commence pas à construire avant que je l'aie validé.</code></pre></div>
+    </section>
+
+    <!-- ==================== 3. ENSEMBLE ==================== -->
+    <section id="ensemble">
+      <h2>Les deux ensemble</h2>
+      <p>Claude travaille sur une branche à part. Rien n'arrive dans la version de référence tant que tu n'as pas accepté, sauf si tu lui demandes de publier directement.</p>
+      <ol class="circuit">
+        <li><b>Tu demandes</b><span>Avec tes mots, un changement à la fois.</span></li>
+        <li><b>Claude travaille</b><span>Il lit le dépôt, modifie et teste sur une branche.</span></li>
+        <li><b>Tu relis</b><span>La pull request montre ce qui change.</span></li>
+        <li><b>Tu acceptes</b><span>Le merge fait entrer la branche dans <code>main</code>.</span></li>
+        <li><b>C'est en ligne</b><span>GitHub Pages met le site à jour.</span></li>
+      </ol>
+
+      <h3>Brancher Claude sur GitHub</h3>
+      <div class="card">
+        <ol class="steps">
+          <li>Va sur <a href="https://claude.ai/code" rel="noopener">claude.ai/code</a> et connecte-toi.</li>
+          <li>Accepte la connexion à GitHub quand la page le propose.</li>
+          <li>Pour un dépôt privé, installe aussi l'application GitHub de Claude. Donne-lui accès aux seuls dépôts utiles.</li>
+          <li>Choisis le dépôt sous la zone de saisie.</li>
+          <li>Pour un gros changement, choisis le mode <strong>Plan</strong> : Claude propose sa méthode et attend ton accord.</li>
+          <li>Écris ta demande. Quand c'est prêt, relis les changements puis clique sur <strong>Create PR</strong>.</li>
+        </ol>
+      </div>
+
+      <h3>Le fichier qui évite de se répéter</h3>
+      <p>Un fichier <code>CLAUDE.md</code> à la racine du dépôt est lu au début de chaque session. Mets-y seulement ce que Claude ne peut pas deviner en lisant le projet, et garde-le court.</p>
+      <div class="bloc"><div class="barre"><span>CLAUDE.md</span><button type="button" class="copier">Copier</button></div><pre><code># Mon site
+Site du club de randonnée, lu surtout sur téléphone.
+
+## Règles
+- Tout le texte est en français, avec des phrases courtes.
+- Le code est commenté : je veux apprendre en le lisant.
+- Augmente le numéro de version à chaque modification.
+- Aucune donnée personnelle : ce dépôt est public.
+
+## Avant de dire que c'est fini
+- Vérifie la page en largeur téléphone et ordinateur.
+- Vérifie que tous les liens fonctionnent.</code></pre></div>
+    </section>
+
+    <!-- ==================== 4. EN TIRER PROFIT ==================== -->
+    <section id="profit">
+      <h2>En tirer le plus profit</h2>
+
+      <h3>Pour de meilleurs résultats</h3>
+      <ul>
+        <li><strong>Commence petit.</strong> Une première version simple et en ligne, puis une amélioration à la fois.</li>
+        <li><strong>Montre au lieu de décrire.</strong> Une capture d'écran, le message d'erreur complet ou un exemple que tu aimes.</li>
+        <li><strong>Donne-lui de quoi vérifier.</strong> « Teste le formulaire vide, puis avec une adresse fausse » vaut mieux que « vérifie bien ».</li>
+        <li><strong>Demande pourquoi.</strong> « Explique-moi ce que tu as changé comme à un débutant » : c'est la meilleure façon d'apprendre.</li>
+        <li><strong>Note ce que tu corriges deux fois.</strong> Ajoute la règle dans <code>CLAUDE.md</code>.</li>
+        <li><strong>Garde ton esprit critique.</strong> Claude peut se tromper avec assurance. Vérifie les chiffres, les dates et tout ce qui engage de l'argent, la santé ou le droit.</li>
+      </ul>
+
+      <h3>Pour économiser ton quota</h3>
+      <p>L'usage est limité par tranche de cinq heures et, avec un abonnement, aussi par semaine. Le compteur est dans <strong>Settings &gt; Usage</strong>.</p>
+      <ul>
+        <li>Regroupe les petites questions liées dans un seul message.</li>
+        <li>Change de sujet, change de conversation : les longues discussions consomment davantage.</li>
+        <li>Range les documents réutilisés dans un projet, au lieu de les renvoyer à chaque fois.</li>
+        <li>Réserve le modèle le plus puissant et l'effort élevé aux tâches difficiles.</li>
+      </ul>
+
+      <h3>Trois demandes prêtes à l'emploi</h3>
+      <div class="bloc"><div class="barre"><span>Découvrir un projet</span><button type="button" class="copier">Copier</button></div><pre><code>Lis ce dépôt sans rien modifier. Explique-moi en dix lignes à quoi il sert, comment il est rangé et par quel fichier commencer.</code></pre></div>
+      <div class="bloc"><div class="barre"><span>Corriger un problème</span><button type="button" class="copier">Copier</button></div><pre><code>Problème : [ce que je vois].
+Attendu : [ce que je devrais voir].
+Pour le reproduire : [appareil, page, étapes].
+Trouve la cause, explique-la-moi, corrige-la et vérifie que le problème a disparu. Ne change rien d'autre.</code></pre></div>
+      <div class="bloc"><div class="barre"><span>Relire avant de publier</span><button type="button" class="copier">Copier</button></div><pre><code>Relis les changements de cette branche comme si tu ne les avais pas écrits. Cherche les erreurs, ce qui casse sur téléphone et toute information privée. Classe tes remarques par gravité.</code></pre></div>
+    </section>
+
+    <!-- ==================== 5. DÉPANNAGE ==================== -->
+    <section id="pepins">
+      <h2>Quand ça coince</h2>
+      <details><summary>Mon site n'a pas changé</summary><p>Vérifie que la pull request est bien fusionnée dans <code>main</code>. Attends dix minutes, puis recharge la page en navigation privée. Si rien ne bouge, l'onglet <strong>Actions</strong> du dépôt indique si la publication a échoué.</p></details>
+      <details><summary>La nouvelle version est cassée</summary><p>Ouvre la pull request fusionnée et clique sur <strong>Revert</strong>. GitHub prépare une proposition qui annule ces changements : il reste à l'accepter. Tu peux aussi le demander à Claude.</p></details>
+      <details><summary>Claude ne voit pas mon dépôt</summary><p>Un dépôt privé n'apparaît que si l'application GitHub de Claude y a accès. Vérifie-le dans les réglages de GitHub, rubrique <strong>Applications</strong>.</p></details>
+      <details><summary>GitHub parle de « conflit »</summary><p>Deux branches ont modifié le même passage. Rien n'est perdu, il faut choisir quoi garder. Demande à Claude de t'expliquer les deux versions avant de trancher.</p></details>
+      <details><summary>Claude tourne en rond</summary><p>Après deux corrections ratées, ouvre une nouvelle conversation. Décris le problème, ce qui a déjà été essayé et le résultat attendu.</p></details>
+    </section>
+
+    <!-- ==================== 6. SE LANCER ==================== -->
+    <section id="debut">
+      <h2>Se lancer</h2>
+      <p>Un premier projet complet, du compte vide au site en ligne. Tes coches restent sur cet appareil.</p>
+      <div class="card"><ul class="cases">
+        <li><label><input type="checkbox" data-cle="compte"><span>Créer un compte GitHub avec la double authentification</span></label></li>
+        <li><label><input type="checkbox" data-cle="depot"><span>Créer un dépôt public <code>mon-site</code> avec un README</span></label></li>
+        <li><label><input type="checkbox" data-cle="brancher"><span>Connecter GitHub à Claude</span></label></li>
+        <li><label><input type="checkbox" data-cle="demander"><span>Demander une page simple sur un sujet que tu aimes</span></label></li>
+        <li><label><input type="checkbox" data-cle="relire"><span>Relire la pull request et la fusionner</span></label></li>
+        <li><label><input type="checkbox" data-cle="pages"><span>Activer GitHub Pages et ouvrir le site sur ton téléphone</span></label></li>
+        <li><label><input type="checkbox" data-cle="regles"><span>Écrire un <code>CLAUDE.md</code> de dix lignes</span></label></li>
+      </ul></div>
+
+      <h3>Pour aller plus loin</h3>
+      <p>Informations vérifiées le 30 décembre 2026. Les menus peuvent changer : ces pages officielles font foi. Certaines sont en anglais.</p>
+      <ul>
+        <li><a href="https://docs.github.com/fr/get-started/using-github/hello-world" rel="noopener">GitHub : le premier exercice « Hello World »</a></li>
+        <li><a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/creating-a-github-pages-site" rel="noopener">GitHub : créer un site avec Pages</a></li>
+        <li><a href="https://support.claude.com/en/articles/8114491-get-started-with-claude" rel="noopener">Claude : bien démarrer</a></li>
+        <li><a href="https://code.claude.com/docs/en/web-quickstart" rel="noopener">Claude Code : démarrer depuis le navigateur</a></li>
+        <li><a href="https://code.claude.com/docs/en/best-practices" rel="noopener">Claude Code : les bonnes pratiques</a></li>
+        <li><a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices" rel="noopener">Claude : ménager son quota</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Guide indépendant, sans lien avec GitHub ni Anthropic · v1.0.0</div></footer>
+
+  <script>
+    // ===== Cases à cocher : gardées dans CE navigateur =====
+    // localStorage peut être refusé (navigation privée stricte) : d'où les try / catch.
+    // Dans ce cas les cases marchent quand même, sans être mémorisées.
+    const CLE = "github-claude.cases";
+    let coches = {};
+    try { coches = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) {}
+    document.querySelectorAll("input[data-cle]").forEach(c => {
+      c.checked = !!coches[c.dataset.cle];
+      c.addEventListener("change", () => {
+        coches[c.dataset.cle] = c.checked;
+        try { localStorage.setItem(CLE, JSON.stringify(coches)); } catch (e) {}
+      });
+    });
+
+    // ===== Boutons « Copier » =====
+    document.querySelectorAll(".copier").forEach(b => b.addEventListener("click", async () => {
+      const code = b.closest(".bloc").querySelector("code");
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        b.textContent = "Copié";
+      } catch (e) {
+        // Presse-papiers refusé : on sélectionne le texte, il reste à le copier à la main
+        getSelection().selectAllChildren(code);
+        b.textContent = "Sélectionné";
+      }
+      setTimeout(() => b.textContent = "Copier", 2000);
+    }));
+
+    // ---- Page installable : enregistrement du service worker (« réseau d'abord ») ----
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+  </script>
+</body>
+</html>
