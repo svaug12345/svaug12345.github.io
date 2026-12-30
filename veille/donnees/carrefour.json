@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-29T21:51+00:00",
+ "maj": "2026-12-30T12:57+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,45 @@
  ],
  "articles": [
   {
+   "id": "e6afe688c68a",
+   "titre": "Les 10 événements qui ont marqué 2026 dans la grande distribution",
+   "lien": "https://www.lineaires.com/la-distribution/les-10-evenements-qui-ont-marque-2026-dans-la-grande-distribution",
+   "source": "lineaires",
+   "media": "Lineaires",
+   "site": "lineaires.com",
+   "date": "2026-12-30T10:45+00:00",
+   "vu_le": "2026-12-30T12:57+00:00",
+   "resume": "Recomposition du parc d'Auchan, rachat de Codifrance par Carrefour, changement de nom pour le groupe Casino, offensive d'Amazon sur les produits frais, développement du",
+   "enrichi": "2026-12-30",
+   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-12/5e3cba54-42e7-4042-9852-962d32648a52.jpg.webp?itok=RnH-UYhO"
+  },
+  {
+   "id": "0ca2a7a15603",
+   "titre": "Grande distribution: Carrefour renforce son partenariat avec le groupe ND (ex-Normandie Distribution), deux magasins supplémentaires passent de la location-gérance à la franchise",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-carrefour-renforce-son-partenariat-avec-le-groupe-nd-ex-normandie-distribution-deux-magasins-supplementaires-passent-de-la-location-gerance-a-la-franchise.MILRQZMR6NA5NCTR6KWUSHZIJI.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-30T08:41+00:00",
+   "vu_le": "2026-12-30T12:57+00:00",
+   "resume": "Le groupe ND (ex-Normandie Distribution), dirigé par Guillaume Halley et Jean-Baptiste Montes, s’apprête à acquérir les fonds de commerce de deux magasins Carrefour qu’il exploite déjà en location-gérance. Les deux points de vente réalisent un chiffre d’affaires cumulé estimé à près de 62 millions d’euros, drive compris.",
+   "enrichi": "2026-12-30",
+   "image": "https://www.lsa-conso.fr/resizer/v2/5XWHIT3ALRAF5BYCL3X2ZQ5LPA.jpeg?smart=true&auth=77063c7cfeb3cf4bcfed48b41edc3d00a16f7081740d17c529430f5d8c5e6218&width=1200&height=630"
+  },
+  {
+   "id": "2381805b7b1a",
+   "titre": "Leclerc, Lidl, Carrefour... Quel est le supermarché le moins cher sur la recharge électrique?",
+   "lien": "https://rmc.bfmtv.com/conso/transports/leclerc-lidl-carrefour-quel-est-le-supermarche-le-moins-cher-sur-la-recharge-electrique_AN-202612300017.html",
+   "source": "autres",
+   "media": "RMC",
+   "site": "rmc.bfmtv.com",
+   "date": "2026-12-30T05:02+00:00",
+   "vu_le": "2026-12-30T12:57+00:00",
+   "resume": "Vous avez récemment acheté un véhicule électrique? Une étude vient de dévoiler les prix du kWh pour plusieurs enseignes de la grande distribution. Qui est la moins chère? Explications.",
+   "enrichi": "2026-12-30",
+   "image": "https://io-fsly-bfmtv.cdn.nextradiotv.com/rVpGFjC56pMaR7xce1tFEDo_Gtk=/0x0:2048x1152/2048x0/images/Norauto-vous-offre-200-euros-pour-l-achat-et-l-installation-d-une-borne-de-recharge-pour-vehicule-electrique-2364534.jpg"
+  },
+  {
    "id": "0b647c6b28ce",
    "titre": "Saumon fumé : pourquoi faire simple quand on peut faire compliqué ? Hein… pourquoi ?",
    "lien": "https://www.olivierdauvers.fr/2026/12/29/saumon-fume-pourquoi-faire-simple-quand-on-peut-faire-complique-hein-pourquoi/",
@@ -61,6 +100,19 @@
    "resume": "Aujourd’hui, une pensée pour les clients qui achèteront leur saumon fumé Labeyrie du réveillon chez Auchan… Et notamment dans la gamme premium de la marque. Deux axes de segmentation : l’origine (la baie de Bristol, les highlands d’Écosse, le cercle polaire ou les fjords d’Islande) et la nature bois pour le fumage (chêne français et …",
    "enrichi": "2026-12-29",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/1-5-scaled.jpg"
+  },
+  {
+   "id": "b8e5e1abaf7e",
+   "titre": "Listeria : Du saucisson sec vendu pendant plusieurs semaines dans des magasins Carrefour et Vival fait l’objet d’une procédure de rappel national",
+   "lien": "https://www.jeanmarcmorandini.com/article-661277-listeria-du-saucisson-sec-vendu-pendant-plusieurs-semaines-dans-des-magasins-carrefour-et-vival-fait-l-objet-d-une-procedure-de-rappel-national.html",
+   "source": "autres",
+   "media": "Jean-Marc Morandini",
+   "site": "jeanmarcmorandini.com",
+   "date": "2026-12-29T17:39+00:00",
+   "vu_le": "2026-12-30T12:57+00:00",
+   "resume": "Un saucisson sec commercialisé dans les magasins Carrefour et Vival à travers la France fait l’objet d’un rappel national en raison d’une contamination bactérienne.",
+   "enrichi": "2026-12-30",
+   "image": "https://static.jeanmarcmorandini.com/sites/jeanmarcmorandini.com/files/capture_decran_2020-12-02_a_13.42.36_0.jpg"
   },
   {
    "id": "6bf606a80722",
