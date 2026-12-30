@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.93.0
+  Version 1.94.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.94.0 (30/12/2026) : une nuit de recherches : 931 actes et 607 personnes nouvelles, surtout en Seine-Maritime, dans la Somme, en Savoie, en Isère et dans la Drôme ; une branche corse remonte à Malte ; correction : « après le 28/04/1829 » s'écrivait « NaN avril 1829 » ;
    • v1.93.0 (30/12/2026) : Carole et Laura, les sœurs de Cathy ;
    • v1.92.0 (30/12/2026) : Blois de 1737 à 1740 : Denis Cormier et Marie Chavigny, ancêtres par deux de leurs fils, et Michel Baron, le père de Marguerite ; sept actes ;
    • v1.91.0 (29/12/2026) : Saint-Paul-en-Jarez jusqu'en 1622, et Rive-de-Gier : quatre-vingt-neuf actes et trente-sept ancêtres, les Savoye, Tixier, Maniquet, Montaland, Barrier, Bonnard, Dumayne, Delafont, Montellier et Sibert ;
@@ -947,18 +948,18 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.93.0&d=20261230-0033"></script>
-  <script src="racines.js?v=1.93.0"></script>
-  <script src="recits.js?v=1.93.0&d=20261230-0033"></script>
-  <script src="famille.js?v=1.93.0&d=20261230-0033"></script>
-  <script src="nommes.js?v=1.93.0&d=20261230-0033"></script>
-  <script src="extraits.js?v=1.93.0&d=20261230-0033"></script>
-  <script src="actes-lus.js?v=1.93.0&d=20261230-0033"></script>
-  <script src="visionneuse.js?v=1.93.0"></script>
-  <script src="lieux.js?v=1.93.0&d=20261230-0033"></script>
+  <script src="ancetres.js?v=1.94.0&d=20261230-0526"></script>
+  <script src="racines.js?v=1.94.0"></script>
+  <script src="recits.js?v=1.94.0&d=20261230-0526"></script>
+  <script src="famille.js?v=1.94.0&d=20261230-0526"></script>
+  <script src="nommes.js?v=1.94.0&d=20261230-0526"></script>
+  <script src="extraits.js?v=1.94.0&d=20261230-0526"></script>
+  <script src="actes-lus.js?v=1.94.0&d=20261230-0526"></script>
+  <script src="visionneuse.js?v=1.94.0"></script>
+  <script src="lieux.js?v=1.94.0&d=20261230-0526"></script>
   <script>
 "use strict";
-const VERSION = "1.93.0";
+const VERSION = "1.94.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -983,8 +984,8 @@ const auJour = (d) => !!d && /^\d+\/\d+\/\d{4}$/.test(d[0]);      // date connue
 // « 23/11/1794 » → « 23 novembre 1794 » ; « 1899 » reste « 1899 »
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 function enLettres(d) {
-  const p = d.split("/");
-  return p.length < 3 ? d : `${+p[0] === 1 ? "1er" : +p[0]} ${MOIS[p[1] - 1]} ${p[2]}`;
+  // On remplace la date là où elle se trouve : « après le 28/04/1829 » → « après le 28 avril 1829 » (corrigé en v1.94.0 : la page écrivait « NaN avril 1829 »)
+  return d.replace(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g, (_, j, m, a) => `${+j === 1 ? "1er" : +j} ${MOIS[m - 1]} ${a}`);
 }
 const dateLieu = (d) => [d[0] && enLettres(d[0]), d[1]].filter(Boolean).map(sur).join(", ");
 
@@ -3120,9 +3121,9 @@ addEventListener("resize", appliquer);
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.93.0"></script>
-  <script src="pdf.js?v=1.93.0"></script>
-  <script src="export.js?v=1.93.0"></script>
-  <script src="film.js?v=1.93.0"></script>
+  <script src="carte.js?v=1.94.0"></script>
+  <script src="pdf.js?v=1.94.0"></script>
+  <script src="export.js?v=1.94.0"></script>
+  <script src="film.js?v=1.94.0"></script>
 </body>
 </html>

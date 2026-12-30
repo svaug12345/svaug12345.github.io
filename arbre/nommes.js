@@ -5,11 +5,17 @@ window.NOMMES = {
 "Décès d'Ambroisine Cordier, Abbeville, 22 août 1892|Archives départementales de la Somme, 2E1/356, vue 106, acte n° 418",
 "Naissance de Jules Isidore Delgorgue, Cahon, 30 avril 1818|Archives départementales de la Somme, 5MI_D1068, vue 49, acte n° 2"
 ],
+"abinet": [
+"Premier mariage de Michel Binet, Bracquemont, 19 avril 1717|Archives départementales de la Seine-Maritime, Bracquemont, registre paroissial 1700-1733, 4 E 174, vue 95 (page de gauche)"
+],
 "acourtillat": [
 "Décès de Cécile Dépêche, Neuvy-sur-Barangeon, 13 décembre 1918|Archives départementales du Cher, 3E 6563, vue 17, acte n° 31",
 "Naissance de Lucie Marie Courtillat, 24 décembre 1865, Neuvy-sur-Barangeon|Archives départementales du Cher, naissances de Neuvy-sur-Barangeon 1863-1872, vue 29, acte n° 28 de 1865",
 "Décès d'Ernestine Pauline Courtillat, 29 décembre 1959, Paris 14e|Archives de Paris, 14D 520, vue 13, acte n° 5093",
 "Naissance d'Édouard Auguste Courtillat, Neuvy-sur-Barangeon, 3 octobre 1869|Archives départementales du Cher, 3E 4125, vue 75, acte n° 27"
+],
+"adpiart": [
+"Mort d'Urbain Piart et de Geneviève Loret, Thieulloy-l'Abbaye, 2 février 1790|Archives départementales de la Somme, Thieulloy-l'Abbaye, baptêmes, mariages, sépultures 1763-1792, 5MI_D1055, vue 331, les deux pages"
 ],
 "agaucher": [
 "Décès d'Anne Catherine Gaucher, Henrichemont, 30 août 1870|Archives départementales du Cher, 3E 4037, vue 239, acte n° 68",
@@ -47,12 +53,21 @@ window.NOMMES = {
 "Sépulture de Claudine Cluzel, Saint-Paul-en-Jarez, 14 octobre 1704|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_25, vue 65",
 "Sépulture de Magdelaine Montellier, Saint-Paul-en-Jarez, 27 avril 1715|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_28, vue 19"
 ],
+"angedon": [
+"Baptême de Louis Charles Adrien Sanson, Varengeville, 9 juin 1747|Archives de la Seine-Maritime, registre paroissial de Varengeville-sur-Mer, 1742-1750"
+],
 "angossart": [
 "Mariage de Jean Louis Massot et de Marie Madeleine Gossart à Pontruet, 30 avril 1759|Archives départementales de l'Aisne, 5Mi1324 (1740-1769), vue 89"
 ],
 "anlecorre": [
 "Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6",
 "Décès de Pierre Jolivet, Plogastel-Saint-Germain, 14 août 1931|Archives départementales du Finistère, 3 E 206/40/9, vue 5, acte n° 21"
+],
+"anlegendre": [
+"Mariage de Claude Le Gendre et de Catherine Laporte, Sainville, 1er février 1700|Archives départementales d'Eure-et-Loir, Sainville, registre paroissial 1693-1700, E-DEPOT 363 GG8, vue 85 gauche et droite",
+"Baptême d'Étienne Le Gendre, Sainville, 27 juillet 1700|Archives départementales d'Eure-et-Loir, Sainville, registre paroissial 1693-1700, E-DEPOT 363 GG8, vue 90 droite",
+"Baptême de Marie Madeleine Le Gendre, Sainville, 19 septembre 1689|Archives départementales d'Eure-et-Loir, Sainville, registre paroissial 1673-1691, E-DEPOT 363 GG6, vue 102 gauche",
+"Baptême d'un autre Antoine Le Gendre, Sainville, 30 mai 1682|Archives départementales d'Eure-et-Loir, Sainville, registre paroissial 1673-1691, E-DEPOT 363 GG6, vue 47 gauche"
 ],
 "anlepape": [
 "Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26",
@@ -65,12 +80,17 @@ window.NOMMES = {
 "annette": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
 ],
+"aolivet": [
+"Baptême d'Antoine Olivet, Poliénas, 26 janvier 1777|Archives départementales de l'Isère, 9NUM/AC310A/5 (1771-1792), vue 84 ; autre exemplaire : 9NUM/5E311/1 (1763-1792), vue 111"
+],
 "apinault": [
-"Décès d'Anne Catherine Gaucher, Henrichemont, 30 août 1870|Archives départementales du Cher, 3E 4037, vue 239, acte n° 68",
-"Décès d'Amand Gaucher, Henrichemont, 24 mars 1810|Archives départementales du Cher, 3E 1995, vue 340, acte n° 24"
+"Décès d'Anne Catherine Gaucher, Henrichemont, 30 août 1870|Archives départementales du Cher, 3E 4037, vue 239, acte n° 68"
 ],
 "arnavez": [
 "Décès de Pierre Gustave Houët, Neuilly-sur-Seine, 12 février 1919|Archives des Hauts-de-Seine, état civil de Neuilly-sur-Seine, 1 E_NUM_NEU_D1919, image 35, acte n° 99"
+],
+"atirel": [
+"Décès de Pierre François Levesque, La Haye-du-Puits, 17 janvier 1885|Archives départementales de la Manche, La Haye-du-Puits, décès, 5 Mi 1150, vue 122, acte n° 2"
 ],
 "auvray": [
 "Décès de Jean Baptiste Édouard Joutel, Bernières, 7 mai 1866|Archives de la Seine-Maritime, état civil de Bernières, registre 1865-1866, acte n° 31 de 1866"
@@ -102,6 +122,9 @@ window.NOMMES = {
 "chauvin": [
 "Naissance de Léonie Maria Alleaume, Rouen, 8 décembre 1839|Archives de la Seine-Maritime, état civil de Rouen, 5 MI 2591, naissances du 2e semestre 1839, acte n° 2609"
 ],
+"chhauy": [
+"Baptême de Pierre Tocqueville, Gruchet-le-Valasse, 29 mars 1710|Archives départementales de la Seine-Maritime, Gruchet-le-Valasse, registre paroissial 1710, vue 4 (page de gauche)"
+],
 "chjscannagatti": [
 "Inhumation de Joséphine Adde, femme Scannagatti, cimetière parisien de Pantin, 7 octobre 1933|Archives de Paris, registre journalier d'inhumation de Pantin, n° 961"
 ],
@@ -119,6 +142,9 @@ window.NOMMES = {
 ],
 "courtillat": [
 "Naissance d'Alphonsine Juliette Courtillat, 11 janvier 1883, Neuvy-sur-Barangeon|Archives départementales du Cher, 3E 5118, naissances de Neuvy-sur-Barangeon, vue 192, acte n° 1 de 1883"
+],
+"cquentin": [
+"Décès de Rose Félicité Lemière, La Haye-du-Puits, 17 octobre 1864|Archives départementales de la Manche, La Haye-du-Puits, décès, 5 Mi 1149, vue 71, acte n° 54"
 ],
 "delabot": [
 "Décès de Sénateur Médé Alcindor Dubosc, Rouen, 11 septembre 1873|Archives de la Seine-Maritime, état civil de Rouen, 5 MI 2421, décès de juillet-septembre 1873, acte n° 2148"
@@ -155,9 +181,6 @@ window.NOMMES = {
 ],
 "flbarrier": [
 "Baptême de Catherine Barrier, Saint-Paul-en-Jarez, 15 juillet 1665|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_14, vue 67"
-],
-"fleveque": [
-"Décès de Modeste Lévêque, veuve Gaujal, 4 décembre 1932, Paris 15e|Archives de Paris, 15D 353, vue 7, acte n° 4997"
 ],
 "fraahgreboval": [
 "Article : Vente aux enchères des biens Gréboval|La Vigie de Dieppe, 21 juillet 1843, page 4 (Réseau des bibliothèques-ludothèques de Dieppe)"
@@ -217,6 +240,12 @@ window.NOMMES = {
 ],
 "frflosmont": [
 "Mariage Frémont × Osmont, 7 brumaire an XIII (29 octobre 1804), Yvetot|Archives de la Seine-Maritime, état civil d'Yvetot, 4 E 7825, an XIII, acte de mariage n° 6"
+],
+"frggaucher": [
+"Baptême d'Amand Gaucher, Les Aix-d'Angillon, 27 mars 1743|Archives départementales du Cher, 3E 0040, vue 118, n° 25"
+],
+"frguiguet0": [
+"Mariage de Marie Auguste Gachet-Mauroz et de Mathilde Marie Chamiot-Poncet, Beaufort, 3 juin 1908|Archives départementales de la Savoie, 3E 4740 (3E_4740_016), vues 10-11, acte n° 7"
 ],
 "frhboutin": [
 "Baptême de Marguerite Adélaïde Forceville, Campneuseville, 4 novembre 1788|Archives de la Seine-Maritime, état civil de Campneuseville, registre paroissial de 1788, acte n° 22",
@@ -280,6 +309,9 @@ window.NOMMES = {
 "frldespond": [
 "Baptême d'Anne Catherine Gaucher, Henrichemont, 29 juillet 1782|Archives départementales du Cher, 3E 944, vue 49"
 ],
+"frlegrand0": [
+"Baptême d'une Françoise Le Grand, Canehan, 27 mars 1716|Archives départementales de la Seine-Maritime, Canehan, registre paroissial 1710-1755, 4 E 19, vue 40 (page de droite)"
+],
 "frlodezellus": [
 "Naissance de Rosalie Courtillat, Pierrefitte-sur-Sauldre, 9 novembre 1815|Archives départementales de Loir-et-Cher, 5MI176/R3, vue 42, acte n° 28",
 "Inhumation d'Eutrope Dézellus, Pierrefitte-sur-Sauldre, 20 décembre 1786|Archives départementales de Loir-et-Cher, 4 E 176/74, vue 13",
@@ -321,6 +353,9 @@ window.NOMMES = {
 ],
 "frpfjoutel": [
 "Décès de Jean Baptiste Édouard Joutel, Bernières, 7 mai 1866|Archives de la Seine-Maritime, état civil de Bernières, registre 1865-1866, acte n° 31 de 1866"
+],
+"frpfoure": [
+"Baptême de Claude Fouré, Saint-Martin-en-Campagne, 3 mars 1708|Archives départementales de la Seine-Maritime, Saint-Martin-en-Campagne, registre paroissial 1700-1715, 4 E 6101, vue 78 (page de gauche)"
 ],
 "frpjolly": [
 "Mariage Courtillat × Dézellus, Pierrefitte-sur-Sauldre, 9 juillet 1806|Archives départementales de Loir-et-Cher, 5MI176/R2, vue 601, acte n° 6",
@@ -372,6 +407,12 @@ window.NOMMES = {
 ],
 "guabloquel": [
 "Décès de Jean Beuvain, Flamets, 25 mai 1740|Archives de la Seine-Maritime, registre paroissial de Flamets, 1740"
+],
+"guaglachet": [
+"Deux enterrements : Charles Conseil et Jacques Heudeleine, Guerville, 1739 et 1740|Archives de la Seine-Maritime, registre paroissial de Guerville, 1737-1749"
+],
+"guaheudeleine": [
+"Deux enterrements : Charles Conseil et Jacques Heudeleine, Guerville, 1739 et 1740|Archives de la Seine-Maritime, registre paroissial de Guerville, 1737-1749"
 ],
 "gualboul": [
 "Décès d'Isidore Boulongne, Fourcigny, 20 mars 1887|Archives de la Somme, état civil de Fourcigny, 2 E 340/8, registre de 1887, acte n° 1"
@@ -457,6 +498,9 @@ window.NOMMES = {
 "Naissance de Marie Blandine Genty, Campneuseville, 29 janvier 1863|Archives de la Seine-Maritime, état civil de Campneuseville, registre de 1863, acte n° 6",
 "Décès de Béatrix Mariette, Campneuseville, 8 janvier 1915|Archives de la Seine-Maritime, état civil de Campneuseville, 4 E 18815, registre de 1915, acte n° 2"
 ],
+"gufjsiroy": [
+"Décès de Marie Nicole Toutin, Pantin, 18 février 1874|Archives départementales de la Seine-Saint-Denis, PAN 18W77, vue 97 (page de droite), acte n° 45"
+],
 "guforceville": [
 "Mariage Genty × Mariette, Rieux, 26 novembre 1851|Archives de la Seine-Maritime, état civil de Rieux, registre de 1850-1852, acte n° 23",
 "Décès de Nicolas Honoré Casimir Genty, Campneuseville, 14 août 1871|Archives de la Seine-Maritime, état civil de Campneuseville, 1871, acte n° 25"
@@ -465,10 +509,8 @@ window.NOMMES = {
 "Naissance de Louis Guillemarre, Aumale, 25 septembre 1912|Archives de la Seine-Maritime, état civil de Aumale, 4 E 18700, registre de 1912, acte n° 88"
 ],
 "gufrboul": [
-"Décès de Pierre Boulongne, garde champêtre, Fourcigny, 30 avril 1865|Archives de la Somme, état civil de Fourcigny, 5 MI_D699, registre de 1865, acte n° 1"
-],
-"gufrichebraque": [
-"Baptême de Marie Magdeleine Françoise Boutin, Les Essarts-la-Belloye, 6 décembre 1755|Archives de la Seine-Maritime, registre de la chapelle des Essarts-la-Belloye, 1750-1759"
+"Décès de Pierre Boulongne, garde champêtre, Fourcigny, 30 avril 1865|Archives de la Somme, état civil de Fourcigny, 5 MI_D699, registre de 1865, acte n° 1",
+"Mariage de Bernard Boulongne, le fils, et de Marie Anne Duponchel, Fourcigny, 24 août 1756|Archives départementales de la Somme, Fourcigny (Saint-Jean-Baptiste), baptêmes, mariages, sépultures 1669-1759, 5MI_D698, vue 218"
 ],
 "gufrimbert": [
 "Inhumations Rimbert et Leblond, Bosc-Geffroy, juin et juillet 1718|Archives de la Seine-Maritime, registre paroissial de Bosc-Geffroy, 1718"
@@ -491,9 +533,6 @@ window.NOMMES = {
 ],
 "gujbpiart": [
 "Décès de Séraphine Piart, Fourcigny, 17 février 1900|Archives de la Somme, état civil de Fourcigny, 2 E 340/8, registre de 1900, acte n° 1"
-],
-"gujflouret": [
-"Inhumations de neuf enfants Mariette × Flouret, Bazinval, 1749-1759|Archives de la Seine-Maritime, registre paroissial de Bazinval, 1740-1759"
 ],
 "gujlepage": [
 "Décès de Jean Beuvain, Flamets, 25 mai 1740|Archives de la Seine-Maritime, registre paroissial de Flamets, 1740"
@@ -620,11 +659,17 @@ window.NOMMES = {
 "ianblack": [
 "Succession de Doris Black, morte le 23 août 1927|FamilySearch, « England and Wales, National Index of Wills and Administrations », 24 novembre 1927, fiche QPLD-QB62"
 ],
+"jaauvray": [
+"Mariage Joutel × Auvray, Bernières, 26 juillet 1785|Archives de la Seine-Maritime, registre paroissial de Bernières, 1785-1789"
+],
 "jabourdonneau": [
 "Mariage Gaultier × Chabault, Blois, 23 juillet 1776|Archives départementales de Loir-et-Cher, 4 E 018/41, vue 25 (paroisse Saint-Honoré)"
 ],
 "jacquesv2": [
 "Naissance de Jacques André Vaugoude, 22 février 1922, Paris 15e|Archives de Paris, 15N 267, vue 12, acte n° 780"
+],
+"jalecuyer": [
+"Baptême de Marie Marguerite Lécuyer à Brancourt, 20 juillet 1775|Archives départementales de l'Aisne, 5Mi1400 (1768-1780), vue 123"
 ],
 "jasureau": [
 "Mariage Ferrand × Robert, Blois, 13 février 1795|Archives départementales de Loir-et-Cher, 5MI18/R65, vue 286, acte n° 79"
@@ -636,6 +681,9 @@ window.NOMMES = {
 "Décès de Rose Silvine Duvau, Neuvy-sur-Barangeon, 8 décembre 1846|Archives départementales du Cher, 3E 2731, vue 357, acte n° 31",
 "Naissance d'Alexandre Courtillat, 31 octobre 1867, Neuvy-sur-Barangeon|Archives départementales du Cher, naissances de Neuvy-sur-Barangeon 1863-1872, vue 50, acte n° 31 de 1867",
 "Naissance d'Édouard Auguste Courtillat, Neuvy-sur-Barangeon, 3 octobre 1869|Archives départementales du Cher, 3E 4125, vue 75, acte n° 27"
+],
+"jberanger": [
+"Décès de Jean Simon Laréal, Romans, 5 septembre 1836|Archives & Patrimoine, Valence Romans Agglo, VR-E 53, vue 86, acte n° 195"
 ],
 "jbjoutel": [
 "Décès d'Henri Arcade Joutel, Bolbec, 18 juillet 1903|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 19535, décès de 1903, acte n° 147",
@@ -649,14 +697,28 @@ window.NOMMES = {
 "jbthouvex": [
 "Décès de Josephte Constantin, Hauteluce, 6 juillet 1880|Archives départementales de la Savoie, 3E 2710, vue 5, acte n° 14"
 ],
+"jbtocqueville": [
+"Mariage de Jacques Noël Massif et de Marie Madeleine Tocqueville, Gruchet-le-Valasse, 2 août 1774|Archives départementales de la Seine-Maritime, Gruchet-le-Valasse, 1770-1774, vue 44 (page de gauche)"
+],
 "jbv": [
 "Mariage Vaugoude × Fendt, Neuilly-sur-Seine, 2 mai 1848|Archives départementales des Hauts-de-Seine, E_NUM_NEU176, vue 37, acte n° 43"
+],
+"jcottin0": [
+"Mariage de Joseph Cottin et de Marguerite Bourgeys, Vinay, 23 mai 1735|Archives départementales de l'Isère, Vinay, 9NUM/AC559/3 (1711-1737), vue 311 (page de gauche)",
+"Baptême d'Antoine Cottin, frère de Joseph, Vinay, 17 janvier 1736|Archives départementales de l'Isère, Vinay, 9NUM/AC559/3 (1711-1737), vue 339 (page de gauche)",
+"Baptême de Marie Louise Cottin, fille de l'autre Joseph, Vinay, 27 juin 1737|Archives départementales de l'Isère, Vinay, 9NUM/AC559/4 (1737-1753), vue 14 (page de droite)"
 ],
 "jdubosc": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
 ],
+"jeacher0": [
+"Baptême de Pierre Jean Bourgeois, Gournay, à Gonfreville-l'Orcher, 12 juillet 1742|Archives départementales de la Seine-Maritime, Gournay (Gonfreville-l'Orcher), registre paroissial 1742-1749, vue 2 (page de gauche)"
+],
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
+],
+"jecave": [
+"Baptême de Marie Catherine Lecourt, Yvetot, 8 mars 1755|Archives de la Seine-Maritime, registre paroissial d'Yvetot, 1755"
 ],
 "jemassot": [
 "Décès d'Adrienne Pinchon à Pontruet, 10 janvier 1829|Archives départementales de l'Aisne, 5Mi1325 (1813-1832), vue 210"
@@ -664,8 +726,17 @@ window.NOMMES = {
 "jemourrain": [
 "Mariage Le Calvez × Mourrain, Pont-l'Abbé, 16 janvier 1858|Archives départementales du Finistère, 3 E 263/22/6, vue 2, acte n° 2"
 ],
+"jepupin": [
+"Baptême de Marie Jeanne Tocqueville, Gruchet-le-Valasse, 13 décembre 1738|Archives départementales de la Seine-Maritime, Paroisse des Manoirs du Valasse, 1738, vue 2"
+],
 "jetanter": [
 "Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
+],
+"jgagnepain": [
+"Baptême et inhumation de Louis Eutrope Dézellus, Pierrefitte-sur-Sauldre, 21 août et 9 septembre 1769|Archives départementales de Loir-et-Cher, 4 E 176/57, vues 9 et 10"
+],
+"jguillematre": [
+"Baptême de Jean Thomas de la Querrière, Alizay, 6 février 1737|Archives départementales de l'Eure, Alizay, registre paroissial 1545-1741, 8 Mi 53, vue 539 (page de gauche)"
 ],
 "jleguellec": [
 "Décès de Jean Jolivet père, Plogastel-Saint-Germain, 7 décembre 1857|Archives départementales du Finistère, 3 E 206/24/5, vue 20, acte n° 147"
@@ -682,11 +753,17 @@ window.NOMMES = {
 "jntarget": [
 "Mariage d'Eustache Decaudin et de Marie Françoise Target à Lehaucourt, 19 janvier 1745|Archives départementales de l'Aisne, 5Mi1502 (1668-1755), vue 172"
 ],
+"jobouchage": [
+"Baptême de Dominique Chevallier-Chambet, Beaufort, 22 février 1776|Archives départementales de la Savoie, Beaufort, registre paroissial 1766-1792, 3E 541, vue 182 (page de droite), f. 183"
+],
 "jojolivetp": [
 "Mariage Jolivet × Le Hénaff, Plogastel-Saint-Germain, 6 novembre 1836|Archives départementales du Finistère, 3 E 206/15/4, vue 6, acte n° 10"
 ],
 "josm1": [
 "Naissance de Rose Mermet, Biol, 12 septembre 1828|Archives départementales de l'Isère, 9NUM/AC044/6 (1813-1842), vue 154, acte n° 35"
+],
+"jpbochet0": [
+"Naissance de François Bochet, Hauteluce, 13 octobre 1815|Archives départementales de la Savoie, Hauteluce, baptêmes 1815, 3E 1722, vue 1 (page de gauche)"
 ],
 "jpjolivet": [
 "Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6",
@@ -702,6 +779,9 @@ window.NOMMES = {
 "jthomas": [
 "Fiche matricule de Philippe Antoine Ceccaldi, classe 1909|Archives de Paris, recrutement de la Seine, D4R1 1504, matricule n° 2611"
 ],
+"jufavre": [
+"Décès de Pierre Thouvex-Bacquillet, Hauteluce, 20 février 1850|Archives départementales de la Savoie, Hauteluce, 1843-1852, 3E 1842, vue 478 (page de gauche), acte n° 6"
+],
 "jusanson": [
 "Mariage d'Edgard Domissy et Yvonne Sanson, Dieppe, 14 mai 1919|Archives de la Seine-Maritime, état civil de Dieppe, mariages de 1919, 4 E 18874, vue 60, acte n° 105"
 ],
@@ -710,6 +790,9 @@ window.NOMMES = {
 ],
 "launay": [
 "Mariage Vaugoude × Malherbaud, 19 avril 1921, Paris 15e|Archives de Paris, 15M 295, vue 19, acte n° 1034"
+],
+"lavoisin": [
+"Baptême de Marie Madeleine Voisin, nièce de Nicolas, Vénestanville, 16 mars 1751|Archives départementales de la Seine-Maritime, Vénestanville, 3 E 77, vue 10 (page de droite)"
 ],
 "lbinet": [
 "Mariage Opert × Binet, Grèges, 3 mars 1745|Archives de la Seine-Maritime, registre paroissial de Grèges, 1740-1749"
@@ -753,6 +836,10 @@ window.NOMMES = {
 "Naissance de Julien Étienne Sanson, Dieppe, 17 mars 1890|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 11615, acte n° 165",
 "Naissance de Max Robert Sanson, Dieppe, 8 mai 1896|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 12877, acte n° 245"
 ],
+"lopoitevin": [
+"Mariage de Jacques Benet et de Marie Madeleine Sadée, Glicourt, 13 novembre 1762|Archives départementales de la Seine-Maritime, Glicourt, 4 E 361, vue 19 (page de droite)",
+"Baptême de Marie Madeleine Sadée, Tourville-la-Chapelle, 30 juin 1739|Archives départementales de la Seine-Maritime, Tourville-la-Chapelle, 4 E 707, vue 55 (page de gauche)"
+],
 "lotanter": [
 "Décès d'Anne Mourrain et de son fils Louis, Loctudy, 10 et 11 mai 1874|Archives départementales du Finistère, 3 E 165/32/5, vue 5, actes n° 28 et 29"
 ],
@@ -764,6 +851,9 @@ window.NOMMES = {
 ],
 "madegioanni": [
 "Décès de Giuseppe Degioanni, Aisone, 22 juin 1902|Antenati, archives de l'État italien (Archivio di Stato di Cuneo), état civil d'Aisone, registre des décès 1902, vue 9, n° 15"
+],
+"madelamare": [
+"Mort de Charles Gratenois, Fourcigny, 24 août 1727|Archives départementales de la Somme, Fourcigny (Saint-Jean-Baptiste), baptêmes, mariages, sépultures 1669-1759, 5MI_D698, vue 99, bas de la page de gauche"
 ],
 "majouin": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
@@ -781,14 +871,14 @@ window.NOMMES = {
 "marverwee": [
 "Mariage de Joseph Chiarisolo et de Germaine Péro, Paris 16e, 25 octobre 1920|Archives de Paris, 16M 222, vue 6, acte n° 2474"
 ],
-"masanson": [
-"Mariage d'Edgard Domissy et Yvonne Sanson, Dieppe, 14 mai 1919|Archives de la Seine-Maritime, état civil de Dieppe, mariages de 1919, 4 E 18874, vue 60, acte n° 105"
-],
 "massif": [
 "Naissance de Julien Étienne Sanson, Dieppe, 17 mars 1890|Archives de la Seine-Maritime, état civil, naissances de Dieppe, 4 E 11615, acte n° 165"
 ],
 "mavermand0": [
 "Baptême de Marie Louise Target à Lehaucourt, 26 juillet 1757|Archives départementales de l'Aisne, 5Mi1502 (1756-1791), vue 13"
+],
+"mbeauvoir": [
+"Mariage Goguet × Mermet, Romans, 8 septembre 1900|Archives & Patrimoine, Valence Romans Agglo, VR-E 117, vues 77-78, acte n° 62"
 ],
 "mchristien": [
 "Décès de Guillaume Brigant, Peumerit, 19 avril 1875|Archives départementales du Finistère, 3 E 198/25, vue 46, acte n° 19"
@@ -852,8 +942,15 @@ window.NOMMES = {
 "Mariage Houët × Courtois, 24 janvier 1872, Paris 10e|Archives de Paris, V4E 3636, vue 12, acte n° 82",
 "Décès de Pierre Gustave Houët, Neuilly-sur-Seine, 12 février 1919|Archives des Hauts-de-Seine, état civil de Neuilly-sur-Seine, 1 E_NUM_NEU_D1919, image 35, acte n° 99"
 ],
+"nitocqueville": [
+"Baptême de Jacques Noël Massif, 18 juillet 1775, Gruchet|Archives de la Seine-Maritime, registres paroissiaux de Gruchet, 4 E 2661, 1775-1780, vue 6"
+],
 "njolivard": [
 "Décès de Jean Baptiste Jolivard, Menetou-Salon, 15 novembre 1849|Archives départementales du Cher, 3E 2703, vue 176, acte n° 74"
+],
+"nlecourtp": [
+"Baptême de Benjamin Le Court, Yvetot, 5 juillet 1758|Archives départementales de la Seine-Maritime, Yvetot, registre paroissial 1758, vue 32 (page de gauche)",
+"Sépulture de Catherine Cavé, Yvetot, 17 septembre 1760|Archives départementales de la Seine-Maritime, Yvetot, registre paroissial 1760, vue 47 (page de gauche)"
 ],
 "nlequiller": [
 "Fiche matricule d'Alphonse Henri Gaston Léquiller, classe 1889, n° 556|Archives départementales de la Somme, 1R798, bureau de recrutement d'Abbeville",
@@ -869,6 +966,9 @@ window.NOMMES = {
 "osmont": [
 "Décès de Catherine Aglaé Frémont, Bolbec, 3 mars 1854|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 8065, décès de 1854, acte n° 57"
 ],
+"pajussi": [
+"Baptême de Paul Richard, Aouste-sur-Sye, 13 mars 1734|Archives départementales de la Drôme, 5 Mi 202/R5 (1721-1743), vue 106"
+],
 "pdepeche": [
 "Décès de Cécile Dépêche, Neuvy-sur-Barangeon, 13 décembre 1918|Archives départementales du Cher, 3E 6563, vue 17, acte n° 31",
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1",
@@ -883,14 +983,20 @@ window.NOMMES = {
 "phouet": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
 ],
-"pibochet": [
-"Mariage de Jean Baptiste Duc et de Marie Marguerite Bochet, Hauteluce, 26 octobre 1871|Archives départementales de la Savoie, 3E 1844, vues 254-255, acte n° 7"
+"piclapot": [
+"Mariage Siberot × Salamand, Vinay, 24 février 1806|Archives départementales de l'Isère, 9NUM/5E563/6 (1793-1812), vue 272, acte n° 16"
 ],
 "pietri": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
 ],
 "pijolivetf": [
 "Mariage Jolivet × Le Guellec, Plogastel-Saint-Germain, 17 janvier 1809|Archives départementales du Finistère, 3 E 206/13/13, vue 1, acte n° 1"
+],
+"pisoyer": [
+"Baptême d'Eutrope Pierre Dézellus, Pierrefitte-sur-Sauldre, 16 décembre 1770|Archives départementales de Loir-et-Cher, 4 E 176/58, vue 17"
+],
+"pitocqueville1": [
+"Naissance de Jacques Noël Massif, Gruchet, 8 juin 1807|Archives de la Seine-Maritime, état civil de Gruchet, 1807, acte n° 30"
 ],
 "pivigouroux": [
 "Mariage Jolivet × Le Corre, Plogastel-Saint-Germain, 10 juillet 1887|Archives départementales du Finistère, 3 E 206/28/5, vues 6 et 7, acte n° 12",
@@ -911,6 +1017,9 @@ window.NOMMES = {
 ],
 "realanou": [
 "Baptême de Pierre Alanou, Plovan, 19 octobre 1726|Archives départementales du Finistère, 3 E 254/1, vue 141"
+],
+"reformont": [
+"Baptême d'Antoine Ridel, Indre, 3 février 1763|Archives départementales de Loire-Atlantique, Indre, BMS 1763, vue 3"
 ],
 "revigouroux": [
 "Mariage Brigant × Jolivet, Plogastel-Saint-Germain, 31 janvier 1910|Archives départementales du Finistère, 3 E 206/31/12, vue 4, acte n° 6"
