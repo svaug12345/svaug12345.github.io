@@ -21,6 +21,9 @@ window.NOMMES = {
 "Décès d'Anne Catherine Gaucher, Henrichemont, 30 août 1870|Archives départementales du Cher, 3E 4037, vue 239, acte n° 68",
 "Mariage Despond × Pinault, Henrichemont, 9 janvier 1775|Archives départementales du Cher, 3E 943, vues 137-138"
 ],
+"ahjordan": [
+"Mariage de Benoît Coste et de Joséphine Colomb, Lyon, 13 juillet 1807|Archives municipales de Lyon, 2E/131, vue 177, page de gauche, acte n° 421"
+],
 "ajdubosc": [
 "Mariage Houët × Dubosc, Rouen, 3 octobre 1889|Archives de la Seine-Maritime, état civil de Rouen, 4 E 11301, mariages d'octobre-novembre 1889, acte n° 592",
 "Décès de Juliette Léonie Dubosc, 21 novembre 1949, Paris 17e|Archives de Paris, 17D 285, vue 10, acte n° 2286",
@@ -40,6 +43,9 @@ window.NOMMES = {
 ],
 "allecorre": [
 "Décès d'Anne Le Corre, Plogastel-Saint-Germain, 12 mai 1902|Archives départementales du Finistère, 3 E 206/33/2, vue 5, acte n° 26"
+],
+"amgachet0": [
+"Baptême de Claude Antoine Vibert, Arêches, 14 juillet 1767|Archives départementales de la Savoie, Beaufort, registre paroissial 1766-1792, 3E 541, vue 31, baptêmes d'Arêches"
 ],
 "amgoguet": [
 "Naissance de Thérèse Pierrette Marguerite Mermet, Romans, 10 février 1917|Archives & Patrimoine, Valence Romans Agglo, VR-E 141, vue 16, acte n° 29"
@@ -132,6 +138,9 @@ window.NOMMES = {
 "Mariage Malherbaud × Granger, 11 janvier 1898, Paris 14e|Archives de Paris, V4E 9722, vue 18, acte n° 30",
 "Naissance d'Annette Malherbaud, 10 octobre 1901, Paris 15e|Archives de Paris, V4E 9957, vue 31, acte n° 2977",
 "Mariage Gaujal × Ducoin, 7 octobre 1905, Paris 15e|Archives de Paris, 15M 188, vue 15, acte n° 1254"
+],
+"clchevallier0": [
+"Mariage de Joseph Antoine Guiguet et de Péronne Viallet, Beaufort, 30 juin 1789|Archives départementales de la Savoie, Beaufort, registre paroissial 1766-1792, 3E 541, vue 425 (page de gauche)"
 ],
 "clmontellier": [
 "Baptême de Jean Claude Savoye, fils de Jean Claude, Saint-Paul-en-Jarez, 21 octobre 1773|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_43, vue 18",
@@ -243,9 +252,6 @@ window.NOMMES = {
 ],
 "frggaucher": [
 "Baptême d'Amand Gaucher, Les Aix-d'Angillon, 27 mars 1743|Archives départementales du Cher, 3E 0040, vue 118, n° 25"
-],
-"frguiguet0": [
-"Mariage de Marie Auguste Gachet-Mauroz et de Mathilde Marie Chamiot-Poncet, Beaufort, 3 juin 1908|Archives départementales de la Savoie, 3E 4740 (3E_4740_016), vues 10-11, acte n° 7"
 ],
 "frhboutin": [
 "Baptême de Marguerite Adélaïde Forceville, Campneuseville, 4 novembre 1788|Archives de la Seine-Maritime, état civil de Campneuseville, registre paroissial de 1788, acte n° 22",
@@ -674,6 +680,9 @@ window.NOMMES = {
 "jasureau": [
 "Mariage Ferrand × Robert, Blois, 13 février 1795|Archives départementales de Loir-et-Cher, 5MI18/R65, vue 286, acte n° 79"
 ],
+"javibert0": [
+"Baptême de Claude Antoine Vibert, Arêches, 14 juillet 1767|Archives départementales de la Savoie, Beaufort, registre paroissial 1766-1792, 3E 541, vue 31, baptêmes d'Arêches"
+],
 "jbceccaldi": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
 ],
@@ -703,6 +712,9 @@ window.NOMMES = {
 "jbv": [
 "Mariage Vaugoude × Fendt, Neuilly-sur-Seine, 2 mai 1848|Archives départementales des Hauts-de-Seine, E_NUM_NEU176, vue 37, acte n° 43"
 ],
+"jconst00": [
+"Baptême de Joseph Constantin, Hauteluce, mars 1752|Archives départementales de la Savoie, Hauteluce, registre paroissial 1702-1792, 3E 562, vue 358 (page de gauche)"
+],
 "jcottin0": [
 "Mariage de Joseph Cottin et de Marguerite Bourgeys, Vinay, 23 mai 1735|Archives départementales de l'Isère, Vinay, 9NUM/AC559/3 (1711-1737), vue 311 (page de gauche)",
 "Baptême d'Antoine Cottin, frère de Joseph, Vinay, 17 janvier 1736|Archives départementales de l'Isère, Vinay, 9NUM/AC559/3 (1711-1737), vue 339 (page de gauche)",
@@ -719,6 +731,9 @@ window.NOMMES = {
 ],
 "jecave": [
 "Baptême de Marie Catherine Lecourt, Yvetot, 8 mars 1755|Archives de la Seine-Maritime, registre paroissial d'Yvetot, 1755"
+],
+"jelavigne": [
+"Mariage de François et Jean Bigonneau avec Marie et Jeanne Lavigne, Neuvy-sur-Barangeon, 5 juin 1719|Archives départementales du Cher, EDEPOT2015 (Neuvy-sur-Barangeon, 1657-1730), dernière partie, vue 7, page de droite"
 ],
 "jemassot": [
 "Décès d'Adrienne Pinchon à Pontruet, 10 janvier 1829|Archives départementales de l'Aisne, 5Mi1325 (1813-1832), vue 210"
