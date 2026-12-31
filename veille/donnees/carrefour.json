@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-30T20:18+00:00",
+ "maj": "2026-12-31T13:15+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,56 @@
   }
  ],
  "articles": [
+  {
+   "id": "5dd87bb7ded2",
+   "titre": "L’ANSVSA rappelle un lot de haricots verts Carrefour / Le produit peut contenir des parties de stramoine et ne doit pas être consommé",
+   "lien": "https://informat.ro/fr/actualite/haricots-verts-carrefour-retires-des-magasins-en-raison-de-la-stramoine-154376",
+   "source": "autres",
+   "media": "Informat.ro",
+   "site": "informat.ro",
+   "date": "2026-12-31T13:04+00:00",
+   "vu_le": "2026-12-31T13:15+00:00",
+   "resume": "L’ANSVSA a annoncé le rappel d’un lot de haricots verts surgelés Carrefour Classic, le produit pouvant contenir des parties de stramoine (Datura stramonium), une plante toxique qui n’est pas destinée à la consommation humaine. Le produit a été retiré des magasins Carrefour et Supeco dans presque tout le pays.Le produit concerné est le « Haricot vert coupé Carrefour Classic », en emballage de 450…",
+   "enrichi": "2026-12-31",
+   "image": "https://media-storage.informat.ro/6b3652ae4a708_carrefour.webp"
+  },
+  {
+   "id": "339df344916d",
+   "titre": "Delhaize, Colruyt, Carrefour, Aldi… voici à quelle heure les magasins ferment ce jeudi 31 décembre",
+   "lien": "https://www.lesoir.be/791085/article/2026-12-31/delhaize-colruyt-carrefour-aldi-voici-quelle-heure-les-magasins-ferment-ce-jeudi",
+   "source": "autres",
+   "media": "Le Soir",
+   "site": "lesoir.be",
+   "date": "2026-12-31T11:53+00:00",
+   "vu_le": "2026-12-31T13:15+00:00",
+   "resume": "",
+   "enrichi": "2026-12-31"
+  },
+  {
+   "id": "43f221db622e",
+   "titre": "Carrefour France menace de suspendre la livraison des produits commercialisés sous sa marque en Israël",
+   "lien": "https://israj.media-j.com/article/78566/carrefour-france-menace-de-suspendre-la-livraison-des-produits-commercialises-sous-sa-marque-en-israel",
+   "source": "autres",
+   "media": "IsraJ",
+   "site": "israj.media-j.com",
+   "date": "2026-12-31T11:33+00:00",
+   "vu_le": "2026-12-31T13:15+00:00",
+   "resume": "Ce qui devait être une implantation prometteuse de la grande distribution française en Israël prend aujourd’hui <a href=\"https://israj.media-j.com/...",
+   "enrichi": "2026-12-31",
+   "image": "https://u5ugzk5fbkegrgjn.public.blob.vercel-storage.com/article-headers/Carrefour%2520France%2520menace%2520de%2520suspendre%2520la%2520livraison%2520des%2520produits%2520commercialis%25C3%25A9s%2520sous%2520sa%2520marque%2520en%2520Isra%25C3%25ABl-1eA6rfoBqnIA0N9NT5w0idqebxgrjD"
+  },
+  {
+   "id": "00f30de0c5c3",
+   "titre": "Grande distribution : les cyberattaques ont privé le géant australien Woolworths de 611 millions d’euros de chiffre d’affaires",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-les-cyberattaques-ont-prive-le-geant-australien-woolworths-de-611-millions-deuros-de-chiffre-daffaires.UQE6NDQHXNBZ3KLYW53HYB7MHQ.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-31T08:47+00:00",
+   "vu_le": "2026-12-31T13:15+00:00",
+   "resume": "",
+   "enrichi": "2026-12-31"
+  },
   {
    "id": "438481f4da1d",
    "titre": "Colruyt, Carrefour, Delhaize… voici à quelle heure les magasins ferment ce jeudi 31 décembre",
