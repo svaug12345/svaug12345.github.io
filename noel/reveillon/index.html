@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<!-- Film privé (v1.0.0, 31/12/2026). film.bin est chiffré (AES-GCM) ; la clé est dans le lien, après le #, jamais dans ce dépôt. -->
+<!-- Film privé (v1.1.0, 31/12/2026). Deux fichiers chiffrés (AES-GCM) ; la clé est dans le lien, après le #, jamais dans ce dépôt :
+     lecteur.bin = le film dessiné en direct, pleine qualité (ordinateur) ; film.bin = la vidéo allégée (téléphone, ou ?video).
+     La clé est retenue sur l'appareil après une première ouverture réussie : le bouton de la page Noël suffit ensuite. -->
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#000000"><title>Film</title>
 <style>html,body{margin:0;height:100%;background:#000;color:#fff3df;font:18px/1.5 system-ui,sans-serif}body{display:grid;place-items:center}
@@ -7,14 +9,19 @@ video{width:100vw;height:100vh;height:100dvh;object-fit:contain;background:#000}
 <body><p id="m" role="status">Chargement…</p><video id="v" controls playsinline hidden></video>
 <script>
 (async()=>{const m=document.getElementById('m'),v=document.getElementById('v');
- const k=location.hash.slice(1);if(!k){m.textContent='Il faut le lien complet pour voir ce film.';return}
+ let garde='';try{garde=localStorage.getItem('reveillon.cle')||''}catch{}
+ const k=location.hash.slice(1)||garde;
+ const video=/[?&]video/.test(location.search)||(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700);
+ if(!k){m.textContent='Il faut le lien complet pour voir ce film.';return}
  try{const o=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
   const cle=await crypto.subtle.importKey('raw',o(k),'AES-GCM',false,['decrypt']);
-  const r=await fetch('film.bin');if(!r.ok)throw new Error('reseau');
+  const r=await fetch(video?'film.bin':'lecteur.bin');if(!r.ok)throw new Error('reseau');
   const n=+r.headers.get('content-length')||0,l=r.body.getReader(),t=[];let q=0;
   for(;;){const{done,value}=await l.read();if(done)break;t.push(value);q+=value.length;if(n)m.textContent='Chargement… '+Math.min(99,Math.round(q/n*100))+' %'}
   const b=new Uint8Array(await new Blob(t).arrayBuffer());
   const f=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},cle,b.subarray(12));
+  try{localStorage.setItem('reveillon.cle',k)}catch{}
+  if(!video){const h=new TextDecoder().decode(f);document.open();document.write(h);document.close();return}
   v.src=URL.createObjectURL(new Blob([f],{type:'video/mp4'}));v.hidden=false;m.hidden=true;
  }catch(e){m.textContent=e.name==='TypeError'||e.message==='reseau'?'Le film ne se charge pas. Vérifie la connexion, puis recharge la page.':'Ce lien est incomplet ou incorrect. Redemande le lien complet.'}})();
 </script></body></html>

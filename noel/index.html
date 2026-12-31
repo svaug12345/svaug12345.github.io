@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Noël sur les murs — la régie (v2.0.2)
+  Noël sur les murs — la régie (v2.0.3)
   Parcours : 1. choisir le lieu  2. vérifier les zones sur le mur, puis choisir la scène.
   Cette page est la « régie » : elle ne contient ni les histoires ni les sons. Le spectacle
   d'origine reste servi tel quel à l'adresse /moteur (qui marche aussi seule, en secours) ;
@@ -447,6 +447,9 @@ body.en-scene.commandes .pendant { display: flex; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
 
+/* Le film du réveillon : un lien habillé en bouton, aligné sur les cartes des lieux */
+#a-reveillon { color: #fff3df; text-decoration: none; margin-left: 13px; }
+
 </style>
 </head>
 <body>
@@ -519,6 +522,8 @@ body.en-scene.commandes .pendant { display: flex; }
     <p class="sous" id="etat-lieux" aria-live="polite">Lecture des lieux enregistrés…</p>
     <div class="lieux" id="lieux"></div>
     <p class="hors-liste">
+      <!-- Film privé : la page demande le lien complet la première fois, puis l'appareil le retient -->
+      <a class="btn" id="a-reveillon" href="https://baiji.fr/noel/reveillon/">Film du réveillon</a>
       <button type="button" class="btn discret" id="b-sans-calage">Projeter sans calage, sur tout l'écran</button>
       <button type="button" class="btn discret" id="b-relire" hidden>Relire la liste</button>
       <!-- Le filet de sécurité : l'ancienne page, telle qu'elle était, reste servie à l'adresse /moteur -->
@@ -693,7 +698,7 @@ body.en-scene.commandes .pendant { display: flex; }
 
 <script>
 "use strict";
-const VERSION = "2.0.2";
+const VERSION = "2.0.3";
 if (!/^(noel\.baiji\.fr|localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace("https://noel.baiji.fr/");
 
 /* ============================================================

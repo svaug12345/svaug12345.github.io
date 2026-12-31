@@ -418,3 +418,6 @@ body.en-scene.commandes .pendant { display: flex; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+/* Le film du réveillon : un lien habillé en bouton, aligné sur les cartes des lieux */
+#a-reveillon { color: #fff3df; text-decoration: none; margin-left: 13px; }
