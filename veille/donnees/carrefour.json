@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-31T13:15+00:00",
+ "maj": "2026-12-31T20:36+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -50,6 +50,43 @@
  ],
  "articles": [
   {
+   "id": "c13923c7d9f9",
+   "titre": "Campagne réseaux sociaux : Brico Dépôt joue la carte suédoise pour promouvoir son offre",
+   "lien": "https://www.lsa-conso.fr/metiers/digital-tech/reseaux-sociaux/campagne-reseaux-sociaux-brico-depot-joue-la-carte-suedoise-pour-promouvoir-son-offre.5WX4YUYYZFKSJNAI4RMHBXETIU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-31T15:21+00:00",
+   "vu_le": "2026-12-31T20:36+00:00",
+   "resume": "",
+   "enrichi": "2026-12-31"
+  },
+  {
+   "id": "7c87f5af633c",
+   "titre": "Carrefour rappelle des assiettes en verre : attention, elles peuvent casser avec des aliments chauds",
+   "lien": "https://www.economiematin.fr/rappel-carrefour-home-assiette-verre-25-cm-ho285458",
+   "source": "autres",
+   "media": "Économie Matin",
+   "site": "economiematin.fr",
+   "date": "2026-12-31T13:49+00:00",
+   "vu_le": "2026-12-31T20:36+00:00",
+   "resume": "Carrefour rappelle, ce jeudi 31 décembre 2026, des assiettes plates en verre transparent de 25 cm vendues depuis septembre dans toute la France. Tous les lots de la référence HO285458 sont concernés. L’enseigne demande de",
+   "enrichi": "2026-12-31",
+   "image": "https://www.economiematin.fr/wp-content/uploads/2026/12/09979ef3-assiettes-verre-table-dressee-1600x1066-1.jpg"
+  },
+  {
+   "id": "e07b81f23195",
+   "titre": "Grande distribution : Mercadona consacre 1,3 milliard d’euros à ses salariés, entre hausses de salaire et primes exceptionnelles",
+   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/grande-distribution-mercadona-consacre-13-milliard-deuros-a-ses-salaries-entre-hausses-de-salaire-et-primes-exceptionnelles.UFXAWPN6XRFVFO6NN4DCRDNQMU.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-31T13:47+00:00",
+   "vu_le": "2026-12-31T20:36+00:00",
+   "resume": "",
+   "enrichi": "2026-12-31"
+  },
+  {
    "id": "5dd87bb7ded2",
    "titre": "L’ANSVSA rappelle un lot de haricots verts Carrefour / Le produit peut contenir des parties de stramoine et ne doit pas être consommé",
    "lien": "https://informat.ro/fr/actualite/haricots-verts-carrefour-retires-des-magasins-en-raison-de-la-stramoine-154376",
@@ -61,6 +98,18 @@
    "resume": "L’ANSVSA a annoncé le rappel d’un lot de haricots verts surgelés Carrefour Classic, le produit pouvant contenir des parties de stramoine (Datura stramonium), une plante toxique qui n’est pas destinée à la consommation humaine. Le produit a été retiré des magasins Carrefour et Supeco dans presque tout le pays.Le produit concerné est le « Haricot vert coupé Carrefour Classic », en emballage de 450…",
    "enrichi": "2026-12-31",
    "image": "https://media-storage.informat.ro/6b3652ae4a708_carrefour.webp"
+  },
+  {
+   "id": "81c203fabbce",
+   "titre": "Produits de la mer : Avec son huître gratinée, La Cancalaise crée un nouveau segment",
+   "lien": "https://www.lsa-conso.fr/agro-industriel/frais-froid/produits-de-la-mer-avec-son-huitre-gratinee-la-cancalaise-cree-un-nouveau-segment.YUL5LFMLP5JLNGARQUVWGNLZD4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2026-12-31T13:03+00:00",
+   "vu_le": "2026-12-31T20:36+00:00",
+   "resume": "",
+   "enrichi": "2026-12-31"
   },
   {
    "id": "339df344916d",
@@ -110,6 +159,19 @@
    "vu_le": "2026-12-30T20:18+00:00",
    "resume": "",
    "enrichi": "2026-12-30"
+  },
+  {
+   "id": "269ae1e9c256",
+   "titre": "Lidl à 17 h, Aldi à 18 h : voici à quelle heure les supermarchés fermeront leurs portes ce 31 décembre",
+   "lien": "https://www.maison-travaux.fr/actualites/lidl-a-17-h-aldi-a-18-h-voici-a-quelle-heure-les-supermarches-fermeront-leurs-portes-ce-31-decembre-671757.html",
+   "source": "autres",
+   "media": "Maison & Travaux",
+   "site": "maison-travaux.fr",
+   "date": "2026-12-30T13:32+00:00",
+   "vu_le": "2026-12-31T20:36+00:00",
+   "resume": "Ce jeudi 31 décembre 2026, plus de 1 500 magasins Lidl fermeront dès 17 h, contre 18 h chez Aldi. Voici les horaires des supermarchés pour le réveillon.",
+   "enrichi": "2026-12-31",
+   "image": "https://sf.maison-travaux.fr/wp-content/uploads/2026/12/shutterstock_2574237271-1-1200x660.jpg"
   },
   {
    "id": "e6afe688c68a",
