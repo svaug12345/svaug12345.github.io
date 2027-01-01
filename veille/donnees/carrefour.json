@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2027-01-01T13:47+00:00",
+ "maj": "2027-01-01T21:44+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -44,10 +44,8 @@
    "site": "",
    "couleur": "#5d7277",
    "autres": true,
-   "ok": false,
-   "erreurs": [
-    "\"groupe Carrefour\" OR \"Alexandre Bompard\" : HTTP Error 429: Too Many Requests"
-   ]
+   "ok": true,
+   "erreurs": []
   }
  ],
  "articles": [
@@ -10097,29 +10095,6 @@
    "resume": "",
    "site": "lsa-conso.fr",
    "enrichi": "2026-11-11"
-  },
-  {
-   "id": "4501fa3161ec",
-   "titre": "Grande distribution : Plesio (ex-Casino) finalise ses partenariats avec la famille Zouari",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/casino/franprix/grande-distribution-casino-finalise-ses-partenariats-avec-la-famille-zouari.ADCICPRYDNFNLLKTWB7J525E6E.html",
-   "source": "lsa",
-   "date": "2026-11-02T15:40+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "a97752fef78c",
-   "titre": "Greendoz veut accélérer en GMS avec ses biscuits bio",
-   "lien": "https://www.lineaires.com/les-produits/greendoz-veut-accelerer-en-gms-avec-ses-biscuits-bio",
-   "source": "lineaires",
-   "date": "2026-11-02T14:55+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Réussir à faire manger des légumes dès le petit déjeuner, voire au goûter ? C’est le pari de Greendoz, une entreprise francilienne fondée par Sabine Andria,",
-   "site": "lineaires.com",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-11/8be33689-8435-4c58-a748-24d9a74ea92f.jpg.webp?itok=mTrLr2Nt"
   }
  ]
 }
