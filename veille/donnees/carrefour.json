@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2026-12-31T20:36+00:00",
+ "maj": "2027-01-01T01:56+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,45 @@
   }
  ],
  "articles": [
+  {
+   "id": "077a40899735",
+   "titre": "Carrefour Israël traverse une passe très agitée fin 2026. Tensions financières et controverses.",
+   "lien": "https://israelvalley.com/2026/12/31/carrefour-israel-traverse-une-passe-tres-agitee-fin-2026-tensions-financieres-et-controverses/",
+   "source": "autres",
+   "media": "IsraelValley",
+   "site": "israelvalley.com",
+   "date": "2026-12-31T21:25+00:00",
+   "vu_le": "2027-01-01T01:56+00:00",
+   "resume": "",
+   "enrichi": "2027-01-01",
+   "image": "https://israelvalley.com/wp-content/uploads/2026/12/top-management-debat-avec-alexandre-bompard.jpg"
+  },
+  {
+   "id": "3a879c3d3e36",
+   "titre": "Il n'y en a qu'un : voici le seul supermarché ouvert à Avignon ce vendredi 1er janvier 2027",
+   "lien": "https://actu.fr/provence-alpes-cote-d-azur/avignon_84007/il-n-y-en-a-qu-un-voici-le-seul-supermarche-ouvert-a-avignon-ce-vendredi-1er-janvier-2027_65234174.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2026-12-31T17:44+00:00",
+   "vu_le": "2027-01-01T01:56+00:00",
+   "resume": "Vous souhaitez faire vos courses le 1er janvier 2027 à Avignon (Vaucluse) ? Il va falloir s'armer de patience car très peu de magasins seront ouverts…",
+   "enrichi": "2027-01-01",
+   "image": "https://static.actu.fr/uploads/2024/11/caddie-supermarche-intermarche.jpeg"
+  },
+  {
+   "id": "c35da2c38ebf",
+   "titre": "Mon 2026 (une année presque parfaite)…",
+   "lien": "https://www.olivierdauvers.fr/2026/12/31/mon-2026-une-annee-presque-parfaite/",
+   "source": "dauvers",
+   "media": "Olivier Dauvers",
+   "site": "olivierdauvers.fr",
+   "date": "2026-12-31T15:27+00:00",
+   "vu_le": "2027-01-01T01:56+00:00",
+   "resume": "Je sacrifie à la mode des récaps ! Après tout, si on ne le fait pas le dernier jour de l’année, quand le fera-t-on ? Ça serait faire la fine bouche que de voir en 2026 un mauvais millésime. Croyez-moi ou pas, à quelques heures de la clôture de l’exercice, je n’ai toujours aucune idée …",
+   "enrichi": "2027-01-01",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/1-8-scaled.jpg"
+  },
   {
    "id": "c13923c7d9f9",
    "titre": "Campagne réseaux sociaux : Brico Dépôt joue la carte suédoise pour promouvoir son offre",
@@ -524,6 +563,19 @@
    "resume": "Invité sur CNews, Alexandre Bompard alerte sur une nouvelle hausse des prix en supermarché dès le 1er avril 2027. Eau, sodas, produits d’hygiène : certains rayons risquent de peser bien plus lourd sur le ticket de caisse.",
    "enrichi": "2026-12-26",
    "image": "https://assets.afcdn.com/story/20261215/2336245_w1500h844c1cx640cy400cxt0cyt0cxb1280cyb800.webp"
+  },
+  {
+   "id": "69b9cfd49e68",
+   "titre": "Calais : ce dimanche, où fait-on ses achats ou pour échanger ses cadeaux ?",
+   "lien": "https://www.nordlittoral.fr/307829/article/2026-12-26/calais-ce-dimanche-ou-fait-ses-achats-ou-pour-echanger-ses-cadeaux",
+   "source": "autres",
+   "media": "Nord Littoral",
+   "site": "nordlittoral.fr",
+   "date": "2026-12-26T18:51+00:00",
+   "vu_le": "2027-01-01T01:56+00:00",
+   "resume": "Entre le 27 décembre et le 1er janvier, les horaires changent selon les magasins, avec des ouvertures exceptionnelles, des fermetures anticipées et des portes closes le jour de l’an.",
+   "enrichi": "2027-01-01",
+   "image": "https://phrnleng.rosselcdn.net/sites/default/files/dpistyles_v2/ena_16_9_extra_big/2026/12/26/node_307829/3820004/public/2026/12/26/121891684.jpeg?itok=cOb_2cpC1798311126"
   },
   {
    "id": "429b83ad8756",
