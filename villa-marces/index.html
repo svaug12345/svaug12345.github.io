@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — site de présentation de l'appartement à vendre
-  Version 1.18.0 – 28/12/2026
+  Version 1.19.0 – 01/01/2027
   En ligne : https://baiji.fr/villa-marces/
   ------------------------------------------------------------
   Historique :
@@ -71,6 +71,10 @@
              au 1ᵉʳ sous-sol, cave de 18,20 m² au 2ᵉ sous-sol ; plus de parking en option ni de
              précâblage hi-fi / satellite ; DOCUMENTS À TÉLÉCHARGER (dossier documents/ : DPE,
              surfaces loi Carrez, répartition des lots), carte de la page Financier.
+   • 1.19.0 : DPE CLASSE C (178 kWh/m²/an) — nouveau DPE du 28/12/2026 (VMC prise en compte,
+             199 kWh/m²/an, classe D) + attestation de l'ADEME qui remplace son étiquette depuis
+             le 01/01/2027 (nouveau calcul de l'électricité) ; les deux PDF sont à télécharger ;
+             dépenses d'énergie estimées : 2 730 € à 3 740 €.
 
   COMMENT C'EST FAIT (pour s'y retrouver) :
    • Une page principale autonome : HTML + CSS + JavaScript, sans outil de construction
@@ -640,9 +644,9 @@
             <div><dt>Immeuble</dt><dd>Pierre de taille, 1989, 7 logements</dd></div>
             <div><dt>Taxe foncière</dt><dd>4 500 € par an</dd></div>
             <div><dt>Chauffage</dt><dd>Électrique</dd></div>
-            <div><dt>DPE</dt><dd>Classe D (185 kWh/m²/an) · émissions classe B (7 kg CO₂/m²/an)</dd></div>
-            <div><dt>Dépenses d'énergie</dt><dd>2 550 € à 3 480 € par an (estimation du DPE, prix 2021 à 2023)</dd></div>
-            <div><dt>Documents</dt><dd><a href="documents/dpe.pdf" target="_blank" rel="noopener">DPE</a> · <a href="documents/surfaces-loi-carrez.pdf" target="_blank" rel="noopener">Surfaces loi Carrez</a> · <a href="documents/repartition-des-lots.pdf" target="_blank" rel="noopener">Répartition des lots</a></dd></div>
+            <div><dt>DPE</dt><dd>Classe C (178 kWh/m²/an) · émissions classe B (7 kg CO₂/m²/an)</dd></div>
+            <div><dt>Dépenses d'énergie</dt><dd>2 730 € à 3 740 € par an (estimation du DPE, prix 2021 à 2023)</dd></div>
+            <div><dt>Documents</dt><dd><a href="documents/dpe.pdf" target="_blank" rel="noopener">DPE</a> · <a href="documents/dpe-attestation-ademe.pdf" target="_blank" rel="noopener">Attestation ADEME (classe C)</a> · <a href="documents/surfaces-loi-carrez.pdf" target="_blank" rel="noopener">Surfaces loi Carrez</a> · <a href="documents/repartition-des-lots.pdf" target="_blank" rel="noopener">Répartition des lots</a></dd></div>
             <div><dt>Prix</dt><dd id="prix">Sur demande</dd></div>
           </dl>
           <p class="vers-plans" style="grid-column: 1 / -1; order: 1; margin-top: 0"><a class="bouton contour" href="finances.html">Tous les chiffres du bien</a></p>
@@ -726,7 +730,7 @@
   <script src="lib/pannellum.js"></script>
   <script>
     "use strict";
-    const VERSION = "1.18.0";
+    const VERSION = "1.19.0";
 
     // ============================================================
     // CE QU'ON PEUT MODIFIER SANS TOUCHER AU RESTE

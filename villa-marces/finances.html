@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — page « Financier »
-  Version 1.18.0 – 28/12/2026   (même numéro que le site : voir index.html)
+  Version 1.19.0 – 01/01/2027   (même numéro que le site : voir index.html)
   En ligne : https://baiji.fr/villa-marces/finances.html
   ------------------------------------------------------------
   COMMENT C'EST FAIT : page autonome, sœur de plans.html (mêmes couleurs, même barre).
@@ -12,7 +12,8 @@
   SOURCES : surfaces = certificat de superficie loi Carrez du 17/12/2026 (document privé,
   mêmes valeurs que l'attestation de surface habitable du 18/11/2020) ;
   taxe foncière = montant donné par Seb ; cave = cotes du plan de la copropriété ;
-  carte « Diagnostics » = dossier de diagnostic technique du 17/12/2026 et DPE du 18/12/2026
+  carte « Diagnostics » = dossier de diagnostic technique du 17/12/2026, DPE du 28/12/2026
+  et attestation de l'ADEME du 01/01/2027 (elle remplace l'étiquette du DPE : D → C)
   (les ORIGINAUX sont privés : ils portent le nom et l'adresse du propriétaire).
   documents/*.pdf = copies à publier : pages utiles seulement, nom, adresse et signature retirés ;
   répartition des lots sans les plans ni les surfaces des appartements voisins (demande de Seb).
@@ -29,9 +30,9 @@
   <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
   <link rel="icon" href="icones/icone-192.png" type="image/png">
   <meta name="theme-color" content="#24483f">
-  <meta name="description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² loi Carrez, DPE classe D, terrasses, double box, cave, taxe foncière.">
+  <meta name="description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² loi Carrez, DPE classe C, terrasses, double box, cave, taxe foncière.">
   <meta property="og:title" content="Financier · 7 villa Marcès, Saint-Mandé">
-  <meta property="og:description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² loi Carrez, DPE classe D, terrasses, double box, cave, taxe foncière.">
+  <meta property="og:description" content="Les chiffres du duplex du 7 villa Marcès à Saint-Mandé : 150,50 m² loi Carrez, DPE classe C, terrasses, double box, cave, taxe foncière.">
   <meta property="og:image" content="https://baiji.fr/villa-marces/vues/terrasse-facade.jpg">
   <meta property="og:type" content="website">
   <!-- Comme le reste de baiji.fr : pas dans les moteurs de recherche -->
@@ -200,16 +201,18 @@
           </ul>
         </section>
         <!-- Diagnostics : résultats du dossier de diagnostic technique du 17/12/2026 et du DPE
-             du 18/12/2026 (originaux privés ; seules les copies masquées de documents/ sont publiées).
+             du 28/12/2026 (originaux privés ; seules les copies masquées de documents/ sont publiées).
              Durées de validité : DPE 10 ans, électricité 3 ans, état des risques 6 mois
-             (à refaire après le 17/06/2027), amiante sans limite quand rien n'est repéré. -->
+             (à refaire après le 16/06/2027), amiante sans limite quand rien n'est repéré.
+             La classe C vient de l'attestation de l'ADEME (199 → 178 kWh/m²/an au 01/01/2027) :
+             le DPE lui-même affiche encore D, toujours publier les deux documents ensemble. -->
         <section class="carte-info">
           <h2>Diagnostics</h2>
           <p>Diagnostics réalisés pour la vente le 17 décembre 2026.</p>
           <ul>
-            <li><b>Performance énergétique (DPE)</b><span class="v">Classe D</span><small>185 kWh/m²/an d'énergie primaire. DPE du 18 décembre 2026, valable jusqu'au 17 décembre 2036.</small></li>
+            <li><b>Performance énergétique (DPE)</b><span class="v">Classe C</span><small>178 kWh/m²/an d'énergie primaire, selon l'attestation de l'ADEME qui remplace l'étiquette du DPE depuis le 1ᵉʳ janvier 2027 (nouveau calcul de l'électricité). DPE du 28 décembre 2026, valable jusqu'au 27 décembre 2036.</small></li>
             <li><b>Émissions de gaz à effet de serre</b><span class="v">Classe B</span><small>7 kg CO₂/m²/an</small></li>
-            <li><b>Dépenses annuelles d'énergie estimées</b><span class="v">2 550 € à 3 480 €</span><small>Pour un usage standard (chauffage, eau chaude, éclairage). Prix moyens des énergies indexés sur les années 2021, 2022 et 2023, abonnements compris.</small></li>
+            <li><b>Dépenses annuelles d'énergie estimées</b><span class="v">2 730 € à 3 740 €</span><small>Pour un usage standard (chauffage, eau chaude, éclairage). Prix moyens des énergies indexés sur les années 2021, 2022 et 2023, abonnements compris.</small></li>
             <li><b>Amiante (parties privatives)</b><span class="v">Absence</span><small>Aucun matériau ni produit contenant de l'amiante repéré (listes A et B)</small></li>
             <li><b>Installation électrique</b><span class="v">3 anomalies</span><small>Dont deux appliques à refixer dans une chambre. Protection différentielle 30 mA sur toute l'installation.</small></li>
             <li><b>État des risques</b><span class="v">Hors plan de prévention</span><small>Immeuble hors périmètre d'un plan de prévention des risques naturels, miniers ou technologiques, et hors plan d'exposition au bruit des aéroports. Sismicité très faible (zone 1). Sols argileux : exposition moyenne au retrait-gonflement.</small></li>
@@ -219,7 +222,8 @@
         <section class="carte-info" id="documents">
           <h2>Documents à télécharger</h2>
           <ul>
-            <li><b><a href="documents/dpe.pdf" target="_blank" rel="noopener">Diagnostic de performance énergétique (DPE)</a></b><span class="v">PDF</span><small>Rapport complet du 18 décembre 2026, 16 pages</small></li>
+            <li><b><a href="documents/dpe.pdf" target="_blank" rel="noopener">Diagnostic de performance énergétique (DPE)</a></b><span class="v">PDF</span><small>Rapport complet du 28 décembre 2026, 17 pages. Il porte l'étiquette d'avant le 1ᵉʳ janvier 2027 (classe D) : à lire avec l'attestation ci-dessous.</small></li>
+            <li><b><a href="documents/dpe-attestation-ademe.pdf" target="_blank" rel="noopener">Attestation ADEME : nouvelle étiquette DPE</a></b><span class="v">PDF</span><small>Classe C, 178 kWh/m²/an, 2 pages</small></li>
             <li><b><a href="documents/surfaces-loi-carrez.pdf" target="_blank" rel="noopener">Surfaces loi Carrez</a></b><span class="v">PDF</span><small>Certificat du 17 décembre 2026, pièce par pièce, 3 pages</small></li>
             <li><b><a href="documents/repartition-des-lots.pdf" target="_blank" rel="noopener">Répartition des lots</a></b><span class="v">PDF</span><small>Plan de division de la copropriété de juillet 1992, 7 pages (extrait, sans les autres appartements) : appartement lot 28, double box lot 4, cave lot 19. Pour la surface de l'appartement, c'est le certificat loi Carrez qui fait référence.</small></li>
           </ul>
@@ -267,7 +271,7 @@
 
   <script>
     "use strict";
-    const VERSION = "1.18.0";   // même numéro que index.html
+    const VERSION = "1.19.0";   // même numéro que index.html
     document.getElementById("version").textContent = "Version " + VERSION;
     // Même appli installable que la page principale (service worker partagé)
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
