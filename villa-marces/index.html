@@ -2,7 +2,7 @@
 <!--
   ============================================================
   « 7 villa Marcès » — site de présentation de l'appartement à vendre
-  Version 1.19.0 – 01/01/2027
+  Version 1.20.0 – 01/01/2027
   En ligne : https://baiji.fr/villa-marces/
   ------------------------------------------------------------
   Historique :
@@ -75,6 +75,9 @@
              199 kWh/m²/an, classe D) + attestation de l'ADEME qui remplace son étiquette depuis
              le 01/01/2027 (nouveau calcul de l'électricité) ; les deux PDF sont à télécharger ;
              dépenses d'énergie estimées : 2 730 € à 3 740 €.
+   • 1.20.0 : remarques du propriétaire — réserves sur le WC broyeur du 4ᵉ et sur la baignoire
+             balnéo (fonctionnement non garanti), chambre forte à porte blindée (SANS dire où
+             elle se trouve), sortie d'air directe pour le sèche-linge dans la buanderie.
 
   COMMENT C'EST FAIT (pour s'y retrouver) :
    • Une page principale autonome : HTML + CSS + JavaScript, sans outil de construction
@@ -493,8 +496,8 @@
                 <li>Séjour – salle à manger parqueté, baies vitrées coulissantes</li>
                 <li>Véranda carrelée dans le prolongement du séjour</li>
                 <li>Terrasse de 21 m² de plain-pied avec le séjour et la véranda : jardinières, pergola, store électrique</li>
-                <li>Cuisine séparée, buanderie avec grand évier et évacuation d'eau, cellier</li>
-                <li>Chambre parentale avec salle de bains (baignoire balnéo) et balcon</li>
+                <li>Cuisine séparée, buanderie avec grand évier, évacuation d'eau et sortie d'air pour sèche-linge, cellier</li>
+                <li>Chambre parentale avec salle de bains (baignoire balnéo, fonction non garantie) et balcon</li>
               </ul>
             </div>
           </article>
@@ -506,7 +509,7 @@
               <ul>
                 <li>Palier desservant quatre chambres, toutes avec placards</li>
                 <li>L'une d'elles ouvre sur sa propre terrasse de 15,65 m², avec vue sur les toits</li>
-                <li>Salle de bains avec double vasque, baignoire et WC</li>
+                <li>Salle de bains avec double vasque, baignoire et WC broyeur (à réviser, fonctionnement non garanti)</li>
                 <li>Grands rangements sur le palier</li>
                 <li>Parquet ou moquette selon les pièces</li>
               </ul>
@@ -616,9 +619,11 @@
           <li>Point d'eau et éclairage en terrasse</li>
           <li>Éclairage encastré basse tension</li>
           <li>Placards et penderies dans chaque pièce</li>
-          <li>Baignoire balnéothérapie</li>
+          <!-- Sécurité : ne jamais écrire dans quelle pièce se trouve la chambre forte -->
+          <li>Petite chambre forte avec porte blindée</li>
+          <li>Baignoire balnéothérapie (fonction balnéo non garantie)</li>
           <li>Hotte à évacuation extérieure</li>
-          <li>Buanderie avec grand évier et évacuation d'eau</li>
+          <li>Buanderie avec grand évier, évacuation d'eau et sortie directe vers l'extérieur pour le sèche-linge</li>
           <li>Visiophone, digicode, ascenseur</li>
         </ul>
       </div>
@@ -636,8 +641,8 @@
             <div><dt>Étages</dt><dd>3ᵉ et 4ᵉ (derniers), ascenseur</dd></div>
             <div><dt>Surface loi Carrez</dt><dd>150,50 m² (certificat de décembre 2026)</dd></div>
             <div><dt>Chambres</dt><dd>5</dd></div>
-            <div><dt>Salles de bains</dt><dd>2 (celle du 4ᵉ avec WC)</dd></div>
-            <div><dt>WC</dt><dd>2 (un séparé au 3ᵉ, un dans la salle de bains du 4ᵉ)</dd></div>
+            <div><dt>Salles de bains</dt><dd>2 (une par étage)</dd></div>
+            <div><dt>WC</dt><dd>2 : un séparé au 3ᵉ ; un WC broyeur dans la salle de bains du 4ᵉ (à réviser, fonctionnement non garanti)</dd></div>
             <div><dt>Extérieurs</dt><dd>Terrasse de plain-pied de 21 m² au 3ᵉ, terrasse de 15,65 m² au 4ᵉ, balcon de 3,74 m², véranda</dd></div>
             <div><dt>Stationnement</dt><dd>Double box fermé (deux places), au 1ᵉʳ sous-sol</dd></div>
             <div><dt>Cave</dt><dd>18,20 m², au 2ᵉ sous-sol</dd></div>
@@ -730,7 +735,7 @@
   <script src="lib/pannellum.js"></script>
   <script>
     "use strict";
-    const VERSION = "1.19.0";
+    const VERSION = "1.20.0";
 
     // ============================================================
     // CE QU'ON PEUT MODIFIER SANS TOUCHER AU RESTE
