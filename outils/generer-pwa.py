@@ -51,6 +51,11 @@ RACINE = Path(__file__).resolve().parent.parent  # racine du dépôt
 #   theme : couleur de la barre d'état Android
 # ------------------------------------------------------------
 PAGES = [
+    # Fabriquée seule le 01/01/2027 (sans relancer tout le script ; icônes = image du jeu, le script les remplacerait par le picto)
+    dict(dossier="volute", nom="Volute", court="Volute",
+         desc="Un doigt, une goutte de lumière, des étoiles à attraper",
+         picto="orbit", tuile="#170a2b", trait="#ffb02e",
+         fond="#170a2b", theme="#2a1048"),
     # Fabriquée seule le 30/12/2026 (sans relancer tout le script)
     dict(dossier="github-claude", nom="GitHub et Claude, les bases", court="GitHub Claude",
          desc="Comprendre GitHub et Claude, et les faire travailler ensemble",

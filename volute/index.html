@@ -1,0 +1,746 @@
+<!doctype html>
+<!--
+  ============================================================
+  Volute — jeu d'adresse à un doigt (baiji.fr/volute/)
+  Version 1.0.0 – 01/01/2027
+  ------------------------------------------------------------
+  Le principe : une goutte de lumière tourne autour d'une étoile.
+  On touche l'écran : elle part tout droit. Il faut qu'elle soit
+  attrapée par une autre étoile, et monter le plus haut possible.
+
+  Comment la page est faite (deux images superposées) :
+   1. #fumee : WebGL 2. Une VRAIE simulation de fluide tourne sur la
+      puce graphique : la goutte pousse l'encre, l'encre tourbillonne.
+   2. #jeu : canvas 2D. Étoiles, goutte, éclats, trous noirs.
+   Par-dessus, du HTML ordinaire pour les textes et les boutons.
+  Si WebGL 2 manque, le jeu marche quand même, sur un fond dégradé.
+
+  Plan du script :
+   1. Réglages        5. Le monde (étoiles)   9. Interface
+   2. Mémoire         6. Les règles du jeu   10. Boucle principale
+   3. Sons            7. Pilote automatique
+   4. Fumée (WebGL)   8. Dessin
+
+  Gardé dans l'appareil (localStorage « volute ») : record, éclats,
+  encre choisie, son coupé ou non, meilleur score du défi du jour.
+
+  Historique :
+   • v1.0.0 : première version
+  ============================================================
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Volute</title>
+  <meta name="description" content="Un doigt, une goutte de lumière, des étoiles à attraper. Jusqu'où monteras-tu ?">
+  <meta name="robots" content="noindex">
+  <!-- Aperçu affiché quand on envoie le lien par message -->
+  <meta property="og:title" content="Volute">
+  <meta property="og:description" content="Un doigt, une goutte de lumière, des étoiles à attraper. Jusqu'où monteras-tu ?">
+  <meta property="og:image" content="https://baiji.fr/volute/apercu.jpg">
+  <meta property="og:url" content="https://baiji.fr/volute/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- PWA : installable sur téléphone -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="theme-color" content="#170a2b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Volute">
+
+  <script src="/journal.js" defer></script>
+
+  <style>
+    /* Polices rangées dans le dossier : le jeu marche aussi hors connexion */
+    @font-face { font-family: "Bodoni Moda"; src: url(polices/bodoni.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+    @font-face { font-family: "Bodoni Moda"; font-style: italic; src: url(polices/bodoni-italique.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+    @font-face { font-family: Manrope; src: url(polices/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+    :root { --encre: #fff4e4; --fond: #07060f; --haut: #2a1048; }   /* --encre change avec le ciel (voir majTextes) */
+    * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; background: var(--fond); overscroll-behavior: none; }
+    body { position: fixed; inset: 0; color: var(--encre); font: 500 16px/1.45 Manrope, system-ui, sans-serif;
+           user-select: none; -webkit-user-select: none; touch-action: none; transition: color .8s; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .calque { position: absolute; inset: 0; pointer-events: none; text-align: center;
+              padding: calc(18px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom)); }
+    button { font: 700 15px/1 Manrope, system-ui, sans-serif; color: inherit; background: none; border: 0;
+             cursor: pointer; pointer-events: auto; min-height: 48px; padding: 0 18px; border-radius: 24px; }
+    button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .plein { background: var(--encre); color: var(--fond); }
+    .trait { box-shadow: inset 0 0 0 1.5px currentColor; }
+
+    /* --- Pendant la partie --- */
+    #score { font: 500 84px/1 "Bodoni Moda", Didot, serif; font-variant-numeric: lining-nums; }
+    #serie { min-height: 24px; font-weight: 700; margin-top: 4px; }
+    #ciel { position: absolute; left: 0; right: 0; top: 34%; font: italic 500 46px/1 "Bodoni Moda", Didot, serif;
+            opacity: 0; }
+    #ciel.montre { animation: passe 2.2s ease-out both; }
+    @keyframes passe { 0% { opacity: 0; transform: translateY(14px); } 20%, 65% { opacity: 1; transform: none; }
+                       100% { opacity: 0; transform: translateY(-14px); } }
+
+    /* --- Accueil et fin de partie --- */
+    /* Voile aux couleurs du ciel derrière les textes : la fumée reste vive au milieu de l'écran */
+    #accueil { background: linear-gradient(var(--haut) 22%, transparent 42%, transparent 58%, var(--fond) 78%); }
+    #fin { background: linear-gradient(var(--haut) 30%, transparent 56%, transparent 62%, var(--fond) 84%); }
+    #accueil, #fin { display: flex; flex-direction: column; align-items: center; }
+    h1 { font: italic 500 min(25vw, 15vh, 130px)/1 "Bodoni Moda", Didot, serif; margin-top: 9vh; letter-spacing: -.03em; }
+    .sous { max-width: 17em; margin-top: 10px; font-size: 17px; text-wrap: balance; }
+    .pousse { flex: 1; }
+    .appel { font-weight: 700; font-size: 19px; animation: souffle 2.4s ease-in-out infinite; }
+    @keyframes souffle { 50% { opacity: .75; } }
+    .rang { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .mention { font-size: 14px; margin-top: 14px; min-height: 21px; }
+    #encres { gap: 4px; margin-top: 14px; }
+    #encres button { width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+    #encres i { width: 28px; height: 28px; border-radius: 50%; display: block; }
+    #encres .choisie { box-shadow: inset 0 0 0 2px currentColor; }
+    #encres .fermee i { opacity: .35; transform: scale(.6); }
+    #son { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px; width: 48px; padding: 0;
+           display: grid; place-items: center; z-index: 2; }
+    #son svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    #son.coupe .ondes { display: none; } #son:not(.coupe) .croix { display: none; }
+    #fin-score { font: 500 min(38vw, 22vh, 190px)/1 "Bodoni Moda", Didot, serif; margin-top: 12vh; }
+    #fin-titre { font: italic 500 34px/1.1 "Bodoni Moda", Didot, serif; }
+    #pause { display: grid; place-content: center; }
+    #pause b { font: italic 500 54px/1.2 "Bodoni Moda", Didot, serif; }
+    /* Téléphone couché : peu de hauteur, le voile couvre tout pour que les textes restent lisibles */
+    @media (max-height: 500px) { #accueil, #fin { background: color-mix(in srgb, var(--haut) 78%, transparent); } h1, #fin-score { margin-top: 0; } }
+    @media (prefers-reduced-motion: reduce) { .appel { animation: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="fumee" aria-hidden="true"></canvas>
+  <canvas id="jeu" role="img" aria-label="Le jeu Volute : touche l'écran ou la barre d'espace pour lancer la goutte"></canvas>
+
+  <div class="calque" id="partie" hidden>
+    <div id="score">0</div>
+    <div id="serie"></div>
+    <div id="ciel"></div>
+  </div>
+
+  <div class="calque" id="accueil">
+    <h1>Volute</h1>
+    <p class="sous">Touche pour t'élancer. <span style="white-space:nowrap">Laisse-toi</span> attraper par l'étoile suivante.</p>
+    <div class="pousse"></div>
+    <p class="appel">Touche l'écran pour jouer</p>
+    <div class="rang"><button class="trait" id="btn-defi">Défi du jour</button></div>
+    <div class="rang" id="encres" role="group" aria-label="Choix de l'encre"></div>
+    <p class="mention" id="mention"></p>
+  </div>
+
+  <div class="calque" id="fin" hidden>
+    <div id="fin-score">0</div>
+    <p id="fin-titre"></p>
+    <p class="mention" id="fin-detail"></p>
+    <div class="pousse"></div>
+    <p class="appel">Touche l'écran pour rejouer</p>
+    <div class="rang">
+      <button class="plein" id="btn-partage">Défier un ami</button>
+      <button class="trait" id="btn-accueil">Accueil</button>
+    </div>
+  </div>
+
+  <div class="calque" id="pause" hidden><b>Pause</b><p class="appel">Touche pour reprendre</p></div>
+
+  <button id="son" aria-label="Couper ou remettre le son">
+    <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="ondes" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="croix" d="m16 9 5 6m0-6-5 6"/></svg>
+  </button>
+
+<script>
+"use strict";
+/* ============================================================
+   1. RÉGLAGES — tout ce qu'on a envie de modifier est ici
+   ============================================================ */
+const VERSION = "1.0.0";
+const LARGEUR = 360;             // largeur du monde, en « unités » (indépendant du téléphone)
+const ETOILES_PAR_CIEL = 10;     // on change de ciel toutes les 10 étoiles
+const VOL = 540;                 // vitesse de la goutte en vol (unités par seconde)
+
+// Les ciels. papier = 1 : l'encre ASSOMBRIT un fond clair ; 0 : elle ÉCLAIRE un fond sombre.
+const CIELS = [
+  { nom: "Minuit",  haut: "#2a1048", bas: "#07060f", encres: ["#ff5a3c", "#ffb02e", "#d6249f"], papier: 0, texte: "#fff4e4" },
+  { nom: "Papier",  haut: "#f8f0df", bas: "#ead9bd", encres: ["#1f3bd1", "#e8402a", "#0b9a78"], papier: 1, texte: "#1b1430" },
+  { nom: "Abysse",  haut: "#04323c", bas: "#010b14", encres: ["#15d6c0", "#b6f03c", "#6a5cff"], papier: 0, texte: "#eafff8" },
+  { nom: "Aube",    haut: "#ffe3cf", bas: "#f6b09c", encres: ["#3a2bb8", "#c81e4a", "#7a1f78"], papier: 1, texte: "#2a0f2e" },
+  { nom: "Braise",  haut: "#3a0a08", bas: "#0c0303", encres: ["#ff7a1a", "#ffd24a", "#ff3d6e"], papier: 0, texte: "#fff0dc" },
+  { nom: "Givre",   haut: "#ecf6f8", bas: "#b9d6e2", encres: ["#123a8c", "#00848c", "#c2207c"], papier: 1, texte: "#0c2038" }
+];
+// Les encres de la goutte, débloquées avec le total d'éclats ramassés
+const ENCRES = [
+  { nom: "Corail",   prix: 0,   c: ["#ff4b3a", "#ffa12e"] },
+  { nom: "Lagon",    prix: 40,  c: ["#12c9c0", "#2a6bff"] },
+  { nom: "Orchidée", prix: 120, c: ["#d22ad0", "#ff5f8f"] },
+  { nom: "Absinthe", prix: 250, c: ["#9be21f", "#0fae7a"] },
+  { nom: "Or",       prix: 500, c: ["#ffc02b", "#e2571a"] },
+  { nom: "Spectre",  prix: 900, c: null }              // toutes les couleurs, l'une après l'autre
+];
+
+const $ = id => document.getElementById(id);
+const DOUX = matchMedia("(prefers-reduced-motion: reduce)").matches;   // « réduire les animations »
+const borne = (v, a, b) => Math.max(a, Math.min(b, v));
+const mele = (a, b, t) => a + (b - a) * t;
+const rvb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);      // "#ff0000" → [1,0,0]
+const css = (c, a = 1) => `rgba(${c.map(v => Math.round(borne(v, 0, 1) * 255)).join()},${a})`;
+const teinte = h => [0, 4, 2].map(k => borne(Math.abs((h * 6 + k) % 6 - 3) - 1, 0, 1) * .85 + .1);
+// On convertit une fois pour toutes les couleurs des ciels
+for (const c of CIELS) { c.h = rvb(c.haut); c.b = rvb(c.bas); c.e = c.encres.map(rvb); c.t = rvb(c.texte); }
+
+/* ============================================================
+   2. MÉMOIRE DE L'APPAREIL
+   ============================================================ */
+// localStorage peut être refusé (navigation privée) : on continue alors sans mémoire.
+const memoire = { record: 0, eclats: 0, encre: 0, muet: false, defi: {} };
+try { Object.assign(memoire, JSON.parse(localStorage.getItem("volute")) || {}); } catch (e) {}
+function garder() { try { localStorage.setItem("volute", JSON.stringify(memoire)); } catch (e) {} }
+
+const JOUR = (() => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); })();
+
+/* ============================================================
+   3. SONS — fabriqués par la page, aucun fichier
+   Chaque étoile attrapée joue la note suivante d'une gamme
+   pentatonique : quoi qu'on fasse, ça sonne juste.
+   ============================================================ */
+const son = {
+  ctx: null, GAMME: [0, 3, 5, 7, 10],
+  ouvrir() {                       // un navigateur n'autorise le son qu'après un toucher
+    if (this.ctx) { if (this.ctx.state !== "running") this.ctx.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    const c = this.ctx = new C();
+    this.sortie = c.createGain(); this.sortie.gain.value = memoire.muet ? 0 : .8;
+    const lim = c.createDynamicsCompressor(); this.sortie.connect(lim); lim.connect(c.destination);
+    // Réverbération : du bruit qui s'éteint en 2,8 s, c'est tout le secret d'une « grande salle »
+    const n = c.sampleRate * 2.8 | 0, buf = c.createBuffer(2, n, c.sampleRate);
+    for (let v = 0; v < 2; v++) { const d = buf.getChannelData(v); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; }
+    const salle = c.createConvolver(); salle.buffer = buf;
+    this.echo = c.createGain(); this.echo.gain.value = .5; this.echo.connect(salle); salle.connect(this.sortie);
+    // Nappe grave, très douce, qui change d'accord avec le ciel
+    this.filtre = c.createBiquadFilter(); this.filtre.type = "lowpass"; this.filtre.frequency.value = 320;
+    const g = c.createGain(); g.gain.value = .05; this.filtre.connect(g); g.connect(this.sortie); g.connect(this.echo);
+    this.nappe = [0, 7, 12].map((d, i) => { const o = c.createOscillator(); o.type = "sawtooth"; o.detune.value = i * 6 - 6;
+      o.frequency.value = 73.4 * 2 ** (d / 12); o.connect(this.filtre); o.start(); return o; });
+  },
+  note(demi, vol = .2, duree = 1.1, type = "sine") {
+    const c = this.ctx; if (!c || memoire.muet) return;
+    const t = c.currentTime, g = c.createGain(), f = 146.8 * 2 ** (demi / 12);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0004, t + duree);
+    g.connect(this.sortie); g.connect(this.echo);
+    for (const [k, v] of [[1, 1], [2.005, .35], [3.01, .1]]) {          // trois harmoniques = timbre de cloche
+      const o = c.createOscillator(), h = c.createGain(); o.type = type; o.frequency.value = f * k; h.gain.value = v;
+      o.connect(h); h.connect(g); o.start(t); o.stop(t + duree);
+    }
+  },
+  degre(n) { return this.GAMME[n % 5] + 12 * Math.floor(n / 5); },
+  attrape(serie, coeur) { const n = Math.min(serie + 3, 17); this.note(this.degre(n)); if (coeur) setTimeout(() => this.note(this.degre(n + 2), .14), 90); },
+  lance() { this.note(-5, .05, .18, "triangle"); },
+  eclat(n) { this.note(24 + this.degre(n % 6), .06, .5); },
+  chute() { const c = this.ctx; if (!c || memoire.muet) return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(36, t + 1.1);
+    g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.3); o.connect(g); g.connect(this.sortie); g.connect(this.echo); o.start(); o.stop(t + 1.3); },
+  ciel(i) { if (!this.ctx) return; const base = [0, 3, -4, -2, 5, -5][i % 6];
+    this.nappe.forEach((o, k) => o.frequency.setTargetAtTime(73.4 * 2 ** ((base + [0, 7, 12][k]) / 12), this.ctx.currentTime, .8)); },
+  regler() { if (this.ctx) this.sortie.gain.setTargetAtTime(memoire.muet ? 0 : .8, this.ctx.currentTime, .05); }
+};
+const vibrer = ms => { if (navigator.vibrate && !memoire.muet) try { navigator.vibrate(ms); } catch (e) {} };
+
+/* ============================================================
+   4. LA FUMÉE — simulation de fluide sur la puce graphique
+   ------------------------------------------------------------
+   L'écran est découpé en petites cases. Pour chacune, deux
+   « images » retiennent : la vitesse du fluide, et la couleur de
+   l'encre. À chaque image du jeu :
+     a) advection  : chaque case va chercher ce qui arrive sur elle ;
+     b) gouttes    : on ajoute la poussée et la couleur du joueur ;
+     c) tourbillons: on ravive les petits remous (sinon tout se lisse) ;
+     d) pression   : on corrige pour que le fluide ne se comprime pas ;
+     e) affichage  : on éclaire l'encre comme un tissu de soie.
+   ============================================================ */
+const fumee = (() => {
+  const toile = $("fumee"), MAX = 14;         // MAX = nombre de gouttes d'encre ajoutées par image
+  let gl, P, vit, encre, pres, div, rot, pret = false, demiFloat, gouttes = [], niveau = 0;
+  // Trois niveaux de qualité : on descend tout seul si le téléphone peine
+  const QUALITES = [{ sim: 104, encre: 440, tours: 14, ecran: 1.5 }, { sim: 84, encre: 300, tours: 10, ecran: 1.1 }, { sim: 64, encre: 200, tours: 7, ecran: .8 }];
+
+  const SOMMET = `#version 300 es
+  in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
+  const TETE = `#version 300 es
+  precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o; uniform vec2 px;`;
+  const SOURCES = {
+    // « defile » = déplacement de la caméra : la fumée doit descendre avec le décor
+    advecter: `uniform sampler2D V, S; uniform float dt, perte, defile; uniform vec2 pv;
+      void main(){ vec2 q = uv + vec2(0., defile);
+        vec2 c = q - dt * texture(V, q).xy * pv;
+        float dedans = step(0., c.y) * step(c.y, 1.);           // ce qui arrive de hors écran est vide
+        o = texture(S, c) * dedans / (1. + perte * dt); }`,
+    gouttes: `uniform sampler2D S; uniform vec4 pos[${MAX}]; uniform vec4 val[${MAX}]; uniform int nb; uniform float ratio;
+      void main(){ vec3 c = texture(S, uv).xyz;
+        for (int i = 0; i < nb; i++) { vec2 d = uv - pos[i].xy; d.y *= ratio; c += val[i].xyz * exp(-dot(d,d) / pos[i].z); }
+        o = vec4(c, 1.); }`,
+    rotation: `uniform sampler2D V;
+      void main(){ float g = texture(V, uv-vec2(px.x,0.)).y, d = texture(V, uv+vec2(px.x,0.)).y,
+                         h = texture(V, uv+vec2(0.,px.y)).x, b = texture(V, uv-vec2(0.,px.y)).x; o = vec4(.5*(d-g-h+b)); }`,
+    remous: `uniform sampler2D V, R; uniform float dt, force;
+      void main(){ float g = texture(R, uv-vec2(px.x,0.)).x, d = texture(R, uv+vec2(px.x,0.)).x,
+                         h = texture(R, uv+vec2(0.,px.y)).x, b = texture(R, uv-vec2(0.,px.y)).x, c = texture(R, uv).x;
+        vec2 f = .5 * vec2(abs(h)-abs(b), abs(d)-abs(g)); f = f / (length(f)+1e-4) * force * c; f.y *= -1.;
+        o = vec4(clamp(texture(V, uv).xy + f*dt, -900., 900.), 0., 1.); }`,
+    divergence: `uniform sampler2D V;
+      void main(){ vec2 c = texture(V, uv).xy;
+        float g = texture(V, uv-vec2(px.x,0.)).x, d = texture(V, uv+vec2(px.x,0.)).x, h = texture(V, uv+vec2(0.,px.y)).y, b = texture(V, uv-vec2(0.,px.y)).y;
+        if (uv.x-px.x<0.) g=-c.x; if (uv.x+px.x>1.) d=-c.x; if (uv.y+px.y>1.) h=-c.y; if (uv.y-px.y<0.) b=-c.y;   // bords étanches
+        o = vec4(.5*(d-g+h-b)); }`,
+    pression: `uniform sampler2D Q, D;
+      void main(){ o = vec4((texture(Q, uv-vec2(px.x,0.)).x + texture(Q, uv+vec2(px.x,0.)).x + texture(Q, uv+vec2(0.,px.y)).x
+                          + texture(Q, uv-vec2(0.,px.y)).x - texture(D, uv).x) * .25); }`,
+    corriger: `uniform sampler2D Q, V;
+      void main(){ vec2 g = vec2(texture(Q, uv+vec2(px.x,0.)).x - texture(Q, uv-vec2(px.x,0.)).x, texture(Q, uv+vec2(0.,px.y)).x - texture(Q, uv-vec2(0.,px.y)).x);
+        o = vec4(texture(V, uv).xy - g, 0., 1.); }`,
+    copier: `uniform sampler2D S; void main(){ o = texture(S, uv); }`,
+    afficher: `uniform sampler2D S; uniform vec3 haut, bas; uniform float papier, temps, monte, ratio, flou;
+      float alea(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+      float forc(vec2 p){ return dot(texture(S,p).rgb, vec3(.4)); }
+      void main(){
+        vec3 c = max(texture(S, uv).rgb, 0.);
+        // Relief : la pente de l'encre donne une « surface », qu'on éclaire de côté
+        vec2 e = px*1.6;
+        vec3 n = normalize(vec3(forc(uv-vec2(e.x,0.))-forc(uv+vec2(e.x,0.)), forc(uv-vec2(0.,e.y))-forc(uv+vec2(0.,e.y)), .32));
+        float lum = .72 + .42*dot(n, normalize(vec3(-.5,.7,.6)));
+        float reflet = pow(max(dot(n, normalize(vec3(-.35,.55,.75))), 0.), 26.);
+        // Halo : huit lectures éloignées, pour que l'encre rayonne
+        vec3 halo = vec3(0.);
+        if (flou > 0.) { for (int i = 0; i < 8; i++) { float a = float(i)*.785+.3; float r = .035+.03*float(i%3);
+          halo += max(texture(S, uv + r*vec2(cos(a), sin(a)/ratio)).rgb, 0.); } halo /= 8.; }
+        vec3 fond = mix(bas, haut, smoothstep(0., 1., uv.y));
+        // Poussière d'étoiles, sur deux profondeurs (parallaxe)
+        for (int k = 1; k <= 2; k++) { vec2 g = vec2(uv.x, uv.y*ratio + monte*.22*float(k)) * (16.+16.*float(k)); vec2 id = floor(g); float h = alea(id + float(k)*17.);
+          float pt = smoothstep(.09, .0, length(fract(g)-.5-.35*vec2(h-.5, fract(h*91.)-.5))) * step(.93, h) * (.55+.45*sin(temps*2.+h*99.));
+          fond += pt * (1.-papier) * .55; }
+        float q = max(c.r, max(c.g, c.b));
+        float dens = 1. - exp(-q*1.7);
+        vec3 nuit = fond*(1.-dens*.5) + (1.-exp(-c*1.35))*lum + halo*.35 + reflet*dens*.3;
+        vec3 teint = c/(q+1e-4);
+        vec3 jour = fond * mix(vec3(1.), teint*.86+.07, dens*.94) * mix(1., lum+.12, dens) + reflet*dens*.34;
+        vec3 f = mix(nuit, jour, papier);
+        f *= 1. - .3*(1.-papier*.7)*dot(uv-.5, uv-.5);
+        f += (alea(uv*917.+fract(temps))-.5)*.022;              // grain léger : évite les « bandes » dans les dégradés
+        o = vec4(f, 1.); }`
+  };
+
+  function programme(src) {
+    const p = gl.createProgram();
+    for (const [type, s] of [[gl.VERTEX_SHADER, SOMMET], [gl.FRAGMENT_SHADER, TETE + src]]) {
+      const sh = gl.createShader(type); gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p, sh);
+    }
+    gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p);
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const nom = gl.getActiveUniform(p, i).name; u[nom.replace("[0]", "")] = gl.getUniformLocation(p, nom); }
+    return { p, u };
+  }
+  function image(l, h) {                       // une texture dans laquelle on peut dessiner
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, l, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("images flottantes refusées");
+    gl.viewport(0, 0, l, h); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    return { t, f, l, h };
+  }
+  // On ne peut pas lire et écrire la même image : on en garde deux et on alterne
+  const double = (l, h) => ({ a: image(l, h), b: image(l, h), l, h, tourne() { [this.a, this.b] = [this.b, this.a]; } });
+  const jeter = d => { if (d) for (const i of d.a ? [d.a, d.b] : [d]) { gl.deleteTexture(i.t); gl.deleteFramebuffer(i.f); } };
+  let cours;
+  function avec(nom) { cours = P[nom]; gl.useProgram(cours.p); return cours.u; }
+  function lire(u, img, place) { gl.activeTexture(gl.TEXTURE0 + place); gl.bindTexture(gl.TEXTURE_2D, img.t); gl.uniform1i(u, place); }
+  function peindre(cible) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, cible ? cible.f : null);
+    gl.viewport(0, 0, cible ? cible.l : toile.width, cible ? cible.h : toile.height);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);          // un seul grand triangle couvre tout l'écran
+  }
+  function tailler() {
+    if (!gl) return;
+    const q = QUALITES[niveau], r = innerHeight / innerWidth, d = Math.min(devicePixelRatio || 1, q.ecran);
+    toile.width = innerWidth * d; toile.height = innerHeight * d;
+    const dims = c => r > 1 ? [c, Math.round(c * r)] : [Math.round(c / r), c];
+    const [sl, sh] = dims(q.sim), [el, eh] = dims(q.encre), av = vit, ae = encre;
+    vit = double(sl, sh); encre = double(el, eh);
+    // On recopie l'ancienne fumée dans les nouvelles images, pour que le changement ne se voie pas
+    for (const [vieux, neuf] of [[av, vit], [ae, encre]]) if (vieux) { const u = avec("copier"); lire(u.S, vieux.a, 0); peindre(neuf.a); jeter(vieux); }
+    jeter(pres); jeter(div); jeter(rot);
+    pres = double(sl, sh); div = image(sl, sh); rot = image(sl, sh);
+  }
+  function demarrer() {
+    try {
+      gl = toile.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" });
+      if (!gl) return;
+      if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) throw new Error("pas de rendu flottant");
+      P = {}; for (const k in SOURCES) P[k] = programme(SOURCES[k]);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      vit = encre = pres = div = rot = null; tailler(); pret = true;
+    } catch (e) { console.warn("Volute, fumée indisponible :", e.message); pret = false; gl = null; toile.style.display = "none"; }
+  }
+  // Téléphone mis en veille : la puce graphique peut tout oublier, on repart de zéro
+  toile.addEventListener("webglcontextlost", e => { e.preventDefault(); pret = false; });
+  toile.addEventListener("webglcontextrestored", demarrer);
+  demarrer();
+
+  return {
+    get pret() { return pret; }, get niveau() { return niveau; }, tailler,
+    alleger() { if (pret && niveau < 2) { niveau++; tailler(); } },
+    // x, y de 0 à 1 (y vers le HAUT) ; vx, vy en largeurs d'écran par seconde ; taille en largeur d'écran
+    goutte(x, y, vx, vy, coul, force, taille) { if (gouttes.length < MAX * 2) gouttes.push({ x, y, vx, vy, coul, force, taille }); },
+    avancer(dt, defile, ciel, temps, monte) {
+      if (!pret) { gouttes.length = 0; return; }
+      const q = QUALITES[niveau], px = [1 / vit.l, 1 / vit.h], ratio = vit.h / vit.l;
+      let u = avec("rotation"); gl.uniform2fv(u.px, px); lire(u.V, vit.a, 0); peindre(rot);
+      u = avec("remous"); gl.uniform2fv(u.px, px); lire(u.V, vit.a, 0); lire(u.R, rot, 1); gl.uniform1f(u.dt, dt); gl.uniform1f(u.force, 16); peindre(vit.b); vit.tourne();
+      // Gouttes d'encre en attente, par paquets de MAX
+      while (gouttes.length) {
+        const lot = gouttes.splice(0, MAX), pos = new Float32Array(MAX * 4), v = new Float32Array(MAX * 4), c = new Float32Array(MAX * 4);
+        lot.forEach((g, i) => { pos.set([g.x, g.y, g.taille * g.taille, 0], i * 4); v.set([g.vx * vit.l, g.vy * vit.l, 0, 0], i * 4); c.set([...g.coul.map(k => k * k * g.force), 0], i * 4); });
+        u = avec("gouttes"); gl.uniform1i(u.nb, lot.length); gl.uniform1f(u.ratio, ratio); gl.uniform4fv(u.pos, pos);
+        gl.uniform4fv(u.val, v); lire(u.S, vit.a, 0); peindre(vit.b); vit.tourne();
+        gl.uniform4fv(u.val, c); lire(u.S, encre.a, 0); peindre(encre.b); encre.tourne();
+      }
+      u = avec("divergence"); gl.uniform2fv(u.px, px); lire(u.V, vit.a, 0); peindre(div);
+      u = avec("pression"); gl.uniform2fv(u.px, px); lire(u.D, div, 1);
+      for (let i = 0; i < q.tours; i++) { lire(u.Q, pres.a, 0); peindre(pres.b); pres.tourne(); }
+      u = avec("corriger"); gl.uniform2fv(u.px, px); lire(u.Q, pres.a, 0); lire(u.V, vit.a, 1); peindre(vit.b); vit.tourne();
+      u = avec("advecter"); gl.uniform1f(u.dt, dt); gl.uniform2fv(u.pv, px); gl.uniform1f(u.defile, defile);
+      gl.uniform1f(u.perte, .35); lire(u.V, vit.a, 0); lire(u.S, vit.a, 1); peindre(vit.b);
+      gl.uniform1f(u.perte, .42); lire(u.S, encre.a, 1); peindre(encre.b); encre.tourne(); vit.tourne();
+      u = avec("afficher"); gl.uniform2f(u.px, 1 / encre.l, 1 / encre.h); lire(u.S, encre.a, 0);
+      gl.uniform3fv(u.haut, ciel.h); gl.uniform3fv(u.bas, ciel.b); gl.uniform1f(u.papier, ciel.papier);
+      gl.uniform1f(u.temps, temps % 100); gl.uniform1f(u.monte, monte); gl.uniform1f(u.ratio, ratio); gl.uniform1f(u.flou, niveau < 2 ? 1 : 0); peindre(null);
+    }
+  };
+})();
+
+/* ============================================================
+   5. LE MONDE — les étoiles, placées au fur et à mesure
+   y diminue quand on monte (comme sur un écran).
+   ============================================================ */
+const toile = $("jeu"), ctx = toile.getContext("2d");
+let ech = 1, vueL = LARGEUR, vueH = 700, margeX = 0;     // échelle et taille de la vue, en unités
+let etoiles, eclats, trous, hasard, mode = "demo", defi = false;
+let jeu;                                                 // l'état de la partie en cours
+
+// Hasard « à graine » : même graine = même parcours. C'est ce qui rend le défi du jour
+// identique pour tout le monde.
+function graine(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function ajouterEtoile() {
+  const i = etoiles.length, p = etoiles[i - 1], dur = borne(i / 45, 0, 1);       // dur : 0 au début, 1 après 45 étoiles
+  if (!p) { etoiles.push({ i, x: 180, x0: 180, y: 0, r: 46, amp: 0, prise: 64, eclat: 1 }); return; }
+  const r = mele(46, 30, dur * hasard()), ecart = mele(150, 205, dur * .6 + hasard() * .4);
+  const e = { i, x0: 62 + hasard() * 236, y: p.y - ecart, r, prise: r + mele(22, 17, dur), eclat: 0, ph: hasard() * 6.28, amp: 0, vit: 1 };
+  if (i < 4) e.x0 = 180 + (i % 2 ? 50 : -50);                                     // démarrage facile
+  if (i > 7 && hasard() < .25 + dur * .3) { e.amp = mele(24, 60, dur); e.vit = mele(.9, 1.7, dur); e.x0 = borne(e.x0, 62 + e.amp, 298 - e.amp); }
+  e.x = e.x0; etoiles.push(e);
+  // Trois éclats entre les deux étoiles, de temps en temps : ils montrent aussi le chemin
+  if (i > 1 && hasard() < .5) for (let k = 0; k < 3; k++) { const t = .36 + k * .14; eclats.push({ x: mele(p.x0, e.x0, t), y: mele(p.y, e.y, t), ph: k }); }
+  // Un trou noir, jamais sur le passage
+  if (i > 11 && hasard() < .3 + dur * .3) for (let essai = 0; essai < 8; essai++) {
+    const x = 20 + hasard() * 320, y = mele(p.y, e.y, .2 + hasard() * .6);
+    if (distSegment(x, y, p.x0, p.y, e.x0, e.y) > 96 + Math.max(p.amp, e.amp) && etoiles.every(s => Math.hypot(s.x0 - x, s.y - y) > s.r + s.amp + 42)) { trous.push({ x, y, r: 15 }); break; }
+  }
+}
+function distSegment(x, y, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, t = borne(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1); return Math.hypot(x - ax - dx * t, y - ay - dy * t); }
+
+function nouveauMonde(leMode) {
+  mode = leMode;
+  hasard = graine(mode === "jeu" && defi ? JOUR : Math.random() * 1e9 | 0);
+  etoiles = []; eclats = []; trous = [];
+  for (let i = 0; i < 8; i++) ajouterEtoile();
+  jeu = { x: 226, y: 0, vx: 0, vy: 0, etoile: etoiles[0], quitte: null, angle: 0, sens: 1, rayon: 46, tours: 0, vol: 0, rebonds: 0,
+          score: 0, serie: 0, max: 0, atteint: 0, coeurs: 0, eclats: 0, ciel: 0, mort: 0, ralenti: 0, secousse: 0, trace: [], bulles: [], ondes: [] };
+  camY = cibleCam(); son.ciel(0);
+}
+let camY = 0;
+const cibleCam = () => (jeu.etoile ? jeu.etoile.y : Math.min(jeu.y + 60, jeu.depart)) - vueH * (mode === "demo" ? .54 : .7);       // à l'accueil, l'action se passe au milieu
+
+/* ============================================================
+   6. LES RÈGLES
+   ============================================================ */
+const vitesseTour = () => mele(3.2, 4.4, borne(jeu.atteint / 50, 0, 1));       // en radians par seconde
+const toursMax = () => mele(3.5, 1.7, borne(jeu.atteint / 40, 0, 1));         // après, l'étoile s'éteint et nous lâche
+const ecranX = x => (x + margeX) / vueL, ecranY = y => 1 - (y - camY) / vueH; // monde → fumée (0 à 1)
+
+function couleurGoutte(k = 0) {
+  const c = ENCRES[memoire.encre].c;
+  if (!c) return teinte((temps * .22 + k * .12) % 1);
+  const t = .5 + .5 * Math.sin(temps * 2.2 + k), a = rvb(c[0]), b = rvb(c[1]);
+  return a.map((v, i) => mele(v, b[i], t));
+}
+function explosion(x, y, coul, n, force, taille = .07) {       // une corolle d'encre
+  const a0 = Math.random() * 6;
+  for (let i = 0; i < n; i++) { const a = a0 + i / n * 6.283;
+    fumee.goutte(ecranX(x + Math.cos(a) * 12), ecranY(y + Math.sin(a) * 12), Math.cos(a) * force, -Math.sin(a) * force, coul, .55, taille); }
+}
+function lancer() {
+  const j = jeu; if (!j.etoile || j.mort) return;
+  const a = j.angle + j.sens * Math.PI / 2;                    // la tangente au cercle
+  j.vx = Math.cos(a) * VOL; j.vy = Math.sin(a) * VOL;
+  j.depart = j.etoile.y; j.quitte = j.etoile; j.etoile = null; j.vol = 0; j.rebonds = 0;
+  if (mode === "jeu") { son.lance(); vibrer(6); }
+}
+function attraper(e) {
+  const j = jeu, dx = j.x - e.x, dy = j.y - e.y, v = Math.hypot(j.vx, j.vy);
+  const produit = dx * j.vy - dy * j.vx;                       // signe = sens de rotation ; taille = à quelle distance du centre on visait
+  const coeur = Math.abs(produit) / v < 11, neuve = e.i > j.atteint;
+  j.etoile = e; j.angle = Math.atan2(dy, dx); j.rayon = Math.hypot(dx, dy); j.sens = produit >= 0 ? 1 : -1;
+  const vite = j.tours <= 1.02; j.tours = 0;
+  const ciel = CIELS[j.ciel % 6];
+  j.ondes.push({ x: e.x, y: e.y, t: 0, c: ciel.e[e.i % 3] });
+  explosion(e.x, e.y, ciel.e[e.i % 3], coeur ? 10 : 6, coeur ? 1.5 : .8, coeur ? .085 : .06);
+  if (!neuve) { j.serie = 0; majScore(); return; }             // revenir en arrière sauve, mais ne rapporte rien
+  const saut = e.i - j.atteint; j.atteint = e.i; e.eclat = 1;
+  j.serie = vite ? j.serie + 1 : 1; j.max = Math.max(j.max, j.serie);
+  const pts = Math.min(j.serie, 10) * saut + (coeur ? 3 : 0) + (j.rebonds ? 2 : 0);
+  j.score += pts; if (coeur) j.coeurs++;
+  j.bulles.push({ x: e.x, y: e.y - e.r - 14, t: 0, txt: "+" + pts, sous: coeur ? "Plein cœur" : saut > 1 ? "Grand saut" : j.rebonds ? "Rebond" : "" });
+  if (coeur && !DOUX) { j.ralenti = .22; j.secousse = 5; }
+  if (mode === "jeu") { son.attrape(j.serie, coeur); vibrer(coeur ? [12, 30, 18] : 12); majScore(true); }
+  while (etoiles.length < e.i + 7) ajouterEtoile();
+  const c = Math.floor(e.i / ETOILES_PAR_CIEL);
+  if (c !== j.ciel) { j.ciel = c; son.ciel(c); for (let k = 0; k < 3; k++) explosion(60 + k * 120, camY + vueH * (.25 + .2 * k), CIELS[c % 6].e[k], 8, 2.2, .13); if (mode === "jeu") annoncerCiel(); }
+}
+function mourir() {
+  const j = jeu; if (j.mort) return; j.mort = .001; j.secousse = DOUX ? 0 : 12;
+  const x = borne(j.x, 10, 350), y = borne(j.y, camY + 10, camY + vueH - 10);
+  explosion(x, y, couleurGoutte(), 12, 2.4, .11); explosion(x, y, couleurGoutte(2), 8, 1.2, .07);
+  if (mode === "jeu") { son.chute(); vibrer([30, 40, 90]); }
+}
+function avancerJeu(dt) {
+  const j = jeu;
+  for (const e of etoiles) if (e.amp) e.x = e.x0 + Math.sin(tempsJeu * e.vit + e.ph) * e.amp;
+  if (j.mort) { j.mort += dt; if (j.mort > (mode === "jeu" ? .9 : 1.2)) mode === "jeu" ? finir() : mode === "demo" && nouveauMonde("demo"); return; }
+  if (j.etoile) {                                              // --- on tourne ---
+    const e = j.etoile, da = vitesseTour() * dt;
+    j.rayon += (e.r - j.rayon) * Math.min(1, dt * 10); j.angle += j.sens * da; j.tours += da / 6.283;
+    j.x = e.x + Math.cos(j.angle) * j.rayon; j.y = e.y + Math.sin(j.angle) * j.rayon;
+    if (j.tours > 1.02 && j.serie > 1) { j.serie = 1; majScore(); }
+    if (e.i > 0 && j.tours > toursMax()) lancer();
+  } else {                                                     // --- on vole ---
+    j.vol += dt; j.x += j.vx * dt; j.y += j.vy * dt;
+    if (j.x < 6 && j.vx < 0 || j.x > 354 && j.vx > 0) { j.vx *= -1; j.rebonds++; explosion(j.x, j.y, couleurGoutte(), 4, .7, .05); if (mode === "jeu") { son.note(2, .08, .3); vibrer(8); } }
+    for (const e of etoiles) { const d = Math.hypot(e.x - j.x, e.y - j.y);
+      if (e === j.quitte) { if (d > e.prise + 14 && j.rebonds) j.quitte = null; continue; }   // après un rebond, on peut revenir
+      if (d < e.prise) { attraper(e); break; } }
+    if (!j.etoile && (j.y < camY - 24 || j.y > camY + vueH + 24 || j.vol > 3)) mourir();
+  }
+  for (const t of trous) if (Math.hypot(t.x - j.x, t.y - j.y) < t.r + 5) { mourir(); break; }
+  for (const s of eclats) if (!s.pris && Math.hypot(s.x - j.x, s.y - j.y) < 24) {
+    s.pris = true; j.eclats++; j.score++; explosion(s.x, s.y, [1, .8, .35], 3, .4, .03);
+    if (mode === "jeu") { son.eclat(j.eclats); majScore(); } }
+  // Ce qui est loin sous l'écran ne sert plus
+  const bas = camY + vueH + 160; eclats = eclats.filter(s => !s.pris && s.y < bas); trous = trous.filter(t => t.y < bas);
+}
+
+/* ============================================================
+   7. PILOTE AUTOMATIQUE — joue tout seul derrière l'accueil
+   Il lâche quand la ligne droite passe tout près de l'étoile visée.
+   ============================================================ */
+function pilote() {
+  const j = jeu, v = j.etoile && etoiles[j.etoile.i + 1]; if (!v || j.tours < .12) return;
+  const a = j.angle + j.sens * Math.PI / 2, dx = Math.cos(a), dy = Math.sin(a);
+  const d = Math.hypot(v.x - j.x, v.y - j.y), vx = v.amp ? v.x0 + Math.sin((tempsJeu + d / VOL) * v.vit + v.ph) * v.amp : v.x;
+  const ex = vx - j.x, ey = v.y - j.y;
+  if (ex * dx + ey * dy > 0 && Math.abs(ex * dy - ey * dx) < 9) lancer();
+}
+
+/* ============================================================
+   8. DESSIN (canvas 2D, par-dessus la fumée)
+   ============================================================ */
+// « ciel » = couleurs affichées en ce moment ; elles glissent vers celles du ciel visé
+const ciel = { h: [...CIELS[0].h], b: [...CIELS[0].b], t: [...CIELS[0].t], papier: 0 };
+function glisserCiel(dt) {
+  const c = CIELS[jeu.ciel % 6], k = 1 - Math.exp(-dt * 2.4);
+  for (const n of ["h", "b", "t"]) ciel[n].forEach((v, i) => ciel[n][i] = mele(v, c[n][i], k));
+  ciel.papier = mele(ciel.papier, c.papier, k);
+}
+function rond(x, y, r) { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 6.2832); }
+function lueur(x, y, r, c, a) {                  // tache lumineuse à bord doux
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, css(c, a)); g.addColorStop(.35, css(c, a * .35)); g.addColorStop(1, css(c, 0));
+  ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+// Les étoiles apparaissent en fondu sous le score, pour ne pas gêner sa lecture
+const sousScore = y => mode === "demo" ? 1 : borne((y - camY - 70) / 90, .12, 1);
+function dessiner(dt) {
+  const j = jeu, pal = CIELS[j.ciel % 6], T = ciel.t;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, toile.width, toile.height);
+  if (!fumee.pret) { const g = ctx.createLinearGradient(0, 0, 0, toile.height); g.addColorStop(0, css(ciel.h)); g.addColorStop(1, css(ciel.b)); ctx.fillStyle = g; ctx.fillRect(0, 0, toile.width, toile.height); }
+  j.secousse *= Math.exp(-dt * 9);
+  const sx = (Math.random() - .5) * j.secousse, sy = (Math.random() - .5) * j.secousse;
+  ctx.setTransform(ech, 0, 0, ech, (margeX + sx) * ech, (sy - camY) * ech);
+  ctx.lineCap = "round";
+  if (margeX > 4) { ctx.strokeStyle = css(T, .25); ctx.lineWidth = 1; for (const x of [0, 360]) { ctx.beginPath(); ctx.moveTo(x, camY); ctx.lineTo(x, camY + vueH); ctx.stroke(); } }
+
+  // Étoiles : une perle, son orbite, et l'arc du temps qui reste
+  for (const e of etoiles) {
+    if (e.y > camY + vueH + 80 || e.y < camY - 80) continue;
+    const c = pal.e[e.i % 3], ici = e === j.etoile, passe = e.i < j.atteint || (e.i === j.atteint && !ici && e.i > 0), a = passe ? .25 : 1;
+    e.eclat *= Math.exp(-dt * 3); ctx.globalAlpha = sousScore(e.y);
+    const rc = (passe ? 6 : 12) * (1 + e.eclat * .8 + .05 * Math.sin(temps * 3 + e.i));
+    if (!passe) lueur(e.x, e.y, e.prise * 1.25, c, .3 * (1 - ciel.papier * .5));
+    ctx.strokeStyle = css(T, ici ? .3 : .45 * a); ctx.lineWidth = 1.2;
+    if (!ici) ctx.setLineDash([1, 7]);
+    rond(e.x, e.y, e.r); ctx.stroke(); ctx.setLineDash([]);
+    if (ici && e.i > 0) { const reste = 1 - j.tours / toursMax();
+      ctx.strokeStyle = css(reste < .35 ? [1, .25, .2] : T, .95); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, -1.5708, -1.5708 + 6.2832 * Math.max(0, reste)); ctx.stroke(); }
+    const g = ctx.createRadialGradient(e.x - rc * .35, e.y - rc * .4, 0, e.x, e.y, rc);
+    g.addColorStop(0, css([1, 1, 1], a)); g.addColorStop(.45, css(c.map(v => mele(v, 1, .25)), a)); g.addColorStop(1, css(c.map(v => v * .8), a));
+    ctx.fillStyle = g; rond(e.x, e.y, rc); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // Éclats : petits losanges qui scintillent
+  for (const s of eclats) { ctx.globalAlpha = sousScore(s.y); const r = 4.5 + Math.sin(temps * 5 + s.ph) * 1.2; lueur(s.x, s.y, 15, [1, .75, .25], .5);
+    ctx.fillStyle = ciel.papier > .5 ? "#c46a00" : "#fff1c2"; ctx.beginPath(); ctx.moveTo(s.x, s.y - r * 1.5); ctx.lineTo(s.x + r, s.y); ctx.lineTo(s.x, s.y + r * 1.5); ctx.lineTo(s.x - r, s.y); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // Trous noirs : un disque vide, cerclé, qui avale la fumée autour de lui
+  for (const t of trous) { lueur(t.x, t.y, t.r * 2.6, [0, 0, 0], .85); ctx.fillStyle = "#000"; rond(t.x, t.y, t.r); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = "#ff3b30"; ctx.beginPath(); ctx.arc(t.x, t.y, t.r + 4, temps * 4, temps * 4 + 4.2); ctx.stroke(); }
+  // Ligne de visée : complète au début pour apprendre, puis de plus en plus courte
+  if (j.etoile && !j.mort) { const a = j.angle + j.sens * Math.PI / 2, l = mele(230, 44, borne(j.atteint / 10, 0, 1));
+    for (let d = 16; d < l; d += 11) { ctx.fillStyle = css(T, .85 * (1 - d / l)); rond(j.x + Math.cos(a) * d, j.y + Math.sin(a) * d, 1.9); ctx.fill(); } }
+  // Ondes de choc
+  j.ondes = j.ondes.filter(o => (o.t += dt) < .7);
+  for (const o of j.ondes) { const k = o.t / .7; ctx.strokeStyle = css(T, (1 - k) * .7); ctx.lineWidth = 3 * (1 - k); rond(o.x, o.y, 30 + 90 * (1 - (1 - k) ** 3)); ctx.stroke(); }
+  // La goutte et son sillage net (la fumée fait le reste)
+  const cg = couleurGoutte();
+  if (!j.mort) { j.trace.push([j.x, j.y]); } if (j.trace.length > 16 || j.mort) j.trace.shift();
+  for (let i = 1; i < j.trace.length; i++) { const k = i / j.trace.length; ctx.strokeStyle = css(cg.map(v => mele(v, ciel.papier > .5 ? v * .7 : 1, k * .6)), k * .9); ctx.lineWidth = 11 * k;
+    ctx.beginPath(); ctx.moveTo(...j.trace[i - 1]); ctx.lineTo(...j.trace[i]); ctx.stroke(); }
+  if (!j.mort) { lueur(j.x, j.y, 34, cg, .8); ctx.fillStyle = ciel.papier > .5 ? css(cg.map(v => v * .55)) : "#fff"; rond(j.x, j.y, 7); ctx.fill();
+    ctx.fillStyle = "#fff"; rond(j.x - 1.5, j.y - 1.5, ciel.papier > .5 ? 2.6 : 5); ctx.fill(); }
+  // Points gagnés
+  if (mode === "jeu") { j.bulles = j.bulles.filter(b => (b.t += dt) < 1.1); ctx.textAlign = "center";
+    for (const b of j.bulles) { const a = borne((1.1 - b.t) * 3, 0, 1), y = Math.max(b.y, camY + 150) - b.t * 26, x = borne(b.x, 50, 310); ctx.fillStyle = css(T, a);
+      ctx.font = '500 27px "Bodoni Moda", Didot, serif'; ctx.fillText(b.txt, x, y); if (b.sous) { ctx.font = "700 13px Manrope, sans-serif"; ctx.fillText(b.sous, x, y - 27); } } }
+}
+// Ce que le jeu injecte dans la fumée à chaque image
+function nourrirFumee(dt) {
+  const j = jeu, k = dt * 60;
+  if (!j.mort) { const v = j.etoile ? vitesseTour() * j.rayon : 0, a = j.angle + j.sens * 1.5708;
+    const vx = j.etoile ? Math.cos(a) * v : j.vx, vy = j.etoile ? Math.sin(a) * v : j.vy, n = j.etoile ? 1 : 3;    // en vol on va vite : 3 gouttes pour un trait continu
+    for (let i = 0; i < n; i++) { const r = i / n * dt; fumee.goutte(ecranX(j.x - vx * r), ecranY(j.y - vy * r), vx / vueL * .32 * k / n, -vy / vueL * .32 * k / n, couleurGoutte(i * .2), .2 * k / (n > 1 ? 1.6 : 1), j.etoile ? .03 : .042); } }
+  // Chaque étoile à venir fume doucement en tournant sur elle-même
+  const pal = CIELS[j.ciel % 6];
+  for (const e of etoiles) { if (e.i < j.atteint || e.y < camY - 20 || e.y > camY + vueH) continue;
+    const a = temps * (e.i % 2 ? 2.4 : -2.4) + e.i, s = e.i % 2 ? 1 : -1;
+    fumee.goutte(ecranX(e.x + Math.cos(a) * e.r * .6), ecranY(e.y + Math.sin(a) * e.r * .6), -Math.sin(a) * s * .1 * k, -Math.cos(a) * s * .1 * k, pal.e[e.i % 3], .045 * k, .035); }
+  for (const t of trous) if (t.y > camY && t.y < camY + vueH) { const a = temps * 5; fumee.goutte(ecranX(t.x + Math.cos(a) * 30), ecranY(t.y + Math.sin(a) * 30), -Math.cos(a) * .2 * k, Math.sin(a) * .2 * k, [0, 0, 0], 0, .05); }
+}
+
+/* ============================================================
+   9. INTERFACE
+   ============================================================ */
+let pause = false, finDepuis = 0, scoreVu = -1;
+function montrer(nom) { for (const id of ["partie", "accueil", "fin"]) $(id).hidden = id !== nom; }
+function majScore(pop) {
+  if (mode !== "jeu") return;
+  if (jeu.score !== scoreVu) { $("score").textContent = scoreVu = jeu.score; if (pop && !DOUX && $("score").animate) $("score").animate([{ transform: "scale(1.18)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); }
+  $("serie").textContent = jeu.serie > 1 ? `Série × ${Math.min(jeu.serie, 10)}` : "";
+}
+function annoncerCiel() { const n = $("ciel"); n.textContent = CIELS[jeu.ciel % 6].nom; n.classList.remove("montre"); void n.offsetWidth; n.classList.add("montre"); }
+function majTextes() {                           // textes clairs sur ciel sombre, et l'inverse
+  const c = CIELS[jeu.ciel % 6]; if (majTextes.vu === c) return; majTextes.vu = c;
+  document.documentElement.style.setProperty("--encre", c.texte); document.documentElement.style.setProperty("--fond", c.bas); document.documentElement.style.setProperty("--haut", c.haut);
+  document.querySelector('meta[name="theme-color"]').content = c.haut;
+}
+function jouer() { nouveauMonde("jeu"); scoreVu = -1; montrer("partie"); majScore(); annoncerCiel(); if (defi) $("ciel").textContent = "Défi du jour"; }
+function finir() {
+  const j = jeu, avant = defi ? memoire.defi[JOUR] || 0 : memoire.record, record = j.score > avant, total = memoire.eclats;
+  if (record) defi ? memoire.defi = { [JOUR]: j.score } : memoire.record = j.score;
+  memoire.eclats += j.eclats; garder();
+  const neuve = ENCRES.find(e => e.prix > total && e.prix <= memoire.eclats);
+  $("fin-score").textContent = j.score;
+  $("fin-titre").textContent = record ? "Nouveau record !" : avant - j.score <= 10 ? "Si près du record" : `Record : ${avant}`;
+  $("fin-detail").textContent = neuve ? `Nouvelle encre débloquée : ${neuve.nom}` : `${j.atteint} étoile${j.atteint > 1 ? "s" : ""}, meilleure série ${j.max}, ${j.eclats} éclat${j.eclats > 1 ? "s" : ""}`;
+  mode = "fin"; finDepuis = performance.now(); montrer("fin");
+}
+function allerAccueil() { defi = false; nouveauMonde("demo"); dessinerEncres(); montrer("accueil"); }
+function dessinerEncres() {
+  $("encres").innerHTML = "";
+  ENCRES.forEach((e, i) => { const b = document.createElement("button"), ouverte = memoire.eclats >= e.prix;
+    b.className = (i === memoire.encre ? "choisie " : "") + (ouverte ? "" : "fermee");
+    b.setAttribute("aria-label", `Encre ${e.nom}` + (ouverte ? "" : `, à débloquer avec ${e.prix} éclats`)); b.setAttribute("aria-pressed", i === memoire.encre);
+    b.innerHTML = `<i style="background:${e.c ? `linear-gradient(135deg, ${e.c[0]}, ${e.c[1]})` : "conic-gradient(#ff4b3a,#ffc02b,#12c9c0,#2a6bff,#d22ad0,#ff4b3a)"}"></i>`;
+    b.onclick = () => { if (ouverte) { memoire.encre = i; garder(); dessinerEncres(); } else $("mention").textContent = `${e.nom} : encore ${e.prix - memoire.eclats} éclats à ramasser`; };
+    $("encres").append(b); });
+  $("mention").textContent = memoire.record ? `Record ${memoire.record}, ${memoire.eclats} éclats` : "Ramasse des éclats pour débloquer les encres";
+}
+async function partager() {
+  const texte = defi ? `Volute, défi du jour : ${jeu.score}. Tu fais mieux ?` : `J'ai fait ${jeu.score} à Volute. Tu fais mieux ?`, url = "https://baiji.fr/volute/" + (defi ? "?defi" : "");
+  try { if (navigator.share) await navigator.share({ title: "Volute", text: texte, url });
+        else { await navigator.clipboard.writeText(texte + " " + url); $("btn-partage").textContent = "Lien copié"; setTimeout(() => $("btn-partage").textContent = "Défier un ami", 1800); } }
+  catch (e) { /* partage annulé : rien à faire */ }
+}
+function appui() {                               // un toucher n'importe où, hors boutons
+  son.ouvrir();
+  if (pause) { pause = false; $("pause").hidden = true; return; }
+  if (mode === "jeu") lancer();
+  else if (mode === "demo") jouer();
+  else if (performance.now() - finDepuis > 450) jouer();       // petit délai : évite de relancer sans le vouloir
+}
+toile.addEventListener("pointerdown", e => { if (e.isPrimary) { e.preventDefault(); appui(); } });
+addEventListener("keydown", e => { if (e.repeat || e.target.closest && e.target.closest("button")) return; if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); appui(); } });
+// iPhone : le son ne s'autorise qu'au lever du doigt
+addEventListener("pointerup", () => { if (mode !== "demo") son.ouvrir(); });
+addEventListener("contextmenu", e => e.preventDefault());
+$("btn-defi").onclick = () => { son.ouvrir(); defi = true; jouer(); $("btn-defi").blur(); };
+$("btn-accueil").onclick = () => { allerAccueil(); $("btn-accueil").blur(); };
+$("btn-partage").onclick = partager;
+$("son").onclick = () => { memoire.muet = !memoire.muet; garder(); $("son").classList.toggle("coupe", memoire.muet); son.ouvrir(); son.regler(); $("son").blur(); };
+$("son").classList.toggle("coupe", memoire.muet);
+document.addEventListener("visibilitychange", () => {          // appli quittée : pause, et silence
+  if (document.hidden) { if (mode === "jeu" && !jeu.mort) { pause = true; $("pause").hidden = false; } if (son.ctx) son.ctx.suspend(); }
+  else if (son.ctx) son.ctx.resume();
+});
+function tailler() {
+  const l = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+  toile.width = l * d; toile.height = h * d;
+  const e = Math.min(l / LARGEUR, h / 600);                     // écran large : le couloir de jeu reste au centre
+  ech = e * d; vueL = l / e; vueH = h / e; margeX = (vueL - LARGEUR) / 2;
+  fumee.tailler();
+}
+addEventListener("resize", () => { const c = jeu.etoile || jeu.y; tailler(); if (c) camY = cibleCam(); });
+
+/* ============================================================
+   10. BOUCLE PRINCIPALE — une fois par image affichée
+   ============================================================ */
+let avant = 0, temps = 0, tempsJeu = 0, mesure = 0, nbMesure = 0;
+function image(t) {
+  requestAnimationFrame(image);
+  const reel = (t - avant) / 1000, dtR = borne(reel, .001, .034); avant = t;
+  if (pause || document.hidden) return;
+  // Téléphone trop lent (moins de 45 images/s en moyenne) : on allège la fumée
+  if (reel < .2) { mesure += reel; if (++nbMesure === 90) { if (mesure / 90 > .0222) fumee.alleger(); mesure = nbMesure = 0; } }
+  jeu.ralenti = Math.max(0, jeu.ralenti - dtR);
+  const dt = dtR * (jeu.ralenti > 0 ? .35 : 1);                // petit ralenti sur un « plein cœur »
+  temps += dt; tempsJeu += dt;
+  if (mode === "demo") pilote();
+  if (mode !== "fin") for (let i = 0; i < 2; i++) avancerJeu(dt / 2);   // deux demi-pas : rien n'est traversé sans être vu
+  const avantCam = camY;
+  if (!jeu.mort) camY = Math.min(camY, mele(camY, cibleCam(), 1 - Math.exp(-dtR * 4.5)));
+  glisserCiel(dtR); majTextes(); nourrirFumee(dtR);
+  fumee.avancer(dtR, (avantCam - camY) / vueH * 1, ciel, temps, -camY / vueL);
+  dessiner(dt);
+}
+tailler(); allerAccueil(); if (/[?&]defi\b/.test(location.search)) { defi = true; jouer(); }
+requestAnimationFrame(t => { avant = t; image(t); });
+
+// ---- Page installable : enregistrement du service worker (« réseau d'abord ») ----
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

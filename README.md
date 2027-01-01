@@ -93,6 +93,7 @@ Ne pas supprimer ni modifier `CNAME` (sinon baiji.fr ne répond plus) ni `.well-
 | [`trois-lucioles/`](https://baiji.fr/trois-lucioles/) | Trois Lucioles |
 | [`veille/`](https://baiji.fr/veille/) | Veille |
 | [`villa-marces/`](https://baiji.fr/villa-marces/) | 7 villa Marcès · Duplex-terrasse à Saint-Mandé |
+| [`volute/`](https://baiji.fr/volute/) | Volute |
 | [`voitures/`](https://baiji.fr/voitures/) | Voitures |
 
 Le lecteur de QR code, servi sous `/QR/`, vit dans un dépôt séparé : [svaug12345/QR](https://github.com/svaug12345/QR).
