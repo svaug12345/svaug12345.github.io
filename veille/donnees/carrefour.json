@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2027-01-01T01:56+00:00",
+ "maj": "2027-01-01T13:47+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -44,11 +44,62 @@
    "site": "",
    "couleur": "#5d7277",
    "autres": true,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "\"groupe Carrefour\" OR \"Alexandre Bompard\" : HTTP Error 429: Too Many Requests"
+   ]
   }
  ],
  "articles": [
+  {
+   "id": "c99b6038662d",
+   "titre": "Produits nutrition & santé : Süvy revisite le nougat à travers une recette sans sucres ajoutés",
+   "lien": "https://www.lsa-conso.fr/mes-magazines/magazines-lsa/produits-nutrition-sante-suvy-revisite-le-nougat-a-travers-une-recette-sans-sucres-ajoutes.E5KZYZGWGJIUDFXDS2LNUUYUYY.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2027-01-01T09:09+00:00",
+   "vu_le": "2027-01-01T13:47+00:00",
+   "resume": "",
+   "enrichi": "2027-01-01"
+  },
+  {
+   "id": "e72398bed626",
+   "titre": "Voiture électrique : quelle enseigne de supermarchés propose les meilleurs prix pour recharger votre véhicule ?",
+   "lien": "https://www.ouest-france.fr/economie/transports/voiture-electrique/voiture-electrique-quelle-enseigne-de-supermarches-propose-les-meilleurs-prix-pour-recharger-votre-vehicule-ed756ad8-045c-11f2-afe2-cc6bee96f170",
+   "source": "autres",
+   "media": "Ouest-France",
+   "site": "ouest-france.fr",
+   "date": "2027-01-01T07:00+00:00",
+   "vu_le": "2027-01-01T13:47+00:00",
+   "resume": "",
+   "enrichi": "2027-01-01"
+  },
+  {
+   "id": "c6cc1f8938f5",
+   "titre": "Colruyt, Delhaize, Carrefour… ce qui est ouvert, ce qui est fermé ce vendredi 1er janvier",
+   "lien": "https://www.lesoir.be/791154/article/2027-01-01/colruyt-delhaize-carrefour-ce-qui-est-ouvert-ce-qui-est-ferme-ce-vendredi-1er",
+   "source": "autres",
+   "media": "Le Soir",
+   "site": "lesoir.be",
+   "date": "2027-01-01T06:00+00:00",
+   "vu_le": "2027-01-01T13:47+00:00",
+   "resume": "",
+   "enrichi": "2027-01-01"
+  },
+  {
+   "id": "b0f28d2cf5b1",
+   "titre": "Boulangeries, tabacs, magasins… Quels sont les commerces ouverts ce vendredi 1er janvier 2027 à Rennes ?",
+   "lien": "https://actu.fr/bretagne/rennes_35238/boulangeries-tabacs-magasins-quels-sont-les-commerces-ouverts-ce-vendredi-1er-janvier-2027-a-rennes_65228581.html",
+   "source": "autres",
+   "media": "Actu.fr",
+   "site": "actu.fr",
+   "date": "2027-01-01T04:02+00:00",
+   "vu_le": "2027-01-01T13:47+00:00",
+   "resume": "En ce Jour de l’an, actu Rennes a listé pour vous les boulangeries, tabacs et magasins Carrefour ouverts dans la capitale bretonne.",
+   "enrichi": "2027-01-01",
+   "image": "https://static.actu.fr/uploads/2026/12/a86c0f2cef0b69c6c0f2cef0b507c0v.jpg"
+  },
   {
    "id": "077a40899735",
    "titre": "Carrefour Israël traverse une passe très agitée fin 2026. Tensions financières et controverses.",
@@ -186,6 +237,18 @@
    "vu_le": "2026-12-31T13:15+00:00",
    "resume": "",
    "enrichi": "2026-12-31"
+  },
+  {
+   "id": "db4391cf987f",
+   "titre": "Jour de l’An à Bordeaux : quels magasins et supermarchés sont ouverts le 1er janvier ?",
+   "lien": "https://bordeauxsecret.com/supermarches-ouverts-premier-janvier-bordeaux/",
+   "source": "autres",
+   "media": "Bordeaux Secret",
+   "site": "bordeauxsecret.com",
+   "date": "2026-12-31T08:00+00:00",
+   "vu_le": "2027-01-01T13:47+00:00",
+   "resume": "",
+   "enrichi": "2027-01-01"
   },
   {
    "id": "438481f4da1d",
@@ -10057,116 +10120,6 @@
    "site": "lineaires.com",
    "enrichi": "2026-11-11",
    "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-11/8be33689-8435-4c58-a748-24d9a74ea92f.jpg.webp?itok=mTrLr2Nt"
-  },
-  {
-   "id": "00fb50fff76a",
-   "titre": "13 % de marge nette, 101 % des bénéfices reversés aux actionnaires… la Fédération des distributeurs (FCD) pointe les entreprises multinationales de l’agroalimentaire",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/13-de-marge-nette-101-des-benefices-reverses-aux-actionnaires-la-federation-des-distributeurs-fcd-pointe-les-entreprises-agroalimentaires-multinationales.V4OMYHAJUJBU5KDJBD6GFMJ6ZY.html",
-   "source": "lsa",
-   "date": "2026-11-02T10:38+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "b71480274cd0",
-   "titre": "Restauration rapide : 41 restaurants KFC, près de 63 millions d’euros de dettes… un franchisé en grande difficulté",
-   "lien": "https://www.lsa-conso.fr/franchise/restauration-rapide-41-restaurants-kfc-pres-de-63-millions-deuros-de-dettes-un-franchise-en-grande-difficulte.W5WEQRYHD5HKRMD4V2LJXYFGWM.html",
-   "source": "lsa",
-   "date": "2026-11-02T09:17+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "e4c674304a05",
-   "titre": "[ ÉTUDE ] La FCD prépare le terrain des négociations commerciales…",
-   "lien": "https://www.olivierdauvers.fr/2026/11/02/etude-la-fcd-prepare-le-terrain-des-negociations-commerciales/",
-   "source": "dauvers",
-   "date": "2026-11-02T08:40+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "On pourrait appeler ça des préliminaires… La FCD (fédération du commerce et de la distribution) a publié ce matin une étude confiée au cabinet Astarès, connue dans les médias via le visage de son fondateur, Nicolas Bouzou. Une étude qui décortique les performances économiques des grands fournisseurs des enseignes : Mondelez, Nestlé, Unilever, Procter, etc. …",
-   "site": "olivierdauvers.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/11/Capture-decran-2026-11-02-a-08.17.12.png"
-  },
-  {
-   "id": "42e9937e4613",
-   "titre": "“Mois du Black Friday” : Carrefour passe à l’offensive dès le 2 novembre 2026 avec quatre semaines de promotions sur des grandes marques",
-   "lien": "https://www.carrefour.com/fr/news/2026/mois-du-black-friday-2026",
-   "source": "autres",
-   "media": "Carrefour Group",
-   "date": "2026-11-02T08:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "",
-   "site": "carrefour.com",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "9efe6fd6df60",
-   "titre": "Combien gagne Alexandre Bompard, le PDG de Carrefour ?",
-   "lien": "https://lessentieldeleco.fr/9186-combien-gagne-alexandre-bompard-le-pdg-de-carrefour/",
-   "source": "autres",
-   "media": "L'Essentiel de l'Éco",
-   "site": "lessentieldeleco.fr",
-   "date": "2026-11-02T08:00+00:00",
-   "vu_le": "2026-11-13T13:14+00:00",
-   "resume": "Rapportée au SMIC, la rémunération en cash d'Alexandre Bompard au titre de 2025, 3,49 millions d'euros, équivaut à environ 156 années de salaire minimum.",
-   "enrichi": "2026-11-13",
-   "image": "https://lessentieldeleco.fr/wp-content/uploads/2026/11/Portrait-professionnel-en-costume-bleu-marine-scaled-1.jpg"
-  },
-  {
-   "id": "cbf9435e8117",
-   "titre": "Grande distribution : le groupe GBH, franchisé Carrefour en outre-mer, affronte la vie chère en Martinique",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/grande-distribution-le-groupe-gbh-franchise-carrefour-en-outre-mer-affronte-la-vie-chere-en-martinique.XN52XMJXKNEHJID7PCA5IILRNM.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-11-02T08:00+00:00",
-   "vu_le": "2026-11-23T16:09+00:00",
-   "resume": "",
-   "enrichi": "2026-11-23"
-  },
-  {
-   "id": "310d1a785c13",
-   "titre": "L'UE dénonce \"des cyberattaques répétées extrêmement préoccupantes\" après une nouvelle panne de réfrigérateurs dans des supermarchés de plusieurs Etats membres",
-   "lien": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/des-refrigerateurs-affectes-par-une-cyberattaque-dans-des-magasins-carrefour-en-belgique-des-incidents-signales-dans-d-autres-enseignes_8264036.html",
-   "source": "autres",
-   "media": "franceinfo",
-   "site": "franceinfo.fr",
-   "date": "2026-11-02T08:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Une attaque similaire avait touché la France mi-octobre. \"Il s'agit d'une tentative délibérée de perturber notre chaîne d'approvisionnement alimentaire et de saper la confiance des consommateurs\", a réagi le commissaire européen à l'Agriculture.",
-   "enrichi": "2026-11-24",
-   "image": "https://www.franceinfo.fr/pictures/jbt-8P8X2qCkOdrrAxNZTbqajSw/0x224:4300x2642/1500x843/2026/11/02/6ae882c6c3d2c728334025.jpg"
-  },
-  {
-   "id": "d5a1455a7efb",
-   "titre": "Une nouvelle cyberattaque contre les réfrigérateurs des supermarchés ? Des magasins Carrefour et Intermarché ciblés en Europe",
-   "lien": "https://www.midilibre.fr/2026/11/02/une-nouvelle-cyberattaque-contre-les-refrigerateurs-des-supermarches-des-magasins-carrefour-et-intermarche-cibles-en-belgique-13632208.php",
-   "source": "autres",
-   "media": "Midi Libre",
-   "site": "midilibre.fr",
-   "date": "2026-11-02T08:00+00:00",
-   "vu_le": "2026-11-24T15:58+00:00",
-   "resume": "Des magasins Intermarché, Colruyt et Carrefour en Belgique ont été victimes d’une cyberattaque dans la nuit du dimanche 1er au lundi 2 novembre, provoquant une hausse anormale des températures de leurs installations...",
-   "enrichi": "2026-11-24",
-   "image": "https://images.midilibre.fr/api/v1/images/view/6ae87d00221b7e1ffa0549f0/hd/image.jpg?v=1"
-  },
-  {
-   "id": "3b0ea849938a",
-   "titre": "Leclerc et Carrefour voient débarquer un concurrent : Grand Frais va ouvrir un nouveau supermarché dans le Gard",
-   "lien": "https://actu.fr/occitanie/les-angles_30011/leclerc-et-carrefour-voient-debarquer-un-concurrent-grand-frais-va-ouvrir-un-nouveau-supermarche-dans-le-gard_64999761.html",
-   "source": "autres",
-   "media": "Actu.fr",
-   "site": "actu.fr",
-   "date": "2026-11-02T08:00+00:00",
-   "vu_le": "2026-11-26T01:01+00:00",
-   "resume": "Un nouveau magasin Grand Frais va ouvrir ses portes dans une zone du Gard où Leclerc et Carrefour ont la main mise : la frontière avec le Vaucluse.",
-   "enrichi": "2026-11-26",
-   "image": "https://static.actu.fr/uploads/2026/08/eee664b82db96c90764b82db98e076v.jpg"
   }
  ]
 }
