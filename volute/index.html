@@ -2,7 +2,7 @@
 <!--
   ============================================================
   Volute — jeu d'adresse à un doigt (baiji.fr/volute/)
-  Version 1.0.0 – 01/01/2027
+  Version 1.1.0 – 01/01/2027
   ------------------------------------------------------------
   Le principe : une goutte de lumière tourne autour d'une étoile.
   On touche l'écran : elle part tout droit. Il faut qu'elle soit
@@ -25,6 +25,7 @@
   encre choisie, son coupé ou non, meilleur score du défi du jour.
 
   Historique :
+   • v1.1.0 : lien « Tous les jeux » (page /jeux/) sur l'accueil
    • v1.0.0 : première version
   ============================================================
 -->
@@ -71,6 +72,7 @@
     button { font: 700 15px/1 Manrope, system-ui, sans-serif; color: inherit; background: none; border: 0;
              cursor: pointer; pointer-events: auto; min-height: 48px; padding: 0 18px; border-radius: 24px; }
     button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .lien { font-weight: 700; font-size: 15px; color: inherit; text-decoration: none; pointer-events: auto; min-height: 48px; padding: 0 18px; display: inline-flex; align-items: center; }
     .plein { background: var(--encre); color: var(--fond); }
     .trait { box-shadow: inset 0 0 0 1.5px currentColor; }
 
@@ -128,7 +130,7 @@
     <p class="sous">Touche pour t'élancer. <span style="white-space:nowrap">Laisse-toi</span> attraper par l'étoile suivante.</p>
     <div class="pousse"></div>
     <p class="appel">Touche l'écran pour jouer</p>
-    <div class="rang"><button class="trait" id="btn-defi">Défi du jour</button></div>
+    <div class="rang"><button class="trait" id="btn-defi">Défi du jour</button><a class="lien" href="/jeux/">Tous les jeux</a></div>
     <div class="rang" id="encres" role="group" aria-label="Choix de l'encre"></div>
     <p class="mention" id="mention"></p>
   </div>
@@ -156,7 +158,7 @@
 /* ============================================================
    1. RÉGLAGES — tout ce qu'on a envie de modifier est ici
    ============================================================ */
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const LARGEUR = 360;             // largeur du monde, en « unités » (indépendant du téléphone)
 const ETOILES_PAR_CIEL = 10;     // on change de ciel toutes les 10 étoiles
 const VOL = 540;                 // vitesse de la goutte en vol (unités par seconde)
@@ -693,7 +695,7 @@ function appui() {                               // un toucher n'importe où, ho
   else if (performance.now() - finDepuis > 450) jouer();       // petit délai : évite de relancer sans le vouloir
 }
 toile.addEventListener("pointerdown", e => { if (e.isPrimary) { e.preventDefault(); appui(); } });
-addEventListener("keydown", e => { if (e.repeat || e.target.closest && e.target.closest("button")) return; if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); appui(); } });
+addEventListener("keydown", e => { if (e.repeat || e.target.closest && e.target.closest("button, a")) return; if (e.code === "Space" || e.code === "Enter") { e.preventDefault(); appui(); } });
 // iPhone : le son ne s'autorise qu'au lever du doigt
 addEventListener("pointerup", () => { if (mode !== "demo") son.ouvrir(); });
 addEventListener("contextmenu", e => e.preventDefault());

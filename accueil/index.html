@@ -2,7 +2,7 @@
 <!--
   ============================================================
   baiji.fr — Page d'accueil des projets (marque SV)
-  Version 1.62.0
+  Version 1.63.0
   ------------------------------------------------------------
   Historique :
    • v1.0.0 : première page d'accueil
@@ -83,6 +83,8 @@
    • v1.46.0 : ajout de « 7 villa Marcès » (site de présentation de l'appartement à vendre) dans « Sites & démos »
    • v1.47.0 : ajout de « Mes projets » (suivi des projets et des idées) dans « Outils »
    • v1.48.0 : ajout de « Cadeaux » (idées de cadeaux, Noëls et anniversaires) dans « Maison »
+   • v1.63.0 : cartes « Jeux de poche » (jeux/, tous les jeux pour téléphone) et « Vigie » (vigie/) dans « Jeux »,
+     nouveaux pictos « manette » et « phare »
    • v1.62.0 : carte « Volute » (volute/, jeu à un doigt) dans « Jeux », nouveau picto « orbite »
    • v1.61.0 : carte « GitHub et Claude » (github-claude/, guide des bases) dans « Formation »,
      nouveau picto « branche »
@@ -880,6 +882,8 @@
       journal: `<path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" />`,
       photo: `<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/> <circle cx="9" cy="9" r="2"/> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>`,  // image
       // étincelle à quatre branches (dessin maison, dans le style Lucide) : la carte « Trois Lucioles »
+      manette: `<line x1="6" x2="10" y1="11" y2="11"/> <line x1="8" x2="8" y1="9" y2="13"/> <path d="M15 12h.01M18 10h.01"/> <path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 16a3 3 0 0 0 5.1 2.1L9.200 16h5.600l2.100 2.100A3 3 0 0 0 22 16l-.7-7.400a4 4 0 0 0-4-3.600z"/>`,
+      phare: `<path d="M9 9h6l1.500 12h-9z"/> <path d="M9.500 9V5L12 3l2.500 2v4"/> <path d="M8.200 15h7.600M18 6l4-1.500M18 8l4 1M6 6 2 4.500M6 8 2 9"/>`,
       orbite: `<circle cx="12" cy="12" r="3"/> <path d="M20.5 9a9 9 0 1 1-5.5-5.5"/> <circle cx="18.5" cy="5.5" r="1.5"/>`,
       etincelle: `<path d="M12 3l1.9 5.6a2 2 0 0 0 1.5 1.5L21 12l-5.6 1.9a2 2 0 0 0-1.5 1.5L12 21l-1.9-5.6a2 2 0 0 0-1.5-1.5L3 12l5.6-1.9a2 2 0 0 0 1.5-1.5z"/> <path d="M19 2v4"/> <path d="M21 4h-4"/>`,
     };
@@ -1000,6 +1004,14 @@
         desc: "Casse-brique, ambiance graphique épurée",
         courte: "Casse-brique épuré",
         url: null },                                   // ⬅️ lien à compléter
+      { id: "jeux", nom: "Jeux de poche", icone: "manette",
+        desc: "Tous les petits jeux pour téléphone, à un doigt",
+        courte: "Les jeux pour téléphone",
+        url: "jeux/" },
+      { id: "vigie", nom: "Vigie", icone: "phare",
+        desc: "Défense à un doigt : le faisceau d'un phare brûle les ombres qui approchent",
+        courte: "Défendre le phare",
+        url: "vigie/" },
       { id: "volute", nom: "Volute", icone: "orbite",
         desc: "Jeu à un doigt : une goutte de lumière saute d'étoile en étoile dans une fumée d'encre",
         courte: "Sauter d'étoile en étoile",
@@ -1214,6 +1226,8 @@
       "quiz-vacances":"quiz vacances souvenirs famille jeu",
       "en-route":     "voiture trajet jeux route famille ambiance",
       "unknown-waters": "casse-brique paddle arcade jeu android",
+      "jeux": "jeu jeux mobile téléphone arcade poche volute vigie",
+      "vigie": "jeu phare défense tower defense vagues mer nuit lumière foudre serpent arcade téléphone un doigt record",
       "volute": "jeu étoile orbite fumée encre fluide arcade téléphone un doigt défi du jour record",
       "trois-lucioles": "lucioles néon neon arcade manette boucle lumière nanon gaby tom love2d anbernic jeu"
     };
@@ -1247,7 +1261,7 @@
         { nom: "Formation", projets: ["github-claude", "epuration", "entretien-tuteur", "fart"] },
         { nom: "Famille & amis", projets: ["arbre", "idees-voyage", "noel-murs", "monique", "famille-monique", "grand-verdict", "sos-amitie"] },
         { nom: "Sites & démos", projets: ["julien", "villa-marces", "location"] },
-        { nom: "Jeux", projets: ["volute", "trois-lucioles", "undercover", "quiz-vacances", "en-route", "unknown-waters"] }
+        { nom: "Jeux", projets: ["jeux", "vigie", "volute", "trois-lucioles", "undercover", "quiz-vacances", "en-route", "unknown-waters"] }
       ],
       archives: []
     };

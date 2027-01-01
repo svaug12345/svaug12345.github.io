@@ -1,0 +1,39 @@
+{
+  "name": "Vigie",
+  "short_name": "Vigie",
+  "description": "Un phare, la nuit, des ombres qui approchent",
+  "id": "/vigie/",
+  "start_url": "/vigie/",
+  "scope": "/vigie/",
+  "display": "standalone",
+  "background_color": "#04141a",
+  "theme_color": "#04141a",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icones/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icones/icone-masquable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icones/icone-masquable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

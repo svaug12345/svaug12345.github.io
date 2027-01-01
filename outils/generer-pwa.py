@@ -51,6 +51,15 @@ RACINE = Path(__file__).resolve().parent.parent  # racine du dépôt
 #   theme : couleur de la barre d'état Android
 # ------------------------------------------------------------
 PAGES = [
+    # Fabriquées seules le 01/01/2027 (sans relancer tout le script ; icônes de Vigie = image du jeu)
+    dict(dossier="jeux", nom="Jeux de poche", court="Jeux",
+         desc="Des petits jeux pour téléphone, à un doigt",
+         picto="gamepad-2", tuile="#0f7c7b", trait="#ffffff",
+         fond="#f6f9f9", theme="#0f7c7b"),
+    dict(dossier="vigie", nom="Vigie", court="Vigie",
+         desc="Un phare, la nuit, des ombres qui approchent",
+         picto="lightbulb", tuile="#04141a", trait="#ffb547",
+         fond="#04141a", theme="#04141a"),
     # Fabriquée seule le 01/01/2027 (sans relancer tout le script ; icônes = image du jeu, le script les remplacerait par le picto)
     dict(dossier="volute", nom="Volute", court="Volute",
          desc="Un doigt, une goutte de lumière, des étoiles à attraper",

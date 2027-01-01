@@ -1,0 +1,659 @@
+<!doctype html>
+<!--
+  ============================================================
+  Vigie — défense à un doigt (baiji.fr/vigie/)
+  Version 1.0.0 – 01/01/2027
+  ------------------------------------------------------------
+  Le principe : un phare au milieu de la mer, la nuit. Des ombres
+  nagent vers lui. Le doigt oriente le faisceau, la lumière brûle
+  les ombres. Chaque ombre brûlée donne une braise ; assez de
+  braises = on choisit une amélioration parmi trois.
+
+  Comment la page est faite (deux images superposées) :
+   1. #mer : WebGL 2. L'eau est une vraie simulation d'ondes : les
+      nageurs laissent un sillage, les explosions font des vagues
+      qui se croisent. Elle est éclairée par le faisceau (avec les
+      ombres portées des créatures) et par chaque explosion.
+   2. #jeu : canvas 2D. Phare, créatures, éclairs, étincelles.
+   Par-dessus, du HTML ordinaire pour les textes et les boutons.
+  Si WebGL 2 manque, le jeu marche quand même, sur une mer unie.
+
+  Plan du script :
+   1. Réglages      4. La mer (WebGL)      7. Dessin
+   2. Mémoire       5. Les créatures       8. Interface
+   3. Sons          6. Règles et armes     9. Boucle principale
+
+  Gardé dans l'appareil (localStorage « vigie ») : record, total de
+  braises, lampe choisie, son coupé ou non.
+
+  Historique :
+   • v1.0.0 : première version
+  ============================================================
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Vigie</title>
+  <meta name="description" content="Un phare, la nuit, des ombres qui approchent. Ton doigt tient la lumière.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Vigie">
+  <meta property="og:description" content="Un phare, la nuit, des ombres qui approchent. Ton doigt tient la lumière.">
+  <meta property="og:image" content="https://baiji.fr/vigie/apercu.jpg">
+  <meta property="og:url" content="https://baiji.fr/vigie/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- PWA : installable sur téléphone -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icones/icone-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="theme-color" content="#04141a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vigie">
+  <script src="/journal.js" defer></script>
+
+  <style>
+    @font-face { font-family: "Big Shoulders"; src: url(polices/titres.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Instrument Sans"; src: url(polices/texte.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+    :root { --clair: #fff1d6; --feu: #ffb547; --nuit: #04141a; --titre: "Big Shoulders", Impact, sans-serif; }
+    * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    html, body { height: 100%; overflow: hidden; background: var(--nuit); overscroll-behavior: none; }
+    body { position: fixed; inset: 0; color: var(--clair); font: 500 16px/1.45 "Instrument Sans", system-ui, sans-serif;
+           user-select: none; -webkit-user-select: none; touch-action: none; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .calque { position: absolute; inset: 0; pointer-events: none; text-align: center; display: flex; flex-direction: column; align-items: center;
+              padding: calc(18px + env(safe-area-inset-top)) 20px calc(22px + env(safe-area-inset-bottom)); }
+    button, .lien { font: 700 15px/1 "Instrument Sans", system-ui, sans-serif; color: inherit; background: none; border: 0; cursor: pointer;
+             pointer-events: auto; min-height: 48px; padding: 0 20px; border-radius: 6px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    button:focus-visible, .lien:focus-visible { outline: 2px solid var(--clair); outline-offset: 2px; }
+    .plein { background: var(--feu); color: #201000; }
+    .trait { box-shadow: inset 0 0 0 1.5px currentColor; }
+    .pousse { flex: 1; }
+    .rang { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+    .mention { font-size: 14px; margin-top: 12px; min-height: 21px; }
+    .appel { font-weight: 700; font-size: 19px; animation: souffle 2.4s ease-in-out infinite; }
+    @keyframes souffle { 50% { opacity: .75; } }
+
+    /* --- Pendant la partie --- */
+    #xp { position: absolute; left: 0; top: 0; height: calc(5px + env(safe-area-inset-top)); width: 100%; background: var(--feu); transform-origin: left; transform: scaleX(0); transition: transform .2s; }
+    #score { font: 800 64px/1 var(--titre); font-variant-numeric: tabular-nums; }
+    #info { font-weight: 700; min-height: 24px; }
+    #annonce { position: absolute; left: 0; right: 0; top: 24%; font: 800 52px/1 var(--titre); opacity: 0; }
+    #annonce.montre { animation: passe 2s ease-out both; }
+    @keyframes passe { 0% { opacity: 0; transform: scale(1.25); } 18%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+    /* --- Accueil, fin, améliorations : un voile couleur de nuit garde les textes lisibles --- */
+    #accueil { background: linear-gradient(var(--nuit) 20%, transparent 42%, transparent 62%, var(--nuit) 80%); }
+    #fin { background: linear-gradient(rgb(4 20 26 / .94) 45%, rgb(4 20 26 / .6) 62%, var(--nuit) 84%); }
+    #choix, #pause { background: rgb(4 20 26 / .78); justify-content: center; }
+    h1 { font: 900 min(38vw, 23vh, 210px)/1.05 var(--titre); margin-top: 3vh; }
+    .sous { max-width: 18em; margin-top: 14px; font-size: 17px; text-wrap: balance; }
+    h2 { font: 800 44px/1 var(--titre); margin-bottom: 18px; }
+    #cartes { display: grid; gap: 12px; width: min(100%, 360px); }
+    #cartes button { display: grid; grid-template-columns: 52px 1fr; gap: 0 14px; text-align: left; align-items: center; justify-content: start; padding: 14px 16px;
+                     min-height: 92px; background: #0b2a33; animation: monte .35s cubic-bezier(.2, .9, .3, 1.2) both; }
+    #cartes button:nth-child(2) { animation-delay: .06s; } #cartes button:nth-child(3) { animation-delay: .12s; }
+    #cartes button:active { background: var(--feu); color: #201000; }
+    @media (hover: hover) { #cartes button:hover { background: #12414e; } }
+    @keyframes monte { from { opacity: 0; transform: translateY(30px); } }
+    #cartes svg { grid-row: 1 / 3; width: 44px; height: 44px; color: var(--feu); } #cartes button:active svg { color: inherit; }
+    svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    #cartes b { font: 800 25px/1.1 var(--titre); align-self: end; } #cartes b i { font: 700 14px/1 "Instrument Sans", sans-serif; margin-left: 6px; color: var(--feu); }
+    #cartes button:active b i { color: inherit; }
+    #cartes span { font: 500 15px/1.35 "Instrument Sans", sans-serif; align-self: start; }
+    #lampes { gap: 4px; margin-top: 14px; } #lampes button { width: 48px; padding: 0; border-radius: 50%; }
+    #lampes i { width: 28px; height: 28px; border-radius: 50%; } #lampes .choisie { box-shadow: inset 0 0 0 2px currentColor; }
+    #lampes .fermee i { opacity: .4; transform: scale(.6); }
+    #son { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 8px; width: 48px; padding: 0; z-index: 2; }
+    #son svg { width: 24px; height: 24px; } #son.coupe .ondes { display: none; } #son:not(.coupe) .croix { display: none; }
+    #fin-score { font: 900 min(44vw, 24vh, 230px)/.9 var(--titre); margin-top: 9vh; } #fin-titre { font: 800 34px/1.1 var(--titre); }
+    @media (max-height: 500px) { #accueil, #fin { background: rgb(4 20 26 / .8); } h1, #fin-score { margin-top: 0; }
+      #cartes { grid-template-columns: repeat(3, 1fr); width: min(100%, 780px); } h2 { margin-bottom: 10px; } }
+    @media (prefers-reduced-motion: reduce) { .appel, #cartes button { animation: none; } }
+  </style>
+</head>
+<body>
+  <canvas id="mer" aria-hidden="true"></canvas>
+  <canvas id="jeu" role="img" aria-label="Le jeu Vigie : glisse le doigt, ou la souris, pour orienter le faisceau du phare"></canvas>
+
+  <div class="calque" id="partie" hidden>
+    <div id="xp"></div><div id="score">0</div><div id="info"></div><div id="annonce"></div>
+  </div>
+
+  <div class="calque" id="accueil">
+    <h1>Vigie</h1>
+    <p class="sous">Glisse ton doigt pour tourner le phare. La lumière brûle les ombres.</p>
+    <div class="pousse"></div>
+    <p class="appel">Touche l'écran pour jouer</p>
+    <div class="rang" id="lampes" role="group" aria-label="Choix de la lampe"></div>
+    <p class="mention" id="mention"></p>
+    <a class="lien" href="/jeux/">Tous les jeux</a>
+  </div>
+
+  <div class="calque" id="choix" hidden><h2>Renforce le phare</h2><div id="cartes"></div></div>
+
+  <div class="calque" id="fin" hidden>
+    <div id="fin-score">0</div><p id="fin-titre"></p><p class="mention" id="fin-detail"></p>
+    <div class="pousse"></div>
+    <p class="appel">Touche l'écran pour rejouer</p>
+    <div class="rang"><button class="plein" id="btn-partage">Défier un ami</button><button class="trait" id="btn-accueil">Accueil</button></div>
+  </div>
+
+  <div class="calque" id="pause" hidden><h2>Pause</h2><p class="appel">Touche pour reprendre</p></div>
+
+  <button id="son" aria-label="Couper ou remettre le son">
+    <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="ondes" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="croix" d="m16 9 5 6m0-6-5 6"/></svg>
+  </button>
+
+<script>
+"use strict";
+/* ============================================================
+   1. RÉGLAGES — tout ce qu'on a envie de modifier est ici
+   ============================================================ */
+const VERSION = "1.0.0";
+const LARGEUR = 360;              // largeur du monde, en « unités » ; le phare est au point (0, 0)
+const PV_DEPART = 5;
+const PUISSANCE = 32;             // dégâts du faisceau par seconde
+const DURETE = 1.32;               // à chaque vague, les ombres résistent 32 % de plus que la précédente
+const DEMI_ANGLE = .17;           // demi-ouverture du faisceau, en radians
+
+// Les créatures. pv = résistance ; v = vitesse (unités/s) ; r = rayon ; pts = points ; c = couleur des lueurs
+const TYPES = {
+  nageur: { pv: 13, v: 30, r: 11.5, pts: 1, c: [.15, .95, .9] },
+  vif:    { pv: 7,  v: 58, r: 8.5,  pts: 2, c: [1, .35, .8] },
+  lourd:  { pv: 62, v: 18, r: 20, pts: 5, c: [.5, .55, 1] },
+  mere:   { pv: 30, v: 23, r: 16, pts: 3, c: [.65, 1, .3] },       // éclate en trois petits
+  petit:  { pv: 4,  v: 42, r: 6.5, pts: 1, c: [.65, 1, .3] },
+  anneau: { pv: 44, v: 0,  r: 14, pts: 4, c: [1, .3, .22] }        // un morceau du grand serpent
+};
+// Les améliorations. max = nombre de fois où on peut la prendre ; ico = dessin au trait (grille de 24)
+const CARTES = {
+  chaleur:   { nom: "Lentille ardente", txt: "Le faisceau brûle plus fort.", max: 6, ico: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>' },
+  large:     { nom: "Grand angle", txt: "Le faisceau s'élargit.", max: 4, ico: '<path d="M3 12 21 4M3 12l18 8M21 4c1.300 5 1.300 11 0 16"/>' },
+  faisceaux: { nom: "Feu tournant", txt: "Un faisceau de plus, vers l'arrière.", max: 2, ico: '<circle cx="12" cy="12" r="2.500"/><path d="M9 10 2 6v12l7-4M15 10l7-4v12l-7-4"/>' },
+  orage:     { nom: "Orage", txt: "La foudre saute d'une ombre à l'autre.", max: 5, ico: '<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>' },
+  fusees:    { nom: "Fusées de détresse", txt: "Elles explosent sur les ombres.", max: 5, ico: '<path d="M4 20c1-7 5-12 11-13"/><path d="M18 2v3M18 9v3M13 7h3M20 7h3"/>' },
+  lanternes: { nom: "Lanternes", txt: "Des feux dérivent autour du phare.", max: 4, ico: '<circle cx="12" cy="12" r="9" stroke-dasharray="3 4"/><circle cx="12" cy="3" r="2.200"/><circle cx="19.800" cy="16.500" r="2.200"/><circle cx="4.200" cy="16.500" r="2.200"/>' },
+  corne:     { nom: "Corne de brume", txt: "Une onde repousse tout autour.", max: 4, ico: '<path d="M9 9a4.200 4.200 0 0 0 0 6M6 6a8.500 8.500 0 0 0 0 12M15 9a4.200 4.200 0 0 1 0 6M18 6a8.500 8.500 0 0 1 0 12"/><circle cx="12" cy="12" r="1"/>' },
+  froid:     { nom: "Eau glacée", txt: "Toutes les ombres nagent moins vite.", max: 4, ico: '<path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9 4l3 2 3-2M9 20l3-2 3 2"/>' },
+  contagion: { nom: "Contagion", txt: "Une ombre brûlée explose sur ses voisines.", max: 4, ico: '<circle cx="12" cy="12" r="3"/><path d="M12 9V3M12 21v-6M9.400 13.500 4.200 16.500M19.800 7.500l-5.200 3M9.400 10.500 4.200 7.500M19.800 16.500l-5.200-3"/>' },
+  reparer:   { nom: "Réparer", txt: "Le phare regagne deux vies.", max: 99, ico: '<path d="M12 21C7 17 3 13.500 3 9a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 4.500-4 8-9 12zM12 10v5M9.500 12.500h5"/>' }
+};
+// Les lampes : couleur du faisceau + petit avantage de départ. Débloquées avec le total de braises.
+const LAMPES = [
+  { nom: "Ambre",  prix: 0,    c: [1, .74, .36], don: null,        txt: "la lampe d'origine" },
+  { nom: "Jade",   prix: 300,  c: [.4, 1, .66],  don: "froid",     txt: "commence avec Eau glacée" },
+  { nom: "Rubis",  prix: 1200, c: [1, .32, .3],  don: "contagion", txt: "commence avec Contagion" },
+  { nom: "Saphir", prix: 3000, c: [.42, .66, 1], don: "orage",     txt: "commence avec Orage" },
+  { nom: "Opale",  prix: 7000, c: null,          don: "faisceaux", txt: "commence avec deux faisceaux" }
+];
+// Les nuits : le ciel qui se reflète dans l'eau change toutes les trois vagues
+const NUITS = [
+  { fond: [.004, .035, .05],  a: [.02, .17, .2],   b: [.03, .07, .17] },
+  { fond: [.012, .02, .06],   a: [.05, .32, .2],   b: [.16, .06, .3] },      // aurore
+  { fond: [.045, .012, .02],  a: [.32, .07, .05],  b: [.12, .03, .1] },      // lune rousse
+  { fond: [.0, .045, .045],   a: [.03, .3, .32],   b: [.03, .14, .1] }
+];
+
+const $ = id => document.getElementById(id);
+const DOUX = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const borne = (v, a, b) => Math.max(a, Math.min(b, v)), mele = (a, b, t) => a + (b - a) * t, alea = (a = 1, b = 0) => b + Math.random() * (a - b);
+const css = (c, a = 1) => `rgba(${c.map(v => Math.round(borne(v, 0, 1) * 255)).join()},${a})`;
+const teinte = h => [0, 4, 2].map(k => borne(Math.abs((h * 6 + k) % 6 - 3) - 1, 0, 1) * .6 + .4);
+const ecart = (a, b) => { const d = (a - b) % 6.28319; return d > Math.PI ? d - 6.28319 : d < -Math.PI ? d + 6.28319 : d; };   // différence entre deux angles
+
+/* ============================================================
+   2. MÉMOIRE DE L'APPAREIL (peut être refusée : on joue alors sans)
+   ============================================================ */
+const memoire = { record: 0, vague: 0, braises: 0, lampe: 0, muet: false };
+try { Object.assign(memoire, JSON.parse(localStorage.getItem("vigie")) || {}); } catch (e) {}
+function garder() { try { localStorage.setItem("vigie", JSON.stringify(memoire)); } catch (e) {} }
+
+/* ============================================================
+   3. SONS — fabriqués par la page, aucun fichier
+   ============================================================ */
+const son = {
+  ctx: null, dernier: 0,
+  ouvrir() {
+    if (this.ctx) { if (this.ctx.state !== "running") this.ctx.resume(); return; }
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    const c = this.ctx = new C(); this.sortie = c.createGain(); this.sortie.gain.value = memoire.muet ? 0 : .8;
+    const lim = c.createDynamicsCompressor(); this.sortie.connect(lim); lim.connect(c.destination);
+    const n = c.sampleRate * 2 | 0; this.bruit = c.createBuffer(1, n, c.sampleRate); const d = this.bruit.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    // Écho long
+    const r = c.createBuffer(2, n, c.sampleRate); for (let v = 0; v < 2; v++) { const e = r.getChannelData(v); for (let i = 0; i < n; i++) e[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; }
+    const salle = c.createConvolver(); salle.buffer = r; this.echo = c.createGain(); this.echo.gain.value = .4; this.echo.connect(salle); salle.connect(this.sortie);
+    // Le ressac : du bruit très grave dont le volume monte et descend lentement
+    const s = c.createBufferSource(); s.buffer = this.bruit; s.loop = true; const f = c.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 260;
+    const g = c.createGain(); g.gain.value = .11; const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = .12; lg.gain.value = .07; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+    s.connect(f); f.connect(g); g.connect(this.sortie); s.start();
+  },
+  note(f, vol = .12, duree = .5, type = "triangle", glisse = 1) {
+    const c = this.ctx; if (!c || memoire.muet || mode !== "jeu") return; const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * glisse, t + duree);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(.0003, t + duree);
+    o.connect(g); g.connect(this.sortie); g.connect(this.echo); o.start(t); o.stop(t + duree);
+  },
+  souffle(vol, duree, freq, fin = 80) {           // bruit filtré : explosions, tonnerre
+    const c = this.ctx; if (!c || memoire.muet || mode !== "jeu") return; const t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this.bruit; f.type = "lowpass"; f.frequency.setValueAtTime(freq, t); f.frequency.exponentialRampToValueAtTime(fin, t + duree);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0005, t + duree); s.connect(f); f.connect(g); g.connect(this.sortie); g.connect(this.echo); s.start(t, Math.random()); s.stop(t + duree);
+  },
+  brule(serie) {                                  // la note monte avec la série (gamme pentatonique)
+    const t = performance.now(); if (t - this.dernier < 45) return; this.dernier = t;
+    const n = Math.min(serie, 20), demi = [0, 2, 4, 7, 9][n % 5] + 12 * Math.floor(n / 5); this.note(261.600 * 2 ** (demi / 12), .09, .45); },
+  tonnerre() { this.souffle(.3, .7, 3200); }, boum(v = .3) { this.souffle(v, .6, 1100, 50); this.note(90, v * .7, .4, "sine", .4); },
+  corne() { this.note(110, .16, 1.3, "sawtooth", .97); this.note(138.600, .1, 1.3, "sawtooth", .97); },
+  niveau() { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => this.note(f, .1, .6), i * 70)); },
+  touche() { this.boum(.5); this.note(160, .2, .8, "sawtooth", .3); },
+  regler() { if (this.ctx) this.sortie.gain.setTargetAtTime(memoire.muet ? 0 : .8, this.ctx.currentTime, .05); }
+};
+const vibrer = ms => { if (navigator.vibrate && !memoire.muet && mode === "jeu") try { navigator.vibrate(ms); } catch (e) {} };
+
+/* ============================================================
+   4. LA MER — eau simulée et éclairée par la puce graphique
+   ------------------------------------------------------------
+   L'eau est une grille de hauteurs. À chaque pas, une case tend
+   vers la moyenne de ses voisines et garde son élan : c'est
+   l'équation des ondes, et elle suffit à faire de vrais ronds
+   dans l'eau. Ensuite, la pente de l'eau dit comment chaque
+   lumière s'y reflète.
+   ============================================================ */
+const mer = (() => {
+  const toile = $("mer"), NG = 16, NL = 12, NO = 20;      // gouttes, lumières, créatures qui font de l'ombre
+  const QUALITES = [{ sim: 200, ecran: 1.5 }, { sim: 150, ecran: 1 }, { sim: 110, ecran: .7 }];
+  let gl, P, a, b, pret = false, niveau = 0, gouttes = [], reste = 0;
+  const SOMMET = `#version 300 es
+  in vec2 p; out vec2 uv; void main(){ uv = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
+  const TETE = `#version 300 es
+  precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o; uniform sampler2D E; uniform vec2 px; uniform vec2 vue, centre;`;
+  const ONDES = `uniform vec4 g[${NG}]; uniform int ng;
+    void main(){ vec2 c = texture(E, uv).xy;
+      float m = texture(E, uv+vec2(px.x,0.)).x + texture(E, uv-vec2(px.x,0.)).x + texture(E, uv+vec2(0.,px.y)).x + texture(E, uv-vec2(0.,px.y)).x;
+      float h = (m*.5 - c.y)*.986;                       // c.y = hauteur d'avant ; .986 = l'eau se calme peu à peu
+      vec2 p = vec2(uv.x, 1.-uv.y)*vue - centre;
+      for (int i = 0; i < ng; i++) { vec2 d = p - g[i].xy; h += g[i].w*exp(-dot(d,d)/(g[i].z*g[i].z)); }
+      o = vec4(clamp(h, -3., 3.), c.x, 0., 1.); }`;
+  const AFFICHER = `uniform float t, demi, nbf, angle, force, eclat; uniform vec3 cf, fond, cielA, cielB;
+    uniform vec4 lum[${NL}]; uniform vec3 coul[${NL}]; uniform int nl; uniform vec3 occ[${NO}]; uniform int no;
+    float h21(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
+    // Bruit « de gradient » : des formes rondes, sans carrés visibles. fb = deux couches, la seconde tournée.
+    vec2 g2(vec2 i){ float a = h21(i)*6.28319; return vec2(cos(a), sin(a)); }
+    float br(vec2 p){ vec2 i = floor(p), f = fract(p), w = f*f*f*(f*(f*6.-15.)+10.);
+      return .5+.72*mix(mix(dot(g2(i),f), dot(g2(i+vec2(1,0)),f-vec2(1,0)), w.x), mix(dot(g2(i+vec2(0,1)),f-vec2(0,1)), dot(g2(i+vec2(1,1)),f-vec2(1,1)), w.x), w.y); }
+    float fb(vec2 p){ return br(p)*.65 + br(mat2(1.6,1.2,-1.2,1.6)*p+7.)*.35; }
+    void main(){
+      vec2 p = vec2(uv.x, 1.-uv.y)*vue - centre; float d = length(p); vec2 dir = p/max(d,1.);
+      // Pente de l'eau : la simulation + une houle lente qui ne s'arrête jamais
+      float hg = texture(E, uv-vec2(px.x,0.)).x, hd = texture(E, uv+vec2(px.x,0.)).x, hh = texture(E, uv+vec2(0.,px.y)).x, hb = texture(E, uv-vec2(0.,px.y)).x;
+      vec2 pente = vec2(hd-hg, hb-hh)*1.5; float creux = length(pente);
+      vec2 q = p + 9.*vec2(br(p*.02+t*.15), br(p*.02+9.-t*.13));
+      pente += .1*vec2(cos(q.x*.11+q.y*.06+t*1.1), cos(q.y*.13-q.x*.04-t*.9));
+      pente += .16*(vec2(br(q*.16+vec2(t*.6,0.)), br(q*.16+vec2(31.,t*.55)))-.5);
+      vec3 n = normalize(vec3(-pente, 1.));
+      // Le ciel reflété, et la lune
+      float s = fb(p*.008 + n.xy*.9 + vec2(t*.03, -t*.02)), s2 = fb(p*.014 + n.yx*1.2 - t*.04);
+      vec3 c = fond + cielA*pow(s,2.5)*1.3 + cielB*s2*s2*.6;
+      c += vec3(.75,.9,1.)*pow(max(dot(n, normalize(vec3(-.28,-.55,.8))),0.), 90.)*.55;
+      // Crêtes : de fins filets de lumière qui se tordent, comme le fond d'une piscine la nuit
+      float f1 = 1.-abs(br(q*.030 + n.xy*.5 + t*.05)*2.-1.), f2 = 1.-abs(br(mat2(.8,.6,-.6,.8)*q*.044 - t*.06)*2.-1.);
+      float crete = pow(f1*f2, 9.); c += (cielA*1.6+.02)*crete;
+      c += cielA*min(creux*creux*2.2, 1.2);                       // écume phosphorescente sur les vagues
+      // Le faisceau (1 à 3), avec les ombres portées des créatures
+      float tot = 0.;
+      for (float i = 0.; i < nbf; i++) { float e = abs(mod(atan(p.y,p.x) - angle - i*6.28319/nbf + 9.42478, 6.28319) - 3.14159);
+        float l = smoothstep(demi*1.12, demi*.5, e) + .22*exp(-e*e/(demi*demi*2.5)); tot += l*(i < .5 ? 1. : .6); }
+      tot *= smoothstep(8., 26., d)/(1.+d*.0035);
+      if (tot > .02) {
+        float om = 1.;
+        for (int i = 0; i < no; i++) { float al = dot(occ[i].xy, dir); if (al > 0. && d > al) {
+          float w = abs(occ[i].x*dir.y - occ[i].y*dir.x); om *= 1. - .82*smoothstep(occ[i].z*1.1, occ[i].z*.45, w)*smoothstep(0., occ[i].z, d-al)*smoothstep(190., 20., d-al); } }
+        float brume = .5 + .8*br(p*.022 - dir*t*.9)*br(p*.05 + t*.3);
+        float face = max(dot(n, normalize(vec3(-dir, .55))), 0.), spec = pow(max(dot(n, normalize(vec3(-dir*.9, 1.))), 0.), 26.);
+        c += cf*tot*om*force*(brume*.5 + face*.34 + spec*.8 + crete*1.3);
+      }
+      c += cf*(1.5*exp(-d/26.) + .25*exp(-d/90.))*force;          // halo du phare
+      // Les autres lumières : explosions, éclairs, lanternes
+      for (int i = 0; i < nl; i++) { vec2 v = lum[i].xy - p; float k = dot(v,v)/(lum[i].z*lum[i].z); if (k > 9.) continue;
+        float at = lum[i].w*exp(-k*1.3); vec3 L = normalize(vec3(v, lum[i].z*.55));
+        c += coul[i]*at*(.10 + .42*max(dot(n,L)-.35,0.) + crete*.9 + 1.1*pow(max(dot(n, normalize(L+vec3(0.,0.,1.))),0.), 40.)); }
+      c += cf*eclat*(.3 + crete*1.5);
+      c = 1.-exp(-c*1.55);
+      vec2 w = uv-.5; c *= 1.-.55*dot(w,w);
+      c += (h21(uv*917.+fract(t))-.5)*.02;
+      o = vec4(c,1.); }`;
+  function programme(src) {
+    const p = gl.createProgram();
+    for (const [type, s] of [[gl.VERTEX_SHADER, SOMMET], [gl.FRAGMENT_SHADER, TETE + src]]) { const sh = gl.createShader(type); gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(sh)); gl.attachShader(p, sh); }
+    gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p); const u = {};
+    for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const nom = gl.getActiveUniform(p, i).name; u[nom.replace("[0]", "")] = gl.getUniformLocation(p, nom); }
+    return { p, u };
+  }
+  function image(l, h) {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, l, h, 0, gl.RGBA, gl.HALF_FLOAT, null);
+    const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error("images flottantes refusées");
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t, f, l, h };
+  }
+  function tailler() {
+    if (!gl) return; const q = QUALITES[niveau], r = innerHeight / innerWidth, d = Math.min(devicePixelRatio || 1, q.ecran);
+    toile.width = innerWidth * d; toile.height = innerHeight * d;
+    for (const i of [a, b]) if (i) { gl.deleteTexture(i.t); gl.deleteFramebuffer(i.f); }
+    const [l, h] = r > 1 ? [q.sim, Math.round(q.sim * r)] : [Math.round(q.sim / r), q.sim]; a = image(l, h); b = image(l, h);
+  }
+  function demarrer() {
+    try {
+      gl = toile.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "high-performance" }); if (!gl) return;
+      if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) throw new Error("pas de rendu flottant");
+      P = { ondes: programme(ONDES), afficher: programme(AFFICHER) };
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); a = b = null; tailler(); pret = true;
+    } catch (e) { console.warn("Vigie, mer indisponible :", e.message); pret = false; gl = null; toile.style.display = "none"; }
+  }
+  toile.addEventListener("webglcontextlost", e => { e.preventDefault(); pret = false; });
+  toile.addEventListener("webglcontextrestored", demarrer); demarrer();
+  const peindre = f => { gl.bindFramebuffer(gl.FRAMEBUFFER, f ? f.f : null); gl.viewport(0, 0, f ? f.l : toile.width, f ? f.h : toile.height); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  return {
+    get pret() { return pret; }, get niveau() { return niveau; }, tailler, alleger() { if (pret && niveau < 2) { niveau++; tailler(); } },
+    goutte(x, y, r, f) { if (gouttes.length < 60) gouttes.push(x, y, r, f); },
+    dessiner(dt, e) {
+      if (!pret) { gouttes.length = 0; return; }
+      // Les vagues avancent toujours au même rythme, que l'écran soit à 60 ou 120 images/s
+      reste = Math.min(reste + dt * 120, 4); let u = P.ondes.u; gl.useProgram(P.ondes.p); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(u.E, 0);
+      gl.uniform2f(u.px, 1 / a.l, 1 / a.h); gl.uniform2f(u.vue, vueL, vueH); gl.uniform2f(u.centre, cx, cy);
+      while (reste >= 1) { reste--; const lot = gouttes.splice(0, NG * 4); gl.uniform1i(u.ng, lot.length / 4); if (lot.length) gl.uniform4fv(u.g, new Float32Array(lot));
+        gl.bindTexture(gl.TEXTURE_2D, a.t); peindre(b); [a, b] = [b, a]; }
+      u = P.afficher.u; gl.useProgram(P.afficher.p); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(u.E, 0);
+      gl.uniform2f(u.px, 1 / a.l, 1 / a.h); gl.uniform2f(u.vue, vueL, vueH); gl.uniform2f(u.centre, cx, cy);
+      gl.uniform1f(u.t, e.t); gl.uniform1f(u.demi, e.demi); gl.uniform1f(u.nbf, e.nbf); gl.uniform1f(u.angle, e.angle); gl.uniform1f(u.force, e.force); gl.uniform1f(u.eclat, e.eclat);
+      gl.uniform3fv(u.cf, e.cf); gl.uniform3fv(u.fond, e.fond); gl.uniform3fv(u.cielA, e.a); gl.uniform3fv(u.cielB, e.b);
+      const L = e.lum.sort((x, y) => y.i * y.r - x.i * x.r).slice(0, NL); gl.uniform1i(u.nl, L.length);
+      if (L.length) { gl.uniform4fv(u.lum, L.flatMap(l => [l.x, l.y, l.r, l.i])); gl.uniform3fv(u.coul, L.flatMap(l => l.c)); }
+      const O = e.occ.slice(0, NO); gl.uniform1i(u.no, O.length); if (O.length) gl.uniform3fv(u.occ, O.flatMap(k => [k.x, k.y, k.r])); peindre(null);
+    }
+  };
+})();
+
+/* ============================================================
+   5. LES CRÉATURES
+   ============================================================ */
+const toile = $("jeu"), ctx = toile.getContext("2d");
+let ech = 1, vueL = LARGEUR, vueH = 700, cx = 180, cy = 370;     // taille de la vue et place du phare, en unités
+let ombres = [], etincelles = [], braises = [], eclairs = [], fusees = [], anneaux = [], lumieres = [], bulles = [];
+let j, mode = "demo", temps = 0;
+
+// Le point du bord de l'écran dans une direction : les ombres arrivent toutes d'aussi loin que l'écran le permet
+function bord(a, marge = 24) { const c = Math.cos(a), s = Math.sin(a), rx = c > 0 ? vueL - cx : cx, ry = s > 0 ? vueH - cy : cy;
+  return Math.min(Math.min(rx, 210) / Math.max(Math.abs(c), .001), ry / Math.max(Math.abs(s), .001)) + marge; }
+const durete = () => DURETE ** (j.vague - 1);      // résistance des ombres selon la vague
+function creer(type, a, d = bord(a), plus = {}) {
+  const T = TYPES[type], pv = T.pv * durete();
+  ombres.push({ type, T, x: Math.cos(a) * d, y: Math.sin(a) * d, pv, pvMax: pv, r: T.r, v: T.v * alea(1.12, .9) * (1 + Math.min(j.vague, 25) * .012), ph: alea(6.28), chaud: 0, rx: 0, ry: 0, cap: a + Math.PI, ...plus });
+}
+function preparerVague() {                        // la liste d'arrivée : [instant, type, angle]
+  j.vague++; j.tVague = 0; j.file = []; const n = j.vague, nb = Math.round(8 + n * 4), duree = Math.min(10 + n * .6, 18);
+  let a = alea(6.28);
+  for (let i = 0; i < nb; i++) {
+    if (i % 4 === 0) a = alea(6.28);              // elles arrivent par petits groupes : on balaie, on ne court pas partout
+    const h = Math.random(), type = n > 5 && h < .1 ? "mere" : n > 3 && h < .21 ? "lourd" : n > 1 && h < .42 ? "vif" : "nageur";
+    j.file.push([i / nb * duree + alea(.5), type, a + alea(.35, -.35)]);
+  }
+  if (n % 5 === 0) { const sens = Math.random() < .5 ? 1 : -1, a0 = alea(6.28), k = 9 + Math.min(n, 30) * .4 | 0; for (let i = 0; i < k; i++) creer("anneau", a0, 600, { rang: i, n: k, s: -i * .2, a0, sens, r: mele(16, 8, i / k) }); }
+  j.file.sort((x, y) => x[0] - y[0]);
+  if (mode === "jeu") { annoncer(n % 5 === 0 ? "Le grand serpent" : `Vague ${n}`); majInfo(); if (n % 5 === 0) { son.corne(); vibrer([40, 60, 40]); } }
+}
+function avancerOmbres(dt) {
+  const lent = 1 - .13 * niv("froid");
+  for (const o of ombres) {
+    o.chaud = Math.max(0, o.chaud - dt * 4); o.sillage = (o.sillage || 0) - dt;
+    if (o.type === "anneau") {                    // le serpent : une spirale ; chaque anneau suit le même chemin avec un peu de retard
+      o.s += dt * lent; const d = Math.max(vueH * .55 - o.s * 11 + 13 * Math.sin(o.s * 1.6), 12), a = o.a0 + o.sens * o.s * .55, kx = borne(vueL / vueH * 1.15, .6, 1), x = Math.cos(a) * d * kx, y = Math.sin(a) * d;
+      if (o.s < 0) { o.x = o.y = 9999; continue; } if (o.x < 9000) o.cap = Math.atan2(y - o.y, x - o.x); o.x = x; o.y = y;
+    } else {
+      const d = Math.hypot(o.x, o.y) || 1, onde = o.type === "vif" ? 1.1 * Math.sin(temps * 4 + o.ph) : .35 * Math.sin(temps * 1.6 + o.ph), a = Math.atan2(-o.y, -o.x) + onde * Math.min(1, d / 90);
+      o.cap += ecart(a, o.cap) * Math.min(1, dt * 6); const v = o.v * lent * (o.fige > 0 ? .25 : 1); o.fige = Math.max(0, (o.fige || 0) - dt);
+      o.x += (Math.cos(o.cap) * v + o.rx) * dt; o.y += (Math.sin(o.cap) * v + o.ry) * dt; o.rx *= Math.exp(-dt * 3); o.ry *= Math.exp(-dt * 3);
+    }
+    if (o.sillage <= 0) { o.sillage = .09; mer.goutte(o.x, o.y, o.r * .8, -.035 * o.r / 10); }
+    if (Math.hypot(o.x, o.y) < 24 + o.r * .5 && o.pv > 0) { o.pv = 0; o.perdu = true; encaisser(o); }
+  }
+}
+
+/* ============================================================
+   6. LES RÈGLES ET LES ARMES
+   ============================================================ */
+const niv = id => j.cartes[id] || 0;
+// Le faisceau est à pleine puissance jusqu'à 120 unités, puis faiblit : les ombres ont le temps d'approcher
+const portee = d => mele(1, .22, borne((d - 120) / 190, 0, 1));
+const demiAngle = () => DEMI_ANGLE * (1 + .24 * niv("large"));
+function couleurLampe() { return LAMPES[memoire.lampe].c || teinte((temps * .09) % 1); }
+function nouvellePartie(leMode) {
+  mode = leMode; ombres = []; etincelles = []; braises = []; eclairs = []; fusees = []; anneaux = []; lumieres = []; bulles = [];
+  j = { pv: PV_DEPART, pvMax: PV_DEPART, xp: 0, niveau: 0, vague: 0, tVague: 0, file: [], score: 0, tues: 0, serie: 0, tSerie: 0, angle: -1.57, cible: -1.57, cartes: {}, jauge: 0, intouchable: 0,
+        tOrage: 1, tFusee: 2, tCorne: 4, mort: 0, secousse: 0, eclat: 0, nuit: 0, arret: 0, braises: 0 };
+  const don = LAMPES[memoire.lampe].don; if (don && mode === "jeu") j.cartes[don] = 1;
+  if (mode === "demo") j.cartes = { orage: 2, fusees: 2, lanternes: 1, large: 1, contagion: 1 };
+  preparerVague(); if (mode === "demo") { j.vague = 4; }
+}
+const lumiere = (x, y, r, i, c, vie = .5) => lumieres.push({ x, y, r, i, c, vie, t: 0 });
+function gerbe(x, y, n, c, v = 120) { for (let i = 0; i < n && etincelles.length < 420; i++) { const a = alea(6.28), s = alea(v, v * .15); etincelles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0, vie: alea(.9, .3), c, l: alea(2.2, .8) }); } }
+function blesser(o, d) {
+  if (o.pv <= 0 || Math.abs(o.x) > vueL / 2 + 4 || o.y < -cy || o.y > vueH - cy) return; o.pv -= d; o.chaud = Math.min(1, o.chaud + .35); if (o.pv <= 0) bruler(o);
+}
+function bruler(o) {
+  o.pv = 0; const gros = o.r / 10, T = o.T; j.tues++; j.serie++; j.tSerie = 1.5;
+  const mult = Math.min(5, 1 + Math.floor(j.serie / 12)), pts = T.pts * mult; j.score += pts; j.jauge = Math.min(1, j.jauge + .022 * T.pts ** .5);
+  gerbe(o.x, o.y, 9 * gros | 0, [1, .72, .3], 90 + 50 * gros); gerbe(o.x, o.y, 6 * gros | 0, T.c, 70); lumiere(o.x, o.y, 42 * gros ** .6, 1.5, T.c.map((v, i) => mele(v, [1, .6, .2][i], .6)), .55);
+  mer.goutte(o.x, o.y, 9 * gros ** .5, .9 * gros ** .5); anneaux.push({ x: o.x, y: o.y, t: 0, vie: .4, r: o.r * 2.6, c: T.c });
+  for (let i = 0; i < T.pts && i < 4; i++) braises.push({ x: o.x + alea(8, -8), y: o.y + alea(8, -8), vx: alea(60, -60), vy: alea(60, -60), t: 0 });
+  son.brule(j.serie); if (o.r > 15) { son.boum(.25); vibrer(14); j.secousse = Math.max(j.secousse, 4); }
+  if (o.type === "mere") for (let i = 0; i < 3; i++) { const d = Math.hypot(o.x, o.y), a = Math.atan2(o.y, o.x) + (i - 1) * 18 / Math.max(d, 30); creer("petit", a, d + 8); }
+  const k = niv("contagion"); if (k && !o.souffle) { const R = 30 + k * 6; for (const p of ombres) if (p !== o && p.pv > 0 && Math.hypot(p.x - o.x, p.y - o.y) < R + p.r) { p.souffle = k < 3; blesser(p, (6 + 7 * k) * durete() ** .6); } anneaux.push({ x: o.x, y: o.y, t: 0, vie: .35, r: R, c: [1, .5, .15] }); }
+  if (mode === "jeu") majScore();
+}
+function encaisser(o) {
+  explosion(o.x, o.y, 40, 0); if (mode !== "jeu" || j.intouchable > 0 || j.mort) return;
+  j.pv--; j.intouchable = .8; j.secousse = DOUX ? 0 : 14; j.serie = 0; son.touche(); vibrer([40, 30, 80]); lumiere(0, 0, 130, 2, [1, .2, .12], .7); mer.goutte(0, 0, 30, 2.4);
+  for (const p of ombres) if (p.type !== "anneau") { const d = Math.hypot(p.x, p.y) || 1; if (d < 110) { p.rx += p.x / d * 190; p.ry += p.y / d * 190; } }
+  if (j.pv <= 0) { j.mort = .001; son.boum(.7); gerbe(0, 0, 90, [1, .6, .2], 260); mer.goutte(0, 0, 50, 3); lumiere(0, 0, 320, 3, [1, .5, .2], 1.4); }
+}
+function explosion(x, y, R, degats, c = [1, .55, .2]) {
+  gerbe(x, y, 16, c, R * 3.6); lumiere(x, y, R * 1.9, 2.2, c, .6); mer.goutte(x, y, R * .45, 1.7); anneaux.push({ x, y, t: 0, vie: .45, r: R, c }); j.secousse = Math.max(j.secousse, DOUX ? 0 : 3);
+  if (degats) for (const o of ombres) if (Math.hypot(o.x - x, o.y - y) < R + o.r) blesser(o, degats);
+}
+// Un éclair : une ligne brisée, avec quelques branches
+function tracerEclair(x1, y1, x2, y2) { const n = Math.max(4, Math.hypot(x2 - x1, y2 - y1) / 13 | 0), pts = [[x1, y1]], nx = -(y2 - y1), ny = x2 - x1, l = Math.hypot(nx, ny) || 1;
+  for (let i = 1; i < n; i++) { const k = i / n, e = alea(11, -11); pts.push([mele(x1, x2, k) + nx / l * e, mele(y1, y2, k) + ny / l * e]); } pts.push([x2, y2]); eclairs.push({ pts, t: 0 }); }
+function grandEclat() {                           // l'arme ultime : tout l'écran
+  if (j.jauge < 1 || j.mort) return; j.jauge = 0; j.eclat = 1; j.arret = .12; j.secousse = DOUX ? 0 : 16; son.boum(.8); son.niveau(); vibrer([20, 20, 120]);
+  const c = couleurLampe(); mer.goutte(0, 0, 46, 3); lumiere(0, 0, 420, 2.5, c, 1.2); for (let i = 0; i < 3; i++) anneaux.push({ x: 0, y: 0, t: -i * .1, vie: .9, r: 420, c, ep: 9 });
+  for (const o of [...ombres]) { blesser(o, 90 * durete()); if (o.type !== "anneau") { const d = Math.hypot(o.x, o.y) || 1; o.rx += o.x / d * 220; o.ry += o.y / d * 220; } } majInfo();
+}
+function avancerJeu(dt) {
+  if (j.mort) { j.mort += dt; if (j.mort > 1.5 && mode === "jeu") finir(); }
+  else {
+    // Le faisceau suit le doigt, sans à-coup
+    j.angle += ecart(j.cible, j.angle) * (1 - Math.exp(-dt * 16)); j.intouchable -= dt;
+    const nb = 1 + niv("faisceaux"), demi = demiAngle(), dps = PUISSANCE * (1 + .38 * niv("chaleur"));
+    for (const o of ombres) { const d = Math.hypot(o.x, o.y), a = Math.atan2(o.y, o.x), larg = Math.atan2(o.r * .7, d);
+      for (let i = 0; i < nb; i++) if (Math.abs(ecart(a, j.angle + i * 6.28319 / nb)) < demi + larg) { blesser(o, dps * dt * (i ? .6 : 1) * portee(d)); if (Math.random() < dt * 22 && etincelles.length < 420) etincelles.push({ x: o.x + alea(o.r, -o.r), y: o.y + alea(o.r, -o.r), vx: Math.cos(a) * 60 + alea(30, -30), vy: Math.sin(a) * 60 + alea(30, -30), t: 0, vie: .45, c: [1, .7, .3], l: 1.4 }); break; } }
+    // Orage
+    let k = niv("orage"); if (k && (j.tOrage -= dt) <= 0) { const visibles = ombres.filter(o => o.pv > 0 && Math.hypot(o.x, o.y) < bord(Math.atan2(o.y, o.x), 0)); if (visibles.length) { j.tOrage = 3 - k * .32; let x = 0, y = 0;
+      for (let i = 0; i < 2 + k; i++) { let p = null, m = i ? 115 : 1e9; for (const o of visibles) if (o.pv > 0 && !o.vu) { const d = Math.hypot(o.x - x, o.y - y); if (d < m) { m = d; p = o; } } if (!p) break; p.vu = true; tracerEclair(x, y, p.x, p.y); lumiere(p.x, p.y, 60, 1.9, [.55, .75, 1], .35); x = p.x; y = p.y; blesser(p, (15 + 6 * k) * durete() ** .5); }
+      for (const o of visibles) o.vu = false; son.tonnerre(); } }
+    // Fusées
+    k = niv("fusees"); if (k && (j.tFusee -= dt) <= 0 && ombres.length) { j.tFusee = 3.4 - k * .3; for (let i = 0; i < 1 + (k >> 1); i++) { const o = ombres[Math.random() * ombres.length | 0]; if (o.x < 9000) { const q = .9 * o.T.v / Math.max(Math.hypot(o.x, o.y), 1); fusees.push({ x: o.x * (1 - q), y: o.y * (1 - q), t: -i * .15, R: 36 + k * 5, d: (16 + 8 * k) * durete() ** .6 }); } } son.note(500, .05, .5, "sine", 2.2); }
+    // Lanternes
+    k = niv("lanternes"); for (let i = 0; i < k; i++) { const [x, y] = lanterne(i, k); for (const o of ombres) if (Math.hypot(o.x - x, o.y - y) < o.r + 13) blesser(o, 42 * dt * durete() ** .5); if (Math.random() < dt * 9) mer.goutte(x, y, 6, -.12); }
+    // Corne de brume
+    k = niv("corne"); if (k && (j.tCorne -= dt) <= 0) { j.tCorne = 7.5 - k; const R = 105 + k * 16; son.corne(); mer.goutte(0, 0, 34, 2.2); anneaux.push({ x: 0, y: 0, t: 0, vie: .7, r: R, c: [.7, .95, 1], ep: 5 });
+      for (const o of ombres) { const d = Math.hypot(o.x, o.y) || 1; if (d < R) { blesser(o, 6 * k * durete() ** .5); if (o.type !== "anneau") { o.rx += o.x / d * 230; o.ry += o.y / d * 230; } } } }
+    // Arrivées, puis vague suivante
+    j.tVague += dt; while (j.file.length && j.file[0][0] <= j.tVague) { const [, t, a] = j.file.shift(); creer(t, a); }
+    if (!j.file.length && (ombres.length < 3 || j.tVague > 32)) { if (mode === "demo" && j.vague > 7) j.vague = 3; preparerVague(); }
+    if ((j.tSerie -= dt) < 0 && j.serie) { j.serie = 0; if (mode === "jeu") majInfo(); }
+  }
+  avancerOmbres(dt); ombres = ombres.filter(o => o.pv > 0);
+  for (const f of fusees) { f.t += dt; if (f.t >= .9) explosion(f.x, f.y, f.R, f.d, [1, .32, .2]), son.boum(.16); } fusees = fusees.filter(f => f.t < .9);
+  // Les braises rejoignent le phare toutes seules
+  for (const b of braises) { b.t += dt; const d = Math.hypot(b.x, b.y) || 1, v = Math.max(0, b.t - .25) * 900; b.vx = b.vx * Math.exp(-dt * 4) - b.x / d * v * dt * 4; b.vy = b.vy * Math.exp(-dt * 4) - b.y / d * v * dt * 4; b.x += b.vx * dt; b.y += b.vy * dt; if (d < 20) { b.fini = true; j.xp++; j.braises++; } }
+  braises = braises.filter(b => !b.fini && b.t < 4);
+  if (mode === "jeu" && !j.mort) { const b = besoin(); $("xp").style.transform = `scaleX(${Math.min(1, j.xp / b)})`; if (j.xp >= b) { j.xp -= b; j.niveau++; proposer(); } }
+}
+const besoin = () => 7 + j.niveau * 5 + Math.max(0, j.niveau - 8) * 4;
+const lanterne = (i, k) => { const a = temps * .9 + i / k * 6.28319, d = 74 + 10 * Math.sin(temps * .7 + i); return [Math.cos(a) * d, Math.sin(a) * d]; };
+function vise() {                                 // pilote automatique de l'accueil : l'ombre la plus menaçante
+  let m = 1e9, p = null; for (const o of ombres) if (o.pv > 0 && o.x < 9000) { const t = Math.hypot(o.x, o.y) / (o.T.v || 20) + Math.abs(ecart(Math.atan2(o.y, o.x), j.angle)) * 1.3; if (t < m) { m = t; p = o; } } if (p) j.cible = Math.atan2(p.y, p.x);
+}
+
+/* ============================================================
+   7. DESSIN (canvas 2D, par-dessus la mer)
+   ============================================================ */
+const taches = new Map();                         // taches lumineuses préparées d'avance : bien plus rapide que de refaire un dégradé
+function tache(c) { const k = c.map(v => Math.round(v * 8)).join(); let t = taches.get(k); if (!t) { t = document.createElement("canvas"); t.width = t.height = 64; const x = t.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, css(c, 1)); g.addColorStop(.3, css(c, .35)); g.addColorStop(1, css(c, 0)); x.fillStyle = g; x.fillRect(0, 0, 64, 64); taches.set(k, t); } return t; }
+function lueur(x, y, r, c, a) { ctx.globalAlpha = borne(a, 0, 1); ctx.drawImage(tache(c), x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; }
+const rond = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, 6.2832); };
+const ROCHER = Array.from({ length: 22 }, (_, i) => 21 + 5 * Math.sin(i * 2.4) + 3 * Math.sin(i * 5.1));
+
+function dessinerOmbre(o) {
+  const r = o.r, c = o.T.c, chaud = o.chaud, vie = o.pv / o.pvMax; if (o.x > 9000) return;
+  ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.cap);
+  const corps = css([mele(.015, 1, chaud * .75), mele(.03, .42, chaud * .7), mele(.045, .08, chaud * .5)], .96);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  // Tentacules qui ondulent derrière
+  if (o.type !== "anneau") { const n = o.type === "lourd" ? 7 : o.type === "petit" ? 2 : 4; for (let i = 0; i < n; i++) { const y = (i / (n - 1) - .5) * r * 1.3, l = r * (o.type === "vif" ? 2.9 : 1.9), w = Math.sin(temps * 7 + o.ph + i * 1.3) * r * .45; ctx.beginPath(); ctx.moveTo(-r * .3, y * .7); ctx.quadraticCurveTo(-l * .6, y + w, -l, y * 1.2 - w); ctx.lineWidth = r * .28; ctx.strokeStyle = corps; ctx.stroke(); ctx.lineWidth = .8; ctx.strokeStyle = css(c, .55); ctx.stroke(); } }
+  ctx.beginPath();
+  if (o.type === "vif") { ctx.moveTo(r * 1.7, 0); ctx.quadraticCurveTo(0, r * .9, -r, r * .25); ctx.lineTo(-r, -r * .25); ctx.quadraticCurveTo(0, -r * .9, r * 1.7, 0); }
+  else if (o.type === "anneau" && o.rang) { ctx.moveTo(r * .9, 0); ctx.lineTo(0, r); ctx.lineTo(-r * .8, 0); ctx.lineTo(0, -r); ctx.closePath(); }
+  else if (o.type === "anneau") { ctx.moveTo(r * 1.9, 0); ctx.quadraticCurveTo(r * .6, r * 1.2, -r, r * .8); ctx.lineTo(-r * 1.5, r * 1.3); ctx.lineTo(-r * .7, 0); ctx.lineTo(-r * 1.5, -r * 1.3); ctx.lineTo(-r, -r * .8); ctx.quadraticCurveTo(r * .6, -r * 1.2, r * 1.9, 0); }
+  else ctx.ellipse(0, 0, r * 1.15, r * (.88 + .07 * Math.sin(temps * 5 + o.ph)), 0, 0, 6.2832);
+  ctx.fillStyle = corps; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = css(c.map(v => mele(v, 1, chaud * .6)), .95); ctx.stroke();
+  if (o.type === "mere") for (let i = 0; i < 3; i++) { rond(-r * .25 + Math.cos(i * 2.1 + temps) * r * .35, Math.sin(i * 2.1 + temps) * r * .35, r * .2); ctx.fillStyle = css(c, .85); ctx.fill(); }
+  // Yeux
+  if (!o.rang) { ctx.fillStyle = css(c.map(v => mele(v, 1, .6))); for (const s of [-1, 1]) { rond(r * (o.type === "vif" ? .6 : .55), s * r * .32, Math.max(1.3, r * .14)); ctx.fill(); } }
+  ctx.restore();
+  // Jauge de vie, seulement sur les gros entamés
+  if (r > 12 && vie < .98 && o.type !== "anneau") { ctx.lineWidth = 2; ctx.strokeStyle = css([1, .75, .35], .9); ctx.beginPath(); ctx.arc(o.x, o.y, r + 6, -1.57, -1.57 + 6.28 * vie); ctx.stroke(); }
+}
+function dessinerPhare(c) {
+  // Le rocher
+  ctx.beginPath(); ROCHER.forEach((r, i) => { const a = i / ROCHER.length * 6.2832; ctx[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); }); ctx.closePath(); ctx.fillStyle = "#0b1216"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = css(c.map(v => v * .5), .7); ctx.stroke();
+  if (j.mort) return;
+  // La tour vue d'en haut : blanc, rouge, galerie, lampe
+  const cligne = j.intouchable > 0 && Math.sin(temps * 40) > 0;
+  for (const [r, t] of [[16, "#e9e2d2"], [13.500, cligne ? "#fff" : "#c9312a"], [10, "#f6efe0"], [7.500, "#33261a"]]) { rond(0, 0, r); ctx.fillStyle = t; ctx.fill(); }
+  ctx.globalCompositeOperation = "lighter"; lueur(0, 0, 30 + 3 * Math.sin(temps * 9), c, .95); ctx.globalCompositeOperation = "source-over"; rond(0, 0, 5); ctx.fillStyle = "#fffaf0"; ctx.fill();
+  if (mode !== "jeu") return;
+  // Les vies : un arc par vie autour du rocher. La jauge du grand éclat : le cercle fin au-dehors.
+  ctx.lineCap = "butt"; for (let i = 0; i < j.pvMax; i++) { const p = 6.2832 / j.pvMax, a = -1.5708 + i * p; ctx.beginPath(); ctx.arc(0, 0, 33, a + .07, a + p - .07); ctx.lineWidth = 4; ctx.strokeStyle = i < j.pv ? (j.pv < 3 ? "#ff5a3c" : "#fff1d6") : "rgba(255,241,214,.16)"; ctx.stroke(); }
+  const plein = j.jauge >= 1, q = plein ? 41 + 2.5 * Math.sin(temps * 8) : 40; ctx.beginPath(); ctx.arc(0, 0, q, -1.5708, -1.5708 + 6.2832 * j.jauge); ctx.lineWidth = plein ? 3.5 : 2; ctx.strokeStyle = css(c, plein ? 1 : .75); ctx.stroke();
+}
+function dessiner(dt) {
+  const c = couleurLampe(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, toile.width, toile.height); j.secousse *= Math.exp(-dt * 8);
+  const sx = alea(.5, -.5) * j.secousse, sy = alea(.5, -.5) * j.secousse; ctx.setTransform(ech, 0, 0, ech, (cx + sx) * ech, (cy + sy) * ech);
+  if (!mer.pret) { ctx.fillStyle = "#06222b"; ctx.fillRect(-cx, -cy, vueL, vueH); if (!j.mort) for (let i = 0, n = 1 + niv("faisceaux"); i < n; i++) { const a = j.angle + i * 6.28319 / n, g = ctx.createRadialGradient(0, 0, 10, 0, 0, 420); g.addColorStop(0, css(c, .7)); g.addColorStop(1, css(c, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 480, a - demiAngle(), a + demiAngle()); ctx.fill(); } }
+  for (const o of ombres) dessinerOmbre(o);
+  ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+  for (const o of ombres) if (o.x < 9000) lueur(o.x, o.y, o.r * (1.9 + o.chaud), o.chaud > .2 ? [1, .55, .2] : o.T.c, .22 + o.chaud * .6);
+  // Anneaux de choc
+  for (const a of anneaux) { a.t += dt; if (a.t < 0) continue; const k = a.t / a.vie; if (k < 1) { ctx.lineWidth = (a.ep || 3) * (1 - k) + .3; ctx.strokeStyle = css(a.c, (1 - k) * .9); rond(a.x, a.y, a.r * (1 - (1 - k) ** 3)); ctx.stroke(); } } anneaux = anneaux.filter(a => a.t < a.vie);
+  // Étincelles : un petit trait dans le sens de la course
+  for (const e of etincelles) { e.t += dt; e.x += e.vx * dt; e.y += e.vy * dt; const f = Math.exp(-dt * 2.6); e.vx *= f; e.vy *= f; const k = 1 - e.t / e.vie; if (k > 0) { ctx.strokeStyle = css(e.c, k); ctx.lineWidth = e.l * k; ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x - e.vx * .05, e.y - e.vy * .05); ctx.stroke(); } } etincelles = etincelles.filter(e => e.t < e.vie);
+  for (const b of braises) { lueur(b.x, b.y, 8, [1, .6, .2], .9); ctx.fillStyle = "#ffe9b8"; rond(b.x, b.y, 1.7); ctx.fill(); }
+  // Éclairs
+  for (const e of eclairs) { e.t += dt; const k = 1 - e.t / .28; if (k <= 0) continue; for (const [l, t] of [[9, css([.3, .5, 1], .28 * k)], [3.500, css([.6, .8, 1], .7 * k)], [1.300, css([1, 1, 1], k)]]) { ctx.lineWidth = l; ctx.strokeStyle = t; ctx.beginPath(); e.pts.forEach((p, i) => ctx[i ? "lineTo" : "moveTo"](p[0], p[1])); ctx.stroke(); } } eclairs = eclairs.filter(e => e.t < .28);
+  for (const f of fusees) if (f.t > 0) { const k = f.t / .9, x = f.x * k, y = f.y * k - Math.sin(k * 3.1416) * 70; lueur(x, y, 20, [1, .35, .2], 1); ctx.fillStyle = "#fff"; rond(x, y, 2.4); ctx.fill(); if (Math.random() < .7) etincelles.push({ x, y, vx: alea(20, -20), vy: alea(30, 0), t: 0, vie: .5, c: [1, .45, .2], l: 1.6 }); rond(f.x, f.y, f.R * (1.2 - .5 * k)); ctx.lineWidth = 1; ctx.strokeStyle = css([1, .4, .3], .5); ctx.stroke(); }
+  const kl = j.mort ? 0 : niv("lanternes"); for (let i = 0; i < kl; i++) { const [x, y] = lanterne(i, kl); lueur(x, y, 24, [1, .62, .22], 1); ctx.fillStyle = "#fff3d0"; rond(x, y, 4); ctx.fill(); }
+  ctx.globalCompositeOperation = "source-over"; dessinerPhare(c);
+  if (mode === "jeu" && !j.mort && j.jauge >= 1) { ctx.fillStyle = "#fff1d6"; ctx.textAlign = "center"; ctx.font = '800 19px "Big Shoulders", Impact, sans-serif'; ctx.fillText("Touche le phare !", 0, 64); }
+}
+// Ce que la mer doit éclairer
+const nuit = { fond: [...NUITS[0].fond], a: [...NUITS[0].a], b: [...NUITS[0].b] };
+function eclairer(dt) {
+  const N = NUITS[Math.floor((j.vague - 1) / 3) % NUITS.length], k = 1 - Math.exp(-dt * .8); for (const n of ["fond", "a", "b"]) nuit[n].forEach((v, i) => nuit[n][i] = mele(v, N[n][i], k));
+  j.eclat *= Math.exp(-dt * 5); for (const l of lumieres) l.t += dt; lumieres = lumieres.filter(l => l.t < l.vie);
+  const lum = lumieres.map(l => ({ x: l.x, y: l.y, r: l.r * (1 + l.t / l.vie * .5), i: l.i * (1 - l.t / l.vie) ** 2, c: l.c }));
+  if (!j.mort) for (let i = 0, n = niv("lanternes"); i < n; i++) { const [x, y] = lanterne(i, n); lum.push({ x, y, r: 42, i: .9, c: [1, .6, .22] }); }
+  for (const f of fusees) if (f.t > 0) lum.push({ x: f.x * f.t / .9, y: f.y * f.t / .9, r: 46, i: .8, c: [1, .3, .18] });
+  for (const e of eclairs) { const p = e.pts[e.pts.length >> 1]; lum.push({ x: p[0], y: p[1], r: 90, i: 1.3 * (1 - e.t / .28), c: [.45, .65, 1] }); }
+  mer.dessiner(dt, { t: temps % 1000, demi: demiAngle(), nbf: 1 + niv("faisceaux"), angle: j.angle, force: j.mort ? Math.max(0, 1 - j.mort * 1.4) * (Math.sin(j.mort * 50) > -.3 ? 1 : .2) : 1 + .04 * Math.sin(temps * 13), eclat: j.eclat, cf: couleurLampe(), ...nuit, lum, occ: ombres.filter(o => o.x < 9000) });
+}
+
+/* ============================================================
+   8. INTERFACE
+   ============================================================ */
+let pause = false, choisit = false, finDepuis = 0;
+function montrer(nom) { for (const id of ["partie", "accueil", "fin"]) $(id).hidden = id !== nom; }
+function majScore() { $("score").textContent = j.score; majInfo(); }
+function majInfo() { const m = Math.min(5, 1 + Math.floor(j.serie / 12)); $("info").textContent = `Vague ${j.vague}` + (m > 1 ? `, points × ${m}` : ""); }
+function annoncer(t) { const n = $("annonce"); n.textContent = t; n.classList.remove("montre"); void n.offsetWidth; n.classList.add("montre"); }
+function jouer() { nouvellePartie("jeu"); montrer("partie"); majScore(); $("xp").style.transform = "scaleX(0)"; annoncer("Tiens la lumière"); }
+function proposer() {                             // trois améliorations au choix, le temps est arrêté
+  const ids = Object.keys(CARTES).filter(id => niv(id) < CARTES[id].max && (id !== "reparer" || j.pv < j.pvMax)), tirage = [];
+  while (tirage.length < 3 && ids.length) tirage.push(ids.splice(Math.random() * ids.length | 0, 1)[0]);
+  $("cartes").innerHTML = ""; const depuis = performance.now(); choisit = true; son.niveau();
+  for (const id of tirage) { const C = CARTES[id], b = document.createElement("button"), n = niv(id);
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${C.ico}</svg><b>${C.nom}${n ? `<i>niveau ${n + 1}</i>` : ""}</b><span>${C.txt}</span>`;
+    b.onclick = () => { if (performance.now() - depuis < 300) return; prendre(id); choisit = false; $("choix").hidden = true; }; $("cartes").append(b); }
+  $("annonce").classList.remove("montre"); $("choix").hidden = false;
+}
+function prendre(id) { if (id === "reparer") j.pv = Math.min(j.pvMax, j.pv + 2); else j.cartes[id] = niv(id) + 1; const c = couleurLampe(); lumiere(0, 0, 200, 1.6, c, .8); mer.goutte(0, 0, 30, 2); anneaux.push({ x: 0, y: 0, t: 0, vie: .7, r: 160, c, ep: 6 }); vibrer(20); }
+function finir() {
+  const avant = memoire.record, total = memoire.braises, record = j.score > avant; if (record) memoire.record = j.score; memoire.vague = Math.max(memoire.vague, j.vague); memoire.braises += j.braises; garder();
+  const neuve = LAMPES.find(l => l.prix > total && l.prix <= memoire.braises); $("fin-score").textContent = j.score;
+  $("fin-titre").textContent = record ? "Nouveau record !" : avant - j.score < avant * .12 ? "Si près du record" : `Record : ${avant}`;
+  $("fin-detail").textContent = neuve ? `Nouvelle lampe débloquée : ${neuve.nom}` : `Vague ${j.vague}, ${j.tues} ombre${j.tues > 1 ? "s" : ""} brûlée${j.tues > 1 ? "s" : ""}`; mode = "fin"; finDepuis = performance.now(); montrer("fin");
+}
+function allerAccueil() { nouvellePartie("demo"); dessinerLampes(); montrer("accueil"); }
+function dessinerLampes() {
+  $("lampes").innerHTML = ""; LAMPES.forEach((l, i) => { const b = document.createElement("button"), ouverte = memoire.braises >= l.prix; b.className = (i === memoire.lampe ? "choisie " : "") + (ouverte ? "" : "fermee");
+    b.setAttribute("aria-label", `Lampe ${l.nom}, ${l.txt}` + (ouverte ? "" : `, à débloquer avec ${l.prix} braises`)); b.setAttribute("aria-pressed", i === memoire.lampe);
+    b.innerHTML = `<i style="background:${l.c ? css(l.c) : "conic-gradient(#ff9d9d,#ffe69d,#9dffd0,#9dc4ff,#f09dff,#ff9d9d)"}"></i>`;
+    b.onclick = () => { if (ouverte) { memoire.lampe = i; garder(); dessinerLampes(); $("mention").textContent = `${l.nom} : ${l.txt}`; } else $("mention").textContent = `${l.nom}, ${l.txt} : encore ${l.prix - memoire.braises} braises`; }; $("lampes").append(b); });
+  $("mention").textContent = memoire.record ? `Record ${memoire.record}, vague ${memoire.vague}, ${memoire.braises} braises` : "Chaque ombre brûlée donne une braise";
+}
+async function partager() { const texte = `J'ai fait ${j.score} à Vigie, vague ${j.vague}. Tu tiens plus longtemps ?`, url = "https://baiji.fr/vigie/";
+  try { if (navigator.share) await navigator.share({ title: "Vigie", text: texte, url }); else { await navigator.clipboard.writeText(texte + " " + url); $("btn-partage").textContent = "Lien copié"; setTimeout(() => $("btn-partage").textContent = "Défier un ami", 1800); } } catch (e) { /* partage annulé */ } }
+function viser(e, appui) { const k = vueL / innerWidth, x = e.clientX * k - cx, y = e.clientY * k - cy, d = Math.hypot(x, y); if (appui && d < 48 && j.jauge >= 1) { grandEclat(); return; } if (d > 16) j.cible = Math.atan2(y, x); }
+function appui(e) {
+  son.ouvrir(); if (pause) { pause = false; $("pause").hidden = true; return; } if (choisit) return;
+  if (mode === "jeu") { if (e) viser(e, true); else grandEclat(); } else if (mode === "demo") jouer(); else if (performance.now() - finDepuis > 600) jouer();
+}
+toile.addEventListener("pointerdown", e => { e.preventDefault(); appui(e); });
+toile.addEventListener("pointermove", e => { if (mode === "jeu" && !choisit && !pause) viser(e); });
+addEventListener("pointerup", () => { if (mode !== "demo") son.ouvrir(); });
+// Clavier : flèches pour tourner, espace pour jouer et pour le grand éclat
+const touches = new Set();
+addEventListener("keydown", e => { if (e.target.closest && e.target.closest("button, a")) return; touches.add(e.code); if (!e.repeat && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); appui(); } });
+addEventListener("keyup", e => touches.delete(e.code)); addEventListener("contextmenu", e => e.preventDefault());
+$("btn-accueil").onclick = () => { allerAccueil(); $("btn-accueil").blur(); }; $("btn-partage").onclick = partager;
+$("son").onclick = () => { memoire.muet = !memoire.muet; garder(); $("son").classList.toggle("coupe", memoire.muet); son.ouvrir(); son.regler(); $("son").blur(); }; $("son").classList.toggle("coupe", memoire.muet);
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (mode === "jeu" && !j.mort && !choisit) { pause = true; $("pause").hidden = false; } if (son.ctx) son.ctx.suspend(); } else if (son.ctx) son.ctx.resume(); });
+function tailler() { const l = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2), e = Math.min(l / LARGEUR, h / 560); toile.width = l * d; toile.height = h * d; ech = e * d; vueL = l / e; vueH = h / e; cx = vueL / 2; cy = vueH * .53; mer.tailler(); }
+addEventListener("resize", tailler);
+
+/* ============================================================
+   9. BOUCLE PRINCIPALE — une fois par image affichée
+   ============================================================ */
+let avant = 0, mesure = 0, nbMesure = 0;
+function image(t) {
+  requestAnimationFrame(image); const reel = (t - avant) / 1000, dtR = borne(reel, .001, .034); avant = t; if (pause || document.hidden) return;
+  if (reel < .2) { mesure += reel; if (++nbMesure === 90) { if (mesure / 90 > .0222) mer.alleger(); mesure = nbMesure = 0; } }
+  j.arret = Math.max(0, j.arret - dtR); const dt = choisit ? 0 : dtR * (j.arret > 0 ? .15 : j.mort ? .45 : 1); temps += choisit ? dtR * .25 : dt;
+  if (mode === "demo") vise(); if (touches.has("ArrowLeft")) j.cible -= dt * 4; if (touches.has("ArrowRight")) j.cible += dt * 4;
+  if (dt && mode !== "fin") avancerJeu(dt); eclairer(dtR); dessiner(dt);
+}
+tailler(); allerAccueil(); requestAnimationFrame(t => { avant = t; image(t); });
+
+// ---- Page installable : enregistrement du service worker (« réseau d'abord ») ----
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

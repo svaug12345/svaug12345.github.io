@@ -64,6 +64,7 @@ Ne pas supprimer ni modifier `CNAME` (sinon baiji.fr ne répond plus) ni `.well-
 | [`fils-prefere/`](https://baiji.fr/fils-prefere/) | Le Grand Verdict |
 | [`foot-chats/`](https://baiji.fr/foot-chats/) | Max · Foot & Chats |
 | [`github-claude/`](https://baiji.fr/github-claude/) | GitHub et Claude, les bases |
+| [`jeux/`](https://baiji.fr/jeux/) | Jeux de poche |
 | [`journal/`](https://baiji.fr/journal/) | Journal |
 | [`juju/`](https://baiji.fr/juju/) | Julien · Mécanicien vélo |
 | [`julien/`](https://baiji.fr/julien/) | TAC Vélo |
@@ -92,6 +93,7 @@ Ne pas supprimer ni modifier `CNAME` (sinon baiji.fr ne répond plus) ni `.well-
 | [`taches/`](https://baiji.fr/taches/) | Qui fait quoi ? |
 | [`trois-lucioles/`](https://baiji.fr/trois-lucioles/) | Trois Lucioles |
 | [`veille/`](https://baiji.fr/veille/) | Veille |
+| [`vigie/`](https://baiji.fr/vigie/) | Vigie |
 | [`villa-marces/`](https://baiji.fr/villa-marces/) | 7 villa Marcès · Duplex-terrasse à Saint-Mandé |
 | [`volute/`](https://baiji.fr/volute/) | Volute |
 | [`voitures/`](https://baiji.fr/voitures/) | Voitures |
