@@ -125,6 +125,10 @@ window.NOMMES = {
 "Mariage Gaujal × Ducoin, 7 octobre 1905, Paris 15e|Archives de Paris, 15M 188, vue 15, acte n° 1254",
 "Naissance de Maurice Gaujal, 14 juillet 1907, Paris 15e|Archives de Paris, 15N 187, vue 27, acte n° 1904"
 ],
+"cgibert": [
+"Mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Saint-Étienne, 13 mars 1854|Archives municipales de Saint-Étienne, 3 E 61, vue 49, acte n° 194",
+"Publications du mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Montfaucon-en-Velay, 26 février 1854|Archives départementales de la Haute-Loire, 6 E 158/8, vues 123 et 124, actes n° 11 et 12"
+],
 "chauvin": [
 "Naissance de Léonie Maria Alleaume, Rouen, 8 décembre 1839|Archives de la Seine-Maritime, état civil de Rouen, 5 MI 2591, naissances du 2e semestre 1839, acte n° 2609"
 ],
@@ -141,6 +145,17 @@ window.NOMMES = {
 ],
 "clchevallier0": [
 "Mariage de Joseph Antoine Guiguet et de Péronne Viallet, Beaufort, 30 juin 1789|Archives départementales de la Savoie, Beaufort, registre paroissial 1766-1792, 3E 541, vue 425 (page de gauche)"
+],
+"clgibert": [
+"Mariage de Camille et de Marie Germain de Montauzan, Lacenas, 21 octobre 1893|Archives du Rhône, 4E 9580, vues 4 et 5, acte n° 4",
+"Naissance de Louise Marie Henriette Amélie Germain de Montauzan, Saint-Étienne, 30 décembre 1854|Archives municipales de Saint-Étienne, 2 E 62, vue 162, acte n° 2153",
+"Naissance de Claire Jeanne Marie Louise Germain de Montauzan, Saint-Étienne, 6 septembre 1856|Archives municipales de Saint-Étienne, 2 E 64, vue 186, acte n° 2564",
+"Naissance de Maurice Jean-Baptiste Philippe Germain de Montauzan, Saint-Étienne, 13 juin 1858|Archives municipales de Saint-Étienne, 2 E 66, vue 124, acte n° 1664",
+"Naissance de Camille Charles Régis Étienne Germain de Montauzan, Saint-Étienne, 30 juillet 1860|Archives municipales de Saint-Étienne, 2 E 68, vue 176, acte n° 2046",
+"Naissance de Camille François Marie Joseph Germain de Montauzan, Saint-Étienne, 2 décembre 1862|Archives municipales de Saint-Étienne, 2 E 70, vue 243, acte n° 2870",
+"Naissance de Mathilde Marie Henriette Germain de Montauzan, Saint-Étienne, 25 juin 1864|Archives municipales de Saint-Étienne, 2 E 72, vue 150, acte n° 1750",
+"Naissance de Sara Philippine Marguerite Marie Thérèse Germain de Montauzan, Saint-Étienne, 26 octobre 1865|Archives municipales de Saint-Étienne, 2 E 73, vue 229, acte n° 2683",
+"Naissance de Joseph Ignace Eugène Saturnin Germain de Montauzan, Saint-Étienne, 20 juin 1867|Archives municipales de Saint-Étienne, 2 E 75, vues 131 et 132, acte n° 1568"
 ],
 "clmontellier": [
 "Baptême de Jean Claude Savoye, fils de Jean Claude, Saint-Paul-en-Jarez, 21 octobre 1773|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_43, vue 18",
@@ -169,6 +184,20 @@ window.NOMMES = {
 "dubost": [
 "Décès de Jean Ducoin, Saint-Dizier-Leyrenne, 27 août 1900|Archives départementales de la Creuse, 4E210/36, vue 67, acte n° 26"
 ],
+"dugas": [
+"Naissance de Stéphane Antoine Philippe Germain de Montauzan, Lacenas, 3 novembre 1867|Archives du Rhône, 4E 6467, vues 3 et 4, acte n° 10",
+"Naissance de Marie Amélie Camille Germain de Montauzan, Lacenas, 27 mars 1869|Archives du Rhône, 4E 6467, vue 2, acte n° 3",
+"Mariage de Camille et de Marie Germain de Montauzan, Lacenas, 21 octobre 1893|Archives du Rhône, 4E 9580, vues 4 et 5, acte n° 4",
+"Naissance de Jean-Baptiste Henri Marie Germain de Montauzan, Lacenas, 8 août 1870|Archives du Rhône, 4E 6467, vue 3, acte n° 8",
+"Naissance de Gaspard Étienne Paulhien Germain de Montauzan, Lacenas, 26 janvier 1872|Archives du Rhône, 4E 6467, vue 1, acte n° 1",
+"Naissance de Germaine Andrée Marie Germain de Montauzan, Lacenas, 16 mai 1873|Archives du Rhône, 4E 6467, vue 2, acte n° 2",
+"Naissance de Antonie Valérie Félicie Germain de Montauzan, Lacenas, 8 octobre 1874|Archives du Rhône, 4E 6467, vues 2 et 3, acte n° 6",
+"Décès d'Antonie Germain de Montauzan, Lacenas, 7 novembre 1890|Archives du Rhône, 4E 9577, vue 5, acte n° 14",
+"Naissance de Anne Marie Gabrielle Stéphanie Albane Germain de Montauzan, Lacenas, 13 juillet 1876|Archives du Rhône, 4E 6468, vue 4, acte n° 6",
+"Naissance de Jeanne Marie Germain de Montauzan, Lacenas, 14 octobre 1878|Archives du Rhône, 4E 6470, vue 4, acte n° 9",
+"Naissance de Marie Stéphanie Fabienne Germain de Montauzan, Lacenas, 1er mars 1883|Archives du Rhône, 4E 7609, vue 3, acte n° 3",
+"Mariage de Joseph Croizat et de Fabienne Germain de Montauzan, Lacenas, 20 décembre 1908|Archives du Rhône, 4E 12686, vues 6 et 7, acte n° 7"
+],
 "ejalleaume": [
 "Décès de Joséphine Ellémire Chauvin, Rouen, 6 avril 1863|Archives de la Seine-Maritime, état civil de Rouen, 5 MI 2414, décès d'avril-juin 1863, acte n° 645"
 ],
@@ -190,6 +219,9 @@ window.NOMMES = {
 ],
 "flbarrier": [
 "Baptême de Catherine Barrier, Saint-Paul-en-Jarez, 15 juillet 1665|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_14, vue 67"
+],
+"fmicoste": [
+"Mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Saint-Étienne, 13 mars 1854|Archives municipales de Saint-Étienne, 3 E 61, vue 49, acte n° 194"
 ],
 "fraahgreboval": [
 "Article : Vente aux enchères des biens Gréboval|La Vigie de Dieppe, 21 juillet 1843, page 4 (Réseau des bibliothèques-ludothèques de Dieppe)"
@@ -392,8 +424,60 @@ window.NOMMES = {
 "ghouet": [
 "Naissance de Germaine Anne Alix Main, 13 septembre 1899, Paris 9e|Archives de Paris, V4E 8854, vue 5, acte n° 1280"
 ],
+"gibertchazotte": [
+"Mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Saint-Étienne, 13 mars 1854|Archives municipales de Saint-Étienne, 3 E 61, vue 49, acte n° 194"
+],
 "gmain": [
 "Naissance de Georges Edmond Houët, Bolbec, 21 avril 1894|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 12331, naissances de 1894, acte n° 112"
+],
+"gmcamille": [
+"Mariage Coste × Germain de Montauzan, 7 décembre 1909, Lacenas|Archives du Rhône, 4E 12687, vues 3 et 4, acte n° 3",
+"Naissance de Rose Marie Antonie Joséphine Germain de Montauzan, Lacenas, 5 novembre 1894|Archives du Rhône, 4E 9581, vue 4, acte n° 7",
+"Naissance de Maurice Michel Étienne Germain de Montauzan, Lacenas, 15 février 1896|Archives du Rhône, 4E 9583, vues 2 et 3, acte n° 1",
+"Naissance de Marcel Jacques Stéphane Marie Joseph Germain de Montauzan, Lacenas, 14 août 1898|Archives du Rhône, 4E 9585, vues 3 et 4, acte n° 5"
+],
+"gmgaspard": [
+"Naissance de Maurice Michel Étienne Germain de Montauzan, Lacenas, 15 février 1896|Archives du Rhône, 4E 9583, vues 2 et 3, acte n° 1"
+],
+"gmmarie": [
+"Naissance de Rose Marie Antonie Joséphine Germain de Montauzan, Lacenas, 5 novembre 1894|Archives du Rhône, 4E 9581, vue 4, acte n° 7",
+"Naissance de Maurice Michel Étienne Germain de Montauzan, Lacenas, 15 février 1896|Archives du Rhône, 4E 9583, vues 2 et 3, acte n° 1",
+"Naissance de Marcel Jacques Stéphane Marie Joseph Germain de Montauzan, Lacenas, 14 août 1898|Archives du Rhône, 4E 9585, vues 3 et 4, acte n° 5"
+],
+"gmmaurice": [
+"Mariage de Camille et de Marie Germain de Montauzan, Lacenas, 21 octobre 1893|Archives du Rhône, 4E 9580, vues 4 et 5, acte n° 4"
+],
+"gmnotaire": [
+"Naissance de Félix Coste, Saint-Étienne, 19 mars 1854|Archives municipales de Saint-Étienne, 2 E 62, vue 38, acte n° 487",
+"Mariage de Camille et de Marie Germain de Montauzan, Lacenas, 21 octobre 1893|Archives du Rhône, 4E 9580, vues 4 et 5, acte n° 4",
+"Naissance de Louise Marie Henriette Amélie Germain de Montauzan, Saint-Étienne, 30 décembre 1854|Archives municipales de Saint-Étienne, 2 E 62, vue 162, acte n° 2153",
+"Naissance de Claire Jeanne Marie Louise Germain de Montauzan, Saint-Étienne, 6 septembre 1856|Archives municipales de Saint-Étienne, 2 E 64, vue 186, acte n° 2564",
+"Naissance de Maurice Jean-Baptiste Philippe Germain de Montauzan, Saint-Étienne, 13 juin 1858|Archives municipales de Saint-Étienne, 2 E 66, vue 124, acte n° 1664",
+"Naissance de Camille Charles Régis Étienne Germain de Montauzan, Saint-Étienne, 30 juillet 1860|Archives municipales de Saint-Étienne, 2 E 68, vue 176, acte n° 2046",
+"Naissance de Camille François Marie Joseph Germain de Montauzan, Saint-Étienne, 2 décembre 1862|Archives municipales de Saint-Étienne, 2 E 70, vue 243, acte n° 2870",
+"Naissance de Mathilde Marie Henriette Germain de Montauzan, Saint-Étienne, 25 juin 1864|Archives municipales de Saint-Étienne, 2 E 72, vue 150, acte n° 1750",
+"Naissance de Sara Philippine Marguerite Marie Thérèse Germain de Montauzan, Saint-Étienne, 26 octobre 1865|Archives municipales de Saint-Étienne, 2 E 73, vue 229, acte n° 2683",
+"Naissance de Joseph Ignace Eugène Saturnin Germain de Montauzan, Saint-Étienne, 20 juin 1867|Archives municipales de Saint-Étienne, 2 E 75, vues 131 et 132, acte n° 1568"
+],
+"gmphilippe2": [
+"Publications du mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Montfaucon-en-Velay, 26 février 1854|Archives départementales de la Haute-Loire, 6 E 158/8, vues 123 et 124, actes n° 11 et 12"
+],
+"gmregis": [
+"Mariage de Camille et de Marie Germain de Montauzan, Lacenas, 21 octobre 1893|Archives du Rhône, 4E 9580, vues 4 et 5, acte n° 4"
+],
+"gmstephane": [
+"Naissance de Stéphane Antoine Philippe Germain de Montauzan, Lacenas, 3 novembre 1867|Archives du Rhône, 4E 6467, vues 3 et 4, acte n° 10",
+"Naissance de Marie Amélie Camille Germain de Montauzan, Lacenas, 27 mars 1869|Archives du Rhône, 4E 6467, vue 2, acte n° 3",
+"Mariage de Camille et de Marie Germain de Montauzan, Lacenas, 21 octobre 1893|Archives du Rhône, 4E 9580, vues 4 et 5, acte n° 4",
+"Naissance de Jean-Baptiste Henri Marie Germain de Montauzan, Lacenas, 8 août 1870|Archives du Rhône, 4E 6467, vue 3, acte n° 8",
+"Naissance de Gaspard Étienne Paulhien Germain de Montauzan, Lacenas, 26 janvier 1872|Archives du Rhône, 4E 6467, vue 1, acte n° 1",
+"Naissance de Germaine Andrée Marie Germain de Montauzan, Lacenas, 16 mai 1873|Archives du Rhône, 4E 6467, vue 2, acte n° 2",
+"Naissance de Antonie Valérie Félicie Germain de Montauzan, Lacenas, 8 octobre 1874|Archives du Rhône, 4E 6467, vues 2 et 3, acte n° 6",
+"Décès d'Antonie Germain de Montauzan, Lacenas, 7 novembre 1890|Archives du Rhône, 4E 9577, vue 5, acte n° 14",
+"Naissance de Anne Marie Gabrielle Stéphanie Albane Germain de Montauzan, Lacenas, 13 juillet 1876|Archives du Rhône, 4E 6468, vue 4, acte n° 6",
+"Naissance de Jeanne Marie Germain de Montauzan, Lacenas, 14 octobre 1878|Archives du Rhône, 4E 6470, vue 4, acte n° 9",
+"Naissance de Marie Stéphanie Fabienne Germain de Montauzan, Lacenas, 1er mars 1883|Archives du Rhône, 4E 7609, vue 3, acte n° 3",
+"Mariage de Joseph Croizat et de Fabienne Germain de Montauzan, Lacenas, 20 décembre 1908|Archives du Rhône, 4E 12686, vues 6 et 7, acte n° 7"
 ],
 "goalanou": [
 "Mariage Brigant × Balouin, Tréogat, 30 décembre 1814|Archives départementales du Finistère, 3 E 372/20/2, vues 3 et 4"
@@ -661,6 +745,10 @@ window.NOMMES = {
 ],
 "honjumeau": [
 "Mariage Jumeau × Daigneau, 25 janvier 1906, Paris 17e|Archives de Paris, 17M 281, vue 14, acte n° 149"
+],
+"hrobert": [
+"Mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Saint-Étienne, 13 mars 1854|Archives municipales de Saint-Étienne, 3 E 61, vue 49, acte n° 194",
+"Publications du mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Montfaucon-en-Velay, 26 février 1854|Archives départementales de la Haute-Loire, 6 E 158/8, vues 123 et 124, actes n° 11 et 12"
 ],
 "ianblack": [
 "Succession de Doris Black, morte le 23 août 1927|FamilySearch, « England and Wales, National Index of Wills and Administrations », 24 novembre 1927, fiche QPLD-QB62"
@@ -1026,6 +1114,9 @@ window.NOMMES = {
 "pmbabeuf": [
 "Mariage Domissy × Morand, Vermand, 1er juin 1836|Archives départementales de l'Aisne, 5Mi1299 (1835-1842), vue 52"
 ],
+"poidebard": [
+"Publications du mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Montfaucon-en-Velay, 26 février 1854|Archives départementales de la Haute-Loire, 6 E 158/8, vues 123 et 124, actes n° 11 et 12"
+],
 "rduvau": [
 "Décès d'Alexandre Courtillat, Neuvy-sur-Barangeon, 13 décembre 1928|Archives départementales du Cher, 3E 6563, vue 282, acte n° 26",
 "Décès de Jean-Baptiste Courtillat, Neuvy-sur-Barangeon, 10 juin 1896|Archives départementales du Cher, 3E 5602, vue 278, acte n° 6"
@@ -1073,6 +1164,9 @@ window.NOMMES = {
 ],
 "tpjs1886": [
 "Décès de Charles Albert Bal, Hauteluce, 15 mai 1916|Archives départementales de la Savoie, 3E 4939 (3E_4939_025), vue 4, acte n° 10"
+],
+"ucastel": [
+"Mariage de Philippe Germain de Montauzan et de Clarisse Gibert de Chazotte, Saint-Étienne, 13 mars 1854|Archives municipales de Saint-Étienne, 3 E 61, vue 49, acte n° 194"
 ],
 "umassif": [
 "Décès de Catherine Aglaé Frémont, Bolbec, 3 mars 1854|Archives de la Seine-Maritime, état civil de Bolbec, 4 E 8065, décès de 1854, acte n° 57",
