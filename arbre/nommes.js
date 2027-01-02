@@ -110,6 +110,9 @@ window.NOMMES = {
 "Mariage Granger × Seignot, 10 juillet 1869, Paris 20e|Archives de Paris, V4E 2467, vue 28, acte n° 493",
 "Décès de Joséphine Seignot, 2 décembre 1909, Paris 14e|Archives de Paris, 14D 242, vue 9, acte n° 5659"
 ],
+"cagodard": [
+"Mariage de François Brunel et de Marie Jeanne Brandicourt, Picquigny, 16 février 1762|Archives départementales de la Somme, Picquigny, 5MI_D829, vue 139 gauche"
+],
 "camregnault": [
 "Mariage d'Étienne Gibert de Chazotte et de Catherine Regnault, Sainte-Sigolène, 23 septembre 1783|Archives départementales de la Haute-Loire, Sainte-Sigolène, E-dépôt 119/4, vue 61",
 "Mariage de Claude Fournas et de Françoise Regnault, Saint-Chamond, 12 avril 1785|Archives départementales de la Loire, Saint-Chamond Saint-Pierre, 2NUM9_208_113, vues 12 et 13",
@@ -837,6 +840,9 @@ window.NOMMES = {
 "Mariage Vaugoude × Malherbaud, 19 avril 1921, Paris 15e|Archives de Paris, 15M 295, vue 19, acte n° 1034",
 "Naissance d'Annette Malherbaud, 10 octobre 1901, Paris 15e|Archives de Paris, V4E 9957, vue 31, acte n° 2977"
 ],
+"jbobertp": [
+"Sépulture de Françoise Dellienne, Fourcigny, 18 janvier 1741|Archives départementales de la Somme, Fourcigny (Saint-Jean-Baptiste), baptêmes, mariages, sépultures 1669-1759, 5MI_D698, vue 159"
+],
 "jbthouvex": [
 "Décès de Josephte Constantin, Hauteluce, 6 juillet 1880|Archives départementales de la Savoie, 3E 2710, vue 5, acte n° 14"
 ],
@@ -866,14 +872,29 @@ window.NOMMES = {
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
 ],
+"jebrunelg": [
+"Mort de Charles Herbet, dit Vergan, Fourdrinoy, 2 novembre 1758|Archives départementales de la Somme, Fourdrinoy, 1683-1769, 5MI_D704, vue 274 gauche"
+],
+"jebrunelm": [
+"Mort de Charlotte Tilloloy, Picquigny, 9 avril 1729|Archives départementales de la Somme, Picquigny, 5MI_D828, vue 195 gauche"
+],
+"jebrunelt": [
+"Baptême de Philbert Godard, le fils, Fourdrinoy, 28 mars 1712|Archives de la Somme, Fourdrinoy, 5MI_D704, vue 135 droite"
+],
 "jecave": [
 "Baptême de Marie Catherine Lecourt, Yvetot, 8 mars 1755|Archives de la Seine-Maritime, registre paroissial d'Yvetot, 1755"
+],
+"jechollet": [
+"Baptême d'Étienne Auger, Neuvy-sur-Barangeon, 12 janvier 1756|Archives départementales du Cher, Neuvy-sur-Barangeon, EDEPOT2017, vue 60 droite"
 ],
 "jecoulon": [
 "Mort de Jean Boujonnier, beau-frère de Nicolas Boyart, Nouvion, 17 avril 1724|Archives de la Somme, Nouvion, E_DEP1031, vue 15 gauche"
 ],
 "jedurand0": [
 "Mariage d'Adrien Durand et de Marguerite Brielle, Nouvion, 26 septembre 1708|Archives de la Somme, Nouvion, 5MI_D1174 (1673-1747), vue 293 gauche"
+],
+"jegourd0": [
+"Baptême de Philippe Jean Germain, Lacenas, 10 septembre 1776|Archives du Rhône, Lacenas, 105GG6 (1776), vue 6 droite"
 ],
 "jelavigne": [
 "Mariage de François et Jean Bigonneau avec Marie et Jeanne Lavigne, Neuvy-sur-Barangeon, 5 juin 1719|Archives départementales du Cher, EDEPOT2015 (Neuvy-sur-Barangeon, 1657-1730), dernière partie, vue 7, page de droite"
@@ -980,6 +1001,9 @@ window.NOMMES = {
 ],
 "leveque": [
 "Mariage Gaujal × Ducoin, 7 octobre 1905, Paris 15e|Archives de Paris, 15M 188, vue 15, acte n° 1254"
+],
+"lglefevre": [
+"Mariage de Sanson Rivière et de Marie Boursier, Geffosses, 2 octobre 1704|Archives départementales de la Manche, Geffosses, registre (1704-1715), acte 55, vues 9 et 10"
 ],
 "ljdumez": [
 "Mariage Domissy × Massot, Gricourt, septembre 1890|Archives départementales de l'Aisne, 5Mi1316 (1883-1892), vue 226",
@@ -1166,6 +1190,9 @@ window.NOMMES = {
 "phgermain1679": [
 "Mariage de Philippe Germain de Montauzan et d'Amélie Poidebard, Saint-Paul-en-Jarez, 30 avril 1822|Archives départementales de la Loire, Saint-Paul-en-Jarez, 3E272_006, vues 83 et 84",
 "Baptême de Marie Germain, sœur de Philippe, Lyon, 18 décembre 1777|Archives municipales de Lyon, Saint-Vincent (1776-1779), vue 114, page de gauche",
+"Baptême d'Étiennette Jeanne Françoise Germain, Lacenas, 31 mai 1775|Archives du Rhône, Lacenas, 105GG6 (1775), vue 7 gauche",
+"Baptême de Philippe Jean Germain, Lacenas, 10 septembre 1776|Archives du Rhône, Lacenas, 105GG6 (1776), vue 6 droite",
+"Enterrement de Catherine Germain, Lacenas, 19 septembre 1774|Archives du Rhône, Lacenas, 105GG6 (1774), vue 8 gauche",
 "Sépulture de Philippe Germain de Montauzan, Lacenas, 28 décembre 1781|Archives du Rhône, Lacenas, 105GG6, vues 8 et 9",
 "Sépulture de Claudine Blanc, Lacenas, 24 février 1763|Archives du Rhône, Lacenas, 105GG5 (1763), vue 3 gauche",
 "Baptême de Joseph Germain, Lacenas, 25 janvier 1752|Archives du Rhône, Lacenas, 105GG5 (1752), vue 1 droite",
@@ -1173,6 +1200,9 @@ window.NOMMES = {
 "Baptême d'un deuxième Philippe Germain, Lacenas, 29 juin 1744|Archives du Rhône, Lacenas, 105GG4 (1744), vue 4 gauche",
 "Baptême de Claudine Germain, Lacenas, 24 janvier 1748|Archives du Rhône, Lacenas, 4E1807 (1748), vue 1 droite",
 "Baptême de Claude Germain, Lacenas, 13 février 1750|Archives du Rhône, Lacenas, 4E1807 (1750), vue 3 gauche"
+],
+"phgodard": [
+"Remariage de Jeanne Brunel avec Charles Herbet, Fourdrinoy, 26 avril 1713|Archives départementales de la Somme, Fourdrinoy, 1683-1769, 5MI_D704, vue 142 gauche"
 ],
 "phouet": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
@@ -1191,6 +1221,9 @@ window.NOMMES = {
 ],
 "pijolivetf": [
 "Mariage Jolivet × Le Guellec, Plogastel-Saint-Germain, 17 janvier 1809|Archives départementales du Finistère, 3 E 206/13/13, vue 1, acte n° 1"
+],
+"pilasalle": [
+"Baptême de Pierre Gourd, Lissieu, 29 septembre 1720|Archives du Rhône, Lissieu, 117GG2 (1720), vue 4 gauche"
 ],
 "pisoyer": [
 "Baptême d'Eutrope Pierre Dézellus, Pierrefitte-sur-Sauldre, 16 décembre 1770|Archives départementales de Loir-et-Cher, 4 E 176/58, vue 17"
