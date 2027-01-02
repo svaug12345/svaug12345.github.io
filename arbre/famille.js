@@ -3191,7 +3191,8 @@ personnes: {
   "mjacoutot": {"nom":"Jacoutot","prenom":"Marie","fil":"l","r":3,"x":0,"annexe":1,"src":["hautsdeseine","rhone"],"trouve":[["Veuve, elle vit à Puteaux avec ses filles en 1902.","hautsdeseine"]],"complet":"Marie Ferréoline Caroline","n":["vers 1848"],"d":["après septembre 1902"],"doute":"ses dates exactes","actes":[["Mariage de Gaspard Germain de Montauzan et de Thérèse Fichefeux, Puteaux, 4 septembre 1902","Archives des Hauts-de-Seine, E_NUM _PUT_M1902, vue 112, acte n° 146"],["Naissance de Thérèse Fichefeux, Lantignié, 3 juillet 1880","Archives du Rhône, 4E 6486, vue 5, acte n° 12"]]},
   "tbsixtine": {"nom":"Le Mière","prenom":"Sixtine","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
   "tbfregis": {"nom":"Le Mière","prenom":"François Régis","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
-  "tbmaria": {"nom":"Rivas","prenom":"Maria","fil":"l","r":7,"x":0,"annexe":1,"vivant":1}
+  "tbmaria": {"nom":"Rivas","prenom":"Maria","fil":"l","r":7,"x":0,"annexe":1,"vivant":1},
+  "tbyann": {"nom":"Lerayer","prenom":"Yann","fil":"l","r":7,"x":0,"annexe":1,"vivant":1}
 },
 unions: [
   {"parents":["jacquesv3","houet"],"ajout":["jeanmarc","mchristine","francois"]},
@@ -4472,7 +4473,7 @@ unions: [
   {"parents":["adpaillon","cbalay"],"enfants":[],"m":["14/02/1899","Veauche (Loire)"]},
   {"parents":["hcregister","tbartol"],"enfants":["hregister"]},
   {"parents":["jafichefeux","mjacoutot"],"enfants":["thfichefeux"]},
-  {"parents":["tbsixtine"],"enfants":[]},
+  {"parents":["tbsixtine","tbyann"],"enfants":[]},
   {"parents":["tbfregis","tbmaria"],"enfants":[]}
 ],
 visite: [
