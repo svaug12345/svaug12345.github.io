@@ -872,6 +872,9 @@ window.NOMMES = {
 "jeandomissy": [
 "Baptême de Pierre Domissy à Vermand, 9 novembre 1709|Archives départementales de l'Aisne, 5Mi1298 (1694-1746), vue 55"
 ],
+"jeaubin0": [
+"Mariage de François André Levesque et d'Anne Tirel, Bretteville-sur-Ay, 29 juin 1800|Archives départementales de la Manche, Bretteville-sur-Ay, 5 Mi 1779, 1793-1802, vues 215 et 216"
+],
 "jebrunelg": [
 "Mort de Charles Herbet, dit Vergan, Fourdrinoy, 2 novembre 1758|Archives départementales de la Somme, Fourdrinoy, 1683-1769, 5MI_D704, vue 274 gauche"
 ],
@@ -898,6 +901,9 @@ window.NOMMES = {
 ],
 "jelavigne": [
 "Mariage de François et Jean Bigonneau avec Marie et Jeanne Lavigne, Neuvy-sur-Barangeon, 5 juin 1719|Archives départementales du Cher, EDEPOT2015 (Neuvy-sur-Barangeon, 1657-1730), dernière partie, vue 7, page de droite"
+],
+"jeluce1": [
+"Décès de François André Levesque, Bretteville-sur-Ay, 14 février 1831|Archives départementales de la Manche, 5 Mi 1285, vues 188 et 189, acte n° 5"
 ],
 "jemassot": [
 "Décès d'Adrienne Pinchon à Pontruet, 10 janvier 1829|Archives départementales de l'Aisne, 5Mi1325 (1813-1832), vue 210"
@@ -1059,6 +1065,9 @@ window.NOMMES = {
 "maleberre": [
 "Décès de René Le Calvez, Loctudy, 13 janvier 1865|Archives départementales du Finistère, 3 E 165/31/3, vue 2, acte n° 3",
 "Décès de René Le Calvez, Loctudy, 23 juin 1864|Archives départementales du Finistère, 3 E 165/31/2, vue 4, acte n° 19"
+],
+"maluce": [
+"Décès de Thomas Tirel, Bretteville-sur-Ay, 2 juin 1793|Archives départementales de la Manche, Bretteville-sur-Ay, 5 Mi 1779 (1793-1802), vue 40"
 ],
 "mamontaland": [
 "Baptême de Marguerite Barrier, Saint-Paul-en-Jarez, 7 juin 1746|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_37, vue 10"
