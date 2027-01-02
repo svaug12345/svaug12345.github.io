@@ -370,6 +370,10 @@ window.NOMMES = {
 "frmmpetit": [
 "Baptême de Françoise Pélagie Petit, Richemont, 17 mai 1769|Archives de la Seine-Maritime, registre paroissial de Richemont, 1765-1769"
 ],
+"frmontellier": [
+"Mariage de Jean Savoye et de Catherine Montellier, Saint-Martin-la-Plaine, 15 mai 1743|Archives départementales de la Loire, Saint-Martin-la-Plaine, 2NUM9_260_14, vues 83 et 91",
+"Baptême de Claude Savoye, frère de Jean Claude, Saint-Paul-en-Jarez, 4 mars 1744|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_35, vue 58"
+],
 "frmquesnel": [
 "Mariage Quesnel × Pâquier, Saint-Gilles-de-la-Neuville, 4 novembre 1741|Archives de la Seine-Maritime, registre paroissial de Saint-Gilles-de-la-Neuville, 1735-1742"
 ],
@@ -1023,6 +1027,9 @@ window.NOMMES = {
 "mavermand0": [
 "Baptême de Marie Louise Target à Lehaucourt, 26 juillet 1757|Archives départementales de l'Aisne, 5Mi1502 (1756-1791), vue 13"
 ],
+"maverrier": [
+"Baptême d'Étienne Germain, Lacenas, 23 août 1670|Archives du Rhône, Lacenas, 105GG1 (1624-1673), vue 12x gauche"
+],
 "mbeauvoir": [
 "Mariage Goguet × Mermet, Romans, 8 septembre 1900|Archives & Patrimoine, Valence Romans Agglo, VR-E 117, vues 77-78, acte n° 62"
 ],
@@ -1129,8 +1136,18 @@ window.NOMMES = {
 "pfdomissy": [
 "Décès de Célestine Barbare à Soyécourt, 19 février 1839|Archives départementales de l'Aisne, 5Mi1299 (1835-1842), vue 167"
 ],
+"phgermain1679": [
+"Mariage de Philippe Germain de Montauzan et d'Amélie Poidebard, Saint-Paul-en-Jarez, 30 avril 1822|Archives départementales de la Loire, Saint-Paul-en-Jarez, 3E272_006, vues 83 et 84",
+"Baptême de Marie Germain, sœur de Philippe, Lyon, 18 décembre 1777|Archives municipales de Lyon, Saint-Vincent (1776-1779), vue 114, page de gauche",
+"Sépulture de Philippe Germain de Montauzan, Lacenas, 28 décembre 1781|Archives du Rhône, Lacenas, 105GG6, vues 8 et 9",
+"Sépulture de Claudine Blanc, Lacenas, 24 février 1763|Archives du Rhône, Lacenas, 105GG5 (1763), vue 3 gauche",
+"Baptême de Joseph Germain, Lacenas, 25 janvier 1752|Archives du Rhône, Lacenas, 105GG5 (1752), vue 1 droite"
+],
 "phouet": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
+],
+"piboucher": [
+"Décès de Jean Pierre Boucher, Villeneuve-Saint-Georges, 25 juillet 1857|Archives départementales du Val-de-Marne, état civil de Villeneuve-Saint-Georges, 1MI 514, vue 143, acte n° 60"
 ],
 "piclapot": [
 "Mariage Siberot × Salamand, Vinay, 24 février 1806|Archives départementales de l'Isère, 9NUM/5E563/6 (1793-1812), vue 272, acte n° 16"
