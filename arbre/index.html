@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.116.0
+  Version 1.117.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.117.0 (02/01/2027) : une quarantaine d'ancêtres de plus (Lyon, Nouvion, Mobecq, Neuvy-sur-Barangeon, Saint-Romain-en-Jarez), jusqu'en 1671.
    • v1.116.0 (02/01/2027) : une quarantaine d'ancêtres de plus (Lacenas, Mobecq, Saint-Romain-en-Jarez, Nouvion, Angleterre) et la famille de Saturnin.
    • v1.115.0 (02/01/2027) : Yann Lerayer, auprès de Sixtine.
    • v1.114.0 (02/01/2027) : la famille de François Régis.
@@ -1027,17 +1028,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.116.0&d=20270102-1356"></script>
-  <script src="racines.js?v=1.116.0"></script>
-  <script src="recits.js?v=1.116.0&d=20270102-1356"></script>
-  <script src="famille.js?v=1.116.0&d=20270102-1356"></script>
-  <script src="nommes.js?v=1.116.0&d=20270102-1356"></script>
-  <script src="extraits.js?v=1.116.0&d=20270102-1356"></script>
-  <script src="visionneuse.js?v=1.116.0"></script>
-  <script src="lieux.js?v=1.116.0&d=20270102-1356"></script>
+  <script src="ancetres.js?v=1.117.0&d=20270102-1506"></script>
+  <script src="racines.js?v=1.117.0"></script>
+  <script src="recits.js?v=1.117.0&d=20270102-1506"></script>
+  <script src="famille.js?v=1.117.0&d=20270102-1506"></script>
+  <script src="nommes.js?v=1.117.0&d=20270102-1506"></script>
+  <script src="extraits.js?v=1.117.0&d=20270102-1506"></script>
+  <script src="visionneuse.js?v=1.117.0"></script>
+  <script src="lieux.js?v=1.117.0&d=20270102-1506"></script>
   <script>
 "use strict";
-const VERSION = "1.116.0";
+const VERSION = "1.117.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3298,7 +3299,7 @@ function demanderCode() {
 
 /* Le texte des actes (v1.98.0) pèse presque la moitié du site et ne sert que dans les fiches : il se charge une fois l'arbre affiché.
    Une fiche ouverte avant garde des places vides (.lu-attend), remplies dès qu'il arrive. Sans réseau, la fiche suivante réessaie. */
-const ADRESSE_ACTES = "actes-lus.js?v=1.116.0&d=20270102-1356";      // publier.py en change le « &d= » à chaque publication
+const ADRESSE_ACTES = "actes-lus.js?v=1.117.0&d=20270102-1506";      // publier.py en change le « &d= » à chaque publication
 let actesEnRoute = false;
 function chargerActes() {
   if (window.ACTES_LUS || actesEnRoute) return; actesEnRoute = true;
@@ -3511,9 +3512,9 @@ function finAttente() {
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.116.0"></script>
-  <script src="pdf.js?v=1.116.0"></script>
-  <script src="export.js?v=1.116.0"></script>
-  <script src="film.js?v=1.116.0"></script>
+  <script src="carte.js?v=1.117.0"></script>
+  <script src="pdf.js?v=1.117.0"></script>
+  <script src="export.js?v=1.117.0"></script>
+  <script src="film.js?v=1.117.0"></script>
 </body>
 </html>

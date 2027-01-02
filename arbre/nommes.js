@@ -160,7 +160,6 @@ window.NOMMES = {
 "Naissance de Joseph Ignace Eugène Saturnin Germain de Montauzan, Saint-Étienne, 20 juin 1867|Archives municipales de Saint-Étienne, 2 E 75, vues 131 et 132, acte n° 1568"
 ],
 "clmontellier": [
-"Baptême de Jean Claude Savoye, fils de Jean Claude, Saint-Paul-en-Jarez, 21 octobre 1773|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_43, vue 18",
 "Baptême de Claude Victor Amédée Savoye, frère d'Amélie, Saint-Paul-en-Jarez, 23 octobre 1774|Archives départementales de la Loire, Saint-Paul-en-Jarez, 2NUM9_272_43, vue 44"
 ],
 "colepape": [
@@ -579,6 +578,9 @@ window.NOMMES = {
 "gucanaple": [
 "Décès de Marceline Noblet, Richemont, 10 juillet 1910|Archives de la Seine-Maritime, état civil de Richemont, 4 E 19296, acte n° 15 de 1910"
 ],
+"gucauchard": [
+"Mariage de Louis Le Poupet et de Marie Catherine Cauchard, Mobecq, 28 janvier 1723|Archives départementales de la Manche, Mobecq, 5 Mi 1501 (1720-1729), vue 16 droite"
+],
 "gucbeuvain": [
 "Décès d'Anne Bloquel et de Jean Lepage, Flamets, septembre et octobre 1741|Archives de la Seine-Maritime, registre paroissial de Flamets, 1741"
 ],
@@ -888,6 +890,10 @@ window.NOMMES = {
 "jguillematre": [
 "Baptême de Jean Thomas de la Querrière, Alizay, 6 février 1737|Archives départementales de l'Eure, Alizay, registre paroissial 1545-1741, 8 Mi 53, vue 539 (page de gauche)"
 ],
+"jjouin": [
+"Mariage de Pierre Jouin et de Marie Gabordin, Neuvy-sur-Barangeon, 11 novembre 1745|Archives départementales du Cher, 3E 255, vue 123",
+"Mariage de Jean Gabordin, frère de Marie, Neuvy-sur-Barangeon, 24 janvier 1747|Archives départementales du Cher, Neuvy-sur-Barangeon, 3E 255, vues 140 droite et 141 gauche"
+],
 "jleguellec": [
 "Décès de Jean Jolivet père, Plogastel-Saint-Germain, 7 décembre 1857|Archives départementales du Finistère, 3 E 206/24/5, vue 20, acte n° 147"
 ],
@@ -899,6 +905,9 @@ window.NOMMES = {
 ],
 "jmassimi": [
 "Décès de Philippe Antoine Ceccaldi, 12 avril 1916, transcrit à Paris 17e|Archives de Paris, 17D 194, vue 8, acte n° 2239"
+],
+"jngabordin": [
+"Mariage de Pierre Jouin et de Marie Gabordin, Neuvy-sur-Barangeon, 11 novembre 1745|Archives départementales du Cher, 3E 255, vue 123"
 ],
 "jntarget": [
 "Mariage d'Eustache Decaudin et de Marie Françoise Target à Lehaucourt, 19 janvier 1745|Archives départementales de l'Aisne, 5Mi1502 (1668-1755), vue 172"
@@ -1062,6 +1071,9 @@ window.NOMMES = {
 "mgboucher1": [
 "Baptême de Joseph Athanase Décamp à Nauroy, 6 mai 1751|Archives départementales de l'Aisne, 5Mi1510 (1740-1779), vue 86"
 ],
+"mgmarcotte": [
+"Remariage de Marie Lauvergne, veuve de Nicolas Savreux, Nouvion, 17 juillet 1748|Archives de la Somme, Nouvion, 5MI_D1174, vue 4 gauche"
+],
 "mgmoutier0": [
 "Enterrement d'Antoine Roguet à Bellicourt, 28 novembre 1738|Archives départementales de l'Aisne, 5Mi1490 (1681-1739), vue 272"
 ],
@@ -1141,7 +1153,11 @@ window.NOMMES = {
 "Baptême de Marie Germain, sœur de Philippe, Lyon, 18 décembre 1777|Archives municipales de Lyon, Saint-Vincent (1776-1779), vue 114, page de gauche",
 "Sépulture de Philippe Germain de Montauzan, Lacenas, 28 décembre 1781|Archives du Rhône, Lacenas, 105GG6, vues 8 et 9",
 "Sépulture de Claudine Blanc, Lacenas, 24 février 1763|Archives du Rhône, Lacenas, 105GG5 (1763), vue 3 gauche",
-"Baptême de Joseph Germain, Lacenas, 25 janvier 1752|Archives du Rhône, Lacenas, 105GG5 (1752), vue 1 droite"
+"Baptême de Joseph Germain, Lacenas, 25 janvier 1752|Archives du Rhône, Lacenas, 105GG5 (1752), vue 1 droite",
+"Baptême de Toinette Germain, Lacenas, 14 mai 1742|Archives du Rhône, Lacenas, 4E1807 (1742), vue 5 gauche",
+"Baptême d'un deuxième Philippe Germain, Lacenas, 29 juin 1744|Archives du Rhône, Lacenas, 105GG4 (1744), vue 4 gauche",
+"Baptême de Claudine Germain, Lacenas, 24 janvier 1748|Archives du Rhône, Lacenas, 4E1807 (1748), vue 1 droite",
+"Baptême de Claude Germain, Lacenas, 13 février 1750|Archives du Rhône, Lacenas, 4E1807 (1750), vue 3 gauche"
 ],
 "phouet": [
 "Décès de Jean Victor Houët, 4 janvier 1928, Paris 17e|Archives de Paris, 17D 237, vue 3, acte n° 34"
@@ -1151,6 +1167,9 @@ window.NOMMES = {
 ],
 "piclapot": [
 "Mariage Siberot × Salamand, Vinay, 24 février 1806|Archives départementales de l'Isère, 9NUM/5E563/6 (1793-1812), vue 272, acte n° 16"
+],
+"pidesmarest": [
+"Mariage Brecqueville × Boyart, Nouvion, 9 février 1779|Archives départementales de la Somme, 5MI_D1174, vues 149 et 150"
 ],
 "pietri": [
 "Décès d'Eugène Séraphin Ceccaldi, 26 octobre 1912, Paris 17e|Archives de Paris, 17D 180, vue 31, acte n° 2362"
