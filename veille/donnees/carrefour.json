@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2027-01-02T12:24+00:00",
+ "maj": "2027-01-02T18:59+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -14,8 +14,10 @@
    "site": "https://www.olivierdauvers.fr",
    "couleur": "#c2410c",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:olivierdauvers.fr : HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "id": "lsa",
@@ -24,8 +26,10 @@
    "site": "https://www.lsa-conso.fr",
    "couleur": "#be123c",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:lsa-conso.fr : HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "id": "lineaires",
@@ -34,8 +38,10 @@
    "site": "https://www.lineaires.com",
    "couleur": "#1d4ed8",
    "autres": false,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour site:lineaires.com : HTTP Error 503: Service Unavailable"
+   ]
   },
   {
    "id": "autres",
@@ -44,8 +50,11 @@
    "site": "",
    "couleur": "#5d7277",
    "autres": true,
-   "ok": true,
-   "erreurs": []
+   "ok": false,
+   "erreurs": [
+    "Carrefour (hypermarché OR supermarché OR magasins OR enseigne OR distributeur OR \"grande distribution\") : HTTP Error 503: Service Unavailable",
+    "\"groupe Carrefour\" OR \"Alexandre Bompard\" : HTTP Error 503: Service Unavailable"
+   ]
   }
  ],
  "articles": [
@@ -10014,53 +10023,6 @@
    "site": "olivierdauvers.fr",
    "enrichi": "2026-11-11",
    "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/11/IMG_4629-1024x768.jpg"
-  },
-  {
-   "id": "0513c4f38150",
-   "titre": "Carrefour : premières leçons et premiers ajustements pour le concept Match Frais à Reims",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour/carrefour-premieres-lecons-et-premiers-ajustements-pour-le-concept-match-frais-a-reims.WMQFRPHSURAIXAJNDJGDZCREYQ.html",
-   "source": "lsa",
-   "date": "2026-11-03T18:46+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "3d176d7336fc",
-   "titre": "Carrefour : «en Bourse ou au supermarché, une promo ne garantit pas la bonne affaire» L’oeil du loup de Zurich",
-   "lien": "https://www.capital.fr/entreprises-marches/carrefour-en-bourse-ou-au-supermarche-une-promo-ne-garantit-pas-la-bonne-affaire-loeil-du-loup-de-zurich-1531532",
-   "source": "autres",
-   "media": "Capital.fr",
-   "date": "2026-11-03T18:00+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "Carrefour est une action en promotion, en Bourse, mais pas sans risque, selon James D. Touati (dit le Loup de Zurich), consultant, formateur, trader et président-fondateur de The Nest. Quel potentiel en Bourse pour l’action Carrefour selon l’analyse technique et l’analyse financière ?",
-   "site": "capital.fr",
-   "enrichi": "2026-11-11",
-   "image": "https://www.capital.fr/imgre/fit/~1~cap~2026~11~03~d51def3e-4354-4345-9df4-13a696a2694d.jpg/1200x630/focus-point/1294%2C793/carrefour-en-bourse-ou-au-supermarche-une-promo-ne-garantit-pas-la-bonne-affaire-l-oeil-du-loup-de-zurich.jpg"
-  },
-  {
-   "id": "792e8393c167",
-   "titre": "Au Mans, du changement à la tête de l’hypermarché Carrefour dans le quartier Sud",
-   "lien": "https://www.ouest-france.fr/pays-de-la-loire/le-mans-72000/au-mans-du-changement-a-la-tete-de-lhypermarche-carrefour-dans-le-quartier-sud-1bdac43e-d796-11f1-b736-5b9907ef0b5a",
-   "source": "autres",
-   "media": "Ouest-France",
-   "date": "2026-11-03T17:16+00:00",
-   "vu_le": "2026-11-11T07:27+00:00",
-   "resume": "",
-   "site": "ouest-france.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "5a0fc56e2d74",
-   "titre": "Distribution de proximité : pourquoi Carrefour, Casino, Coopérative U, Intermarché, Francap et même E.Leclerc redoublent d’efforts",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/distribution-de-proximite-pourquoi-carrefour-casino-cooperative-u-intermarche-francap-et-meme-eleclerc-redoublent-defforts.KCUXCD2C6BGBTAXDZSWZTUP2VM.html",
-   "source": "lsa",
-   "date": "2026-11-03T14:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
   }
  ]
 }
