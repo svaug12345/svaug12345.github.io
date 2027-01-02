@@ -1,6 +1,6 @@
 {
  "version": "2.4.0",
- "maj": "2027-01-01T21:44+00:00",
+ "maj": "2027-01-02T12:24+00:00",
  "id": "carrefour",
  "nom": "Carrefour",
  "mots_cles": [
@@ -49,6 +49,31 @@
   }
  ],
  "articles": [
+  {
+   "id": "d9e66aec0cc4",
+   "titre": "[ PENSER-CLIENT ] Prix des galettes des Rois : encore un effort Carrefour… !",
+   "lien": "https://www.olivierdauvers.fr/2027/01/02/penser-client-prix-des-galettes-des-rois-encore-un-effort-carrefour/",
+   "source": "dauvers",
+   "media": "",
+   "site": "olivierdauvers.fr",
+   "date": "2027-01-02T11:39+00:00",
+   "vu_le": "2027-01-02T12:24+00:00",
+   "resume": "Dans quelques jours, la date “officielle” de la galette des Rois (même si les produits sont présents en rayon depuis fin octobre pour les magasins les plus en avance !). Pour s’y retrouver dans une offre qui n’a eu de cesse de se segmenter ces dernières années, cet hyper Carrefour a eu la bonne idée …",
+   "enrichi": "2027-01-02",
+   "image": "https://www.olivierdauvers.fr/wp-content/uploads/2026/12/AAffiche-CarrefourAffiche-des-tarifs-des-galettes-Carrefour-1024x768.png"
+  },
+  {
+   "id": "da05cdb6beb9",
+   "titre": "Boissons non alcoolisées : En créant Hep, Hépar accélère sur les boissons fonctionnelles",
+   "lien": "https://www.lsa-conso.fr/marches/boissons-sans-alcool/boissons-non-alcoolisees-en-creant-hep-hepar-accelere-sur-les-boissons-fonctionnelles.EKSOUP6VMZJEHBNZEOARIE6BM4.html",
+   "source": "lsa",
+   "media": "LSA conso",
+   "site": "lsa-conso.fr",
+   "date": "2027-01-02T10:10+00:00",
+   "vu_le": "2027-01-02T12:24+00:00",
+   "resume": "",
+   "enrichi": "2027-01-02"
+  },
   {
    "id": "c99b6038662d",
    "titre": "Produits nutrition & santé : Süvy revisite le nougat à travers une recette sans sucres ajoutés",
@@ -235,6 +260,18 @@
    "vu_le": "2026-12-31T13:15+00:00",
    "resume": "",
    "enrichi": "2026-12-31"
+  },
+  {
+   "id": "60850eb9616a",
+   "titre": "Quels supermarchés ouvrent le 1er janvier 2027 : horaires de Mercadona, Carrefour, Lidl, Aldi et Dia",
+   "lien": "https://www.democrata.es/fr/actualite/quels-supermarches-ouvrent-le-1er-janvier-2027-horaires-de-mercadona-carrefour-lidl-aldi-et-dia/",
+   "source": "autres",
+   "media": "Demócrata",
+   "site": "democrata.es",
+   "date": "2026-12-31T08:17+00:00",
+   "vu_le": "2027-01-02T12:24+00:00",
+   "resume": "",
+   "enrichi": "2027-01-02"
   },
   {
    "id": "db4391cf987f",
@@ -10020,77 +10057,6 @@
    "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/distribution-de-proximite-pourquoi-carrefour-casino-cooperative-u-intermarche-francap-et-meme-eleclerc-redoublent-defforts.KCUXCD2C6BGBTAXDZSWZTUP2VM.html",
    "source": "lsa",
    "date": "2026-11-03T14:00+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "567c00a7a967",
-   "titre": "Prix des carburants chez Intermarché et Netto : « Nous les baissons de 18 centimes en moyenne et cela va durer trois mois », annonce Thierry Cotillard, patron des Mousquetaires",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/les-mousquetaires/intermarche/prix-des-carburants-chez-intermarche-et-netto-nous-les-baissons-de-18-centimes-en-moyenne-et-cela-va-durer-trois-mois-annonce-thierry-cotillard-patron-des-mousquetaires.XQIAA6H36RFYPGWVNEECX54AH4.html",
-   "source": "lsa",
-   "date": "2026-11-03T10:41+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "",
-   "site": "lsa-conso.fr",
-   "enrichi": "2026-11-11"
-  },
-  {
-   "id": "ac49665a3ab9",
-   "titre": "Greenvolt va équiper d’ombrières solaires les parkings de 120 magasins Carrefour",
-   "lien": "https://www.lechodusolaire.fr/greenvolt-va-equiper-dombrieres-solaires-les-parkings-de-120-magasins-carrefour/",
-   "source": "autres",
-   "media": "L'Echo du Solaire",
-   "site": "lechodusolaire.fr",
-   "date": "2026-11-03T10:24+00:00",
-   "vu_le": "2026-11-27T23:32+00:00",
-   "resume": "Le Portugais Greenvolt, par sa filiale Greenvolt Next, a signé un accord avec Carrefour Property, la branche immobilière du groupe Carrefour, pour déployer des ombrières photovoltaïques sur les parkings de 120 magasins détenus en pleine propriété par l’enseigne en France. Le programme représente une capacité d’environ 25 MWc, soit quelque 45 000 panneaux. L’accord fait […]",
-   "enrichi": "2026-11-27",
-   "image": "https://www.lechodusolaire.fr/wp-content/uploads/2026/10/greenvolt-carrefour-ombrieres.jpg"
-  },
-  {
-   "id": "23749da2bb39",
-   "titre": "Carrefour : \" D'ici 2030, nous atteindrons l'objectif d'être présents dans 60 pays \"",
-   "lien": "https://www.lineaires.com/la-distribution/carrefour-d-ici-2030-nous-atteindrons-l-objectif-d-etre-presents-dans-60-pays",
-   "source": "lineaires",
-   "date": "2026-11-03T09:20+00:00",
-   "vu_le": "2026-11-11T07:16+00:00",
-   "resume": "Alexandre Bompard, PDG de Carrefour, a fixé l'objectif d'être présent dans 60 pays d'ici 2030, contre 36 aujourd'hui hors pays intégrés. Via des partenaires, le",
-   "site": "lineaires.com",
-   "enrichi": "2026-11-11",
-   "image": "https://www.lineaires.com/sites/lineaires/files/styles/large/public/2026-11/b14b9bdd-516e-44ef-8975-a0a9cea45a74.jpg.webp?itok=fSFFmUPO"
-  },
-  {
-   "id": "47bca50ecc13",
-   "titre": "E-commerce : la fréquentation des sites de E.Leclerc, Lidl et Carrefour progresse, mais l’audience de Temu, Shein, AliExpress chute au T3 2026",
-   "lien": "https://www.lsa-conso.fr/e-commerce/e-commerce-la-frequentation-des-sites-de-eleclerc-lidl-et-carrefour-progresse-mais-laudience-de-temu-shein-aliexpress-chute-au-t3-2026.4Q3ELYIHENEUNCEEX47IBGTVVY.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-11-03T08:00+00:00",
-   "vu_le": "2026-11-23T16:09+00:00",
-   "resume": "",
-   "enrichi": "2026-11-23"
-  },
-  {
-   "id": "0661a000540e",
-   "titre": "Carrefour, Delhaize, Colruyt... Après la France, une nouvelle cyberattaque cible les frigos de près de 70 supermarchés européens",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour-delhaize-colruyt-apres-la-france-une-nouvelle-cyberattaque-cible-les-frigos-de-pres-de-70-supermarches-europeens.ZDRKKIC2GVBCTBYQY2JKQPBJMI.html",
-   "source": "lsa",
-   "media": "LSA conso",
-   "site": "lsa-conso.fr",
-   "date": "2026-11-03T08:00+00:00",
-   "vu_le": "2026-11-23T16:09+00:00",
-   "resume": "",
-   "enrichi": "2026-11-23"
-  },
-  {
-   "id": "3d602f2962b9",
-   "titre": "Carrefour-Cora : derrière le rachat, une bataille judiciaire à plus de 100 millions d’euros",
-   "lien": "https://www.lsa-conso.fr/distributeurs-alimentaires/carrefour-cora-derriere-le-rachat-une-bataille-judiciaire-a-plus-de-100-millions-deuros.X6GZCKW5FZCPHCR7EO3JAIHWJY.html",
-   "source": "lsa",
-   "date": "2026-11-03T07:30+00:00",
    "vu_le": "2026-11-11T07:16+00:00",
    "resume": "",
    "site": "lsa-conso.fr",
