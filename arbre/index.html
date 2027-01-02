@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   L'arbre de famille
-  Version 1.105.0
+  Version 1.106.0
   ------------------------------------------------------------
   À quoi sert la page : se promener dans l'arbre généalogique, relevé
   sur la grande feuille à carreaux de la famille. L'habillage reprend la
@@ -28,6 +28,7 @@
   n'est écrit nulle part ici.
 
   Historique :
+   • v1.106.0 (02/01/2027) : les descendants du tableau de famille de 1992 (Coste, Le Mière, Croizat, Rolland…), par leur nom seulement.
    • v1.105.0 (01/01/2027) : les neuf frères et sœurs de Raymonde Germain de Montauzan et la famille de Camille, l'archéologue.
    • v1.104.0 (31/12/2026) : ancêtres et actes nouveaux (Lyon, Beaufort, Somme, Neuvy-sur-Barangeon, Val-de-Marne, Essonne, Romans).
    • v1.103.0 (30/12/2026) : images d'actes en plus sur les fiches (Eure, Nantes, Seine-et-Marne, base Léonore) ; la raison est plus juste quand l'image manque.
@@ -1016,17 +1017,17 @@
   <section id="atlas" role="dialog" aria-modal="true" aria-label="La carte" hidden></section>
 
   <!-- « ?v= » : à changer avec la version, sinon le navigateur peut garder les anciennes données -->
-  <script src="ancetres.js?v=1.105.0&d=20270101-1531"></script>
-  <script src="racines.js?v=1.105.0"></script>
-  <script src="recits.js?v=1.105.0&d=20270101-1531"></script>
-  <script src="famille.js?v=1.105.0&d=20270101-1531"></script>
-  <script src="nommes.js?v=1.105.0&d=20270101-1531"></script>
-  <script src="extraits.js?v=1.105.0&d=20270101-1531"></script>
-  <script src="visionneuse.js?v=1.105.0"></script>
-  <script src="lieux.js?v=1.105.0&d=20270101-1531"></script>
+  <script src="ancetres.js?v=1.106.0&d=20270102-0810"></script>
+  <script src="racines.js?v=1.106.0"></script>
+  <script src="recits.js?v=1.106.0&d=20270102-0810"></script>
+  <script src="famille.js?v=1.106.0&d=20270102-0810"></script>
+  <script src="nommes.js?v=1.106.0&d=20270102-0810"></script>
+  <script src="extraits.js?v=1.106.0&d=20270102-0810"></script>
+  <script src="visionneuse.js?v=1.106.0"></script>
+  <script src="lieux.js?v=1.106.0&d=20270102-0810"></script>
   <script>
 "use strict";
-const VERSION = "1.105.0";
+const VERSION = "1.106.0";
 const DATE_VERSION = "30 décembre 2026";     // affichée avec la version en bas du menu : à changer en même temps
 const $ = (id) => document.getElementById(id);
 const scene = $("scene"), monde = $("monde"), fils = $("fils"), panneau = $("panneau"), special = $("special");
@@ -3287,7 +3288,7 @@ function demanderCode() {
 
 /* Le texte des actes (v1.98.0) pèse presque la moitié du site et ne sert que dans les fiches : il se charge une fois l'arbre affiché.
    Une fiche ouverte avant garde des places vides (.lu-attend), remplies dès qu'il arrive. Sans réseau, la fiche suivante réessaie. */
-const ADRESSE_ACTES = "actes-lus.js?v=1.105.0&d=20270101-1531";      // publier.py en change le « &d= » à chaque publication
+const ADRESSE_ACTES = "actes-lus.js?v=1.106.0&d=20270102-0810";      // publier.py en change le « &d= » à chaque publication
 let actesEnRoute = false;
 function chargerActes() {
   if (window.ACTES_LUS || actesEnRoute) return; actesEnRoute = true;
@@ -3500,9 +3501,9 @@ function finAttente() {
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   </script>
   <!-- La carte et l'export se servent de ce qui précède (A, R, vue, focaliser…) : ils viennent après -->
-  <script src="carte.js?v=1.105.0"></script>
-  <script src="pdf.js?v=1.105.0"></script>
-  <script src="export.js?v=1.105.0"></script>
-  <script src="film.js?v=1.105.0"></script>
+  <script src="carte.js?v=1.106.0"></script>
+  <script src="pdf.js?v=1.106.0"></script>
+  <script src="export.js?v=1.106.0"></script>
+  <script src="film.js?v=1.106.0"></script>
 </body>
 </html>
