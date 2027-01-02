@@ -872,6 +872,9 @@ window.NOMMES = {
 "jecoulon": [
 "Mort de Jean Boujonnier, beau-frère de Nicolas Boyart, Nouvion, 17 avril 1724|Archives de la Somme, Nouvion, E_DEP1031, vue 15 gauche"
 ],
+"jedurand0": [
+"Mariage d'Adrien Durand et de Marguerite Brielle, Nouvion, 26 septembre 1708|Archives de la Somme, Nouvion, 5MI_D1174 (1673-1747), vue 293 gauche"
+],
 "jelavigne": [
 "Mariage de François et Jean Bigonneau avec Marie et Jeanne Lavigne, Neuvy-sur-Barangeon, 5 juin 1719|Archives départementales du Cher, EDEPOT2015 (Neuvy-sur-Barangeon, 1657-1730), dernière partie, vue 7, page de droite"
 ],
@@ -1013,6 +1016,9 @@ window.NOMMES = {
 ],
 "maalanou": [
 "Mariage Brigant × Christien, Peumerit, 10 février 1822|Archives départementales du Finistère, 3 E 198/13, vues 81 et 82"
+],
+"macordier2": [
+"Baptême de Jean Cordier, Nouvion, 21 novembre 1690|Archives de la Somme, Nouvion, Saint-Maurice, 5MI_D1174, vue 151 droite"
 ],
 "madegioanni": [
 "Décès de Giuseppe Degioanni, Aisone, 22 juin 1902|Antenati, archives de l'État italien (Archivio di Stato di Cuneo), état civil d'Aisone, registre des décès 1902, vue 9, n° 15"
@@ -1173,9 +1179,6 @@ window.NOMMES = {
 ],
 "piboucher": [
 "Décès de Jean Pierre Boucher, Villeneuve-Saint-Georges, 25 juillet 1857|Archives départementales du Val-de-Marne, état civil de Villeneuve-Saint-Georges, 1MI 514, vue 143, acte n° 60"
-],
-"piboujonnier": [
-"Mort de Jean Boujonnier, beau-frère de Nicolas Boyart, Nouvion, 17 avril 1724|Archives de la Somme, Nouvion, E_DEP1031, vue 15 gauche"
 ],
 "piclapot": [
 "Mariage Siberot × Salamand, Vinay, 24 février 1806|Archives départementales de l'Isère, 9NUM/5E563/6 (1793-1812), vue 272, acte n° 16"
