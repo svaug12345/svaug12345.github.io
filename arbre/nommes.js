@@ -869,6 +869,9 @@ window.NOMMES = {
 "jecave": [
 "Baptême de Marie Catherine Lecourt, Yvetot, 8 mars 1755|Archives de la Seine-Maritime, registre paroissial d'Yvetot, 1755"
 ],
+"jecoulon": [
+"Mort de Jean Boujonnier, beau-frère de Nicolas Boyart, Nouvion, 17 avril 1724|Archives de la Somme, Nouvion, E_DEP1031, vue 15 gauche"
+],
 "jelavigne": [
 "Mariage de François et Jean Bigonneau avec Marie et Jeanne Lavigne, Neuvy-sur-Barangeon, 5 juin 1719|Archives départementales du Cher, EDEPOT2015 (Neuvy-sur-Barangeon, 1657-1730), dernière partie, vue 7, page de droite"
 ],
@@ -908,6 +911,9 @@ window.NOMMES = {
 ],
 "jngabordin": [
 "Mariage de Pierre Jouin et de Marie Gabordin, Neuvy-sur-Barangeon, 11 novembre 1745|Archives départementales du Cher, 3E 255, vue 123"
+],
+"jnnoel": [
+"Mariage de Jean Gabordin et de Marie Noël, Vouzeron, 17 octobre 1707|Archives départementales du Cher, Vouzeron, EDEPOT1498, vue 108 droite"
 ],
 "jntarget": [
 "Mariage d'Eustache Decaudin et de Marie Françoise Target à Lehaucourt, 19 janvier 1745|Archives départementales de l'Aisne, 5Mi1502 (1668-1755), vue 172"
@@ -1016,6 +1022,9 @@ window.NOMMES = {
 ],
 "majouin": [
 "Décès de Marie Madeleine Larivé, Neuvy-sur-Barangeon, 12 janvier 1892|Archives départementales du Cher, 3E 5602, vue 242, acte n° 1"
+],
+"malavigne": [
+"Mariage de Jean Gabordin et de Marie Noël, Vouzeron, 17 octobre 1707|Archives départementales du Cher, Vouzeron, EDEPOT1498, vue 108 droite"
 ],
 "maleberre": [
 "Décès de René Le Calvez, Loctudy, 13 janvier 1865|Archives départementales du Finistère, 3 E 165/31/3, vue 2, acte n° 3",
@@ -1164,6 +1173,9 @@ window.NOMMES = {
 ],
 "piboucher": [
 "Décès de Jean Pierre Boucher, Villeneuve-Saint-Georges, 25 juillet 1857|Archives départementales du Val-de-Marne, état civil de Villeneuve-Saint-Georges, 1MI 514, vue 143, acte n° 60"
+],
+"piboujonnier": [
+"Mort de Jean Boujonnier, beau-frère de Nicolas Boyart, Nouvion, 17 avril 1724|Archives de la Somme, Nouvion, E_DEP1031, vue 15 gauche"
 ],
 "piclapot": [
 "Mariage Siberot × Salamand, Vinay, 24 février 1806|Archives départementales de l'Isère, 9NUM/5E563/6 (1793-1812), vue 272, acte n° 16"
